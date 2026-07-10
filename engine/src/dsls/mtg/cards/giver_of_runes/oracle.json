@@ -1,0 +1,19 @@
+{
+  "id": "giver_of_runes",
+  "source": "scryfall",
+  "name": "Giver of Runes",
+  "mana_cost": "{W}",
+  "type_line": "Creature — Kor Cleric",
+  "oracle_text": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

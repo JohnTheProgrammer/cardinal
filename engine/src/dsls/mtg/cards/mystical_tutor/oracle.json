@@ -1,0 +1,17 @@
+{
+  "id": "mystical_tutor",
+  "source": "scryfall",
+  "name": "Mystical Tutor",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Search your library for an instant or sorcery card, reveal it, then shuffle and put that card on top.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

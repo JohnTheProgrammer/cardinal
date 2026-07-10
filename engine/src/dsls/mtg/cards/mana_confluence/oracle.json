@@ -1,0 +1,20 @@
+{
+  "id": "mana_confluence",
+  "source": "scryfall",
+  "name": "Mana Confluence",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add one mana of any color.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

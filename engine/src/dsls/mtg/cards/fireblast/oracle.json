@@ -1,0 +1,17 @@
+{
+  "id": "fireblast",
+  "source": "scryfall",
+  "name": "Fireblast",
+  "mana_cost": "{4}{R}{R}",
+  "type_line": "Instant",
+  "oracle_text": "You may sacrifice two Mountains rather than pay this spell's mana cost.\nFireblast deals 4 damage to any target.",
+  "cmc": 6,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

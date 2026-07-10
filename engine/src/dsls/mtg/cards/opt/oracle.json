@@ -1,0 +1,19 @@
+{
+  "id": "opt",
+  "source": "scryfall",
+  "name": "Opt",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Scry 1. (Look at the top card of your library. You may put that card on the bottom.)\nDraw a card.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Scry"
+  ]
+}

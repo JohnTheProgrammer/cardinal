@@ -1,0 +1,22 @@
+{
+  "id": "relic_of_sauron",
+  "source": "scryfall",
+  "name": "Relic of Sauron",
+  "mana_cost": "{4}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add two mana in any combination of {U}, {B}, and/or {R}.\n{3}, {T}: Draw two cards, then discard a card.",
+  "cmc": 4,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "R",
+    "U"
+  ]
+}

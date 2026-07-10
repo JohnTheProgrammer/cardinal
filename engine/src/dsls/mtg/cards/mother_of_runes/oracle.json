@@ -1,0 +1,19 @@
+{
+  "id": "mother_of_runes",
+  "source": "scryfall",
+  "name": "Mother of Runes",
+  "mana_cost": "{W}",
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "{T}: Target creature you control gains protection from the color of your choice until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

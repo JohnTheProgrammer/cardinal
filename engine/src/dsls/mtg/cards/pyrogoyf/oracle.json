@@ -1,0 +1,19 @@
+{
+  "id": "pyrogoyf",
+  "source": "scryfall",
+  "name": "Pyrogoyf",
+  "mana_cost": "{3}{R}",
+  "type_line": "Creature — Lhurgoyf",
+  "oracle_text": "Pyrogoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1.\nWhenever this creature or another Lhurgoyf creature you control enters, that creature deals damage equal to its power to any target.",
+  "power": "*",
+  "toughness": "1+*",
+  "cmc": 4,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

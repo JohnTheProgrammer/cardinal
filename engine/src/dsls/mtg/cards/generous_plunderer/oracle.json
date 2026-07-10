@@ -1,0 +1,22 @@
+{
+  "id": "generous_plunderer",
+  "source": "scryfall",
+  "name": "Generous Plunderer",
+  "mana_cost": "{1}{R}",
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Menace\nAt the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.\nWhenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Treasure",
+    "Menace"
+  ]
+}

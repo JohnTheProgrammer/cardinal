@@ -1,0 +1,19 @@
+{
+  "id": "keen_eyed_curator",
+  "source": "scryfall",
+  "name": "Keen-Eyed Curator",
+  "mana_cost": "{G}{G}",
+  "type_line": "Creature — Raccoon Scout",
+  "oracle_text": "As long as there are four or more card types among cards exiled with this creature, it gets +4/+4 and has trample.\n{1}: Exile target card from a graveyard.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

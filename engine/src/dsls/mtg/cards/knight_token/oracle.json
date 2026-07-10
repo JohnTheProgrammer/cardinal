@@ -1,0 +1,8 @@
+{
+  "id": "knight_token",
+  "name": "Human Knight",
+  "mana_cost": "",
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "Trample, haste",
+  "source": "token"
+}

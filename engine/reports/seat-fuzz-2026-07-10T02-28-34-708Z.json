@@ -1,0 +1,751 @@
+{
+  "generatedAt": "2026-07-10T02:28:34.708Z",
+  "spec": {
+    "stepCap": 400,
+    "probeAll": true,
+    "mtg": {
+      "deckSlices": 1,
+      "matchesPerSlice": 1
+    },
+    "hearthstone": {
+      "matches": 1
+    },
+    "grandArchive": {
+      "matches": 1
+    }
+  },
+  "totalViolations": {
+    "STALL": 1,
+    "PARITY": 0,
+    "VISIBILITY": 0,
+    "JSON": 0,
+    "CRASH": 0
+  },
+  "games": [
+    {
+      "game": "mtg",
+      "matches": 1,
+      "terminal": 0,
+      "hitStepCap": 0,
+      "stopped": 1,
+      "stepStats": {
+        "min": 335,
+        "max": 335,
+        "mean": 335
+      },
+      "winners": {},
+      "violationCounts": {
+        "STALL": 1,
+        "PARITY": 0,
+        "VISIBILITY": 0,
+        "JSON": 0,
+        "CRASH": 0
+      },
+      "violationSamples": [
+        {
+          "game": "mtg",
+          "seed": "mtg-s0-m0",
+          "class": "STALL",
+          "step": 335,
+          "detail": "no seat has any offer but the game is not over"
+        }
+      ],
+      "shapes": [
+        {
+          "fingerprint": "EXCHANGE_PRIORITY::{}",
+          "actionType": "EXCHANGE_PRIORITY",
+          "shape": "{}",
+          "count": 316,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_MANA_ABILITY::{cardId:string}",
+          "actionType": "ACTIVATE_MANA_ABILITY",
+          "shape": "{cardId:string}",
+          "count": 115,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_54"
+            },
+            "templateId": "mountain"
+          }
+        },
+        {
+          "fingerprint": "PLAY_LAND::{cardId:string}",
+          "actionType": "PLAY_LAND",
+          "shape": "{cardId:string}",
+          "count": 32,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_38"
+            },
+            "templateId": "swamp"
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_MANA_ABILITY::{abilityKey:string,cardId:string}",
+          "actionType": "ACTIVATE_MANA_ABILITY",
+          "shape": "{abilityKey:string,cardId:string}",
+          "count": 24,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_25",
+              "abilityKey": "g"
+            },
+            "templateId": "breeding_pool"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{attackerIds:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{attackerIds:[]},choiceId:string}",
+          "count": 15,
+          "example": {
+            "payload": {
+              "choiceId": "choice_declare_attackers_0_combat",
+              "answer": {
+                "attackerIds": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{bottom:[],keep:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{bottom:[],keep:boolean},choiceId:string}",
+          "count": 3,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "keep": true,
+                "bottom": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{mulligan:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{mulligan:boolean},choiceId:string}",
+          "count": 3,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "mulligan": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{payLife:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{payLife:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_shockland_entry_1_0",
+              "answer": {
+                "payLife": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "CAST_SPELL::{cardId:string,optionTargets:{damage:[string]},options:[string],targets:[string]}",
+          "actionType": "CAST_SPELL",
+          "shape": "{cardId:string,optionTargets:{damage:[string]},options:[string],targets:[string]}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_5",
+              "targets": [
+                "player_1_main_card_0"
+              ],
+              "options": [
+                "damage"
+              ],
+              "optionTargets": {
+                "damage": [
+                  "player_1_main_card_0"
+                ]
+              }
+            },
+            "templateId": "abrade"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{attackerIds:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{attackerIds:[string]},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_declare_attackers_14_combat",
+              "answer": {
+                "attackerIds": [
+                  "player_1_main_card_0"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "CAST_SPELL::{cardId:string,targets:[]}",
+          "actionType": "CAST_SPELL",
+          "shape": "{cardId:string,targets:[]}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_0",
+              "targets": []
+            },
+            "templateId": "aang_and_la"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{blocks:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{blocks:[]},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_declare_blockers_16_combat",
+              "answer": {
+                "blocks": []
+              }
+            }
+          }
+        }
+      ],
+      "coverage": {
+        "appeared": 77,
+        "exercised": 7,
+        "pct": 9.1,
+        "exercisedSample": [
+          "aang_and_la",
+          "abrade",
+          "breeding_pool",
+          "island",
+          "mountain",
+          "plains",
+          "swamp"
+        ],
+        "unexercisedSample": [
+          "aang_swift_savior",
+          "aangs_iceberg",
+          "abandoned_air_temple",
+          "abhorrent_oculus",
+          "adeline",
+          "aether_spellbomb",
+          "agathas_soul_cauldron",
+          "ajani_nacatl_avenger",
+          "ajani_nacatl_pariah",
+          "alpha_deathclaw",
+          "ancestral_recall",
+          "ancient_tomb",
+          "anger",
+          "animate_dead",
+          "anjes_ravager",
+          "appa_steadfast_guardian",
+          "archon_of_cruelty",
+          "arena_of_glory",
+          "arid_mesa",
+          "arwen_mortal_queen",
+          "astrologians_planisphere",
+          "atraxa_grand_unifier",
+          "avacyns_pilgrim",
+          "avatar_roku",
+          "badgermole_cub",
+          "badlands",
+          "balance",
+          "baleful_strix",
+          "baloth_prime",
+          "barrowgoyf",
+          "basalt_monolith",
+          "basking_rootwalla",
+          "batroc_the_leaper",
+          "bayou",
+          "bazaar_of_baghdad",
+          "birds_of_paradise",
+          "bitter_triumph",
+          "black_lotus",
+          "black_widow_super_spy",
+          "blackcleave_cliffs"
+        ]
+      },
+      "submittedTypes": [
+        "ACTIVATE_MANA_ABILITY",
+        "CAST_SPELL",
+        "EXCHANGE_PRIORITY",
+        "PLAY_LAND",
+        "SUBMIT_CHOICE"
+      ]
+    },
+    {
+      "game": "hearthstone",
+      "matches": 1,
+      "terminal": 1,
+      "hitStepCap": 0,
+      "stopped": 0,
+      "stepStats": {
+        "min": 63,
+        "max": 63,
+        "mean": 63
+      },
+      "winners": {
+        "player_2": 1
+      },
+      "violationCounts": {
+        "STALL": 0,
+        "PARITY": 0,
+        "VISIBILITY": 0,
+        "JSON": 0,
+        "CRASH": 0
+      },
+      "violationSamples": [],
+      "shapes": [
+        {
+          "fingerprint": "PLAY_CARD::{cardId:string}",
+          "actionType": "PLAY_CARD",
+          "shape": "{cardId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_7"
+            },
+            "templateId": "lights_justice"
+          }
+        },
+        {
+          "fingerprint": "PLAY_CARD::{cardId:string,targetId:string}",
+          "actionType": "PLAY_CARD",
+          "shape": "{cardId:string,targetId:string}",
+          "count": 77,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_0",
+              "targetId": "player_1_main_card_9"
+            },
+            "templateId": "blessing_of_might"
+          }
+        },
+        {
+          "fingerprint": "HEARTHSTONE_END_TURN::{}",
+          "actionType": "HEARTHSTONE_END_TURN",
+          "shape": "{}",
+          "count": 61,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "DECLARE_ATTACK::{attackerId:string,defenderId:string}",
+          "actionType": "DECLARE_ATTACK",
+          "shape": "{attackerId:string,defenderId:string}",
+          "count": 50,
+          "example": {
+            "payload": {
+              "attackerId": "hero_player_2",
+              "defenderId": "hero_player_1"
+            },
+            "templateId": "hero"
+          }
+        },
+        {
+          "fingerprint": "USE_HERO_POWER::{targetId:string}",
+          "actionType": "USE_HERO_POWER",
+          "shape": "{targetId:string}",
+          "count": 40,
+          "example": {
+            "payload": {
+              "targetId": "hero_player_1"
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{replace:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{replace:[string]},choiceId:string}",
+          "count": 29,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "replace": [
+                  "player_1_main_card_24"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "USE_HERO_POWER::{}",
+          "actionType": "USE_HERO_POWER",
+          "shape": "{}",
+          "count": 13,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{replace:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{replace:[]},choiceId:string}",
+          "count": 3,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "replace": []
+              }
+            }
+          }
+        }
+      ],
+      "coverage": {
+        "appeared": 28,
+        "exercised": 16,
+        "pct": 57.1,
+        "exercisedSample": [
+          "arcane_missile",
+          "blessing_of_might",
+          "boulderfist_ogre",
+          "gnomish_inventor",
+          "hammer_of_wrath",
+          "ironforge_rifleman",
+          "lights_justice",
+          "lord_of_the_arena",
+          "murloc_raider",
+          "novice_engineer",
+          "polymorph",
+          "river_crocolisk",
+          "senjin_shieldmasta",
+          "stonetusk_boar",
+          "stormwind_champion",
+          "stormwind_knight"
+        ],
+        "unexercisedSample": [
+          "arcane_explosion",
+          "arcane_intellect",
+          "bloodfen_raptor",
+          "fireball",
+          "goldshire_footman",
+          "hand_of_protection",
+          "holy_light",
+          "nightblade",
+          "oasis_snapjaw",
+          "raid_leader",
+          "stormpike_commando",
+          "wolfrider"
+        ]
+      },
+      "submittedTypes": [
+        "DECLARE_ATTACK",
+        "HEARTHSTONE_END_TURN",
+        "PLAY_CARD",
+        "SUBMIT_CHOICE",
+        "USE_HERO_POWER"
+      ]
+    },
+    {
+      "game": "grand-archive",
+      "matches": 1,
+      "terminal": 0,
+      "hitStepCap": 1,
+      "stopped": 0,
+      "stepStats": {
+        "min": 400,
+        "max": 400,
+        "mean": 400
+      },
+      "winners": {},
+      "violationCounts": {
+        "STALL": 0,
+        "PARITY": 0,
+        "VISIBILITY": 0,
+        "JSON": 0,
+        "CRASH": 0
+      },
+      "violationSamples": [],
+      "shapes": [
+        {
+          "fingerprint": "EXCHANGE_PRIORITY::{}",
+          "actionType": "EXCHANGE_PRIORITY",
+          "shape": "{}",
+          "count": 393,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "MATERIALIZE::{cardId:string}",
+          "actionType": "MATERIALIZE",
+          "shape": "{cardId:string}",
+          "count": 72,
+          "example": {
+            "payload": {
+              "cardId": "player_1_material_card_1"
+            },
+            "templateId": "lorraine_wandering_warrior"
+          }
+        },
+        {
+          "fingerprint": "DECLARE_ATTACK::{attacker:string,target:string}",
+          "actionType": "DECLARE_ATTACK",
+          "shape": "{attacker:string,target:string}",
+          "count": 51,
+          "example": {
+            "payload": {
+              "attacker": "player_1_main_card_32",
+              "target": "player_2_material_card_0"
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE::{cardId:string,payment:[string]}",
+          "actionType": "ACTIVATE",
+          "shape": "{cardId:string,payment:[string]}",
+          "count": 35,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_10",
+              "payment": [
+                "player_1_main_card_0",
+                "player_1_main_card_8",
+                "player_1_main_card_26"
+              ]
+            },
+            "templateId": "esteemed_knight"
+          }
+        },
+        {
+          "fingerprint": "DECLARE_ATTACK::{attacker:string,target:string,weapon:string}",
+          "actionType": "DECLARE_ATTACK",
+          "shape": "{attacker:string,target:string,weapon:string}",
+          "count": 27,
+          "example": {
+            "payload": {
+              "attacker": "player_1_material_card_0",
+              "target": "player_2_material_card_0",
+              "weapon": "player_1_material_card_8"
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE::{cardId:string,payment:[string],target:string}",
+          "actionType": "ACTIVATE",
+          "shape": "{cardId:string,payment:[string],target:string}",
+          "count": 26,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_8",
+              "payment": [
+                "player_1_main_card_10"
+              ],
+              "target": "player_1_material_card_0"
+            },
+            "templateId": "deflecting_edge"
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_REGALIA::{cardId:string}",
+          "actionType": "ACTIVATE_REGALIA",
+          "shape": "{cardId:string}",
+          "count": 7,
+          "example": {
+            "payload": {
+              "cardId": "player_1_material_card_6"
+            },
+            "templateId": "fire_resonance_bauble"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{bottom:[],top:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{bottom:[],top:[string]},choiceId:string}",
+          "count": 5,
+          "example": {
+            "payload": {
+              "choiceId": "choice_glimpse_12_player_2_main_card_6",
+              "answer": {
+                "top": [
+                  "player_2_main_card_18",
+                  "player_2_main_card_51",
+                  "player_2_main_card_42",
+                  "player_2_main_card_52"
+                ],
+                "bottom": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{banish:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{banish:boolean},choiceId:string}",
+          "count": 4,
+          "example": {
+            "payload": {
+              "choiceId": "choice_banish_for_draw_18_player_2_material_card_6",
+              "answer": {
+                "banish": false
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{cardId:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{cardId:string},choiceId:string}",
+          "count": 3,
+          "example": {
+            "payload": {
+              "choiceId": "choice_creative_shock_discard_0_player_2_main_card_24",
+              "answer": {
+                "cardId": "player_2_main_card_13"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{retaliators:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{retaliators:[]},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_retaliation_16_combat_15",
+              "answer": {
+                "retaliators": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{retaliators:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{retaliators:[string]},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_retaliation_16_combat_15",
+              "answer": {
+                "retaliators": [
+                  "player_2_main_card_21"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{bottom:[string],top:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{bottom:[string],top:[]},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_glimpse_25_player_2_main_card_18",
+              "answer": {
+                "top": [],
+                "bottom": [
+                  "player_2_main_card_29"
+                ]
+              }
+            }
+          }
+        }
+      ],
+      "coverage": {
+        "appeared": 70,
+        "exercised": 33,
+        "pct": 47.1,
+        "exercisedSample": [
+          "bauble_of_abundance",
+          "blitz_mage",
+          "clarent_sword_of_peace",
+          "creative_shock",
+          "crystal_of_empowerment",
+          "deflecting_edge",
+          "disintegrate",
+          "endura_scepter_of_ignition",
+          "esteemed_knight",
+          "fire_resonance_bauble",
+          "focused_flames",
+          "idle_thoughts",
+          "ignite_the_soul",
+          "impassioned_tutor",
+          "inspiring_call",
+          "life_essence_amulet",
+          "lorraine_blademaster",
+          "lorraine_wandering_warrior",
+          "magus_disciple",
+          "mana_limiter",
+          "opening_cut",
+          "ornamental_greatsword",
+          "phalanx_captain",
+          "rai_spellcrafter",
+          "reclaim",
+          "scry_the_skies",
+          "surveillance_stone",
+          "sword_of_seeking",
+          "tome_of_knowledge",
+          "warriors_longsword",
+          "water_resonance_bauble",
+          "weaponsmith",
+          "wind_cutter"
+        ],
+        "unexercisedSample": [
+          "anger_the_skies",
+          "arcane_blast",
+          "arcane_disposition",
+          "arcane_sight",
+          "arcanists_prism",
+          "banner_knight",
+          "barrier_servant",
+          "careful_study",
+          "cremation_ritual",
+          "crusader_of_aesa",
+          "crux_sight",
+          "favorable_winds",
+          "fireball",
+          "flame_rune_swordsman",
+          "honorable_vanguard",
+          "hurricane_sweep",
+          "library_witch",
+          "lorraine_crux_knight",
+          "peer_into_mana",
+          "power_overwhelming",
+          "prismatic_edge",
+          "purge_in_flames",
+          "rai_archmage",
+          "rai_storm_seer",
+          "savage_slash",
+          "spellshield_arcane",
+          "spirit_blade_ascension",
+          "spirit_blade_dispersion",
+          "spirit_blade_ghost_strike",
+          "spirit_blade_infusion",
+          "spirit_of_fire",
+          "spirit_of_wind",
+          "spirits_blessing",
+          "sudden_steel",
+          "swift_recruit",
+          "training_session",
+          "veteran_soldier"
+        ]
+      },
+      "submittedTypes": [
+        "ACTIVATE",
+        "ACTIVATE_REGALIA",
+        "DECLARE_ATTACK",
+        "EXCHANGE_PRIORITY",
+        "MATERIALIZE",
+        "SUBMIT_CHOICE"
+      ]
+    }
+  ]
+}

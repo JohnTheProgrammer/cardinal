@@ -1,0 +1,16 @@
+{
+  "id": "the_mightstone_and_weakstone",
+  "source": "scryfall",
+  "name": "The Mightstone and Weakstone",
+  "mana_cost": "{5}",
+  "type_line": "Legendary Artifact — Powerstone",
+  "oracle_text": "When The Mightstone and Weakstone enters, choose one —\n• Draw two cards.\n• Target creature gets -5/-5 until end of turn.\n{T}: Add {C}{C}. This mana can't be spent to cast nonartifact spells.\n(Melds with Urza, Lord Protector.)",
+  "cmc": 5,
+  "colors": [],
+  "color_identity": [],
+  "layout": "meld",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

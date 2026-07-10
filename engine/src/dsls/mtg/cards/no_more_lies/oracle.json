@@ -1,0 +1,19 @@
+{
+  "id": "no_more_lies",
+  "source": "scryfall",
+  "name": "No More Lies",
+  "mana_cost": "{W}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {3}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+  "cmc": 2,
+  "colors": [
+    "U",
+    "W"
+  ],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,24 @@
+{
+  "id": "indatha_triome",
+  "source": "scryfall",
+  "name": "Indatha Triome",
+  "mana_cost": "",
+  "type_line": "Land — Plains Swamp Forest",
+  "oracle_text": "({T}: Add {W}, {B}, or {G}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "G",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "W"
+  ]
+}

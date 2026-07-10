@@ -1,0 +1,17 @@
+{
+  "id": "exhume",
+  "source": "scryfall",
+  "name": "Exhume",
+  "mana_cost": "{1}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Each player puts a creature card from their graveyard onto the battlefield.",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

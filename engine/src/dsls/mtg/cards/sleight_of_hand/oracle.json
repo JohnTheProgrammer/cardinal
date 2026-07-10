@@ -1,0 +1,17 @@
+{
+  "id": "sleight_of_hand",
+  "source": "scryfall",
+  "name": "Sleight of Hand",
+  "mana_cost": "{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top two cards of your library. Put one of them into your hand and the other on the bottom of your library.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "counterspell",
+  "source": "scryfall",
+  "name": "Counterspell",
+  "mana_cost": "{U}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell.",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

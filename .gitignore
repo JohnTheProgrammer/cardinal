@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Card art is fetched on demand (npm run fetch-art), never committed.
+assets/

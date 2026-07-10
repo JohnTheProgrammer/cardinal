@@ -1,0 +1,21 @@
+{
+  "id": "tersa_lightshatter",
+  "source": "scryfall",
+  "name": "Tersa Lightshatter",
+  "mana_cost": "{2}{R}",
+  "type_line": "Legendary Creature — Orc Wizard",
+  "oracle_text": "Haste\nWhen Tersa Lightshatter enters, discard up to two cards, then draw that many cards.\nWhenever Tersa Lightshatter attacks, if there are seven or more cards in your graveyard, exile a card at random from your graveyard. You may play that card this turn.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Haste"
+  ]
+}

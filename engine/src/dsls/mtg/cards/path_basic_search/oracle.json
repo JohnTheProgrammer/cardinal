@@ -1,0 +1,8 @@
+{
+  "id": "path_basic_search",
+  "name": "Search for a basic land? (enters tapped; or decline)",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

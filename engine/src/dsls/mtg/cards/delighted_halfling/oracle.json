@@ -1,0 +1,27 @@
+{
+  "id": "delighted_halfling",
+  "source": "scryfall",
+  "name": "Delighted Halfling",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Halfling Citizen",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a legendary spell, and that spell can't be countered.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

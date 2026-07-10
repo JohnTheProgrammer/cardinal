@@ -1,0 +1,8 @@
+{
+  "id": "skeleton_token",
+  "name": "Skeleton",
+  "mana_cost": "",
+  "type_line": "Creature — Skeleton",
+  "oracle_text": "Menace",
+  "source": "token"
+}

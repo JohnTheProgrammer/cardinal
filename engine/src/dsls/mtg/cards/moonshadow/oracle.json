@@ -1,0 +1,21 @@
+{
+  "id": "moonshadow",
+  "source": "scryfall",
+  "name": "Moonshadow",
+  "mana_cost": "{B}",
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Menace\nThis creature enters with six -1/-1 counters on it.\nWhenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+  "power": "7",
+  "toughness": "7",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Menace"
+  ]
+}

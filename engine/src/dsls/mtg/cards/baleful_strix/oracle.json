@@ -1,0 +1,24 @@
+{
+  "id": "baleful_strix",
+  "source": "scryfall",
+  "name": "Baleful Strix",
+  "mana_cost": "{U}{B}",
+  "type_line": "Artifact Creature — Bird",
+  "oracle_text": "Flying, deathtouch\nWhen this creature enters, draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "B",
+    "U"
+  ],
+  "color_identity": [
+    "B",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Deathtouch",
+    "Flying"
+  ]
+}

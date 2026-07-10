@@ -1,0 +1,19 @@
+{
+  "id": "consider",
+  "source": "scryfall",
+  "name": "Consider",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Surveil 1. (Look at the top card of your library. You may put it into your graveyard.)\nDraw a card.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Surveil"
+  ]
+}

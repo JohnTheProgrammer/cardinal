@@ -1,0 +1,16 @@
+{
+  "id": "strip_mine",
+  "source": "scryfall",
+  "name": "Strip Mine",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}.\n{T}, Sacrifice this land: Destroy target land.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

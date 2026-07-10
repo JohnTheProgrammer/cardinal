@@ -1,0 +1,17 @@
+{
+  "id": "fastbond",
+  "source": "scryfall",
+  "name": "Fastbond",
+  "mana_cost": "{G}",
+  "type_line": "Enchantment",
+  "oracle_text": "You may play any number of lands on each of your turns.\nWhenever you play a land, if it wasn't the first land you played this turn, this enchantment deals 1 damage to you.",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "squee_goblin_nabob",
+  "source": "scryfall",
+  "name": "Squee, Goblin Nabob",
+  "mana_cost": "{2}{R}",
+  "type_line": "Legendary Creature — Goblin",
+  "oracle_text": "At the beginning of your upkeep, you may return this card from your graveyard to your hand.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

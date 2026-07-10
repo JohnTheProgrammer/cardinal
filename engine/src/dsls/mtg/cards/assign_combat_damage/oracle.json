@@ -1,0 +1,8 @@
+{
+  "id": "assign_combat_damage",
+  "name": "Assign combat damage",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

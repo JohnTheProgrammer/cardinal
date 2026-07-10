@@ -1,0 +1,27 @@
+{
+  "id": "aang_and_la",
+  "source": "scryfall",
+  "name": "Aang and La, Ocean's Fury",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Avatar Spirit Ally",
+  "oracle_text": "Reach, trample\nWhenever Aang and La attack, put a +1/+1 counter on each tapped creature you control.",
+  "power": "5",
+  "toughness": "5",
+  "cmc": 3,
+  "colors": [],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Flying",
+    "Reach",
+    "Airbend",
+    "Transform",
+    "Trample",
+    "Flash",
+    "Waterbend"
+  ],
+  "full_name": "Aang, Swift Savior // Aang and La, Ocean's Fury"
+}

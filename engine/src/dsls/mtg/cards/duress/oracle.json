@@ -1,0 +1,17 @@
+{
+  "id": "duress",
+  "source": "scryfall",
+  "name": "Duress",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ponder",
+  "source": "scryfall",
+  "name": "Ponder",
+  "mana_cost": "{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library, then put them back in any order. You may shuffle.\nDraw a card.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

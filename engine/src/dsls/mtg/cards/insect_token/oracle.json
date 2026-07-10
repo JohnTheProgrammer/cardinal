@@ -1,0 +1,8 @@
+{
+  "id": "insect_token",
+  "name": "Insect",
+  "mana_cost": "",
+  "type_line": "Creature — Insect",
+  "oracle_text": "",
+  "source": "token"
+}

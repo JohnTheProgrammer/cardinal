@@ -1,0 +1,20 @@
+{
+  "id": "saheeli_sublime_artificer",
+  "source": "scryfall",
+  "name": "Saheeli, Sublime Artificer",
+  "mana_cost": "{1}{U/R}{U/R}",
+  "type_line": "Legendary Planeswalker — Saheeli",
+  "oracle_text": "Whenever you cast a noncreature spell, create a 1/1 colorless Servo artifact creature token.\n−2: Target artifact you control becomes a copy of another target artifact or creature you control until end of turn, except it's an artifact in addition to its other types.",
+  "loyalty": "5",
+  "cmc": 3,
+  "colors": [
+    "R",
+    "U"
+  ],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

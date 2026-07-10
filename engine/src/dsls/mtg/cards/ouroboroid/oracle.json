@@ -1,0 +1,19 @@
+{
+  "id": "ouroboroid",
+  "source": "scryfall",
+  "name": "Ouroboroid",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Creature — Plant Wurm",
+  "oracle_text": "At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.",
+  "power": "1",
+  "toughness": "3",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

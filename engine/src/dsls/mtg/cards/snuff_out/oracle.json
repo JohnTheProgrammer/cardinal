@@ -1,0 +1,17 @@
+{
+  "id": "snuff_out",
+  "source": "scryfall",
+  "name": "Snuff Out",
+  "mana_cost": "{3}{B}",
+  "type_line": "Instant",
+  "oracle_text": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost.\nDestroy target nonblack creature. It can't be regenerated.",
+  "cmc": 4,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

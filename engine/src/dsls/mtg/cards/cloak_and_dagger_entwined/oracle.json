@@ -1,0 +1,24 @@
+{
+  "id": "cloak_and_dagger_entwined",
+  "source": "scryfall",
+  "name": "Cloak and Dagger, Entwined",
+  "mana_cost": "{1}{W}{B}",
+  "type_line": "Legendary Creature — Human Hero",
+  "oracle_text": "Deathtouch, lifelink\nWhen Cloak and Dagger enter, choose target opponent and up to one target creature they control. They reveal their hand. You may exile a nonland card from their hand or the chosen creature until Cloak and Dagger leave the battlefield.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "B",
+    "W"
+  ],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Lifelink",
+    "Deathtouch"
+  ]
+}

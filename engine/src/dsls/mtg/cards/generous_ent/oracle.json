@@ -1,0 +1,26 @@
+{
+  "id": "generous_ent",
+  "source": "scryfall",
+  "name": "Generous Ent",
+  "mana_cost": "{5}{G}",
+  "type_line": "Creature — Treefolk",
+  "oracle_text": "Reach\nWhen this creature enters, create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\nForestcycling {1} ({1}, Discard this card: Search your library for a Forest card, reveal it, put it into your hand, then shuffle.)",
+  "power": "5",
+  "toughness": "7",
+  "cmc": 6,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Reach",
+    "Landcycling",
+    "Food",
+    "Forestcycling",
+    "Typecycling",
+    "Cycling"
+  ]
+}

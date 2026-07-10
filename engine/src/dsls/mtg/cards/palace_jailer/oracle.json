@@ -1,0 +1,19 @@
+{
+  "id": "palace_jailer",
+  "source": "scryfall",
+  "name": "Palace Jailer",
+  "mana_cost": "{2}{W}{W}",
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, you become the monarch.\nWhen this creature enters, exile target creature an opponent controls until an opponent becomes the monarch.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 4,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

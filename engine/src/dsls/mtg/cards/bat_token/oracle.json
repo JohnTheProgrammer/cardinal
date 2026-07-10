@@ -1,0 +1,8 @@
+{
+  "id": "bat_token",
+  "name": "Bat",
+  "mana_cost": "",
+  "type_line": "Creature — Bat",
+  "oracle_text": "Flying",
+  "source": "token"
+}

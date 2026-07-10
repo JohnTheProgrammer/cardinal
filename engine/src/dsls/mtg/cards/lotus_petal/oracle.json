@@ -1,0 +1,20 @@
+{
+  "id": "lotus_petal",
+  "source": "scryfall",
+  "name": "Lotus Petal",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Add one mana of any color.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

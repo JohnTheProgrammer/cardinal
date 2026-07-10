@@ -1,0 +1,19 @@
+{
+  "id": "lose_focus",
+  "source": "scryfall",
+  "name": "Lose Focus",
+  "mana_cost": "{1}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Replicate {U} (When you cast this spell, copy it for each time you paid its replicate cost. You may choose new targets for the copies.)\nCounter target spell unless its controller pays {2}.",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Replicate"
+  ]
+}

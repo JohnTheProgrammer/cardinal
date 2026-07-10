@@ -1,0 +1,19 @@
+{
+  "id": "bloodchiefs_thirst",
+  "source": "scryfall",
+  "name": "Bloodchief's Thirst",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Kicker {2}{B} (You may pay an additional {2}{B} as you cast this spell.)\nDestroy target creature or planeswalker with mana value 2 or less. If this spell was kicked, instead destroy target creature or planeswalker.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Kicker"
+  ]
+}

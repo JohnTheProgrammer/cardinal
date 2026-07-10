@@ -1,0 +1,19 @@
+{
+  "id": "traumatic_critique",
+  "source": "scryfall",
+  "name": "Traumatic Critique",
+  "mana_cost": "{X}{U}{R}",
+  "type_line": "Instant",
+  "oracle_text": "Traumatic Critique deals X damage to any target. Draw two cards, then discard a card.",
+  "cmc": 2,
+  "colors": [
+    "R",
+    "U"
+  ],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,15 @@
+{
+  "id": "lavaspur_boots",
+  "source": "scryfall",
+  "name": "Lavaspur Boots",
+  "mana_cost": "{1}",
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+0 and has haste and ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)\nEquip {1}",
+  "cmc": 1,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Equip"
+  ]
+}

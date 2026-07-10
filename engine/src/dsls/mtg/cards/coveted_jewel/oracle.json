@@ -1,0 +1,20 @@
+{
+  "id": "coveted_jewel",
+  "source": "scryfall",
+  "name": "Coveted Jewel",
+  "mana_cost": "{6}",
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, draw three cards.\n{T}: Add three mana of any one color.\nWhenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards and gains control of this artifact. Untap it.",
+  "cmc": 6,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

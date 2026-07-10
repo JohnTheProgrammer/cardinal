@@ -1,0 +1,8 @@
+{
+  "id": "fetch_land_search",
+  "name": "Search your library for a land card",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

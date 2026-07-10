@@ -1,0 +1,15 @@
+{
+  "id": "aether_spellbomb",
+  "source": "scryfall",
+  "name": "Aether Spellbomb",
+  "mana_cost": "{1}",
+  "type_line": "Artifact",
+  "oracle_text": "{U}, Sacrifice this artifact: Return target creature to its owner's hand.\n{1}, Sacrifice this artifact: Draw a card.",
+  "cmc": 1,
+  "colors": [],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

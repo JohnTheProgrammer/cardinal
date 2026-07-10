@@ -1,0 +1,20 @@
+{
+  "id": "lingering_souls",
+  "source": "scryfall",
+  "name": "Lingering Souls",
+  "mana_cost": "{2}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Create two 1/1 white Spirit creature tokens with flying.\nFlashback {1}{B} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flashback"
+  ]
+}

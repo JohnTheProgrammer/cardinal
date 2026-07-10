@@ -1,0 +1,20 @@
+{
+  "id": "minsc_and_boo",
+  "source": "scryfall",
+  "name": "Minsc & Boo, Timeless Heroes",
+  "mana_cost": "{2}{R}{G}",
+  "type_line": "Legendary Planeswalker — Minsc",
+  "oracle_text": "When Minsc & Boo enters and at the beginning of your upkeep, you may create Boo, a legendary 1/1 red Hamster creature token with trample and haste.\n+1: Put three +1/+1 counters on up to one target creature with trample or haste.\n−2: Sacrifice a creature. When you do, Minsc & Boo deals X damage to any target, where X is that creature's power. If the sacrificed creature was a Hamster, draw X cards.\nMinsc & Boo, Timeless Heroes can be your commander.",
+  "loyalty": "3",
+  "cmc": 4,
+  "colors": [
+    "G",
+    "R"
+  ],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

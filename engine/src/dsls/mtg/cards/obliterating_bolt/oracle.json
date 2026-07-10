@@ -1,0 +1,17 @@
+{
+  "id": "obliterating_bolt",
+  "source": "scryfall",
+  "name": "Obliterating Bolt",
+  "mana_cost": "{1}{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Obliterating Bolt deals 4 damage to target creature or planeswalker. If that creature or planeswalker would die this turn, exile it instead.",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

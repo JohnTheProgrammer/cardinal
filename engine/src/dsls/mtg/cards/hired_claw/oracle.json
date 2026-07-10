@@ -1,0 +1,19 @@
+{
+  "id": "hired_claw",
+  "source": "scryfall",
+  "name": "Hired Claw",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Lizard Mercenary",
+  "oracle_text": "Whenever you attack with one or more Lizards, this creature deals 1 damage to target opponent.\n{1}{R}: Put a +1/+1 counter on this creature. Activate only if an opponent lost life this turn and only once each turn.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

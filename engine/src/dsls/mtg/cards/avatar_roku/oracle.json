@@ -1,0 +1,21 @@
+{
+  "id": "avatar_roku",
+  "source": "scryfall",
+  "name": "Avatar Roku",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "Firebending 4 (Whenever this creature attacks, add {R}{R}{R}{R}. This mana lasts until end of combat.)\n{8}: Create a 4/4 red Dragon creature token with flying and firebending 4.",
+  "power": "4",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform",
+    "Firebending"
+  ],
+  "full_name": "The Legend of Roku // Avatar Roku"
+}

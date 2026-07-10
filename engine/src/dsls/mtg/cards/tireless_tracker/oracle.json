@@ -1,0 +1,22 @@
+{
+  "id": "tireless_tracker",
+  "source": "scryfall",
+  "name": "Tireless Tracker",
+  "mana_cost": "{2}{G}",
+  "type_line": "Creature — Human Scout",
+  "oracle_text": "Landfall — Whenever a land you control enters, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Investigate",
+    "Landfall"
+  ]
+}

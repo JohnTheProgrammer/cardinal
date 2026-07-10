@@ -1,0 +1,21 @@
+{
+  "id": "okoye_mighty_and_adored",
+  "source": "scryfall",
+  "name": "Okoye, Mighty and Adored",
+  "mana_cost": "{2}{G}{W}",
+  "type_line": "Legendary Creature — Human Warrior Hero",
+  "oracle_text": "When Okoye enters, you become the monarch.\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature. Whenever that creature attacks the monarch this turn, it gains double strike and trample until end of turn.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 4,
+  "colors": [
+    "G",
+    "W"
+  ],
+  "color_identity": [
+    "G",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

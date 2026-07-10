@@ -1,0 +1,8 @@
+{
+  "id": "boo_token",
+  "name": "Boo",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Hamster",
+  "oracle_text": "Trample, haste",
+  "source": "token"
+}

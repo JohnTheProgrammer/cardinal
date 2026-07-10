@@ -1,0 +1,23 @@
+{
+  "id": "wan_shi_tong_librarian",
+  "source": "scryfall",
+  "name": "Wan Shi Tong, Librarian",
+  "mana_cost": "{X}{U}{U}",
+  "type_line": "Legendary Creature — Bird Spirit",
+  "oracle_text": "Flash\nFlying, vigilance\nWhen Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down.\nWhenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Vigilance",
+    "Flash"
+  ]
+}

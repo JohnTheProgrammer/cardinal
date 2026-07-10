@@ -1,0 +1,13 @@
+{
+  "id": "mishras_bauble",
+  "source": "scryfall",
+  "name": "Mishra's Bauble",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Look at the top card of target player's library. Draw a card at the beginning of the next turn's upkeep.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

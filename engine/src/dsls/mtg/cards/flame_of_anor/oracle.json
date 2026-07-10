@@ -1,0 +1,19 @@
+{
+  "id": "flame_of_anor",
+  "source": "scryfall",
+  "name": "Flame of Anor",
+  "mana_cost": "{1}{U}{R}",
+  "type_line": "Instant",
+  "oracle_text": "Choose one. If you control a Wizard as you cast this spell, you may choose two instead.\n• Target player draws two cards.\n• Destroy target artifact.\n• Flame of Anor deals 5 damage to target creature.",
+  "cmc": 3,
+  "colors": [
+    "R",
+    "U"
+  ],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

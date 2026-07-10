@@ -1,0 +1,21 @@
+{
+  "id": "torsten_founder_of_benalia",
+  "source": "scryfall",
+  "name": "Torsten, Founder of Benalia",
+  "mana_cost": "{5}{G}{W}",
+  "type_line": "Legendary Creature — Human Soldier",
+  "oracle_text": "When Torsten enters, reveal the top seven cards of your library. Put any number of creature and/or land cards from among them into your hand and the rest on the bottom of your library in a random order.\nWhen Torsten dies, create seven 1/1 white Soldier creature tokens.",
+  "power": "7",
+  "toughness": "7",
+  "cmc": 7,
+  "colors": [
+    "G",
+    "W"
+  ],
+  "color_identity": [
+    "G",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

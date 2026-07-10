@@ -1,0 +1,17 @@
+{
+  "id": "flame_slash",
+  "source": "scryfall",
+  "name": "Flame Slash",
+  "mana_cost": "{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Flame Slash deals 4 damage to target creature.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

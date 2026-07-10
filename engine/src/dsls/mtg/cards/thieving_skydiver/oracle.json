@@ -1,0 +1,22 @@
+{
+  "id": "thieving_skydiver",
+  "source": "scryfall",
+  "name": "Thieving Skydiver",
+  "mana_cost": "{1}{U}",
+  "type_line": "Creature — Merfolk Rogue",
+  "oracle_text": "Kicker {X}. X can't be 0. (You may pay an additional {X} as you cast this spell.)\nFlying\nWhen this creature enters, if it was kicked, gain control of target artifact with mana value X or less. If that artifact is an Equipment, attach it to this creature.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Kicker",
+    "Flying"
+  ]
+}

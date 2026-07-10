@@ -1,0 +1,8 @@
+{
+  "id": "clue_token",
+  "name": "Clue",
+  "mana_cost": "",
+  "type_line": "Artifact — Clue",
+  "oracle_text": "{2}, Sacrifice this token: Draw a card.",
+  "source": "token"
+}

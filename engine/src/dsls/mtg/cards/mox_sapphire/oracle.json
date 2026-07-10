@@ -1,0 +1,18 @@
+{
+  "id": "mox_sapphire",
+  "source": "scryfall",
+  "name": "Mox Sapphire",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {U}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "U"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "mox_pearl",
+  "source": "scryfall",
+  "name": "Mox Pearl",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {W}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "W"
+  ]
+}

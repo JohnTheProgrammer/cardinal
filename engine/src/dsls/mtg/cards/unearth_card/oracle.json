@@ -1,0 +1,19 @@
+{
+  "id": "unearth_card",
+  "source": "scryfall",
+  "name": "Unearth",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Return target creature card with mana value 3 or less from your graveyard to the battlefield.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ]
+}

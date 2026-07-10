@@ -1,0 +1,8 @@
+{
+  "id": "goblin_shaman_token",
+  "name": "Goblin Shaman",
+  "mana_cost": "",
+  "type_line": "Creature — Goblin Shaman",
+  "oracle_text": "Whenever this token attacks, create a Treasure token.",
+  "source": "token"
+}

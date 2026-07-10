@@ -1,0 +1,24 @@
+{
+  "id": "lurrus_of_the_dream_den",
+  "source": "scryfall",
+  "name": "Lurrus of the Dream-Den",
+  "mana_cost": "{1}{W/B}{W/B}",
+  "type_line": "Legendary Creature — Cat Nightmare",
+  "oracle_text": "Companion — Each permanent card in your starting deck has mana value 2 or less. (If this card is your chosen companion, you may put it into your hand from outside the game for {3} as a sorcery.)\nLifelink\nOnce during each of your turns, you may cast a permanent spell with mana value 2 or less from your graveyard.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "B",
+    "W"
+  ],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Lifelink",
+    "Companion"
+  ]
+}

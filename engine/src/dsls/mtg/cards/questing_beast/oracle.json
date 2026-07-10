@@ -1,0 +1,23 @@
+{
+  "id": "questing_beast",
+  "source": "scryfall",
+  "name": "Questing Beast",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Legendary Creature — Beast",
+  "oracle_text": "Vigilance, deathtouch, haste\nQuesting Beast can't be blocked by creatures with power 2 or less.\nCombat damage that would be dealt by creatures you control can't be prevented.\nWhenever Questing Beast deals combat damage to an opponent, it deals that much damage to target planeswalker that player controls.",
+  "power": "4",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Vigilance",
+    "Haste",
+    "Deathtouch"
+  ]
+}

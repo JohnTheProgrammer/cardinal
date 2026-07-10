@@ -1,0 +1,19 @@
+{
+  "id": "phantom_interference",
+  "source": "scryfall",
+  "name": "Phantom Interference",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Spree (Choose one or more additional costs.)\n+ {3} — Create a 2/2 white Spirit creature token with flying.\n+ {1} — Counter target spell unless its controller pays {2}.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Spree"
+  ]
+}

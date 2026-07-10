@@ -1,0 +1,20 @@
+{
+  "id": "jace_wielder_of_mysteries",
+  "source": "scryfall",
+  "name": "Jace, Wielder of Mysteries",
+  "mana_cost": "{1}{U}{U}{U}",
+  "type_line": "Legendary Planeswalker — Jace",
+  "oracle_text": "If you would draw a card while your library has no cards in it, you win the game instead.\n+1: Target player mills two cards. Draw a card.\n−8: Draw seven cards. Then if your library has no cards in it, you win the game.",
+  "loyalty": "4",
+  "cmc": 4,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Mill"
+  ]
+}

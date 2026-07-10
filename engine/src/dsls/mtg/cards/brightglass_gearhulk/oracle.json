@@ -1,0 +1,24 @@
+{
+  "id": "brightglass_gearhulk",
+  "source": "scryfall",
+  "name": "Brightglass Gearhulk",
+  "mana_cost": "{G}{G}{W}{W}",
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "First strike, trample\nWhen this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
+  "power": "4",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "G",
+    "W"
+  ],
+  "color_identity": [
+    "G",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "First strike",
+    "Trample"
+  ]
+}

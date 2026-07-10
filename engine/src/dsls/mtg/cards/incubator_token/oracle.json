@@ -1,0 +1,8 @@
+{
+  "id": "incubator_token",
+  "name": "Incubator",
+  "mana_cost": "",
+  "type_line": "Artifact — Incubator",
+  "oracle_text": "{2}: Transform this token.",
+  "source": "token"
+}

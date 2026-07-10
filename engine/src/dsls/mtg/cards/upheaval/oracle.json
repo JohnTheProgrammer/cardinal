@@ -1,0 +1,17 @@
+{
+  "id": "upheaval",
+  "source": "scryfall",
+  "name": "Upheaval",
+  "mana_cost": "{4}{U}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Return all permanents to their owners' hands.",
+  "cmc": 6,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

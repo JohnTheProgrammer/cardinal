@@ -1,0 +1,8 @@
+{
+  "id": "cleanup_discard",
+  "name": "Discard down to your maximum hand size",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

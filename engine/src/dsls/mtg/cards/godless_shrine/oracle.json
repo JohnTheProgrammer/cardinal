@@ -1,0 +1,20 @@
+{
+  "id": "godless_shrine",
+  "source": "scryfall",
+  "name": "Godless Shrine",
+  "mana_cost": "",
+  "type_line": "Land — Plains Swamp",
+  "oracle_text": "({T}: Add {W} or {B}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "W"
+  ]
+}

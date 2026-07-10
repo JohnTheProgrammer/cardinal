@@ -1,0 +1,23 @@
+{
+  "id": "solitude",
+  "source": "scryfall",
+  "name": "Solitude",
+  "mana_cost": "{3}{W}{W}",
+  "type_line": "Creature — Elemental Incarnation",
+  "oracle_text": "Flash\nLifelink\nWhen this creature enters, exile up to one other target creature. That creature's controller gains life equal to its power.\nEvoke—Exile a white card from your hand.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 5,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Lifelink",
+    "Evoke",
+    "Flash"
+  ]
+}

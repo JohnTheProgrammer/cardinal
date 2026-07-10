@@ -1,0 +1,19 @@
+{
+  "id": "stoneforge_mystic",
+  "source": "scryfall",
+  "name": "Stoneforge Mystic",
+  "mana_cost": "{1}{W}",
+  "type_line": "Creature — Kor Artificer",
+  "oracle_text": "When this creature enters, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle.\n{1}{W}, {T}: You may put an Equipment card from your hand onto the battlefield.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

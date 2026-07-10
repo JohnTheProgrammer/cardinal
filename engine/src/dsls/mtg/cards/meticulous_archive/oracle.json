@@ -1,0 +1,22 @@
+{
+  "id": "meticulous_archive",
+  "source": "scryfall",
+  "name": "Meticulous Archive",
+  "mana_cost": "",
+  "type_line": "Land — Plains Island",
+  "oracle_text": "({T}: Add {W} or {U}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Surveil"
+  ],
+  "produced_mana": [
+    "U",
+    "W"
+  ]
+}

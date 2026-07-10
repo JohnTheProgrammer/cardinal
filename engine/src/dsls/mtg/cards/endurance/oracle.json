@@ -1,0 +1,23 @@
+{
+  "id": "endurance",
+  "source": "scryfall",
+  "name": "Endurance",
+  "mana_cost": "{1}{G}{G}",
+  "type_line": "Creature — Elemental Incarnation",
+  "oracle_text": "Flash\nReach\nWhen this creature enters, up to one target player puts all the cards from their graveyard on the bottom of their library in a random order.\nEvoke—Exile a green card from your hand.",
+  "power": "3",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Reach",
+    "Evoke",
+    "Flash"
+  ]
+}

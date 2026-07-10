@@ -1,0 +1,21 @@
+{
+  "id": "gau_feral_youth",
+  "source": "scryfall",
+  "name": "Gau, Feral Youth",
+  "mana_cost": "{1}{R}",
+  "type_line": "Legendary Creature — Human Berserker",
+  "oracle_text": "Rage — Whenever Gau attacks, put a +1/+1 counter on it.\nAt the beginning of each end step, if a card left your graveyard this turn, Gau deals damage equal to its power to each opponent.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Rage"
+  ]
+}

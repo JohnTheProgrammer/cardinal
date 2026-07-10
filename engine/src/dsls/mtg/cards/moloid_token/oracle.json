@@ -1,0 +1,8 @@
+{
+  "id": "moloid_token",
+  "name": "Moloid",
+  "mana_cost": "",
+  "type_line": "Creature — Minion",
+  "oracle_text": "Whenever this token attacks, you may mill a card.",
+  "source": "token"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "pest_infestation",
+  "source": "scryfall",
+  "name": "Pest Infestation",
+  "mana_cost": "{X}{X}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\"",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,8 @@
+{
+  "id": "treasure_token",
+  "name": "Treasure",
+  "mana_cost": "",
+  "type_line": "Artifact — Treasure",
+  "oracle_text": "{T}, Sacrifice this token: Add one mana of any color.",
+  "source": "token"
+}

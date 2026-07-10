@@ -1,0 +1,23 @@
+{
+  "id": "avacyns_pilgrim",
+  "source": "scryfall",
+  "name": "Avacyn's Pilgrim",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "{T}: Add {W}.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "W"
+  ]
+}

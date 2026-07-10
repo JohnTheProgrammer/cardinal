@@ -1,0 +1,21 @@
+{
+  "id": "elite_spellbinder",
+  "source": "scryfall",
+  "name": "Elite Spellbinder",
+  "mana_cost": "{2}{W}",
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Flying\nWhen this creature enters, look at target opponent's hand. You may exile a nonland card from it. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to cast.",
+  "power": "3",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying"
+  ]
+}

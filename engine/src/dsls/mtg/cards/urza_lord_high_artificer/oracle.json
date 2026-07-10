@@ -1,0 +1,22 @@
+{
+  "id": "urza_lord_high_artificer",
+  "source": "scryfall",
+  "name": "Urza, Lord High Artificer",
+  "mana_cost": "{2}{U}{U}",
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "When Urza enters, create a 0/0 colorless Construct artifact creature token with \"This token gets +1/+1 for each artifact you control.\"\nTap an untapped artifact you control: Add {U}.\n{5}: Shuffle your library, then exile the top card. Until end of turn, you may play that card without paying its mana cost.",
+  "power": "1",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "U"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "mana_tithe",
+  "source": "scryfall",
+  "name": "Mana Tithe",
+  "mana_cost": "{W}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {1}.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

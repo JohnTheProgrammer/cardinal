@@ -1,0 +1,19 @@
+{
+  "id": "thought_scour",
+  "source": "scryfall",
+  "name": "Thought Scour",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Target player mills two cards.\nDraw a card.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Mill"
+  ]
+}

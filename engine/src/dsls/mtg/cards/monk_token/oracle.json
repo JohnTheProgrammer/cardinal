@@ -1,0 +1,8 @@
+{
+  "id": "monk_token",
+  "name": "Monk",
+  "mana_cost": "",
+  "type_line": "Creature — Monk",
+  "oracle_text": "Prowess",
+  "source": "token"
+}

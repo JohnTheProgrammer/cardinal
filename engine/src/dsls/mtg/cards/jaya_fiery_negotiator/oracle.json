@@ -1,0 +1,18 @@
+{
+  "id": "jaya_fiery_negotiator",
+  "source": "scryfall",
+  "name": "Jaya, Fiery Negotiator",
+  "mana_cost": "{2}{R}{R}",
+  "type_line": "Legendary Planeswalker — Jaya",
+  "oracle_text": "+1: Create a 1/1 red Monk creature token with prowess.\n−1: Exile the top two cards of your library. Choose one of them. You may play that card this turn.\n−2: Choose target creature an opponent controls. Whenever you attack this turn, Jaya deals damage equal to the number of attacking creatures to that creature.\n−8: You get an emblem with \"Whenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies.\"",
+  "loyalty": "4",
+  "cmc": 4,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

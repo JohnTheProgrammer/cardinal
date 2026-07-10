@@ -1,0 +1,29 @@
+{
+  "name": "@cardinal/client",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:lan": "vite --mode lan",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "preview:lan": "vite preview --mode lan",
+    "test": "npm run test:headless && npm run build",
+    "test:headless": "node e2e/run-headless.mjs",
+    "test:e2e": "node e2e/run-browser.mjs"
+  },
+  "dependencies": {
+    "@fontsource/alegreya-sans": "^5.2.8",
+    "@fontsource/cinzel": "^5.2.8",
+    "pixi.js": "^8.6.6",
+    "seedrandom": "^3.0.5"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.0",
+    "@types/seedrandom": "^3.0.8",
+    "playwright-core": "^1.61.1",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

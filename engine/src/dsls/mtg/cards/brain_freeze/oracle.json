@@ -1,0 +1,20 @@
+{
+  "id": "brain_freeze",
+  "source": "scryfall",
+  "name": "Brain Freeze",
+  "mana_cost": "{1}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Target player mills three cards.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Storm",
+    "Mill"
+  ]
+}

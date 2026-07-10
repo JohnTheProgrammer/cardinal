@@ -1,0 +1,8 @@
+{
+  "id": "shockland_entry",
+  "name": "Pay life? (Otherwise it enters tapped)",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

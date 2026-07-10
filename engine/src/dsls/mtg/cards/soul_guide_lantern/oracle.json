@@ -1,0 +1,13 @@
+{
+  "id": "soul_guide_lantern",
+  "source": "scryfall",
+  "name": "Soul-Guide Lantern",
+  "mana_cost": "{1}",
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile target card from a graveyard.\n{T}, Sacrifice this artifact: Exile each opponent's graveyard.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+  "cmc": 1,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

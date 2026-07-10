@@ -1,0 +1,1421 @@
+// ─── MTG pending-choice overlay ──────────────────────────────────────────────
+// The engine freezes the game on a pending choice; this host renders a
+// per-template UI that builds an `answer` payload, probes it, and submits.
+// Templates are the DSL's choice vocabulary — anything unknown falls back to
+// a best-effort decline so the game can't wedge (the totality law guarantees
+// a satisfiable answer exists).
+
+import { Container, Graphics, Sprite, Text, TextStyle } from 'pixi.js';
+import type { EventMode } from 'pixi.js';
+import { COLORS, FONT_BODY, FONT_DISPLAY, STAGE_H, STAGE_W } from '../../theme';
+import { animateProps } from '../../core/tween';
+import { MtgCardSprite } from './cardSprite';
+import type { MState, MtgCardInstance } from './engine';
+import {
+  behaviorOf, calculatePower, calculateToughness, cardDefOf, chooserOf, findVisibleInstance, hasKeyword,
+  pseudoPresentation,
+} from './engine';
+import { MTG_CARD_H, MTG_CARD_W } from './cardSprite';
+import { modalCardScale, bumpModalCardScale } from '../../ui/v2/uiPrefs';
+import {
+  MTG_CHOICE_FAMILIES,
+  type OrderedPickSpec, type FixedSpec, type PartitionSpec, type DistributeSpec,
+  type PaletteSpec, type NameSpec, type PickCount,
+} from './choiceFamilies';
+
+type Answer = Record<string, unknown>;
+
+/** The button-language color for a label (user ruling 2026-07-10, codified in
+ *  client/CLAUDE.md "UI language"): CONFIRM = green, CANCEL (reversible undo) =
+ *  dull red, DECLINE (irreversible choice) = bright red. Any other label keeps
+ *  the neutral parchment fill. Centralizing it here means every button in this
+ *  overlay obeys the language without per-call-site color threading. */
+function verbColor(label: string): number {
+  const v = label.trim().toUpperCase();
+  if (v.startsWith('CONFIRM')) return COLORS.confirmGreen;
+  if (v.startsWith('CANCEL')) return COLORS.cancelDullRed;
+  if (v.startsWith('DECLINE')) return COLORS.declineBrightRed;
+  return COLORS.parchment;
+}
+
+export class MtgChoiceOverlay extends Container {
+  /** Wired by the controller: probe returns the engine's rejection or null. */
+  onSubmit?: (answer: Answer) => void;
+  probe?: (answer: Answer) => string | null;
+  onToast?: (message: string) => void;
+
+  private shownChoiceId: string | null = null;
+  private shownSig: string | null = null;
+  private selected = new Set<string>();
+  /** Bridge to the table: arm select-from-battlefield for a choice (live-zone
+   *  selection — no dim, no overlay picker). Wired by the controller. */
+  onFieldPick?: (ids: string[], onPick: (id: string) => void, onCancel: () => void) => void;
+  private lastState: MState | null = null;
+  private lastChoice: MtgCardInstance | null = null;
+  private lastOffers: Answer[] = [];
+
+  constructor() {
+    super();
+    this.visible = false;
+    this.eventMode = 'static';
+    this.zIndex = 900;
+  }
+
+  hideChoice(): void {
+    this.visible = false;
+    this.alpha = 1; // clear any held peek fade (dogfood #13)
+    this.eventMode = 'static'; // clear any peek pass-through so the next overlay blocks again
+    this.shownChoiceId = null;
+    this.shownSig = null;
+    // drag-arrange registers overlay-level listeners; drop them with the UI
+    this.removeAllListeners('pointermove');
+    this.removeAllListeners('pointerup');
+    this.removeAllListeners('pointerupoutside');
+    this.removeAllListeners('wheel');
+    if (this.gridKeyHandler) {
+      window.removeEventListener('keydown', this.gridKeyHandler);
+      this.gridKeyHandler = null;
+    }
+    this.removeChildren().forEach(c => c.destroy({ children: true }));
+  }
+
+  /** Dispose can destroy the overlay without a hideChoice() first (controller
+   *  teardown); drop the window-level keydown listener so it can't fire on a
+   *  dead overlay or pin its captured closure across a restart. */
+  override destroy(options?: Parameters<Container['destroy']>[0]): void {
+    if (this.gridKeyHandler) {
+      window.removeEventListener('keydown', this.gridKeyHandler);
+      this.gridKeyHandler = null;
+    }
+    super.destroy(options);
+  }
+
+  private gridKeyHandler: ((e: KeyboardEvent) => void) | null = null;
+
+  /** Render (or keep) the UI for the head choice. `offers` are the engine-
+   *  enumerated answers (may be empty — compose-style templates enumerate
+   *  nothing). Idempotent while the choice AND its offer set are unchanged;
+   *  re-renders when the offers grow/change (a first frame with no offers
+   *  followed by the real enumerated answers, or a reveal-then-pick pool that
+   *  fills step by step) so the UI can never lock to a stale empty fallback. */
+  showChoice(state: MState, choice: MtgCardInstance, offers: Answer[] = []): void {
+    const sig = `${choice.id}|${offers.map(o => JSON.stringify(o)).join(',')}`;
+    if (this.shownChoiceId === choice.id && this.shownSig === sig) return;
+    this.hideChoice();
+    this.shownChoiceId = choice.id;
+    this.shownSig = sig;
+    this.selected.clear();
+    this.visible = true;
+    this.lastState = state;
+    this.lastChoice = choice;
+    this.lastOffers = offers;
+
+    const chooser = chooserOf(choice);
+    const counters = (choice.counters ?? {}) as Record<string, unknown>;
+    const template = choice.entityId;
+
+    // PAY-OR-DECLINE (pattern 8): the effect stays visible on the stack; no
+    // dim, no centered modal — accept/decline sit where the priority-pass
+    // buttons live, replacing them for the duration of the decision.
+    if (template === 'spell_stutter_pay') {
+      this.button('Pay {2}', STAGE_W - 240, 690, () => this.submit({ pay: true }), true);
+      this.button("Don't pay\n(spell is countered)", STAGE_W - 240, 762, () => this.submit({ pay: false }), true);
+      return;
+    }
+
+    // choices answered by clicking LIVE battlefield entities keep the board
+    // visible — the dim is only for non-live selections (hand/deck/graveyard)
+    const dimmed = template !== 'manifold_mouse_combat_mode';
+    if (dimmed) {
+      const dim = new Graphics();
+      dim.rect(0, 0, STAGE_W, STAGE_H).fill({ color: 0x030608, alpha: 0.62 });
+      this.addChild(dim);
+    }
+
+    this.title(choice.name ?? choice.entityId);
+
+    if (template === 'mulligan') this.renderMulligan(state, chooser);
+    else if (template === 'opt_scry') this.renderScry(state, chooser);
+    else if (template === 'sleight_of_hand_pick') this.renderPick(state, counters);
+    else if (template === 'cleanup_discard') this.renderDiscard(state, chooser, (counters.excess as number) ?? 1);
+    else if (template === 'order_triggers') this.renderOrderTriggers(counters);
+    else if (template === 'screaming_nemesis_reflect') this.renderNemesis(state, chooser);
+    else if (template === 'agathas_soul_cauldron_grant_target') this.renderGrantTarget(state, chooser);
+    else if (template === 'manifold_mouse_combat_mode') this.renderManifold(state, chooser);
+    else if (template === 'assign_combat_damage') this.renderAssignDamage(state, counters);
+    else if (template === 'frantic_search_churn') this.renderFranticSearch(state, chooser);
+    else if (template === 'ajani_nacatl_avenger_spare') this.renderAjaniSpare(state, chooser);
+    else if (MTG_CHOICE_FAMILIES[template]) {
+      const spec = MTG_CHOICE_FAMILIES[template]!;
+      // Header source-art (dogfood: forest-typecycling / tutor search rendered a
+      // text-only header with no art). A family renderer draws only its POOL; the
+      // WHAT-is-searching card lives in the choice's source counter — surface it
+      // through the same source-art resolution the stack sprites use. No-op when
+      // the choice carries no source (renderSourceTag resolves nothing).
+      this.renderSourceTag(state, counters);
+      if (spec.family === 'orderedPick') this.renderOrderedPick(state, chooser, counters, spec);
+      else if (spec.family === 'fixed') this.renderFixed(state, chooser, counters, spec);
+      else if (spec.family === 'partition') this.renderPartition(state, chooser, counters, spec);
+      else if (spec.family === 'distribute') this.renderDistribute(state, chooser, counters, spec);
+      else if (spec.family === 'palette') this.renderPalette(counters, spec);
+      else if (spec.family === 'name') this.renderName(spec);
+    }
+    else {
+      // Generic confirm/decline choices (Master of Death "pay 1 life?", etc.)
+      // otherwise show no card — surface the SOURCE so the player sees what
+      // triggered without hunting the graveyard (dogfood #14).
+      this.renderSourceTag(state, counters);
+      // …and the cards the decision is ABOUT: an entity the params name by id
+      // (shockland's `land`) or a deck-top reveal opened to the chooser (surveil).
+      // But ONLY when the offers themselves render no card grid — otherwise the
+      // subject IS one of the offer cards and the context row double-draws it,
+      // overlapping the grid (the Tishana "ability listed twice, once labeled,
+      // once not" report). When the picker renders target CARDS, they are the
+      // subjects; the context row is for the button-only families (surveil,
+      // shockland pay-2-life) that render no pool of their own.
+      const offersRenderCards = offers.some(o => this.answerCard(state, o) !== null);
+      if (!offersRenderCards) this.renderContextCards(state, choice, chooser);
+      this.renderGeneric(state, offers);
+    }
+
+    // PEEK (dogfood #13): a hold-to-peek control on any board-hiding choice, so
+    // you can reference the field mid-decision without cancelling. Added last so
+    // it sits above the dim + the choice's own widgets; releasing restores.
+    if (dimmed) { this.addPeek(); this.addSizeControls(); }
+  }
+
+  /** Re-render the CURRENT choice at the live card-size pref (dogfood #8) — the
+   *  overlay's card grids read modalCardScale(), so busting the dedup + replaying
+   *  showChoice re-lays them out at the new size. */
+  rescale(): void {
+    if (!this.visible || !this.lastChoice || !this.lastState) return;
+    const st = this.lastState, ch = this.lastChoice, of = this.lastOffers;
+    this.shownChoiceId = null;
+    this.shownSig = null;
+    this.showChoice(st, ch, of);
+  }
+
+  /** Visible A− / A+ card-size control on the choice overlay (dogfood #8): the
+   *  cards a choice shows are the modal-backdrop displays the resize is FOR, so
+   *  surface the control right here (not only in the zone browser). Each tap
+   *  bumps the persisted pref and re-lays the overlay out. */
+  private addSizeControls(): void {
+    const y = 44;
+    const pct = new Text({
+      text: `Cards ${Math.round(modalCardScale() * 100)}%`,
+      style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 13, fontWeight: 'bold', fill: COLORS.parchment }),
+    });
+    pct.anchor.set(0.5);
+    pct.position.set(170, y);
+    this.addChild(pct);
+    const mk = (label: string, x: number, delta: number): void => {
+      const c = new Container();
+      const g = new Graphics();
+      g.rect(-20, -15, 40, 30).fill({ color: 0x3b3b41 });
+      g.rect(-20, -15, 40, 30).stroke({ width: 1, color: 0x77777d });
+      const t = new Text({ text: label, style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 'bold', fill: COLORS.parchment }) });
+      t.anchor.set(0.5);
+      c.addChild(g, t);
+      c.position.set(x, y);
+      c.eventMode = 'static';
+      c.cursor = 'pointer';
+      c.on('pointertap', () => { bumpModalCardScale(delta); this.rescale(); });
+      this.addChild(c);
+    };
+    mk('A−', 100, -0.15);
+    mk('A+', 240, 0.15);
+  }
+
+  /** Toggle-to-peek (dogfood #13): click Peek to make the overlay SEE-THROUGH
+   *  AND CLICK-THROUGH, so the board beneath is fully inspectable mid-decision —
+   *  hover any field card for its full face, open the graveyard/exile/known
+   *  chips to read hidden zones. Those board handlers were never input-gated;
+   *  the overlay was simply eating their pointer events. While peeking we silence
+   *  every overlay widget (alpha + eventMode 'none') EXCEPT the Peek button and
+   *  set the overlay itself 'passive' — Pixi then hit-tests only the still-lit
+   *  button and lets everything else fall through to the table container behind.
+   *  Click Peek again to restore. Play actions stay governed by the table's own
+   *  input gate, so peeking never lets you act out of turn. */
+  private addPeek(): void {
+    let peeking = false;
+    const btn = this.button('👁 Peek', STAGE_W - 140, 44, () => {});
+    btn.removeAllListeners('pointertap');
+    btn.removeAllListeners('pointerover');
+    btn.removeAllListeners('pointerout');
+    const savedMode = new Map<Container, EventMode | undefined>();
+    const apply = (): void => {
+      for (const c of this.children) {
+        if (c === btn) continue;
+        if (peeking) {
+          if (!savedMode.has(c)) savedMode.set(c, c.eventMode);
+          c.alpha = 0.06;
+          c.eventMode = 'none';
+        } else {
+          c.alpha = 1;
+          c.eventMode = savedMode.get(c) ?? c.eventMode;
+        }
+      }
+      if (!peeking) savedMode.clear();
+      this.eventMode = peeking ? 'passive' : 'static';
+      btn.alpha = 1;
+    };
+    btn.on('pointertap', e => { e.stopPropagation(); peeking = !peeking; apply(); });
+  }
+
+  // ─── shared bits ────────────────────────────────────────────────────────────
+
+  private title(text: string): void {
+    const t = new Text({
+      text,
+      style: new TextStyle({
+        fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 'bold', fill: COLORS.gold,
+        letterSpacing: 2, stroke: { color: 0x000000, width: 4 }, wordWrap: true, wordWrapWidth: 1100, align: 'center',
+      }),
+    });
+    t.anchor.set(0.5);
+    t.position.set(STAGE_W / 2, 140);
+    this.addChild(t);
+  }
+
+  private submit(answer: Answer): void {
+    const rejection = this.probe?.(answer) ?? null;
+    if (rejection) {
+      this.onToast?.(rejection);
+      return;
+    }
+    this.onSubmit?.(answer);
+  }
+
+  private button(label: string, x: number, y: number, onTap: () => void, wide = false, labelColor?: number): Container {
+    const c = new Container();
+    const w = wide ? 320 : 220;
+    const g = new Graphics();
+    g.rect(-w / 2, -17, w, 34).fill({ color: 0x3b3b41 });
+    g.rect(-w / 2, -17, w, 34).stroke({ width: 1, color: 0x77777d });
+    c.addChild(g);
+    const t = new Text({
+      text: label,
+      style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 'bold', fill: labelColor ?? verbColor(label), wordWrap: true, wordWrapWidth: w - 24, align: 'center' }),
+    });
+    t.anchor.set(0.5);
+    c.addChild(t);
+    c.position.set(x, y);
+    c.eventMode = 'static';
+    c.cursor = 'pointer';
+    c.on('pointertap', onTap);
+    c.on('pointerover', () => c.scale.set(1.05));
+    c.on('pointerout', () => c.scale.set(1));
+    this.addChild(c);
+    return c;
+  }
+
+  private renderButtons(options: { label: string; answer: Answer }[]): void {
+    options.forEach((opt, i) => {
+      const x = STAGE_W / 2 + (i - (options.length - 1) / 2) * 360;
+      this.button(opt.label, x, STAGE_H / 2 + 160, () => this.submit(opt.answer), true);
+    });
+  }
+
+  /** Art-key override for a card face: a minted pseudo-entity (a deferred_trigger
+   *  / ability offered as a target — Tishana's "counter target ability") borrows
+   *  its SOURCE card's art through THE shared resolver, so a target-picker entry
+   *  never renders the blank generic ability frame. Real cards return undefined
+   *  (own face). */
+  private faceArt(card: MtgCardInstance): string | undefined {
+    return this.lastState ? pseudoPresentation(this.lastState, card).artKey : undefined;
+  }
+
+  private cardRow(cards: MtgCardInstance[], y: number, onTap?: (card: MtgCardInstance, sprite: MtgCardSprite) => void): MtgCardSprite[] {
+    const n = cards.length;
+    // Card-size pref (dogfood #8): enlarge up to what still fits ~1200px across,
+    // so a full row can't overlap; ms=1 keeps the original scale-1 layout.
+    const fit = n > 0 ? (1200 / n) / MTG_CARD_W : modalCardScale();
+    const scale = Math.min(modalCardScale(), Math.max(1, fit));
+    const gap = Math.min(170 * scale, n > 1 ? 1200 / (n - 1) : 0);
+    return cards.map((card, i) => {
+      const sprite = new MtgCardSprite(card, cardDefOf(card.entityId), this.faceArt(card));
+      sprite.scale.set(scale);
+      sprite.position.set(STAGE_W / 2 + (i - (n - 1) / 2) * gap, y);
+      sprite.alpha = 0;
+      animateProps(sprite, { alpha: 1 }, { duration: 200, delay: i * 40 });
+      if (onTap) {
+        sprite.eventMode = 'static';
+        sprite.cursor = 'pointer';
+        sprite.on('pointertap', () => onTap(card, sprite));
+      }
+      this.addChild(sprite);
+      return sprite;
+    });
+  }
+
+  // ─── per-template UIs ───────────────────────────────────────────────────────
+
+  private renderMulligan(state: MState, chooser: string): void {
+    const hand = state.fields.hand[chooser] || [];
+    const bottomCount = (state.counters.mulligans_taken?.[chooser] as number | undefined) ?? 0;
+    const needBottom = bottomCount > 0;
+
+    // London rule made explicit: after N mulligans, keeping means choosing N
+    // cards to put on the bottom — say so, and count the picks live
+    if (needBottom) {
+      const hint = new Text({
+        text: `London mulligan ×${bottomCount}: CLICK ${bottomCount} card(s) to put on the BOTTOM of your library, then Keep.`,
+        style: new TextStyle({
+          fontFamily: FONT_BODY, fontSize: 17, fontWeight: 'bold', fill: 0xffd27a,
+          stroke: { color: 0x000000, width: 3 }, wordWrap: true, wordWrapWidth: 1000, align: 'center',
+        }),
+      });
+      hint.anchor.set(0.5);
+      hint.position.set(STAGE_W / 2, 190);
+      this.addChild(hint);
+    }
+
+    let keepText: Text | null = null;
+    const keepLabel = (): string =>
+      needBottom ? `Keep (${this.selected.size}/${bottomCount} to bottom)` : 'Keep this hand';
+
+    this.cardRow(hand, STAGE_H / 2 - 40, needBottom ? (card, sprite) => {
+      if (this.selected.has(card.id)) {
+        this.selected.delete(card.id);
+        sprite.setOutline(null);
+      } else if (this.selected.size < bottomCount) {
+        this.selected.add(card.id);
+        sprite.setOutline('selected'); // orange-red = staged (outline language)
+      } else {
+        this.onToast?.(`Already ${bottomCount} selected — unselect one first.`);
+      }
+      if (keepText) keepText.text = keepLabel();
+    } : undefined);
+
+    const keepButton = this.button(keepLabel(), STAGE_W / 2 - 190, STAGE_H - 150, () => {
+      if (needBottom && this.selected.size !== bottomCount) {
+        this.onToast?.(`Select ${bottomCount} card(s) to put on the bottom first.`);
+        return;
+      }
+      this.submit({ keep: true, bottom: [...this.selected] });
+    }, true);
+    keepText = keepButton.children[1] as Text;
+    this.button('Mulligan (redraw 7)', STAGE_W / 2 + 190, STAGE_H - 150, () => this.submit({ mulligan: true }), true);
+  }
+
+  private renderScry(state: MState, chooser: string): void {
+    // the scried card is revealed to the chooser — it's the visible deck top
+    const top = (state.fields.deck[chooser] || [])[0];
+    if (top && top.entityId !== '') this.cardRow([top], STAGE_H / 2 - 40);
+    this.renderButtons([
+      { label: 'Keep on top', answer: { toBottom: false } },
+      { label: 'Put on the bottom', answer: { toBottom: true } },
+    ]);
+  }
+
+  private renderPick(state: MState, counters: Record<string, unknown>): void {
+    const ids = [counters.first, counters.second].filter((v): v is string => typeof v === 'string');
+    const chooser = chooserOf({ counters } as unknown as MtgCardInstance);
+    const cards = ids
+      .map(id => (state.fields.deck[chooser] || []).find(c => c.id === id))
+      .filter((c): c is MtgCardInstance => c !== undefined && c.entityId !== '');
+    if (cards.length > 0) {
+      this.cardRow(cards, STAGE_H / 2 - 40, card => this.submit({ toHand: card.id }));
+      return;
+    }
+    // cards not visible (shouldn't happen — they're revealed); offer by id
+    this.renderButtons(ids.map(id => ({ label: `Take ${id}`, answer: { toHand: id } })));
+  }
+
+  private renderDiscard(state: MState, chooser: string, excess: number): void {
+    const hand = state.fields.hand[chooser] || [];
+    this.cardRow(hand, STAGE_H / 2 - 40, (card, sprite) => {
+      if (this.selected.has(card.id)) {
+        this.selected.delete(card.id);
+        sprite.setOutline(null);
+      } else if (this.selected.size < excess) {
+        this.selected.add(card.id);
+        sprite.setOutline('selected'); // orange-red = staged (outline language)
+      }
+    });
+    this.button(`Discard ${excess} selected`, STAGE_W / 2, STAGE_H - 150, () => {
+      if (this.selected.size !== excess) {
+        this.onToast?.(`Select exactly ${excess} card(s).`);
+        return;
+      }
+      this.submit({ discard: [...this.selected] });
+    }, true);
+  }
+
+  private renderOrderTriggers(counters: Record<string, unknown>): void {
+    type TriggerAction = { type: string; payload?: Record<string, unknown> };
+    let groups: TriggerAction[][] = [];
+    try {
+      groups = JSON.parse((counters.groups as string) ?? '[]') as TriggerAction[][];
+    } catch {
+      groups = [];
+    }
+    if (groups.length === 0) {
+      this.renderButtons([{ label: 'Confirm', answer: { order: [] } }]);
+      return;
+    }
+
+    // Best-effort label from a group's first action: name whatever card the
+    // payload references, else show the raw action type.
+    const nameOf = (id: unknown): string | null => {
+      if (typeof id !== 'string') return null;
+      const direct = cardDefOf(id)?.name;
+      if (direct) return direct;
+      // instance ids often embed the template ('<template>_..._<n>')
+      const parts = id.split('_');
+      for (let cut = parts.length; cut >= 1; cut--) {
+        const def = cardDefOf(parts.slice(0, cut).join('_'));
+        if (def) return def.name;
+      }
+      return null;
+    };
+    // Resolve a SOURCE INSTANCE id (e.g. 'p1_main_card_5') to its card name via
+    // the live state — instance ids don't embed the template, so nameOf's split
+    // heuristic can't. Mirrors the stack sprite's findVisibleInstance resolution.
+    const nameOfInstance = (id: unknown): string | null => {
+      if (typeof id !== 'string' || !this.lastState) return null;
+      const inst = findVisibleInstance(this.lastState, id);
+      return inst ? (cardDefOf(inst.entityId)?.name ?? null) : null;
+    };
+    // Humanise a raw trigger key ('etb_bottom' → 'Etb bottom') — a last-resort
+    // descriptor when a trigger carries no authored label or ability name.
+    const humanizeKey = (k: unknown): string | null => {
+      if (typeof k !== 'string' || !k) return null;
+      const s = k.replace(/_/g, ' ').trim();
+      return s ? s.charAt(0).toUpperCase() + s.slice(1) : null;
+    };
+    const labelOf = (group: TriggerAction[], i: number): string => {
+      // Every group mints a stack object (a deferred_trigger wrap, or its own
+      // ability) that stamps counters.source = the SOURCE instance. Find the
+      // stack-placed entity (as the engine's firingMintsOwnStackObject does),
+      // not just group[0], so a firing with pre-mint actions still labels right.
+      const stackPlace = group.find(a => a.type === 'PLACE_ENTITY'
+        && (a.payload as { toField?: string } | undefined)?.toField === 'stack');
+      const ent = (stackPlace?.payload as { entity?: { entityId?: string; counters?: Record<string, unknown> } } | undefined)?.entity;
+      const sourceName = nameOfInstance(ent?.counters?.source); // "Endurance"
+      // WHICH of the source's triggers this is: an own-minted ability names
+      // itself (its def name); a deferred wrap carries the engine-stamped
+      // authored label, else the humanised trigger key. Pair it with the source
+      // so two triggers of one card read distinctly instead of "Endurance" ×2.
+      const ownName = ent?.entityId && ent.entityId !== 'deferred_trigger'
+        ? cardDefOf(ent.entityId)?.name : undefined;
+      const desc = ownName
+        ?? (ent?.counters?.triggerLabel as string | undefined)
+        ?? humanizeKey(ent?.counters?.triggerKey);
+      if (sourceName && desc) {
+        // avoid "Endurance — Endurance: …" when the descriptor already names the card
+        return desc.toLowerCase().includes(sourceName.toLowerCase()) ? desc : `${sourceName} — ${desc}`;
+      }
+      if (sourceName) return sourceName;
+      if (desc) return desc;
+      const a = group[0];
+      if (!a) return `Trigger ${i + 1}`;
+      const p = a.payload ?? {};
+      return nameOf(p.sourceTemplateId) ?? nameOf(p.entityId) ?? nameOf(p.cardId)
+        ?? nameOf(ent?.entityId) ?? a.type;
+    };
+
+    // DRAG-ARRANGE (pattern 5): drag the triggers into position. RIGHTMOST
+    // resolves FIRST (it goes on top of the stack), leftmost last.
+    const hint = new Text({
+      text: '⟵ resolves last        drag to arrange        resolves first ⟶',
+      style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 15, fill: COLORS.parchment, align: 'center' }),
+    });
+    hint.anchor.set(0.5);
+    hint.position.set(STAGE_W / 2, 200);
+    this.addChild(hint);
+
+    // arrangement[k] = group index sitting in slot k (slot 0 = leftmost).
+    // Submit order = arrangement as-is: order[0] is enqueued first → bottom
+    // of the stack → resolves LAST, exactly the leftmost slot's promise.
+    const arrangement: number[] = groups.map((_, i) => i);
+    const slotW = Math.min(320, (STAGE_W - 400) / Math.max(1, groups.length - 1) || 320);
+    const baseX = STAGE_W / 2 - ((groups.length - 1) / 2) * slotW;
+    const rowY = STAGE_H / 2 - 20;
+    const slotX = (k: number): number => baseX + k * slotW;
+
+    const panels = groups.map((g, i) => {
+      const panel = new Container();
+      const frame = new Graphics();
+      frame.roundRect(-130, -55, 260, 110, 12).fill({ color: 0x181524, alpha: 0.98 });
+      frame.roundRect(-130, -55, 260, 110, 12).stroke({ width: 2, color: COLORS.gold, alpha: 0.7 });
+      const t = new Text({
+        text: labelOf(g, i),
+        style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 15, fontWeight: 'bold', fill: COLORS.parchment, wordWrap: true, wordWrapWidth: 232, align: 'center' }),
+      });
+      t.anchor.set(0.5);
+      panel.addChild(frame, t);
+      panel.position.set(slotX(arrangement.indexOf(i)), rowY);
+      panel.eventMode = 'static';
+      panel.cursor = 'grab';
+      this.addChild(panel);
+      return panel;
+    });
+
+    const settle = (except?: number): void => {
+      arrangement.forEach((groupIdx, k) => {
+        if (groupIdx === except) return;
+        animateProps(panels[groupIdx]!, { x: slotX(k), y: rowY }, { duration: 160 });
+      });
+    };
+
+    let dragging: number | null = null;
+    panels.forEach((panel, i) => {
+      panel.on('pointerdown', (e) => {
+        e.stopPropagation();
+        dragging = i;
+        panel.zIndex = 10;
+        this.sortableChildren = true;
+      });
+    });
+    this.on('pointermove', e => {
+      if (dragging === null) return;
+      const p = this.toLocal(e.global);
+      const panel = panels[dragging]!;
+      panel.position.set(p.x, rowY - 14);
+      // reorder live: the dragged panel claims the nearest slot
+      const want = Math.max(0, Math.min(groups.length - 1, Math.round((p.x - baseX) / slotW)));
+      const at = arrangement.indexOf(dragging);
+      if (want !== at) {
+        arrangement.splice(at, 1);
+        arrangement.splice(want, 0, dragging);
+        settle(dragging);
+      }
+    });
+    const drop = (): void => {
+      if (dragging === null) return;
+      const panel = panels[dragging]!;
+      panel.zIndex = 0;
+      dragging = null;
+      settle();
+      void panel;
+    };
+    this.on('pointerup', drop);
+    this.on('pointerupoutside', drop);
+
+    this.button('CONFIRM ORDER', STAGE_W / 2, STAGE_H / 2 + 170,
+      () => this.submit({ order: arrangement }), true);
+  }
+
+  private renderNemesis(state: MState, chooser: string): void {
+    // "deals that much damage to any OTHER target" — offer players + creatures
+    const options: { label: string; answer: Answer }[] = state.players.map(pid => ({
+      label: pid === chooser ? `${pid} (you)` : pid,
+      answer: { target: pid },
+    }));
+    this.renderButtons(options.slice(0, 3));
+    // creatures as a clickable row (probe rejects illegal ones)
+    const creatures: MtgCardInstance[] = [];
+    for (const pid of state.players) {
+      for (const perm of state.fields.battlefield[pid] || []) {
+        if (behaviorOf(perm).types.includes('creature')) creatures.push(perm);
+      }
+    }
+    if (creatures.length > 0) {
+      this.cardRow(creatures.slice(0, 8), STAGE_H / 2 - 40, card => this.submit({ target: card.id }));
+    }
+  }
+
+  /** Agatha's Soul Cauldron reflexive counter: "put a +1/+1 counter on target
+   *  creature you control." No enumerated answers (a stamped-target reflexive,
+   *  like Faebloom's snap), so the client drives the pick: click one of your
+   *  creatures on the battlefield, submit `{ target }`. Auto-answers when the
+   *  only legal target is forced; falls back to a card row without the bridge. */
+  private renderGrantTarget(state: MState, chooser: string): void {
+    const mine = (state.fields.battlefield[chooser] || []).filter(perm => behaviorOf(perm).types.includes('creature'));
+    if (mine.length === 0) return; // totality law guarantees one exists when posted
+    // A single legal target AUTO-COMPOSES but never auto-submits (user decision
+    // 2026-07-10, revising the earlier auto-submit): stage the forced pick and
+    // require an explicit CONFIRM, so the player always sees + commits the target
+    // themselves. We compose only when the pick probes clean (an internal
+    // auto-attempt must never toast — Issue C); otherwise fall through to manual.
+    if (mine.length === 1 && (this.probe?.({ target: mine[0]!.id }) ?? null) === null) {
+      this.stageForcedTarget(mine[0]!, { target: mine[0]!.id }, 'Put a +1/+1 counter — confirm the target');
+      return;
+    }
+    if (this.onFieldPick) {
+      this.removeChildren().forEach(c => c.destroy({ children: true }));
+      this.title('Put a +1/+1 counter — click a creature you control');
+      this.onFieldPick(
+        mine.map(m => m.id),
+        id => this.submit({ target: id }),
+        () => { if (this.lastState && this.lastChoice) this.showChoice(this.lastState, this.lastChoice); },
+      );
+    } else {
+      this.cardRow(mine.slice(0, 8), STAGE_H / 2 - 40, card => this.submit({ target: card.id }));
+    }
+  }
+
+  /** Auto-COMPOSE-but-STAGE a single forced pick (user decision 2026-07-10): the
+   *  one legal target is shown STAGED (orange, the staging-outline language) with
+   *  an explicit green CONFIRM — never auto-submitted. This is the reusable
+   *  "one legal option, but the human still commits it" surface. */
+  private stageForcedTarget(card: MtgCardInstance, answer: Answer, titleText = 'Confirm the target'): void {
+    this.removeChildren().forEach(c => c.destroy({ children: true }));
+    this.title(titleText);
+    const [sprite] = this.cardRow([card], STAGE_H / 2 - 40, () => this.submit(answer));
+    // Mark the lone candidate as STAGED (orange 'selected' outline), matching the
+    // affordance language (orange-red = part of a staged target set).
+    sprite?.setOutline('selected');
+    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 150, () => this.submit(answer), true, COLORS.confirmGreen);
+  }
+
+  /** Manifold Mouse: pick the MODE from buttons, then the Mouse by clicking
+   *  it ON THE BATTLEFIELD (select-from-live-zone — candidates outline green,
+   *  no dim, no name lists). Falls back to labeled buttons if the field-pick
+   *  bridge isn't wired. */
+  private renderManifold(state: MState, chooser: string): void {
+    const mice = (state.fields.battlefield[chooser] || []).filter(perm =>
+      (behaviorOf(perm).subtypes ?? []).includes('Mouse'));
+    const pickEntity = (mode: 'doubleStrike' | 'trample'): void => {
+      if (mice.length === 1) {
+        // One legal Mouse: auto-COMPOSE the (mode, target) but STAGE + require an
+        // explicit CONFIRM — never auto-submit (user decision 2026-07-10).
+        this.stageForcedTarget(mice[0]!, { mode, target: mice[0]!.id },
+          `${mode === 'doubleStrike' ? 'Double strike' : 'Trample'} — confirm the target`);
+        return;
+      }
+      if (!this.onFieldPick) {
+        // no bridge (shouldn't happen) — legacy labeled buttons
+        mice.slice(0, 4).forEach((mouse, i) => {
+          this.button(`${mode} → ${mouse.name}`, STAGE_W / 2 + (i - 1.5) * 300, STAGE_H / 2 + 120,
+            () => this.submit({ mode, target: mouse.id }), true);
+        });
+        return;
+      }
+      // swap the buttons for an instruction line; the board does the rest
+      this.removeChildren().forEach(c => c.destroy({ children: true }));
+      this.title(`${mode === 'doubleStrike' ? 'Double strike' : 'Trample'} — click a Mouse on the battlefield (Esc to change mode)`);
+      this.onFieldPick(
+        mice.map(m => m.id),
+        id => this.submit({ mode, target: id }),
+        () => {
+          // cancelled — back to the mode buttons
+          this.shownChoiceId = null;
+          if (this.lastState && this.lastChoice) this.showChoice(this.lastState, this.lastChoice);
+        }
+      );
+    };
+    this.button('Double strike', STAGE_W / 2 - 170, STAGE_H - 170, () => pickEntity('doubleStrike'), true);
+    this.button('Trample', STAGE_W / 2 + 170, STAGE_H - 170, () => pickEntity('trample'), true);
+  }
+
+  private renderAssignDamage(state: MState, counters: Record<string, unknown>): void {
+    // Manual division with an auto-filled default (lethal to each blocker in
+    // order, spill per trample rules — the golden driver's policy). Steppers
+    // move points between recipients; the engine validates the final answer
+    // (exact power total, lethal-before-trample) like any other.
+    const step = ((counters.step as string) ?? 'regular') as 'first' | 'regular';
+    const active = state.turnState.activePlayerId!;
+    const defender = state.players.find(p => p !== active)!;
+    const dBoard = state.fields.battlefield[defender] || [];
+
+    interface Need { attacker: MtgCardInstance; power: number; targets: { id: string; name: string }[] }
+    const needs: Need[] = [];
+    const assignments: Record<string, Record<string, number>> = {};
+    for (const attacker of state.fields.battlefield[active] || []) {
+      if (!(attacker.counters as Record<string, unknown> | undefined)?.attacking) continue;
+      const blockers = dBoard.filter(b => (b.counters as Record<string, unknown> | undefined)?.blocking === attacker.id);
+      const trample = hasKeyword(state, attacker, 'trample');
+      if (!(blockers.length >= 2 || (blockers.length >= 1 && trample))) continue;
+      const fs = hasKeyword(state, attacker, 'firstStrike');
+      const ds = hasKeyword(state, attacker, 'doubleStrike');
+      if (!(step === 'first' ? (fs || ds) : (!fs || ds))) continue;
+      let remaining = calculatePower(state, attacker);
+      const division: Record<string, number> = {};
+      for (const blocker of blockers) {
+        const lethal = Math.max(0, calculateToughness(state, blocker) - (((blocker.counters as Record<string, unknown> | undefined)?.damage as number) ?? 0));
+        const give = Math.min(remaining, lethal);
+        division[blocker.id] = give;
+        remaining -= give;
+      }
+      if (remaining > 0) {
+        if (trample) division[defender] = remaining;
+        else division[blockers[blockers.length - 1]!.id] = (division[blockers[blockers.length - 1]!.id] ?? 0) + remaining;
+      }
+      assignments[attacker.id] = division;
+      const targets = blockers.map(b => ({ id: b.id, name: b.name ?? b.entityId }));
+      if (trample) targets.push({ id: defender, name: `${defender} (trample)` });
+      needs.push({ attacker, power: calculatePower(state, attacker), targets });
+    }
+
+    // Snapshot the pristine auto-assignment BEFORE steppers mutate `assignments`.
+    // (showChoice already rendered the choice's own title.)
+    const autoAssignments = JSON.parse(JSON.stringify(assignments)) as typeof assignments;
+    // Per attacker: a row of [− n +] steppers, one per recipient, live total.
+    needs.forEach((need, row) => {
+      const y = 270 + row * 120;
+      const header = new Text({
+        text: '',
+        style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 19, fontWeight: 'bold', fill: COLORS.goldBright, stroke: { color: 0x000000, width: 3 } }),
+      });
+      header.anchor.set(0.5);
+      header.position.set(STAGE_W / 2, y);
+      this.addChild(header);
+      const division = assignments[need.attacker.id]!;
+      const refreshHeader = (): void => {
+        const total = Object.values(division).reduce((a, b) => a + b, 0);
+        header.text = `${need.attacker.name} — assign ${need.power} damage (${total}/${need.power})`;
+        header.style.fill = total === need.power ? COLORS.goldBright : 0xff8a7a;
+      };
+      refreshHeader();
+      need.targets.forEach((t, i) => {
+        const cx = STAGE_W / 2 + (i - (need.targets.length - 1) / 2) * 320;
+        const cy = y + 58;
+        const nameText = new Text({
+          text: t.name,
+          style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 'bold', fill: COLORS.parchment, align: 'center', wordWrap: true, wordWrapWidth: 180 }),
+        });
+        nameText.anchor.set(0.5);
+        nameText.position.set(cx, cy - 30);
+        this.addChild(nameText);
+        const value = new Text({
+          text: String(division[t.id] ?? 0),
+          style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 26, fontWeight: 'bold', fill: 0xffffff, stroke: { color: 0x000000, width: 3 } }),
+        });
+        value.anchor.set(0.5);
+        value.position.set(cx, cy);
+        const stepBtn = (dx: number, delta: number, glyph: string): void => {
+          const b = new Graphics();
+          b.roundRect(-18, -18, 36, 36, 8).fill({ color: 0x24313b });
+          b.roundRect(-18, -18, 36, 36, 8).stroke({ width: 2, color: COLORS.gold, alpha: 0.7 });
+          const gl = new Text({ text: glyph, style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 22, fontWeight: 'bold', fill: COLORS.parchment }) });
+          gl.anchor.set(0.5);
+          const c = new Container();
+          c.addChild(b, gl);
+          c.position.set(cx + dx, cy);
+          c.eventMode = 'static';
+          c.cursor = 'pointer';
+          c.on('pointertap', () => {
+            const next = (division[t.id] ?? 0) + delta;
+            if (next < 0) return;
+            const total = Object.values(division).reduce((a, s) => a + s, 0) + delta;
+            if (total > need.power) return; // never over-assign
+            division[t.id] = next;
+            value.text = String(next);
+            refreshHeader();
+          });
+          this.addChild(c);
+        };
+        stepBtn(-60, -1, '−');
+        stepBtn(60, +1, '+');
+        this.addChild(value);
+      });
+    });
+
+    const confirmY = Math.min(STAGE_H - 90, 270 + needs.length * 120 + 30);
+    this.button('CONFIRM', STAGE_W / 2 - 190, confirmY, () => this.submit({ assignments }), true);
+    this.button('Auto (lethal in order)', STAGE_W / 2 + 190, confirmY, () => this.submit({ assignments: autoAssignments }), true);
+  }
+
+  // ─── family renderer (pattern: ordered pick / arrange) ──────────────────────
+  // One mechanism covers scry, reorder-top-N and put-back-N: click cards in
+  // the order they should sit (numbered badges); the unpicked rest is the
+  // other bucket. The per-template shape lives in choiceFamilies.ts.
+
+  private pickOrder: string[] = [];
+
+  /** A pick count collapses to a [min,max] window over the pool. A short pool
+   *  clamps both ends so a numeric/exact pick can't hard-lock: confirm enables
+   *  at max-available and probe() surfaces the engine's real rejection instead
+   *  of a canned "pick N" the player can never satisfy. */
+  private normalizePick(pick: PickCount, len: number): { min: number; max: number } {
+    if (pick === 'all') return { min: len, max: len };
+    if (pick === 'any') return { min: 0, max: len };
+    if (typeof pick === 'number') { const n = Math.min(pick, len); return { min: n, max: n }; }
+    if ('exactly' in pick) { const n = Math.min(pick.exactly, len); return { min: n, max: n }; }
+    return { min: 0, max: Math.min(pick.upTo, len) };
+  }
+
+  private renderOrderedPick(state: MState, chooser: string, counters: Record<string, unknown>, spec: OrderedPickSpec): void {
+    this.pickOrder = [];
+    const cards = spec.pool(state, chooser, counters);
+    // `take`-style templates (Flow State) size the pick from the choice counters.
+    const raw = typeof spec.pick === 'function' ? spec.pick(counters) : spec.pick;
+    const { min, max } = this.normalizePick(raw, cards.length);
+    if (cards.length === 0) {
+      this.renderButtons([{ label: 'Confirm', answer: spec.build([], []) }]);
+      return;
+    }
+
+    this.hintText(spec.hint);
+    const label = (): string => max === 0 ? 'CONFIRM'
+      : min === max ? `CONFIRM (${this.pickOrder.length}/${max})`
+      : `CONFIRM (${this.pickOrder.length} · ${min}–${max})`;
+    let refreshConfirm: () => void = () => {};
+
+    const badges = new Map<string, Text>();
+    const sprites = this.cardRow(cards, STAGE_H / 2 - 60, (card) => {
+      const at = this.pickOrder.indexOf(card.id);
+      if (at >= 0) this.pickOrder.splice(at, 1);
+      else if (this.pickOrder.length >= max) {
+        this.onToast?.(`Already ${max} picked — unpick one first.`);
+      } else {
+        this.pickOrder.push(card.id);
+      }
+      cards.forEach((c, i) => {
+        const idx = this.pickOrder.indexOf(c.id);
+        badges.get(c.id)!.text = idx >= 0 ? String(idx + 1) : '';
+        sprites[i]!.setOutline(idx >= 0 ? 'selected' : null);
+      });
+      refreshConfirm();
+    });
+    cards.forEach((c, i) => {
+      const badge = new Text({
+        text: '',
+        style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 34, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 5 } }),
+      });
+      badge.anchor.set(0.5);
+      badge.position.set(sprites[i]!.x, sprites[i]!.y - MTG_CARD_H / 2 - 26);
+      this.addChild(badge);
+      badges.set(c.id, badge);
+    });
+
+    const hasAlts = (spec.alternatives?.length ?? 0) > 0;
+    const confirm = this.button(label(), STAGE_W / 2 - (hasAlts ? 190 : 0), STAGE_H - 150, () => {
+      if (this.pickOrder.length < min || this.pickOrder.length > max) {
+        this.onToast?.(min === max ? `Pick ${min} card(s) first.` : `Pick ${min}–${max} card(s) first.`);
+        return;
+      }
+      const rest = cards.map(c => c.id).filter(id => !this.pickOrder.includes(id));
+      this.submit(spec.build([...this.pickOrder], rest)); // probe is the authority on a short pool
+    }, true);
+    const confirmText = confirm.children[1] as Text;
+    refreshConfirm = () => { confirmText.text = label(); };
+    spec.alternatives?.forEach((alt, i) =>
+      this.button(alt.label, STAGE_W / 2 + 190 + i * 340, STAGE_H - 150, () => this.submit(alt.answer), true));
+  }
+
+  // ─── fixed / partition / distribute / palette / name family renderers ───────
+
+  /** Client-enumerated discrete answers: render the spec's options, cards with
+   *  a cardId as a clickable grid and the rest as labeled buttons. */
+  private renderFixed(state: MState, chooser: string, counters: Record<string, unknown>, spec: FixedSpec): void {
+    this.hintText(spec.hint);
+    const options = spec.options(state, chooser, counters);
+    const cardOpts: { card: MtgCardInstance; answer: Answer }[] = [];
+    const buttons: { label: string; answer: Answer }[] = [];
+    for (const opt of options) {
+      const card = opt.cardId ? findVisibleInstance(state, opt.cardId) : null;
+      if (card) cardOpts.push({ card, answer: opt.answer });
+      else buttons.push({ label: opt.label, answer: opt.answer });
+    }
+    if (cardOpts.length > 0) this.renderCardGrid(cardOpts);
+    buttons.forEach((opt, i) => {
+      const x = STAGE_W / 2 + (i - (buttons.length - 1) / 2) * 360;
+      this.button(opt.label, x, cardOpts.length > 0 ? STAGE_H - 96 : STAGE_H / 2, () => this.submit(opt.answer), true);
+    });
+  }
+
+  /** Assign each revealed card to one of several bins (Expressive Iteration):
+   *  each card shows a bin selector; click a card to cycle it through the bins. */
+  private renderPartition(state: MState, chooser: string, counters: Record<string, unknown>, spec: PartitionSpec): void {
+    this.hintText(spec.hint);
+    const cards = spec.pool(state, chooser, counters);
+    const assign = new Map<string, number>(); // cardId -> bin index (default 0)
+    cards.forEach(c => assign.set(c.id, 0));
+    const tags = new Map<string, Text>();
+    const paint = (): void => cards.forEach(c => { tags.get(c.id)!.text = spec.bins[assign.get(c.id)!]!.label; });
+    const sprites = this.cardRow(cards, STAGE_H / 2 - 40, (card) => {
+      assign.set(card.id, (assign.get(card.id)! + 1) % spec.bins.length);
+      paint();
+    });
+    cards.forEach((c, i) => {
+      const tag = new Text({
+        text: '',
+        style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 18, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 4 } }),
+      });
+      tag.anchor.set(0.5);
+      tag.position.set(sprites[i]!.x, sprites[i]!.y + MTG_CARD_H / 2 + 22);
+      this.addChild(tag);
+      tags.set(c.id, tag);
+    });
+    paint();
+    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 150, () => {
+      const assignment: Record<string, string> = {};
+      assign.forEach((binIdx, id) => { assignment[id] = spec.bins[binIdx]!.key; });
+      this.submit(spec.build(assignment));
+    }, true);
+  }
+
+  /** Divide N points among targets: each target has −/+ steppers; confirm when
+   *  the running total equals the required amount. */
+  private renderDistribute(state: MState, chooser: string, counters: Record<string, unknown>, spec: DistributeSpec): void {
+    const total = spec.amount(state, chooser, counters);
+    const targets = spec.targets(state, chooser, counters);
+    this.hintText(`${spec.hint} (${total} to divide)`);
+    const alloc = new Map<string, number>();
+    targets.forEach(t => alloc.set(t.id, 0));
+    let refreshTotal: () => void = () => {};
+    const amtTexts = new Map<string, Text>();
+    const sprites = this.cardRow(targets, STAGE_H / 2 - 60, () => {});
+    targets.forEach((t, i) => {
+      const sx = sprites[i]!.x;
+      const y = sprites[i]!.y + MTG_CARD_H / 2 + 30;
+      const amt = new Text({ text: '0', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 28, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 4 } }) });
+      amt.anchor.set(0.5); amt.position.set(sx, y); this.addChild(amt); amtTexts.set(t.id, amt);
+      const step = (d: number): void => {
+        const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
+        const next = Math.max(0, alloc.get(t.id)! + d);
+        if (d > 0 && sum >= total) { this.onToast?.(`Only ${total} to divide.`); return; }
+        alloc.set(t.id, next);
+        amt.text = String(next);
+        refreshTotal();
+      };
+      this.button('−', sx - 44, y, () => step(-1), true);
+      this.button('+', sx + 44, y, () => step(1), true);
+    });
+    const confirm = this.button('CONFIRM (0/' + total + ')', STAGE_W / 2, STAGE_H - 150, () => {
+      const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
+      if (sum !== total) { this.onToast?.(`Assign all ${total} (currently ${sum}).`); return; }
+      const division: Record<string, number> = {};
+      alloc.forEach((v, id) => { if (v > 0) division[id] = v; });
+      this.submit(spec.build(division));
+    }, true);
+    const confirmText = confirm.children[1] as Text;
+    refreshTotal = () => { confirmText.text = `CONFIRM (${[...alloc.values()].reduce((a, b) => a + b, 0)}/${total})`; };
+  }
+
+  /** Pick `count` symbols from a fixed palette, repeats allowed. */
+  private renderPalette(counters: Record<string, unknown>, spec: PaletteSpec): void {
+    const count = spec.count(counters);
+    this.hintText(`${spec.hint} (choose ${count})`);
+    const picked: string[] = [];
+    const readout = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 40, fontWeight: 'bold', fill: 0xffffff, stroke: { color: 0x000000, width: 5 } }) });
+    readout.anchor.set(0.5); readout.position.set(STAGE_W / 2, STAGE_H / 2 - 90); this.addChild(readout);
+    const paint = (): void => { readout.text = picked.join(' '); };
+    spec.symbols.forEach((sym, i) => {
+      const x = STAGE_W / 2 + (i - (spec.symbols.length - 1) / 2) * 120;
+      this.button(sym.label, x, STAGE_H / 2, () => {
+        if (picked.length >= count) { this.onToast?.(`Already chose ${count} — undo first.`); return; }
+        picked.push(sym.key); paint();
+      }, true);
+    });
+    this.button('Undo', STAGE_W / 2 - 190, STAGE_H - 150, () => { picked.pop(); paint(); }, true);
+    this.button('CONFIRM', STAGE_W / 2 + 190, STAGE_H - 150, () => {
+      if (picked.length !== count) { this.onToast?.(`Choose exactly ${count}.`); return; }
+      this.submit(spec.build([...picked]));
+    }, true);
+  }
+
+  /** Type-to-search a name from the candidate list; submit the exact match. */
+  private renderName(spec: NameSpec): void {
+    this.hintText(spec.hint);
+    const names = spec.candidates();
+    let query = '';
+    const field = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 30, fontWeight: 'bold', fill: 0xffffff, stroke: { color: 0x000000, width: 4 } }) });
+    field.anchor.set(0.5); field.position.set(STAGE_W / 2, 260); this.addChild(field);
+    const matchList = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 20, fill: 0xffd27a, align: 'center', wordWrap: true, wordWrapWidth: 900 }) });
+    matchList.anchor.set(0.5, 0); matchList.position.set(STAGE_W / 2, 300); this.addChild(matchList);
+    let matches: string[] = [];
+    const paint = (): void => {
+      field.text = query ? `“${query}”` : '(type a card name)';
+      matches = query.length >= 2 ? names.filter(n => n.toLowerCase().includes(query.toLowerCase())).slice(0, 12) : [];
+      matchList.text = matches.map((n, i) => `${i + 1}. ${n}`).join('\n');
+    };
+    paint();
+    this.gridKeyHandler = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (e.key === 'Backspace') { query = query.slice(0, -1); paint(); }
+      else if (e.key === 'Enter' && matches.length > 0) this.submit(spec.build(matches[0]!));
+      else if (e.key.length === 1 && /[a-z0-9 ',-]/i.test(e.key)) { query += e.key; paint(); }
+    };
+    window.addEventListener('keydown', this.gridKeyHandler);
+    this.button('Name it (Enter — top match)', STAGE_W / 2, STAGE_H - 150, () => {
+      if (matches.length > 0) this.submit(spec.build(matches[0]!));
+      else this.onToast?.('Type at least two letters of a card name.');
+    }, true);
+  }
+
+  // ─── bespoke: compound answers that don't fit a single family ───────────────
+
+  /** Frantic Search: discard exactly 2 from hand, then untap up to 3 lands.
+   *  The untap is pure upside (it's how the card is "free"), so it's applied
+   *  automatically to your tapped lands rather than asked for. */
+  private renderFranticSearch(state: MState, chooser: string): void {
+    this.hintText('Click 2 cards to discard. Up to three of your tapped lands untap automatically.');
+    const cards = state.fields.hand[chooser] || [];
+    const need = Math.min(2, cards.length);
+    const picked: string[] = [];
+    const badges = new Map<string, Text>();
+    let refresh: () => void = () => {};
+    const sprites = this.cardRow(cards, STAGE_H / 2 - 60, (card) => {
+      const at = picked.indexOf(card.id);
+      if (at >= 0) picked.splice(at, 1);
+      else if (picked.length >= need) this.onToast?.(`Already ${need} picked — unpick one first.`);
+      else picked.push(card.id);
+      cards.forEach((c, i) => { badges.get(c.id)!.text = picked.includes(c.id) ? '✓' : ''; sprites[i]!.setOutline(picked.includes(c.id) ? 'selected' : null); });
+      refresh();
+    });
+    cards.forEach((c, i) => {
+      const badge = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 34, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 5 } }) });
+      badge.anchor.set(0.5); badge.position.set(sprites[i]!.x, sprites[i]!.y - MTG_CARD_H / 2 - 26); this.addChild(badge); badges.set(c.id, badge);
+    });
+    const confirm = this.button(`CONFIRM (0/${need})`, STAGE_W / 2, STAGE_H - 150, () => {
+      if (picked.length !== need) { this.onToast?.(`Pick ${need} card(s) first.`); return; }
+      const untap = (state.fields.battlefield[chooser] || [])
+        .filter(p => p.counters?.tapped && behaviorOf(p).types.includes('land')).slice(0, 3).map(p => p.id);
+      this.submit({ discard: [...picked], untap });
+    }, true);
+    const confirmText = confirm.children[1] as Text;
+    refresh = () => { confirmText.text = `CONFIRM (${picked.length}/${need})`; };
+  }
+
+  /** Ajani, Nacatl Avenger: keep exactly one nonland permanent of EACH type you
+   *  control (artifact/creature/enchantment/planeswalker); the rest are
+   *  destroyed. One clickable row per populated type. */
+  private renderAjaniSpare(state: MState, chooser: string): void {
+    this.hintText('For each type, click one nonland permanent to KEEP; the rest are destroyed.');
+    const nonland = (state.fields.battlefield[chooser] || []).filter(c => !behaviorOf(c).types.includes('land'));
+    const TYPES = ['artifact', 'creature', 'enchantment', 'planeswalker'];
+    const rows = TYPES.map(t => ({ type: t, cards: nonland.filter(c => behaviorOf(c).types.includes(t)) })).filter(r => r.cards.length > 0);
+    const keep = new Map<string, string>(); // type -> kept id
+    const outlines = new Map<string, MtgCardSprite>();
+    let refresh: () => void = () => {};
+    const rowH = Math.min(MTG_CARD_H * 0.62 + 40, (STAGE_H - 360) / Math.max(1, rows.length));
+    rows.forEach((row, ri) => {
+      const y = 300 + ri * rowH;
+      const lbl = new Text({ text: row.type.toUpperCase(), style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 'bold', fill: 0xffd27a }) });
+      lbl.anchor.set(0.5); lbl.position.set(120, y); this.addChild(lbl);
+      row.cards.forEach((card, ci) => {
+        const sprite = new MtgCardSprite(card, cardDefOf(card.entityId));
+        sprite.scale.set(0.55);
+        sprite.position.set(280 + ci * (MTG_CARD_W * 0.55 + 16), y);
+        sprite.eventMode = 'static'; sprite.cursor = 'pointer';
+        sprite.on('pointertap', () => {
+          keep.set(row.type, card.id);
+          row.cards.forEach(c => outlines.get(c.id)!.setOutline(c.id === card.id ? 'selected' : null));
+          refresh();
+        });
+        this.addChild(sprite); outlines.set(card.id, sprite);
+      });
+    });
+    const confirm = this.button('CONFIRM (0/' + rows.length + ')', STAGE_W / 2, STAGE_H - 100, () => {
+      if (keep.size !== rows.length) { this.onToast?.('Choose one to keep for each type.'); return; }
+      const answer: Record<string, string> = {};
+      keep.forEach((id, type) => { answer[type] = id; });
+      this.submit({ keep: answer });
+    }, true);
+    const confirmText = confirm.children[1] as Text;
+    refresh = () => { confirmText.text = `CONFIRM (${keep.size}/${rows.length})`; };
+  }
+
+  private hintText(text: string): void {
+    const hint = new Text({
+      text,
+      style: new TextStyle({
+        fontFamily: FONT_BODY, fontSize: 17, fontWeight: 'bold', fill: 0xffd27a,
+        stroke: { color: 0x000000, width: 3 }, wordWrap: true, wordWrapWidth: 1000, align: 'center',
+      }),
+    });
+    hint.anchor.set(0.5);
+    hint.position.set(STAGE_W / 2, 190);
+    this.addChild(hint);
+  }
+
+  /** Show the choice's SOURCE card (dogfood #14): a generic confirm/decline
+   *  choice carries no card grid, so the player can't see what triggered. The
+   *  source instance rides the choice counters under one of a few conventional
+   *  keys (no per-card knowledge) — render the first that resolves to a visible
+   *  card, off to the left where it won't collide with the title or the buttons. */
+  private renderSourceTag(state: MState, counters: Record<string, unknown>): void {
+    const id = ['source', 'card', 'sourceId', 'permanent']
+      .map(k => counters[k])
+      .find((v): v is string => typeof v === 'string');
+    const inst = id ? findVisibleInstance(state, id) : null;
+    if (inst) this.previewCardAt(inst, 200, '⚡ Triggered by');
+    // Many decisions are ABOUT a card the choice references (Black Widow / Ragavan
+    // exile-and-maybe-cast) — surface it too, on the right, so you can SEE the
+    // exiled card you may cast instead of guessing. Conventional counter keys, no
+    // per-card knowledge.
+    const featuredId = ['nonland', 'exiled', 'castable']
+      .map(k => counters[k])
+      .find((v): v is string => typeof v === 'string');
+    const featured = featuredId ? findVisibleInstance(state, featuredId) : null;
+    if (featured) this.previewCardAt(featured, STAGE_W - 200, '⤷ you may cast');
+  }
+
+  /** Counter keys renderSourceTag already surfaces (as labeled left/right
+   *  previews) — the context resolver skips these so a card is never drawn twice. */
+  private static readonly SOURCE_TAG_KEYS = new Set([
+    'source', 'card', 'sourceId', 'permanent', 'nonland', 'exiled', 'castable',
+  ]);
+  /** Counter keys that are NEVER an entity id (bookkeeping the resolver must not
+   *  try to resolve — the chooser is a player id, the rest are scalars). */
+  private static readonly NON_ENTITY_KEYS = new Set([
+    'chooser', 'controller', 'life', 'amount', 'excess', 'step', 'n', 'take', 'count',
+  ]);
+
+  /** THE shared context-card resolver (dogfood: surveil card invisible / shockland
+   *  gap). A choice whose family renders no pool of its own still often decides
+   *  ABOUT specific cards the chooser can SEE — surface them so the dialog never
+   *  leaves an empty slot where a card belongs. The SUBJECT set is EXACTLY the
+   *  entity ids the choice's own params name (shockland's `land`, surveil's
+   *  `cardId`) resolved against the chooser's ALREADY-REDACTED seat view.
+   *
+   *  It is DELIBERATELY *not* `state.reveals`: reveals ACCUMULATE across a game
+   *  (Urza's Bauble peeks, impulse-exile reveals, prior surveils) so a blanket
+   *  reveals loop leaks unrelated cards into later, unrelated dialogs (the
+   *  recurring phantom-context bug — a Breeding Pool shock showing a hand
+   *  Undercity Sewers, a Tinker dialog showing a graveyard Urza's Bauble). The
+   *  DSL convention now NAMES a choice's subjects in its params (surveilLand
+   *  posts `{ cardId: top.id }` alongside the revealEntity that makes it
+   *  visible), so the params ARE the authoritative subject set. If a params-named
+   *  id is face-hidden to the chooser that is an engine reveal bug — report it,
+   *  don't paper over it by scraping reveals here.
+   *
+   *  Rendered with the shared cardRow (captioned SUBJECT) in the dialog's
+   *  reserved middle band. Skips ids renderSourceTag already shows (labeled
+   *  previews) so nothing double-draws. */
+  private renderContextCards(state: MState, choice: MtgCardInstance, chooser: string): void {
+    const cards = this.contextCards(state, choice, chooser);
+    if (cards.length === 0) return;
+    // Caption the subject row so it reads distinctly from the SOURCE preview
+    // (renderSourceTag's "⚡ Triggered by") — same feedback that surfaced surveil
+    // showing both source and subject with no way to tell which was which.
+    const caption = new Text({
+      text: cards.length > 1 ? 'CARDS THIS DECISION IS ABOUT' : 'THIS DECISION IS ABOUT',
+      style: new TextStyle({
+        fontFamily: FONT_BODY, fontSize: 13, fontWeight: 'bold', fill: COLORS.parchment,
+        letterSpacing: 2, stroke: { color: 0x000000, width: 3 },
+      }),
+    });
+    caption.anchor.set(0.5, 1);
+    caption.position.set(STAGE_W / 2, STAGE_H / 2 - 40 - MTG_CARD_H * 0.55 - 6);
+    this.addChild(caption);
+    this.cardRow(cards, STAGE_H / 2 - 40);
+  }
+
+  /** The visible cards {@link renderContextCards} draws — exposed as a pure
+   *  resolver so the headless/e2e guards can assert EXACTNESS (the row equals the
+   *  params-named visible set, and a stale unrelated reveal does NOT leak in)
+   *  without a pixi stage. */
+  contextCards(state: MState, choice: MtgCardInstance, _chooser: string): MtgCardInstance[] {
+    const out: MtgCardInstance[] = [];
+    const seen = new Set<string>();
+    const add = (inst: MtgCardInstance | null): void => {
+      if (inst && inst.entityId !== '' && !seen.has(inst.id)) { seen.add(inst.id); out.push(inst); }
+    };
+    // ONLY param-referenced entity ids visible to the chooser (the authoritative
+    // subject set — see renderContextCards for why reveals are excluded).
+    const counters = (choice.counters ?? {}) as Record<string, unknown>;
+    for (const [key, value] of Object.entries(counters)) {
+      if (typeof value !== 'string') continue;
+      if (MtgChoiceOverlay.SOURCE_TAG_KEYS.has(key)) continue; // renderSourceTag owns these
+      if (MtgChoiceOverlay.NON_ENTITY_KEYS.has(key)) continue; // player ids / scalars
+      add(findVisibleInstance(state, value));
+    }
+    return out;
+  }
+
+  /** Render one card face at (cx, mid) with a small gold tag above it. Shared by
+   *  the source tag and the featured-card (exiled/castable) preview. */
+  private previewCardAt(inst: MtgCardInstance, cx: number, label: string): void {
+    const cy = STAGE_H / 2 + 20;
+    const sprite = new MtgCardSprite(inst, cardDefOf(inst.entityId));
+    sprite.scale.set(0.95);
+    sprite.position.set(cx, cy);
+    this.addChild(sprite);
+    const tag = new Text({
+      text: label,
+      style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 14, fontWeight: 'bold', fill: COLORS.gold }),
+    });
+    tag.anchor.set(0.5, 1);
+    tag.position.set(cx, cy - (MTG_CARD_H * 0.95) / 2 - 8);
+    this.addChild(tag);
+  }
+
+  // ─── generic renderer (pattern: enumerated pick-one) ────────────────────────
+  // Any template without a bespoke UI renders from its enumerated offers: an
+  // offer whose single value resolves to a visible card becomes a clickable
+  // card in a grid; everything else becomes a labeled button. No template-id
+  // knowledge — the engine's enumerateAnswers IS the UI contract.
+
+  private renderGeneric(state: MState, offers: Answer[]): void {
+    if (offers.length === 0) {
+      // unenumerated template: try the empty answer; the toast reports rejections
+      this.renderButtons([{ label: 'Confirm (default answer)', answer: {} }]);
+      return;
+    }
+
+    // (a) dedup by full-answer identity — the engine sometimes enumerates the
+    // same answer twice (or a card twice via distinct-but-equal offers), and a
+    // picker that lists a target twice is a dogfood bug (Tishana / Agatha's
+    // ability appearing twice). Exact-JSON identity never collapses a genuinely
+    // distinct arm (a different mode/target stays separate).
+    const uniqueOffers: Answer[] = [];
+    const seenAnswer = new Set<string>();
+    for (const answer of offers) {
+      const key = JSON.stringify(answer);
+      if (!seenAnswer.has(key)) { seenAnswer.add(key); uniqueOffers.push(answer); }
+    }
+
+    const cardPicks: { card: MtgCardInstance; answer: Answer }[] = [];
+    const buttons: { label: string; answer: Answer }[] = [];
+    for (const answer of uniqueOffers) {
+      // (c) route ANY answer that names a visible entity to the card-render
+      // family — even multi-key answers (Force of Will's {mode,card} pitch/mode
+      // choice) which the old single-key gate printed as raw-id button TEXT.
+      const card = this.answerCard(state, answer);
+      if (card) cardPicks.push({ card, answer });
+      else buttons.push({ label: this.labelForAnswer(answer), answer }); // (d) non-entity arm → styled button
+    }
+
+    // (a, cont.) a subject card reachable by two offer arms renders one sprite;
+    // the first arm wins (identical target ids, e.g. a mode-less duplicate).
+    const seenCard = new Set<string>();
+    const dedupPicks = cardPicks.filter(p => (seenCard.has(p.card.id) ? false : (seenCard.add(p.card.id), true)));
+
+    dedupPicks.sort((a, b) => (a.card.name ?? '').localeCompare(b.card.name ?? ''));
+    if (dedupPicks.length > 0) this.renderCardGrid(dedupPicks);
+    buttons.forEach((opt, i) => {
+      const x = STAGE_W / 2 + (i - (buttons.length - 1) / 2) * 360;
+      this.button(opt.label, x, STAGE_H - 96, () => this.submit(opt.answer), true);
+    });
+  }
+
+  /** The entity an answer is ABOUT: the first string value that resolves to a
+   *  card VISIBLE to the chooser. Routes entity-id answers — single-key OR
+   *  multi-key (Force of Will's {mode:'pitch', card:'<id>'}) — to the card
+   *  render family instead of printing the raw id as button text. Null when no
+   *  value is a visible entity (a true non-card arm → button). Only ids in the
+   *  offers pass through here, so knowledge/seen cards never leak in. */
+  private answerCard(state: MState, answer: Answer): MtgCardInstance | null {
+    for (const v of Object.values(answer)) {
+      if (typeof v !== 'string') continue;
+      const card = findVisibleInstance(state, v);
+      if (card) return card;
+    }
+    return null;
+  }
+
+  private labelForAnswer(answer: Answer): string {
+    const entries = Object.entries(answer);
+    const words = (k: string) => k.replace(/_/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
+    const one = ([key, value]: [string, unknown]): string => {
+      if (value === null) return 'Decline';
+      if (value === true) return words(key);
+      if (value === false) return `don't ${words(key)}`;
+      return `${words(key)}: ${String(value)}`;
+    };
+    if (entries.length === 0) return 'Confirm';         // the empty {} answer
+    if (entries.length === 1) return one(entries[0]!);
+    return entries.map(one).join(', ');                 // multi-key → readable, never raw JSON
+  }
+
+  /** Clickable cards in centered rows, scaled down as the pool grows (a full
+   *  library search shows every legal find at once). Large pools switch to a
+   *  scrolling, type-to-filter view. */
+  private renderCardGrid(picks: { card: MtgCardInstance; answer: Answer }[]): void {
+    // Big pools, OR any request to ENLARGE (card-size pref > 1), go to the
+    // scrolling grid — a fixed grid can't grow cards without overlapping, but the
+    // scroll view fits fewer per row and scrolls (dogfood #8).
+    if (picks.length > 24 || modalCardScale() > 1) {
+      this.renderScrollGrid(picks);
+      return;
+    }
+    const n = picks.length;
+    const perRow = n <= 8 ? n : Math.ceil(n / Math.ceil(n / 10));
+    const rowCount = Math.ceil(n / perRow);
+    // ms ≤ 1 here (enlarge routed away), so multiplying only shrinks — never overlaps.
+    const scale = (rowCount <= 1 ? 1 : rowCount === 2 ? 0.85 : rowCount === 3 ? 0.7 : 0.58) * modalCardScale();
+    const rowGap = MTG_CARD_H * scale + 16;
+    const topY = 250 + (MTG_CARD_H * scale) / 2;
+
+    picks.forEach((pick, i) => {
+      const row = Math.floor(i / perRow);
+      const col = i % perRow;
+      const inRow = Math.min(perRow, n - row * perRow);
+      const gap = Math.min(170 * scale + 10, 1240 / Math.max(1, inRow - 1 || 1));
+      const sprite = new MtgCardSprite(pick.card, cardDefOf(pick.card.entityId), this.faceArt(pick.card));
+      sprite.scale.set(scale);
+      sprite.position.set(STAGE_W / 2 + (col - (inRow - 1) / 2) * gap, topY + row * rowGap);
+      sprite.alpha = 0;
+      animateProps(sprite, { alpha: 1 }, { duration: 200, delay: Math.min(i * 25, 500) });
+      sprite.eventMode = 'static';
+      sprite.cursor = 'pointer';
+      sprite.on('pointertap', () => this.submit(pick.answer));
+      sprite.on('pointerover', () => { sprite.scale.set(scale * 1.12); sprite.zIndex = 10; });
+      sprite.on('pointerout', () => { sprite.scale.set(scale); sprite.zIndex = 0; });
+      this.addChild(sprite);
+    });
+    this.sortableChildren = true;
+  }
+
+  /** 25+ card pools (full-library tutors): masked viewport, wheel scroll,
+   *  type-to-filter by card name (Backspace erases; Ctrl-chords pass through). */
+  private renderScrollGrid(picks: { card: MtgCardInstance; answer: Answer }[]): void {
+    // Card-size pref (dogfood #8): scale the cards and shrink the column count to
+    // fit the width; the masked scroll viewport absorbs the extra rows, so this
+    // path never overlaps at any size. (ms=1 ⇒ 0.8 scale, 9 cols — unchanged.)
+    const scale = 0.8 * modalCardScale();
+    const gapX = MTG_CARD_W * scale + 12;
+    const perRow = Math.max(1, Math.floor((STAGE_W - 360) / gapX));
+    const rowGap = MTG_CARD_H * scale + 14;
+    const viewTop = 246;
+    const viewH = STAGE_H - viewTop - 126;
+
+    const hint = new Text({
+      text: '',
+      style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 17, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 3 } }),
+    });
+    hint.anchor.set(0.5);
+    hint.position.set(STAGE_W / 2, 218);
+    this.addChild(hint);
+
+    const viewport = new Container();
+    const maskG = new Graphics();
+    maskG.rect(180, viewTop, STAGE_W - 360, viewH).fill(0xffffff);
+    viewport.mask = maskG;
+    this.addChild(viewport, maskG);
+    const content = new Container();
+    viewport.addChild(content);
+
+    let filter = '';
+    let contentH = 0;
+    const rebuild = (): void => {
+      content.removeChildren().forEach(ch => ch.destroy({ children: true }));
+      content.y = 0;
+      const shown = filter
+        ? picks.filter(p => (p.card.name ?? '').toLowerCase().includes(filter))
+        : picks;
+      hint.text = filter
+        ? `“${filter}” — ${shown.length}/${picks.length} cards · type to refine · Backspace to erase`
+        : `${picks.length} cards · type a name to filter · scroll to browse`;
+      shown.forEach((pick, i) => {
+        const row = Math.floor(i / perRow);
+        const col = i % perRow;
+        const sprite = new MtgCardSprite(pick.card, cardDefOf(pick.card.entityId), this.faceArt(pick.card));
+        sprite.scale.set(scale);
+        sprite.position.set(
+          STAGE_W / 2 + (col - (perRow - 1) / 2) * gapX,
+          viewTop + (MTG_CARD_H * scale) / 2 + 10 + row * rowGap,
+        );
+        sprite.eventMode = 'static';
+        sprite.cursor = 'pointer';
+        sprite.on('pointertap', () => this.submit(pick.answer));
+        sprite.on('pointerover', () => { sprite.scale.set(scale * 1.1); });
+        sprite.on('pointerout', () => { sprite.scale.set(scale); });
+        content.addChild(sprite);
+      });
+      contentH = Math.ceil(shown.length / perRow) * rowGap + 20;
+    };
+    rebuild();
+
+    this.on('wheel', e => {
+      const maxScroll = Math.max(0, contentH - viewH);
+      content.y = Math.min(0, Math.max(-maxScroll, content.y - e.deltaY));
+    });
+    this.gridKeyHandler = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return; // leave chords (Ctrl+Z) alone
+      if (e.key === 'Backspace') {
+        filter = filter.slice(0, -1);
+        rebuild();
+      } else if (e.key.length === 1 && /[a-z0-9 '-]/i.test(e.key)) {
+        filter += e.key.toLowerCase();
+        rebuild();
+      }
+    };
+    window.addEventListener('keydown', this.gridKeyHandler);
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "inquisition_of_kozilek",
+  "source": "scryfall",
+  "name": "Inquisition of Kozilek",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player reveals their hand. You choose a nonland card from it with mana value 3 or less. That player discards that card.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "reanimate",
+  "source": "scryfall",
+  "name": "Reanimate",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature card from a graveyard onto the battlefield under your control. You lose life equal to that card's mana value.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

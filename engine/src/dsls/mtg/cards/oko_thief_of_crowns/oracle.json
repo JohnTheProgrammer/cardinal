@@ -1,0 +1,22 @@
+{
+  "id": "oko_thief_of_crowns",
+  "source": "scryfall",
+  "name": "Oko, Thief of Crowns",
+  "mana_cost": "{1}{G}{U}",
+  "type_line": "Legendary Planeswalker — Oko",
+  "oracle_text": "+2: Create a Food token. (It's an artifact with \"{2}, {T}, Sacrifice this token: You gain 3 life.\")\n+1: Target artifact or creature loses all abilities and becomes a green Elk creature with base power and toughness 3/3.\n−5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.",
+  "loyalty": "4",
+  "cmc": 3,
+  "colors": [
+    "G",
+    "U"
+  ],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Food"
+  ]
+}

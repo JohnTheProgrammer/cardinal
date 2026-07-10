@@ -1,0 +1,17 @@
+{
+  "id": "force_of_vigor",
+  "source": "scryfall",
+  "name": "Force of Vigor",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Instant",
+  "oracle_text": "If it's not your turn, you may exile a green card from your hand rather than pay this spell's mana cost.\nDestroy up to two target artifacts and/or enchantments.",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

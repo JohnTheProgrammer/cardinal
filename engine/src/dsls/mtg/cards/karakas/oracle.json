@@ -1,0 +1,18 @@
+{
+  "id": "karakas",
+  "source": "scryfall",
+  "name": "Karakas",
+  "mana_cost": "",
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {W}.\n{T}: Return target legendary creature to its owner's hand.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "W"
+  ]
+}

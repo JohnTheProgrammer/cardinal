@@ -1,0 +1,97 @@
+// The two real starter decklists the golden/sim drivers play (Lorraine vs Rai),
+// as plain {main, material} id arrays — exported for hosts/clients. Layout
+// mirrors mtg/decks.ts (MTG_DECKS) and hearthstone/decks.ts. Built from
+// docs/grand-archive-decks.txt: each `N CardName` line expanded into N copies of
+// the slug id, in listed order. material = the # Material Deck section (12 cards),
+// main = the # Main Deck section (60 cards).
+
+export const LORRAINE_STARTER: { main: string[]; material: string[] } = {
+    material: [
+        'spirit_of_wind',
+        'lorraine_wandering_warrior',
+        'lorraine_blademaster',
+        'lorraine_crux_knight',
+        'bauble_of_abundance',
+        'clarent_sword_of_peace',
+        'fire_resonance_bauble',
+        'life_essence_amulet',
+        'ornamental_greatsword',
+        'sword_of_seeking',
+        'warriors_longsword',
+        'prismatic_edge',
+    ],
+    main: [
+        'banner_knight', 'banner_knight', 'banner_knight',
+        'crusader_of_aesa', 'crusader_of_aesa', 'crusader_of_aesa', 'crusader_of_aesa',
+        'deflecting_edge', 'deflecting_edge', 'deflecting_edge',
+        'esteemed_knight', 'esteemed_knight', 'esteemed_knight', 'esteemed_knight',
+        'honorable_vanguard', 'honorable_vanguard',
+        'inspiring_call', 'inspiring_call', 'inspiring_call',
+        'opening_cut', 'opening_cut', 'opening_cut',
+        'savage_slash', 'savage_slash', 'savage_slash',
+        'sudden_steel', 'sudden_steel',
+        'training_session', 'training_session',
+        'veteran_soldier', 'veteran_soldier', 'veteran_soldier',
+        'weaponsmith', 'weaponsmith', 'weaponsmith',
+        'favorable_winds', 'favorable_winds',
+        'hurricane_sweep',
+        'phalanx_captain',
+        'reclaim', 'reclaim',
+        'swift_recruit', 'swift_recruit', 'swift_recruit', 'swift_recruit',
+        'wind_cutter', 'wind_cutter',
+        'crux_sight', 'crux_sight',
+        'spirit_blade_ascension', 'spirit_blade_ascension',
+        'spirit_blade_dispersion',
+        'spirit_blade_ghost_strike', 'spirit_blade_ghost_strike', 'spirit_blade_ghost_strike',
+        'spirit_blade_infusion', 'spirit_blade_infusion', 'spirit_blade_infusion',
+        'spirits_blessing', 'spirits_blessing',
+    ],
+};
+
+export const RAI_STARTER: { main: string[]; material: string[] } = {
+    material: [
+        'spirit_of_fire',
+        'rai_spellcrafter',
+        'rai_archmage',
+        'rai_storm_seer',
+        'crystal_of_empowerment',
+        'endura_scepter_of_ignition',
+        'life_essence_amulet',
+        'mana_limiter',
+        'surveillance_stone',
+        'tome_of_knowledge',
+        'water_resonance_bauble',
+        'arcanists_prism',
+    ],
+    main: [
+        'barrier_servant', 'barrier_servant', 'barrier_servant',
+        'careful_study', 'careful_study',
+        'idle_thoughts', 'idle_thoughts',
+        'library_witch', 'library_witch', 'library_witch', 'library_witch',
+        'magus_disciple', 'magus_disciple', 'magus_disciple',
+        'peer_into_mana', 'peer_into_mana', 'peer_into_mana',
+        'scry_the_skies', 'scry_the_skies', 'scry_the_skies', 'scry_the_skies',
+        'blitz_mage', 'blitz_mage', 'blitz_mage',
+        'creative_shock', 'creative_shock',
+        'cremation_ritual', 'cremation_ritual',
+        'disintegrate',
+        'fireball', 'fireball', 'fireball', 'fireball',
+        'flame_rune_swordsman', 'flame_rune_swordsman',
+        'focused_flames', 'focused_flames', 'focused_flames',
+        'ignite_the_soul', 'ignite_the_soul', 'ignite_the_soul', 'ignite_the_soul',
+        'impassioned_tutor', 'impassioned_tutor',
+        'purge_in_flames', 'purge_in_flames',
+        'anger_the_skies', 'anger_the_skies',
+        'arcane_blast', 'arcane_blast', 'arcane_blast', 'arcane_blast',
+        'arcane_disposition', 'arcane_disposition', 'arcane_disposition',
+        'arcane_sight', 'arcane_sight', 'arcane_sight',
+        'power_overwhelming',
+        'spellshield_arcane',
+    ],
+};
+
+/** Named builtin decks — shells/servers list these. Mirrors MTG_DECKS. */
+export const GA_DECKS: { name: string; deck: { main: string[]; material: string[] } }[] = [
+    { name: 'Lorraine, Wandering Warrior', deck: LORRAINE_STARTER },
+    { name: 'Rai, Spellcrafter', deck: RAI_STARTER },
+];

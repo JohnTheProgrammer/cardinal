@@ -1,0 +1,8 @@
+{
+  "id": "teferi_emblem",
+  "name": "Emblem — Teferi",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you draw a card, exile target permanent an opponent controls.",
+  "source": "emblem"
+}

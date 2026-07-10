@@ -1,0 +1,8 @@
+{
+  "id": "red_elemental_token",
+  "name": "Elemental",
+  "mana_cost": "",
+  "type_line": "Creature — Elemental",
+  "oracle_text": "",
+  "source": "token"
+}

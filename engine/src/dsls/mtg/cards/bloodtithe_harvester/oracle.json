@@ -1,0 +1,21 @@
+{
+  "id": "bloodtithe_harvester",
+  "source": "scryfall",
+  "name": "Bloodtithe Harvester",
+  "mana_cost": "{B}{R}",
+  "type_line": "Creature — Vampire",
+  "oracle_text": "When this creature enters, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\n{T}, Sacrifice this creature: Target creature gets -X/-X until end of turn, where X is twice the number of Blood tokens you control. Activate only as a sorcery.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "B",
+    "R"
+  ],
+  "color_identity": [
+    "B",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

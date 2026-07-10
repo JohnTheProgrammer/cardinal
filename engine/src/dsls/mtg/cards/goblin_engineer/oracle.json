@@ -1,0 +1,19 @@
+{
+  "id": "goblin_engineer",
+  "source": "scryfall",
+  "name": "Goblin Engineer",
+  "mana_cost": "{1}{R}",
+  "type_line": "Creature — Goblin Artificer",
+  "oracle_text": "When this creature enters, you may search your library for an artifact card, put it into your graveyard, then shuffle.\n{R}, {T}, Sacrifice an artifact: Return target artifact card with mana value 3 or less from your graveyard to the battlefield.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

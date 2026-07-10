@@ -1,0 +1,19 @@
+{
+  "id": "iron_shield_elf",
+  "source": "scryfall",
+  "name": "Iron-Shield Elf",
+  "mana_cost": "{1}{B}",
+  "type_line": "Creature — Elf Warrior",
+  "oracle_text": "Discard a card: This creature gains indestructible until end of turn. Tap it. (Damage and effects that say \"destroy\" don't destroy it. If its toughness is 0 or less, it still dies.)",
+  "power": "3",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

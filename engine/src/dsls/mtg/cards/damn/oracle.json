@@ -1,0 +1,20 @@
+{
+  "id": "damn",
+  "source": "scryfall",
+  "name": "Damn",
+  "mana_cost": "{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target creature. A creature destroyed this way can't be regenerated.\nOverload {2}{W}{W} (You may cast this spell for its overload cost. If you do, change \"target\" in its text to \"each.\")",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Overload"
+  ]
+}

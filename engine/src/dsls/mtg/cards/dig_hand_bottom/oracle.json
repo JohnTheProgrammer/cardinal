@@ -1,0 +1,8 @@
+{
+  "id": "dig_hand_bottom",
+  "name": "Dig: take some to hand, bottom the rest in order",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

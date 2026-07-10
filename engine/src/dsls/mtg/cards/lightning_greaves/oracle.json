@@ -1,0 +1,15 @@
+{
+  "id": "lightning_greaves",
+  "source": "scryfall",
+  "name": "Lightning Greaves",
+  "mana_cost": "{2}",
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature has haste and shroud. (It can't be the target of spells or abilities.)\nEquip {0}",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Equip"
+  ]
+}

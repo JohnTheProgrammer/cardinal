@@ -1,0 +1,24 @@
+{
+  "id": "badgermole_cub",
+  "source": "scryfall",
+  "name": "Badgermole Cub",
+  "mana_cost": "{1}{G}",
+  "type_line": "Creature — Badger Mole",
+  "oracle_text": "When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)\nWhenever you tap a creature for mana, add an additional {G}.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Earthbend"
+  ],
+  "produced_mana": [
+    "G"
+  ]
+}

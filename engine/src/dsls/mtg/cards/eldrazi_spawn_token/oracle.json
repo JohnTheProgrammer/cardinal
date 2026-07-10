@@ -1,0 +1,8 @@
+{
+  "id": "eldrazi_spawn_token",
+  "name": "Eldrazi Spawn",
+  "mana_cost": "",
+  "type_line": "Creature — Eldrazi Spawn",
+  "oracle_text": "Sacrifice this token: Add {C}.",
+  "source": "token"
+}

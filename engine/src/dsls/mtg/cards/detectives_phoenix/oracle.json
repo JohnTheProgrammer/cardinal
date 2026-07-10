@@ -1,0 +1,24 @@
+{
+  "id": "detectives_phoenix",
+  "source": "scryfall",
+  "name": "Detective's Phoenix",
+  "mana_cost": "{2}{R}",
+  "type_line": "Enchantment Creature — Phoenix",
+  "oracle_text": "Bestow—{R}, Collect evidence 6. (To pay this bestow cost, pay {R} and exile cards with total mana value 6 or greater from your graveyard.)\nFlying, haste\nEnchanted creature gets +2/+2 and has flying and haste.\nYou may cast this card from your graveyard using its bestow ability.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Collect evidence",
+    "Haste",
+    "Bestow"
+  ]
+}

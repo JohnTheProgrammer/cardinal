@@ -1,0 +1,17 @@
+{
+  "id": "ancestral_recall",
+  "source": "scryfall",
+  "name": "Ancestral Recall",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Target player draws three cards.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

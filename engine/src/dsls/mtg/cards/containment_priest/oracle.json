@@ -1,0 +1,21 @@
+{
+  "id": "containment_priest",
+  "source": "scryfall",
+  "name": "Containment Priest",
+  "mana_cost": "{1}{W}",
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "Flash\nIf a nontoken creature would enter and it wasn't cast, exile it instead.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "cat_white_token",
+  "name": "Cat",
+  "mana_cost": "",
+  "type_line": "Creature — Cat",
+  "oracle_text": "",
+  "source": "token"
+}

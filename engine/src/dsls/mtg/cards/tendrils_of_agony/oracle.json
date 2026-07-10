@@ -1,0 +1,19 @@
+{
+  "id": "tendrils_of_agony",
+  "source": "scryfall",
+  "name": "Tendrils of Agony",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player loses 2 life and you gain 2 life.\nStorm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+  "cmc": 4,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Storm"
+  ]
+}

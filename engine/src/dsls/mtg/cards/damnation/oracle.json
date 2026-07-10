@@ -1,0 +1,17 @@
+{
+  "id": "damnation",
+  "source": "scryfall",
+  "name": "Damnation",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. They can't be regenerated.",
+  "cmc": 4,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

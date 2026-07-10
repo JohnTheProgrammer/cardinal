@@ -1,0 +1,8 @@
+{
+  "id": "orc_army_token",
+  "name": "Orc Army",
+  "mana_cost": "",
+  "type_line": "Creature — Orc Army",
+  "oracle_text": "",
+  "source": "token"
+}

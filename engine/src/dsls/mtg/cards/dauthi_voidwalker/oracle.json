@@ -1,0 +1,21 @@
+{
+  "id": "dauthi_voidwalker",
+  "source": "scryfall",
+  "name": "Dauthi Voidwalker",
+  "mana_cost": "{B}{B}",
+  "type_line": "Creature — Dauthi Rogue",
+  "oracle_text": "Shadow (This creature can block or be blocked by only creatures with shadow.)\nIf a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it.\n{T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Shadow"
+  ]
+}

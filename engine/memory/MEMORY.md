@@ -1,0 +1,9 @@
+- [Project goals & purity](project-goals-purity.md) — north star is a flexible rules-enforcement engine; purity/determinism is a load-bearing value
+- [RNG design](rng-design.md) — randomness is the GENERATE_RANDOM engine action with continuation-passing, no provider
+- [Action construction](action-construction.md) — use src/engine/actions.ts typed constructors for built-in engine actions
+- [Engine vs DSL layering](engine-vs-dsl-layering.md) — primitive-vs-pattern rule; modifiers+triggers unified into one state.effects store (kind/key/order + SET_EFFECT_ORDER); onStateSettled gets recentActions; replacement effects still unsolved (planned 3rd kind)
+- [Hearthstone complete game](hearthstone-complete-game.md) — full playable HS game: win/loss, hero powers, weapons, keywords, tokens (PLACE_ENTITY), deck parser + simulateGame driver
+- [Repo structure](repo-structure.md) — Cardinal MONOREPO; engine core is src/engine/ (renamed from src/game/); src/dsls/<game>/ with dsl-ref late binding; MTG cards are per-card dirs cards/<id>/ (card.ts+oracle.json+card.test.ts); tests co-located, any *.test.ts under engine/ runs
+- [MTG stack plan](mtg-stack-plan.md) — the full session log: all 27+ cards done, mulligans done (both games), simultaneity closures, GA scoped (docs/grand-archive-plan.md), deferrals with triggers
+- [GA rules verified](ga-rules-verified.md) — Grand Archive ruleset verified vs official CR before Wave 0; no mulligan, random memory cost, combat is a main sub-procedure (docs/ga-rules-verified.md is the source of truth)
+- [Action enumeration](action-enumeration.md) — engine seam BUILT (enumerate hook + availableActions + choice enumerateAnswers; HS wired; parity proven in enumeration.test.ts — guard≡dispatch, greedy's move always enumerated). NEXT: MTG client consumes it day one, MTG enumerate hooks demand-driven, HS-client backport only where it deletes code

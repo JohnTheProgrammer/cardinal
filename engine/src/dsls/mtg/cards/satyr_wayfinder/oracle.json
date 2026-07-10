@@ -1,0 +1,19 @@
+{
+  "id": "satyr_wayfinder",
+  "source": "scryfall",
+  "name": "Satyr Wayfinder",
+  "mana_cost": "{1}{G}",
+  "type_line": "Creature — Satyr",
+  "oracle_text": "When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

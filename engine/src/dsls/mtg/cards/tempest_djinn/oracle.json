@@ -1,0 +1,21 @@
+{
+  "id": "tempest_djinn",
+  "source": "scryfall",
+  "name": "Tempest Djinn",
+  "mana_cost": "{U}{U}{U}",
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nThis creature gets +1/+0 for each basic Island you control.",
+  "power": "0",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying"
+  ]
+}

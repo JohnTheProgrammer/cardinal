@@ -1,0 +1,16 @@
+{
+  "id": "basalt_monolith",
+  "source": "scryfall",
+  "name": "Basalt Monolith",
+  "mana_cost": "{3}",
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{3}: Untap this artifact.",
+  "cmc": 3,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

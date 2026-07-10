@@ -1,0 +1,24 @@
+{
+  "id": "raugrin_triome",
+  "source": "scryfall",
+  "name": "Raugrin Triome",
+  "mana_cost": "",
+  "type_line": "Land — Island Mountain Plains",
+  "oracle_text": "({T}: Add {U}, {R}, or {W}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "R",
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "R",
+    "U",
+    "W"
+  ]
+}

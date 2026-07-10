@@ -1,0 +1,22 @@
+{
+  "id": "undercity_sewers",
+  "source": "scryfall",
+  "name": "Undercity Sewers",
+  "mana_cost": "",
+  "type_line": "Land — Island Swamp",
+  "oracle_text": "({T}: Add {U} or {B}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Surveil"
+  ],
+  "produced_mana": [
+    "B",
+    "U"
+  ]
+}

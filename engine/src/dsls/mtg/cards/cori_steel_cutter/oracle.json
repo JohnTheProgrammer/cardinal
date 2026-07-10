@@ -1,0 +1,20 @@
+{
+  "id": "cori_steel_cutter",
+  "source": "scryfall",
+  "name": "Cori-Steel Cutter",
+  "mana_cost": "{1}{R}",
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Equipped creature gets +1/+1 and has trample and haste.\nFlurry — Whenever you cast your second spell each turn, create a 1/1 white Monk creature token with prowess. You may attach this Equipment to it. (Whenever you cast a noncreature spell, the token gets +1/+1 until end of turn.)\nEquip {1}{R}",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flurry",
+    "Equip"
+  ]
+}

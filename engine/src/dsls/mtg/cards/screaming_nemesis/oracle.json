@@ -1,0 +1,21 @@
+{
+  "id": "screaming_nemesis",
+  "source": "scryfall",
+  "name": "Screaming Nemesis",
+  "mana_cost": "{2}{R}",
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Haste\nWhenever this creature is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Haste"
+  ]
+}

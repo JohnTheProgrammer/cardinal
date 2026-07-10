@@ -1,0 +1,16 @@
+{
+  "id": "witch_blessed_meadow",
+  "source": "scryfall",
+  "name": "Witch-Blessed Meadow",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "As this land enters, you may pay 3 life. If you don't, it enters tapped.\n{T}: Add {W}.",
+  "cmc": 4,
+  "colors": [],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "modal_dfc",
+  "keywords": [],
+  "full_name": "Witch Enchanter // Witch-Blessed Meadow"
+}

@@ -1,0 +1,19 @@
+{
+  "id": "sewer_veillance_cam",
+  "source": "scryfall",
+  "name": "Sewer-veillance Cam",
+  "mana_cost": "{U}",
+  "type_line": "Artifact",
+  "oracle_text": "Flash\nWhen this artifact enters or leaves the battlefield, you may tap or untap target creature.\n{3}{U}, Sacrifice this artifact: Draw two cards.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash"
+  ]
+}

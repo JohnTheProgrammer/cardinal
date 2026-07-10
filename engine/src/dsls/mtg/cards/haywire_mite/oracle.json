@@ -1,0 +1,17 @@
+{
+  "id": "haywire_mite",
+  "source": "scryfall",
+  "name": "Haywire Mite",
+  "mana_cost": "{1}",
+  "type_line": "Artifact Creature — Insect",
+  "oracle_text": "When this creature dies, you gain 2 life.\n{G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

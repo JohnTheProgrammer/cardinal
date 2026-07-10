@@ -1,0 +1,17 @@
+{
+  "id": "erode",
+  "source": "scryfall",
+  "name": "Erode",
+  "mana_cost": "{W}",
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature or planeswalker. Its controller may search their library for a basic land card, put it onto the battlefield tapped, then shuffle.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

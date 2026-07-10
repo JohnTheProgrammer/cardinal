@@ -1,0 +1,8 @@
+{
+  "id": "thopter_colorless_token",
+  "name": "Thopter",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Thopter",
+  "oracle_text": "Flying",
+  "source": "token"
+}

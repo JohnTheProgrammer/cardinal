@@ -1,0 +1,21 @@
+{
+  "id": "hexing_squelcher",
+  "source": "scryfall",
+  "name": "Hexing Squelcher",
+  "mana_cost": "{1}{R}",
+  "type_line": "Creature — Goblin Sorcerer",
+  "oracle_text": "This spell can't be countered.\nWard—Pay 2 life.\nSpells you control can't be countered.\nOther creatures you control have \"Ward—Pay 2 life.\"",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Ward"
+  ]
+}

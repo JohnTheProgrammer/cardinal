@@ -1,0 +1,17 @@
+{
+  "id": "day_of_judgment",
+  "source": "scryfall",
+  "name": "Day of Judgment",
+  "mana_cost": "{2}{W}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures.",
+  "cmc": 4,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

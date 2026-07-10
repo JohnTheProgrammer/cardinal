@@ -1,0 +1,8 @@
+{
+  "id": "pay_or_counter",
+  "name": "Pay the ransom, or your spell is countered",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

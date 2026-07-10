@@ -1,0 +1,19 @@
+{
+  "id": "expressive_iteration",
+  "source": "scryfall",
+  "name": "Expressive Iteration",
+  "mana_cost": "{U}{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Look at the top three cards of your library. Put one of them into your hand, put one of them on the bottom of your library, and exile one of them. You may play the exiled card this turn.",
+  "cmc": 2,
+  "colors": [
+    "R",
+    "U"
+  ],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

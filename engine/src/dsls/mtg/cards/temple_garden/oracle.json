@@ -1,0 +1,20 @@
+{
+  "id": "temple_garden",
+  "source": "scryfall",
+  "name": "Temple Garden",
+  "mana_cost": "",
+  "type_line": "Land — Forest Plains",
+  "oracle_text": "({T}: Add {G} or {W}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G",
+    "W"
+  ]
+}

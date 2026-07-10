@@ -1,0 +1,23 @@
+{
+  "id": "subtlety",
+  "source": "scryfall",
+  "name": "Subtlety",
+  "mana_cost": "{2}{U}{U}",
+  "type_line": "Creature — Elemental Incarnation",
+  "oracle_text": "Flash\nFlying\nWhen this creature enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on their choice of the top or bottom of their library.\nEvoke—Exile a blue card from your hand.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 4,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Evoke",
+    "Flash"
+  ]
+}

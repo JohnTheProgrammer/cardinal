@@ -1,0 +1,21 @@
+{
+  "id": "aangs_iceberg",
+  "source": "scryfall",
+  "name": "Aang's Iceberg",
+  "mana_cost": "{2}{W}",
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nWhen this enchantment enters, exile up to one other target nonland permanent until this enchantment leaves the battlefield.\nWaterbend {3}: Sacrifice this enchantment. If you do, scry 2. (While paying a waterbend cost, you can tap your artifacts and creatures to help. Each one pays for {1}.)",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash",
+    "Waterbend",
+    "Scry"
+  ]
+}

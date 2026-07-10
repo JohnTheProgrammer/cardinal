@@ -1,0 +1,15 @@
+{
+  "id": "plains",
+  "source": "scryfall",
+  "name": "Plains",
+  "mana_cost": "",
+  "type_line": "Basic Land — Plains",
+  "oracle_text": "({T}: Add {W}.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

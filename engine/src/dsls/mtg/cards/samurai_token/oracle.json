@@ -1,0 +1,8 @@
+{
+  "id": "samurai_token",
+  "name": "Samurai",
+  "mana_cost": "",
+  "type_line": "Creature — Samurai",
+  "oracle_text": "Vigilance",
+  "source": "token"
+}

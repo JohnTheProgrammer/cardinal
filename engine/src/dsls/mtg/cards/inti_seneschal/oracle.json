@@ -1,0 +1,19 @@
+{
+  "id": "inti_seneschal",
+  "source": "scryfall",
+  "name": "Inti, Seneschal of the Sun",
+  "mana_cost": "{1}{R}",
+  "type_line": "Legendary Creature — Human Knight",
+  "oracle_text": "Whenever you attack, you may discard a card. When you do, put a +1/+1 counter on target attacking creature. It gains trample until end of turn.\nWhenever you discard one or more cards, exile the top card of your library. You may play that card until your next end step.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,23 @@
+{
+  "id": "carnage_interpreter",
+  "source": "scryfall",
+  "name": "Carnage Interpreter",
+  "mana_cost": "{1}{B/R}{B/R}",
+  "type_line": "Creature — Devil Detective",
+  "oracle_text": "When this creature enters, discard your hand, then investigate four times. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nAs long as you have one or fewer cards in hand, this creature gets +2/+2 and has menace.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 3,
+  "colors": [
+    "B",
+    "R"
+  ],
+  "color_identity": [
+    "B",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Investigate"
+  ]
+}

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Card Table</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='20' height='26' rx='3' fill='%231d2a3f' stroke='%23d9b45b'/%3E%3C/svg%3E" />
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #060a0e;
+      }
+      #app { width: 100%; height: 100%; }
+      #boot {
+        position: fixed; inset: 0; z-index: 10;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 22px;
+        color: #b9a05c; font: 600 15px/1.4 Georgia, serif;
+        letter-spacing: 0.35em; text-transform: uppercase;
+        background: #060a0e;
+        transition: opacity 0.45s ease;
+        pointer-events: none;
+      }
+      #boot .spinner {
+        width: 44px; height: 44px; border-radius: 50%;
+        border: 3px solid rgba(185, 160, 92, 0.2);
+        border-top-color: #d9b45b;
+        animation: boot-spin 0.9s linear infinite;
+      }
+      #boot-text { min-height: 1.2em; }
+      @keyframes boot-spin { to { transform: rotate(360deg); } }
+      @media (prefers-reduced-motion: reduce) { #boot .spinner { animation: none; } }
+    </style>
+  </head>
+  <body>
+    <div id="app"></div>
+    <div id="boot"><div class="spinner"></div><div id="boot-text">Setting the table&hellip;</div></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

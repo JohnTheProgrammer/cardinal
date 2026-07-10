@@ -1,0 +1,19 @@
+{
+  "id": "firebolt",
+  "source": "scryfall",
+  "name": "Firebolt",
+  "mana_cost": "{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Firebolt deals 2 damage to any target.\nFlashback {4}{R} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flashback"
+  ]
+}

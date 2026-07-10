@@ -1,0 +1,17 @@
+{
+  "id": "bolass_citadel",
+  "source": "scryfall",
+  "name": "Bolas's Citadel",
+  "mana_cost": "{3}{B}{B}{B}",
+  "type_line": "Legendary Artifact",
+  "oracle_text": "You may look at the top card of your library any time.\nYou may play lands and cast spells from the top of your library. If you cast a spell this way, pay life equal to its mana value rather than pay its mana cost.\n{T}, Sacrifice ten nonland permanents: Each opponent loses 10 life.",
+  "cmc": 6,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

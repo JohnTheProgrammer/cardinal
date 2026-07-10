@@ -1,0 +1,19 @@
+{
+  "id": "unholy_heat",
+  "source": "scryfall",
+  "name": "Unholy Heat",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Unholy Heat deals 2 damage to target creature or planeswalker.\nDelirium — Unholy Heat deals 6 damage instead if there are four or more card types among cards in your graveyard.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Delirium"
+  ]
+}

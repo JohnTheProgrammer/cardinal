@@ -1,0 +1,22 @@
+{
+  "id": "hedge_maze",
+  "source": "scryfall",
+  "name": "Hedge Maze",
+  "mana_cost": "",
+  "type_line": "Land — Forest Island",
+  "oracle_text": "({T}: Add {G} or {U}.)\nThis land enters tapped.\nWhen this land enters, surveil 1. (Look at the top card of your library. You may put it into your graveyard.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Surveil"
+  ],
+  "produced_mana": [
+    "G",
+    "U"
+  ]
+}

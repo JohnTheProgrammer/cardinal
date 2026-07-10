@@ -1,0 +1,22 @@
+{
+  "id": "icetill_explorer",
+  "source": "scryfall",
+  "name": "Icetill Explorer",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Creature — Insect Scout",
+  "oracle_text": "You may play an additional land on each of your turns.\nYou may play lands from your graveyard.\nLandfall — Whenever a land you control enters, mill a card.",
+  "power": "2",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Mill",
+    "Landfall"
+  ]
+}

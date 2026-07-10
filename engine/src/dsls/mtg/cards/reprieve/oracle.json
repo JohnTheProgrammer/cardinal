@@ -1,0 +1,17 @@
+{
+  "id": "reprieve",
+  "source": "scryfall",
+  "name": "Reprieve",
+  "mana_cost": "{1}{W}",
+  "type_line": "Instant",
+  "oracle_text": "Return target spell to its owner's hand.\nDraw a card.",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

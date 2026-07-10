@@ -1,0 +1,24 @@
+{
+  "id": "spider_woman_stunning_savior",
+  "source": "scryfall",
+  "name": "Spider-Woman, Stunning Savior",
+  "mana_cost": "{1}{W/U}",
+  "type_line": "Legendary Creature — Spider Human Hero",
+  "oracle_text": "Flying\nVenom Blast — Artifacts and creatures your opponents control enter tapped.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "U",
+    "W"
+  ],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Venom Blast"
+  ]
+}

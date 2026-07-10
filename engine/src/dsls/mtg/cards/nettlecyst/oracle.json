@@ -1,0 +1,16 @@
+{
+  "id": "nettlecyst",
+  "source": "scryfall",
+  "name": "Nettlecyst",
+  "mana_cost": "{3}",
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Living weapon (When this Equipment enters, create a 0/0 black Phyrexian Germ creature token, then attach this to it.)\nEquipped creature gets +1/+1 for each artifact and/or enchantment you control.\nEquip {2}",
+  "cmc": 3,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Equip",
+    "Living weapon"
+  ]
+}

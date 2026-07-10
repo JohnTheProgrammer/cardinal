@@ -1,0 +1,23 @@
+{
+  "id": "death_greeters_champion",
+  "source": "scryfall",
+  "name": "Death-Greeter's Champion",
+  "mana_cost": "{2}{R}",
+  "type_line": "Creature — Human Warrior",
+  "oracle_text": "Dash {3}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)\nBackup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it gains the following ability until end of turn.)\nDouble strike",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Backup",
+    "Double strike",
+    "Dash"
+  ]
+}

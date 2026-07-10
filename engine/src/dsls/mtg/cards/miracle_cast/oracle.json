@@ -1,0 +1,8 @@
+{
+  "id": "miracle_cast",
+  "name": "Cast via Miracle",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "Cast this card for its miracle cost?",
+  "source": "internal"
+}

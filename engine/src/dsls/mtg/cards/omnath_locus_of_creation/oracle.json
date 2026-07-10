@@ -1,0 +1,33 @@
+{
+  "id": "omnath_locus_of_creation",
+  "source": "scryfall",
+  "name": "Omnath, Locus of Creation",
+  "mana_cost": "{R}{G}{W}{U}",
+  "type_line": "Legendary Creature — Elemental",
+  "oracle_text": "When Omnath enters, draw a card.\nLandfall — Whenever a land you control enters, you gain 4 life if this is the first time this ability has resolved this turn. If it's the second time, add {R}{G}{W}{U}. If it's the third time, Omnath deals 4 damage to each opponent and each planeswalker you don't control.",
+  "power": "4",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "color_identity": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Landfall"
+  ],
+  "produced_mana": [
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

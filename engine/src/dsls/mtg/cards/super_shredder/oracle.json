@@ -1,0 +1,21 @@
+{
+  "id": "super_shredder",
+  "source": "scryfall",
+  "name": "Super Shredder",
+  "mana_cost": "{1}{B}",
+  "type_line": "Legendary Creature — Mutant Ninja Human",
+  "oracle_text": "Menace\nWhenever another permanent leaves the battlefield, put a +1/+1 counter on Super Shredder.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Menace"
+  ]
+}

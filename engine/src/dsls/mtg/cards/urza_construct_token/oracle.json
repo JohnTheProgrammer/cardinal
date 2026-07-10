@@ -1,0 +1,8 @@
+{
+  "id": "urza_construct_token",
+  "name": "Construct",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This token gets +1/+1 for each artifact you control.",
+  "source": "token"
+}

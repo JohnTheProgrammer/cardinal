@@ -1,0 +1,17 @@
+{
+  "id": "brainstorm",
+  "source": "scryfall",
+  "name": "Brainstorm",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Draw three cards, then put two cards from your hand on top of your library in any order.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

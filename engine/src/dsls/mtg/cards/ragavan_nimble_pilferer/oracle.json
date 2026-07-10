@@ -1,0 +1,22 @@
+{
+  "id": "ragavan_nimble_pilferer",
+  "source": "scryfall",
+  "name": "Ragavan, Nimble Pilferer",
+  "mana_cost": "{R}",
+  "type_line": "Legendary Creature — Monkey Pirate",
+  "oracle_text": "Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.\nDash {1}{R} (You may cast this spell for its dash cost. If you do, it gains haste, and it's returned from the battlefield to its owner's hand at the beginning of the next end step.)",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Treasure",
+    "Dash"
+  ]
+}

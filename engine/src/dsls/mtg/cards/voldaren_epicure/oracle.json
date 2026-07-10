@@ -1,0 +1,19 @@
+{
+  "id": "voldaren_epicure",
+  "source": "scryfall",
+  "name": "Voldaren Epicure",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Vampire",
+  "oracle_text": "When this creature enters, it deals 1 damage to each opponent. Create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

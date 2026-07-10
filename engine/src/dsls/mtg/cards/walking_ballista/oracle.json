@@ -1,0 +1,15 @@
+{
+  "id": "walking_ballista",
+  "source": "scryfall",
+  "name": "Walking Ballista",
+  "mana_cost": "{X}{X}",
+  "type_line": "Artifact Creature — Construct",
+  "oracle_text": "This creature enters with X +1/+1 counters on it.\n{4}: Put a +1/+1 counter on this creature.\nRemove a +1/+1 counter from this creature: It deals 1 damage to any target.",
+  "power": "0",
+  "toughness": "0",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

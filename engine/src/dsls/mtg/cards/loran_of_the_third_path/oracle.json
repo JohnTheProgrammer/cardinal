@@ -1,0 +1,21 @@
+{
+  "id": "loran_of_the_third_path",
+  "source": "scryfall",
+  "name": "Loran of the Third Path",
+  "mana_cost": "{2}{W}",
+  "type_line": "Legendary Creature — Human Artificer",
+  "oracle_text": "Vigilance\nWhen Loran enters, destroy up to one target artifact or enchantment.\n{T}: You and target opponent each draw a card.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Vigilance"
+  ]
+}

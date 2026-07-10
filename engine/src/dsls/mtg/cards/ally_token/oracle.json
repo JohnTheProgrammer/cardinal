@@ -1,0 +1,8 @@
+{
+  "id": "ally_token",
+  "name": "Ally",
+  "mana_cost": "",
+  "type_line": "Creature — Ally",
+  "oracle_text": "",
+  "source": "token"
+}

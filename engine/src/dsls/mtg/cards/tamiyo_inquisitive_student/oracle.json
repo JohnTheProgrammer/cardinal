@@ -1,0 +1,47 @@
+{
+  "id": "tamiyo_inquisitive_student",
+  "source": "scryfall",
+  "name": "Tamiyo, Inquisitive Student",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Moonfolk Wizard // Legendary Planeswalker — Tamiyo",
+  "oracle_text": "Flying\nWhenever Tamiyo attacks, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhen you draw your third card in a turn, exile Tamiyo, then return her to the battlefield transformed under her owner's control.\n//\n+2: Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.\n−3: Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add one mana of any color.\n−7: Draw cards equal to half the number of cards in your library, rounded up. You get an emblem with \"You have no maximum hand size.\"",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Flying",
+    "Investigate",
+    "Transform"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ],
+  "card_faces": [
+    {
+      "name": "Tamiyo, Inquisitive Student",
+      "mana_cost": "{U}",
+      "type_line": "Legendary Creature — Moonfolk Wizard",
+      "oracle_text": "Flying\nWhenever Tamiyo attacks, investigate. (Create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nWhen you draw your third card in a turn, exile Tamiyo, then return her to the battlefield transformed under her owner's control.",
+      "power": "0",
+      "toughness": "3"
+    },
+    {
+      "name": "Tamiyo, Seasoned Scholar",
+      "mana_cost": "",
+      "type_line": "Legendary Planeswalker — Tamiyo",
+      "oracle_text": "+2: Until your next turn, whenever a creature attacks you or a planeswalker you control, it gets -1/-0 until end of turn.\n−3: Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add one mana of any color.\n−7: Draw cards equal to half the number of cards in your library, rounded up. You get an emblem with \"You have no maximum hand size.\"",
+      "loyalty": "2"
+    }
+  ],
+  "full_name": "Tamiyo, Inquisitive Student // Tamiyo, Seasoned Scholar"
+}

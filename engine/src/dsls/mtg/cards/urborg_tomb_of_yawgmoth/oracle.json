@@ -1,0 +1,16 @@
+{
+  "id": "urborg_tomb_of_yawgmoth",
+  "source": "scryfall",
+  "name": "Urborg, Tomb of Yawgmoth",
+  "mana_cost": "",
+  "type_line": "Legendary Land",
+  "oracle_text": "Each land is a Swamp in addition to its other land types.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B"
+  ]
+}

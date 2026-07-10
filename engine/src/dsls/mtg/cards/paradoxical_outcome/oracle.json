@@ -1,0 +1,17 @@
+{
+  "id": "paradoxical_outcome",
+  "source": "scryfall",
+  "name": "Paradoxical Outcome",
+  "mana_cost": "{3}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Return any number of target nonland, nontoken permanents you control to their owners' hands. Draw a card for each card returned to your hand this way.",
+  "cmc": 4,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

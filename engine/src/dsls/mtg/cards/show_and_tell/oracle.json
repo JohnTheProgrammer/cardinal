@@ -1,0 +1,17 @@
+{
+  "id": "show_and_tell",
+  "source": "scryfall",
+  "name": "Show and Tell",
+  "mana_cost": "{2}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Each player may put an artifact, creature, enchantment, or land card from their hand onto the battlefield.",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

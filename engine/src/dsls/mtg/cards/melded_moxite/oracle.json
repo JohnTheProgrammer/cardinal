@@ -1,0 +1,17 @@
+{
+  "id": "melded_moxite",
+  "source": "scryfall",
+  "name": "Melded Moxite",
+  "mana_cost": "{1}{R}",
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, you may discard a card. If you do, draw two cards.\n{3}, Sacrifice this artifact: Create a tapped 2/2 colorless Robot artifact creature token.",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

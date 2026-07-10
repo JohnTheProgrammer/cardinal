@@ -1,0 +1,25 @@
+{
+  "id": "otharri_suns_glory",
+  "source": "scryfall",
+  "name": "Otharri, Suns' Glory",
+  "mana_cost": "{3}{R}{W}",
+  "type_line": "Legendary Creature — Phoenix",
+  "oracle_text": "Flying, lifelink, haste\nWhenever Otharri attacks, you get an experience counter. Then create a 2/2 red Rebel creature token that's tapped and attacking for each experience counter you have.\n{2}{R}{W}, Tap an untapped Rebel you control: Return this card from your graveyard to the battlefield tapped.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 5,
+  "colors": [
+    "R",
+    "W"
+  ],
+  "color_identity": [
+    "R",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Lifelink",
+    "Haste"
+  ]
+}

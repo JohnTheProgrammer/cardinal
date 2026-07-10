@@ -1,0 +1,23 @@
+{
+  "id": "phlage",
+  "source": "scryfall",
+  "name": "Phlage, Titan of Fire's Fury",
+  "mana_cost": "{1}{R}{W}",
+  "type_line": "Legendary Creature — Elder Giant",
+  "oracle_text": "When Phlage enters, sacrifice it unless it escaped.\nWhenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life.\nEscape—{R}{R}{W}{W}, Exile five other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+  "power": "6",
+  "toughness": "6",
+  "cmc": 3,
+  "colors": [
+    "R",
+    "W"
+  ],
+  "color_identity": [
+    "R",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Escape"
+  ]
+}

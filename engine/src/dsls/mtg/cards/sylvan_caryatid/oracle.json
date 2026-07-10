@@ -1,0 +1,29 @@
+{
+  "id": "sylvan_caryatid",
+  "source": "scryfall",
+  "name": "Sylvan Caryatid",
+  "mana_cost": "{1}{G}",
+  "type_line": "Creature — Plant",
+  "oracle_text": "Defender, hexproof\n{T}: Add one mana of any color.",
+  "power": "0",
+  "toughness": "3",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Hexproof",
+    "Defender"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

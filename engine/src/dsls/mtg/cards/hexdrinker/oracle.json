@@ -1,0 +1,22 @@
+{
+  "id": "hexdrinker",
+  "source": "scryfall",
+  "name": "Hexdrinker",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Snake",
+  "oracle_text": "Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 3-7\n4/4\nProtection from instants\nLEVEL 8+\n6/6\nProtection from everything",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "leveler",
+  "keywords": [
+    "Level Up",
+    "Protection"
+  ]
+}

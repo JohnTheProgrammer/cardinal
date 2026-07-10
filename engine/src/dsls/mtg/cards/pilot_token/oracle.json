@@ -1,0 +1,8 @@
+{
+  "id": "pilot_token",
+  "name": "Pilot",
+  "mana_cost": "",
+  "type_line": "Creature — Pilot",
+  "oracle_text": "This token crews Vehicles as though its power were 2 greater.",
+  "source": "token"
+}

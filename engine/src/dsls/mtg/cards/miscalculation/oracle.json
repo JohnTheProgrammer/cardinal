@@ -1,0 +1,19 @@
+{
+  "id": "miscalculation",
+  "source": "scryfall",
+  "name": "Miscalculation",
+  "mana_cost": "{1}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell unless its controller pays {2}.\nCycling {2} ({2}, Discard this card: Draw a card.)",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ]
+}

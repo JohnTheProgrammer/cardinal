@@ -1,0 +1,20 @@
+{
+  "id": "leyline_binding",
+  "source": "scryfall",
+  "name": "Leyline Binding",
+  "mana_cost": "{5}{W}",
+  "type_line": "Enchantment",
+  "oracle_text": "Flash\nDomain — This spell costs {1} less to cast for each basic land type among lands you control.\nWhen this enchantment enters, exile target nonland permanent an opponent controls until this enchantment leaves the battlefield.",
+  "cmc": 6,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Domain",
+    "Flash"
+  ]
+}

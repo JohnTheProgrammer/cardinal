@@ -1,0 +1,25 @@
+{
+  "id": "hogaak_arisen_necropolis",
+  "source": "scryfall",
+  "name": "Hogaak, Arisen Necropolis",
+  "mana_cost": "{5}{B/G}{B/G}",
+  "type_line": "Legendary Creature — Avatar",
+  "oracle_text": "You can't spend mana to cast this spell.\nConvoke, delve (Each creature you tap while casting this spell pays for {1} or one mana of that creature's color. Each card you exile from your graveyard pays for {1}.)\nYou may cast this card from your graveyard.\nTrample",
+  "power": "8",
+  "toughness": "8",
+  "cmc": 7,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Delve",
+    "Trample",
+    "Convoke"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "emeritus_of_ideation",
+  "source": "scryfall",
+  "name": "Emeritus of Ideation",
+  "mana_cost": "{3}{U}{U} // {U}",
+  "type_line": "Creature — Human Wizard // Instant",
+  "oracle_text": "Flying, ward {2}\nThis creature enters prepared.\nWhenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared.\n//\nTarget player draws three cards.",
+  "power": "5",
+  "toughness": "5",
+  "cmc": 5,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "prepare",
+  "keywords": [
+    "Flying",
+    "Prepared",
+    "Ward"
+  ],
+  "card_faces": [
+    {
+      "name": "Emeritus of Ideation",
+      "mana_cost": "{3}{U}{U}",
+      "type_line": "Creature — Human Wizard",
+      "oracle_text": "Flying, ward {2}\nThis creature enters prepared.\nWhenever this creature attacks, you may exile eight cards from your graveyard. If you do, this creature becomes prepared.",
+      "power": "5",
+      "toughness": "5"
+    },
+    {
+      "name": "Ancestral Recall",
+      "mana_cost": "{U}",
+      "type_line": "Instant",
+      "oracle_text": "Target player draws three cards."
+    }
+  ],
+  "full_name": "Emeritus of Ideation // Ancestral Recall"
+}

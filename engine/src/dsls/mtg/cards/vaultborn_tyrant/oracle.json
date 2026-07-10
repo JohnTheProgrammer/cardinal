@@ -1,0 +1,21 @@
+{
+  "id": "vaultborn_tyrant",
+  "source": "scryfall",
+  "name": "Vaultborn Tyrant",
+  "mana_cost": "{5}{G}{G}",
+  "type_line": "Creature — Dinosaur",
+  "oracle_text": "Trample\nWhenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card.\nWhen this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.",
+  "power": "6",
+  "toughness": "6",
+  "cmc": 7,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Trample"
+  ]
+}

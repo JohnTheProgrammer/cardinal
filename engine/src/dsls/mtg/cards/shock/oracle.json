@@ -1,0 +1,17 @@
+{
+  "id": "shock",
+  "source": "scryfall",
+  "name": "Shock",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Shock deals 2 damage to any target.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

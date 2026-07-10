@@ -1,0 +1,21 @@
+{
+  "id": "twilight_diviner",
+  "source": "scryfall",
+  "name": "Twilight Diviner",
+  "mana_cost": "{2}{B}",
+  "type_line": "Creature — Elf Cleric",
+  "oracle_text": "When this creature enters, surveil 2. (Look at the top two cards of your library, then put any number of them into your graveyard and the rest on top of your library in any order.)\nWhenever one or more other creatures you control enter, if they entered or were cast from a graveyard, create a token that's a copy of one of them. This ability triggers only once each turn.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 3,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Surveil"
+  ]
+}

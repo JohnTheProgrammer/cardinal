@@ -1,0 +1,38 @@
+{
+  "id": "jace_vryns_prodigy",
+  "source": "scryfall",
+  "name": "Jace, Vryn's Prodigy",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Human Wizard // Legendary Planeswalker — Jace",
+  "oracle_text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him to the battlefield transformed under his owner's control.\n//\n+1: Up to one target creature gets -2/-0 until your next turn.\n−3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead.\n−9: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform",
+    "Mill"
+  ],
+  "card_faces": [
+    {
+      "name": "Jace, Vryn's Prodigy",
+      "mana_cost": "{1}{U}",
+      "type_line": "Legendary Creature — Human Wizard",
+      "oracle_text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him to the battlefield transformed under his owner's control.",
+      "power": "0",
+      "toughness": "2"
+    },
+    {
+      "name": "Jace, Telepath Unbound",
+      "mana_cost": "",
+      "type_line": "Legendary Planeswalker — Jace",
+      "oracle_text": "+1: Up to one target creature gets -2/-0 until your next turn.\n−3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead.\n−9: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+      "loyalty": "5"
+    }
+  ],
+  "full_name": "Jace, Vryn's Prodigy // Jace, Telepath Unbound"
+}

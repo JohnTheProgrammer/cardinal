@@ -1,0 +1,21 @@
+{
+  "id": "gut_true_soul_zealot",
+  "source": "scryfall",
+  "name": "Gut, True Soul Zealot",
+  "mana_cost": "{2}{R}",
+  "type_line": "Legendary Creature — Goblin Shaman",
+  "oracle_text": "Whenever you attack, you may sacrifice another creature or an artifact. If you do, create a 4/1 black Skeleton creature token with menace that's tapped and attacking. (It can't be blocked except by two or more creatures.)\nChoose a Background (You can have a Background as a second commander.)",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Choose a background"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "entomb",
+  "source": "scryfall",
+  "name": "Entomb",
+  "mana_cost": "{B}",
+  "type_line": "Instant",
+  "oracle_text": "Search your library for a card, put that card into your graveyard, then shuffle.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

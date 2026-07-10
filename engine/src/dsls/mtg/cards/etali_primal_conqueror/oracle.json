@@ -1,0 +1,41 @@
+{
+  "id": "etali_primal_conqueror",
+  "source": "scryfall",
+  "name": "Etali, Primal Conqueror",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Elder Dinosaur // Legendary Creature — Phyrexian Elder Dinosaur",
+  "oracle_text": "Trample\nWhen Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.\n{9}{G/P}: Transform Etali. Activate only as a sorcery.\n//\nTrample, indestructible\nWhenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)",
+  "cmc": 7,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Indestructible",
+    "Transform",
+    "Trample"
+  ],
+  "card_faces": [
+    {
+      "name": "Etali, Primal Conqueror",
+      "mana_cost": "{5}{R}{R}",
+      "type_line": "Legendary Creature — Elder Dinosaur",
+      "oracle_text": "Trample\nWhen Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.\n{9}{G/P}: Transform Etali. Activate only as a sorcery.",
+      "power": "7",
+      "toughness": "7"
+    },
+    {
+      "name": "Etali, Primal Sickness",
+      "mana_cost": "",
+      "type_line": "Legendary Creature — Phyrexian Elder Dinosaur",
+      "oracle_text": "Trample, indestructible\nWhenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)",
+      "power": "11",
+      "toughness": "11"
+    }
+  ],
+  "full_name": "Etali, Primal Conqueror // Etali, Primal Sickness"
+}

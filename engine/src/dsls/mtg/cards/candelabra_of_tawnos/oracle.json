@@ -1,0 +1,13 @@
+{
+  "id": "candelabra_of_tawnos",
+  "source": "scryfall",
+  "name": "Candelabra of Tawnos",
+  "mana_cost": "{1}",
+  "type_line": "Artifact",
+  "oracle_text": "{X}, {T}: Untap X target lands.",
+  "cmc": 1,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

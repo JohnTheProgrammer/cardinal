@@ -1,0 +1,28 @@
+{
+  "id": "noble_hierarch",
+  "source": "scryfall",
+  "name": "Noble Hierarch",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Human Druid",
+  "oracle_text": "Exalted (Whenever a creature you control attacks alone, that creature gets +1/+1 until end of turn.)\n{T}: Add {G}, {W}, or {U}.",
+  "power": "0",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G",
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Exalted"
+  ],
+  "produced_mana": [
+    "G",
+    "U",
+    "W"
+  ]
+}

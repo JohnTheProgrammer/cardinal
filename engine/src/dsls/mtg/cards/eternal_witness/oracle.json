@@ -1,0 +1,19 @@
+{
+  "id": "eternal_witness",
+  "source": "scryfall",
+  "name": "Eternal Witness",
+  "mana_cost": "{1}{G}{G}",
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "When this creature enters, you may return target card from your graveyard to your hand.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

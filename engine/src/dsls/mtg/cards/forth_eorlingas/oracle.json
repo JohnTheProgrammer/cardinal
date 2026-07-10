@@ -1,0 +1,19 @@
+{
+  "id": "forth_eorlingas",
+  "source": "scryfall",
+  "name": "Forth Eorlingas!",
+  "mana_cost": "{X}{R}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Create X 2/2 red Human Knight creature tokens with trample and haste.\nWhenever one or more creatures you control deal combat damage to one or more players this turn, you become the monarch.",
+  "cmc": 2,
+  "colors": [
+    "R",
+    "W"
+  ],
+  "color_identity": [
+    "R",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

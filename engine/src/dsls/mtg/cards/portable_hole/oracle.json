@@ -1,0 +1,17 @@
+{
+  "id": "portable_hole",
+  "source": "scryfall",
+  "name": "Portable Hole",
+  "mana_cost": "{W}",
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, exile target nonland permanent an opponent controls with mana value 2 or less until this artifact leaves the battlefield.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

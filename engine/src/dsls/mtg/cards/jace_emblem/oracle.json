@@ -1,0 +1,8 @@
+{
+  "id": "jace_emblem",
+  "name": "Emblem — Jace",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast a spell, target opponent mills five cards.",
+  "source": "emblem"
+}

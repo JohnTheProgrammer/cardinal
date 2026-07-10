@@ -1,0 +1,20 @@
+{
+  "id": "mana_drain",
+  "source": "scryfall",
+  "name": "Mana Drain",
+  "mana_cost": "{U}{U}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value.",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

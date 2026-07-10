@@ -1,0 +1,21 @@
+{
+  "id": "talisman_of_progress",
+  "source": "scryfall",
+  "name": "Talisman of Progress",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {W} or {U}. This artifact deals 1 damage to you.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C",
+    "U",
+    "W"
+  ]
+}

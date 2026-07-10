@@ -1,0 +1,21 @@
+{
+  "id": "talisman_of_curiosity",
+  "source": "scryfall",
+  "name": "Talisman of Curiosity",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {G} or {U}. This artifact deals 1 damage to you.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C",
+    "G",
+    "U"
+  ]
+}

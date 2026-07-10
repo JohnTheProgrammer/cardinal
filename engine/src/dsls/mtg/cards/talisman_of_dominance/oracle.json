@@ -1,0 +1,21 @@
+{
+  "id": "talisman_of_dominance",
+  "source": "scryfall",
+  "name": "Talisman of Dominance",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {B}. This artifact deals 1 damage to you.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "C",
+    "U"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "id": "grim_monolith",
+  "source": "scryfall",
+  "name": "Grim Monolith",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "This artifact doesn't untap during your untap step.\n{T}: Add {C}{C}{C}.\n{4}: Untap this artifact.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

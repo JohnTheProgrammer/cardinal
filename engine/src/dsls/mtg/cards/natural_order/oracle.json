@@ -1,0 +1,17 @@
+{
+  "id": "natural_order",
+  "source": "scryfall",
+  "name": "Natural Order",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a green creature.\nSearch your library for a green creature card, put it onto the battlefield, then shuffle.",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

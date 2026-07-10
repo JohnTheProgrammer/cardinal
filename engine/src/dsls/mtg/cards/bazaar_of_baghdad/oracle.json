@@ -1,0 +1,13 @@
+{
+  "id": "bazaar_of_baghdad",
+  "source": "scryfall",
+  "name": "Bazaar of Baghdad",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}: Draw two cards, then discard three cards.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

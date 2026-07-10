@@ -1,0 +1,24 @@
+{
+  "id": "orcish_lumberjack",
+  "source": "scryfall",
+  "name": "Orcish Lumberjack",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Orc",
+  "oracle_text": "{T}, Sacrifice a Forest: Add three mana in any combination of {R} and/or {G}.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G",
+    "R"
+  ]
+}

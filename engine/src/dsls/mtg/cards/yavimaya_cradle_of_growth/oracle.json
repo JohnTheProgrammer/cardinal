@@ -1,0 +1,16 @@
+{
+  "id": "yavimaya_cradle_of_growth",
+  "source": "scryfall",
+  "name": "Yavimaya, Cradle of Growth",
+  "mana_cost": "",
+  "type_line": "Legendary Land",
+  "oracle_text": "Each land is a Forest in addition to its other land types.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G"
+  ]
+}

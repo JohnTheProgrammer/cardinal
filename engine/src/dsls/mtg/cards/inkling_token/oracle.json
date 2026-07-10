@@ -1,0 +1,8 @@
+{
+  "id": "inkling_token",
+  "name": "Inkling",
+  "mana_cost": "",
+  "type_line": "Creature — Inkling",
+  "oracle_text": "Flying",
+  "source": "token"
+}

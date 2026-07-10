@@ -1,0 +1,20 @@
+{
+  "id": "teferi_time_raveler",
+  "source": "scryfall",
+  "name": "Teferi, Time Raveler",
+  "mana_cost": "{1}{W}{U}",
+  "type_line": "Legendary Planeswalker — Teferi",
+  "oracle_text": "Each opponent can cast spells only any time they could cast a sorcery.\n+1: Until your next turn, you may cast sorcery spells as though they had flash.\n−3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.",
+  "loyalty": "4",
+  "cmc": 3,
+  "colors": [
+    "U",
+    "W"
+  ],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

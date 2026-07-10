@@ -1,0 +1,18 @@
+{
+  "id": "mox_ruby",
+  "source": "scryfall",
+  "name": "Mox Ruby",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {R}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "R"
+  ]
+}

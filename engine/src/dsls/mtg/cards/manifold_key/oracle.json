@@ -1,0 +1,13 @@
+{
+  "id": "manifold_key",
+  "source": "scryfall",
+  "name": "Manifold Key",
+  "mana_cost": "{1}",
+  "type_line": "Artifact",
+  "oracle_text": "{1}, {T}: Untap another target artifact.\n{3}, {T}: Target creature can't be blocked this turn.",
+  "cmc": 1,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

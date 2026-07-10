@@ -1,0 +1,17 @@
+{
+  "id": "wheel_of_fortune",
+  "source": "scryfall",
+  "name": "Wheel of Fortune",
+  "mana_cost": "{2}{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Each player discards their hand, then draws seven cards.",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

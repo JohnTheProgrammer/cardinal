@@ -1,0 +1,16 @@
+{
+  "id": "mind_stone",
+  "source": "scryfall",
+  "name": "Mind Stone",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{1}, {T}, Sacrifice this artifact: Draw a card.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

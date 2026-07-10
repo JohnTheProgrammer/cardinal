@@ -1,0 +1,23 @@
+{
+  "id": "sensational_she_hulk",
+  "source": "scryfall",
+  "name": "The Sensational She-Hulk",
+  "mana_cost": "{3}{G}{W}{W}",
+  "type_line": "Legendary Creature — Gamma Hero",
+  "oracle_text": "Reach, trample\nYour opponents can't cast spells during your turn.\nWhenever a creature you control is dealt damage, you may have The Sensational She-Hulk deal that much damage to any target. Do this only once each turn.",
+  "power": "6",
+  "toughness": "6",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "W"
+  ],
+  "layout": "modal_dfc",
+  "keywords": [
+    "Reach",
+    "Transform",
+    "Trample"
+  ],
+  "full_name": "Jennifer Walters // The Sensational She-Hulk"
+}

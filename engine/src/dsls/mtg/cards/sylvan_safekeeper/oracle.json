@@ -1,0 +1,19 @@
+{
+  "id": "sylvan_safekeeper",
+  "source": "scryfall",
+  "name": "Sylvan Safekeeper",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Sacrifice a land: Target creature you control gains shroud until end of turn. (It can't be the target of spells or abilities.)",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

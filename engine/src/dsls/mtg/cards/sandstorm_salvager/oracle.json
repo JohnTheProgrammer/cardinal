@@ -1,0 +1,19 @@
+{
+  "id": "sandstorm_salvager",
+  "source": "scryfall",
+  "name": "Sandstorm Salvager",
+  "mana_cost": "{2}{G}",
+  "type_line": "Creature — Human Artificer",
+  "oracle_text": "When this creature enters, create a 3/3 colorless Golem artifact creature token.\n{2}, {T}: Put a +1/+1 counter on each creature token you control. They gain trample until end of turn.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

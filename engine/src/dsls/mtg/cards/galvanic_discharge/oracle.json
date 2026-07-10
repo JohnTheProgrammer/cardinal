@@ -1,0 +1,17 @@
+{
+  "id": "galvanic_discharge",
+  "source": "scryfall",
+  "name": "Galvanic Discharge",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Choose target creature or planeswalker. You get {E}{E}{E} (three energy counters), then you may pay any amount of {E}. Galvanic Discharge deals that much damage to that permanent.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

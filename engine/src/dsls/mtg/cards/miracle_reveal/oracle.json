@@ -1,0 +1,8 @@
+{
+  "id": "miracle_reveal",
+  "name": "Reveal for Miracle",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "Reveal this card to trigger Miracle?",
+  "source": "internal"
+}

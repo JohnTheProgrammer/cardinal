@@ -1,0 +1,8 @@
+{
+  "id": "pest_token",
+  "name": "Pest",
+  "mana_cost": "",
+  "type_line": "Creature — Pest",
+  "oracle_text": "When this token dies, you gain 1 life.",
+  "source": "token"
+}

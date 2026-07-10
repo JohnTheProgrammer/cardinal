@@ -1,0 +1,20 @@
+{
+  "id": "phyrexian_dragon_engine",
+  "source": "scryfall",
+  "name": "Phyrexian Dragon Engine",
+  "mana_cost": "{3}",
+  "type_line": "Artifact Creature — Phyrexian Dragon",
+  "oracle_text": "Double strike\nWhen this creature enters from your graveyard, you may discard your hand. If you do, draw three cards.\nUnearth {3}{R}{R}\n(Melds with Mishra, Claimed by Gix.)",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "meld",
+  "keywords": [
+    "Unearth",
+    "Double strike"
+  ]
+}

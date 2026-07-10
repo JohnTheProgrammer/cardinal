@@ -1,0 +1,16 @@
+{
+  "id": "city_of_traitors",
+  "source": "scryfall",
+  "name": "City of Traitors",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "When you play another land, sacrifice this land.\n{T}: Add {C}{C}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

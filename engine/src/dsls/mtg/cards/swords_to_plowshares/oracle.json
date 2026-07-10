@@ -1,0 +1,17 @@
+{
+  "id": "swords_to_plowshares",
+  "source": "scryfall",
+  "name": "Swords to Plowshares",
+  "mana_cost": "{W}",
+  "type_line": "Instant",
+  "oracle_text": "Exile target creature. Its controller gains life equal to its power.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

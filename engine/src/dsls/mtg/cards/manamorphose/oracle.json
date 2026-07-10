@@ -1,0 +1,26 @@
+{
+  "id": "manamorphose",
+  "source": "scryfall",
+  "name": "Manamorphose",
+  "mana_cost": "{1}{R/G}",
+  "type_line": "Instant",
+  "oracle_text": "Add two mana in any combination of colors.\nDraw a card.",
+  "cmc": 2,
+  "colors": [
+    "G",
+    "R"
+  ],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

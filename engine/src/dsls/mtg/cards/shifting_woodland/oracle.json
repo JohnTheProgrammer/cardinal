@@ -1,0 +1,20 @@
+{
+  "id": "shifting_woodland",
+  "source": "scryfall",
+  "name": "Shifting Woodland",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Forest.\n{T}: Add {G}.\nDelirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Delirium"
+  ],
+  "produced_mana": [
+    "G"
+  ]
+}

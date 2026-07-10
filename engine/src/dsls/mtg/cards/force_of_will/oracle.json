@@ -1,0 +1,17 @@
+{
+  "id": "force_of_will",
+  "source": "scryfall",
+  "name": "Force of Will",
+  "mana_cost": "{3}{U}{U}",
+  "type_line": "Instant",
+  "oracle_text": "You may pay 1 life and exile a blue card from your hand rather than pay this spell's mana cost.\nCounter target spell.",
+  "cmc": 5,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

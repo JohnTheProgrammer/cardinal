@@ -1,0 +1,8 @@
+{
+  "id": "faerie_token",
+  "name": "Faerie",
+  "mana_cost": "",
+  "type_line": "Creature — Faerie",
+  "oracle_text": "Flying",
+  "source": "token"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "mox_jet",
+  "source": "scryfall",
+  "name": "Mox Jet",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {B}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B"
+  ]
+}

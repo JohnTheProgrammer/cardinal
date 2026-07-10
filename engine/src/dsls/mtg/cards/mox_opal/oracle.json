@@ -1,0 +1,22 @@
+{
+  "id": "mox_opal",
+  "source": "scryfall",
+  "name": "Mox Opal",
+  "mana_cost": "{0}",
+  "type_line": "Legendary Artifact",
+  "oracle_text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Metalcraft"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

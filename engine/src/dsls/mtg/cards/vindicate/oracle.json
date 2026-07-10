@@ -1,0 +1,19 @@
+{
+  "id": "vindicate",
+  "source": "scryfall",
+  "name": "Vindicate",
+  "mana_cost": "{1}{W}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy target permanent.",
+  "cmc": 3,
+  "colors": [
+    "B",
+    "W"
+  ],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "cabal_ritual",
+  "source": "scryfall",
+  "name": "Cabal Ritual",
+  "mana_cost": "{1}{B}",
+  "type_line": "Instant",
+  "oracle_text": "Add {B}{B}{B}.\nThreshold — Add {B}{B}{B}{B}{B} instead if there are seven or more cards in your graveyard.",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Threshold"
+  ],
+  "produced_mana": [
+    "B"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "concealing_curtains",
+  "source": "scryfall",
+  "name": "Concealing Curtains",
+  "mana_cost": "",
+  "type_line": "Creature — Wall // Creature — Eye Horror",
+  "oracle_text": "Defender\n{2}{B}: Transform this creature. Activate only as a sorcery.\n//\nMenace\nWhen this creature transforms into Revealing Eye, target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card, then draws a card.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform",
+    "Menace",
+    "Defender"
+  ],
+  "card_faces": [
+    {
+      "name": "Concealing Curtains",
+      "mana_cost": "{B}",
+      "type_line": "Creature — Wall",
+      "oracle_text": "Defender\n{2}{B}: Transform this creature. Activate only as a sorcery.",
+      "power": "0",
+      "toughness": "4"
+    },
+    {
+      "name": "Revealing Eye",
+      "mana_cost": "",
+      "type_line": "Creature — Eye Horror",
+      "oracle_text": "Menace\nWhen this creature transforms into Revealing Eye, target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card, then draws a card.",
+      "power": "3",
+      "toughness": "4"
+    }
+  ],
+  "full_name": "Concealing Curtains // Revealing Eye"
+}

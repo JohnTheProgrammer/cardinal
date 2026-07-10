@@ -1,0 +1,8 @@
+{
+  "id": "cascade",
+  "name": "Cascade: cast the exiled card without paying its mana cost?",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

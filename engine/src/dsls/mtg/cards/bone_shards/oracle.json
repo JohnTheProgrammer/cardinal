@@ -1,0 +1,17 @@
+{
+  "id": "bone_shards",
+  "source": "scryfall",
+  "name": "Bone Shards",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, sacrifice a creature or discard a card.\nDestroy target creature or planeswalker.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

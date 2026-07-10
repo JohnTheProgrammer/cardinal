@@ -1,0 +1,17 @@
+{
+  "id": "hymn_to_tourach",
+  "source": "scryfall",
+  "name": "Hymn to Tourach",
+  "mana_cost": "{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards at random.",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

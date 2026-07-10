@@ -1,0 +1,20 @@
+{
+  "id": "dark_ritual",
+  "source": "scryfall",
+  "name": "Dark Ritual",
+  "mana_cost": "{B}",
+  "type_line": "Instant",
+  "oracle_text": "Add {B}{B}{B}.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B"
+  ]
+}

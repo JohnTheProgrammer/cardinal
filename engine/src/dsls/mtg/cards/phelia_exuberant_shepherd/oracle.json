@@ -1,0 +1,21 @@
+{
+  "id": "phelia_exuberant_shepherd",
+  "source": "scryfall",
+  "name": "Phelia, Exuberant Shepherd",
+  "mana_cost": "{1}{W}",
+  "type_line": "Legendary Creature — Dog",
+  "oracle_text": "Flash\nWhenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash"
+  ]
+}

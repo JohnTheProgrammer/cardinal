@@ -1,0 +1,19 @@
+{
+  "id": "echo_of_eons",
+  "source": "scryfall",
+  "name": "Echo of Eons",
+  "mana_cost": "{4}{U}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Each player shuffles their hand and graveyard into their library, then draws seven cards.\nFlashback {2}{U} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "cmc": 6,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flashback"
+  ]
+}

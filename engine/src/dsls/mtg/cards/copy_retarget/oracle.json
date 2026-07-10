@@ -1,0 +1,8 @@
+{
+  "id": "copy_retarget",
+  "name": "Copy: choose new targets? (or keep the originals)",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

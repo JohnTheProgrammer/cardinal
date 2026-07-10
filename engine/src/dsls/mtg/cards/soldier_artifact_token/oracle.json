@@ -1,0 +1,8 @@
+{
+  "id": "soldier_artifact_token",
+  "name": "Soldier",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Soldier",
+  "oracle_text": "",
+  "source": "token"
+}

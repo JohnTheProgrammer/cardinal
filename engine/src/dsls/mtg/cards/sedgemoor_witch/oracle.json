@@ -1,0 +1,23 @@
+{
+  "id": "sedgemoor_witch",
+  "source": "scryfall",
+  "name": "Sedgemoor Witch",
+  "mana_cost": "{2}{B}",
+  "type_line": "Creature — Human Warlock",
+  "oracle_text": "Menace\nWard—Pay 3 life. (Whenever this creature becomes the target of a spell or ability an opponent controls, counter it unless that player pays 3 life.)\nMagecraft — Whenever you cast or copy an instant or sorcery spell, create a 1/1 black and green Pest creature token with \"When this token dies, you gain 1 life.\"",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Magecraft",
+    "Menace",
+    "Ward"
+  ]
+}

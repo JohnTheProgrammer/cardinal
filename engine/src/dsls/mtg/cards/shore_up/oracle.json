@@ -1,0 +1,17 @@
+{
+  "id": "shore_up",
+  "source": "scryfall",
+  "name": "Shore Up",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it. (It can't be the target of spells or abilities your opponents control.)",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

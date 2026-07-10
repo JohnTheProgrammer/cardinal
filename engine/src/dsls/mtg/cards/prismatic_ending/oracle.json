@@ -1,0 +1,19 @@
+{
+  "id": "prismatic_ending",
+  "source": "scryfall",
+  "name": "Prismatic Ending",
+  "mana_cost": "{X}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Converge — Exile target nonland permanent if its mana value is less than or equal to the number of colors of mana spent to cast this spell.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Converge"
+  ]
+}

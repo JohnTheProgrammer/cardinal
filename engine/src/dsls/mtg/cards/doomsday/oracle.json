@@ -1,0 +1,17 @@
+{
+  "id": "doomsday",
+  "source": "scryfall",
+  "name": "Doomsday",
+  "mana_cost": "{B}{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library and graveyard for five cards and exile the rest. Put the chosen cards on top of your library in any order. You lose half your life, rounded up.",
+  "cmc": 3,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

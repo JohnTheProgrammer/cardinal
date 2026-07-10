@@ -1,0 +1,24 @@
+{
+  "id": "ziatoras_proving_ground",
+  "source": "scryfall",
+  "name": "Ziatora's Proving Ground",
+  "mana_cost": "",
+  "type_line": "Land — Swamp Mountain Forest",
+  "oracle_text": "({T}: Add {B}, {R}, or {G}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R"
+  ]
+}

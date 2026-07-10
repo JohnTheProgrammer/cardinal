@@ -1,0 +1,17 @@
+{
+  "id": "oust",
+  "source": "scryfall",
+  "name": "Oust",
+  "mana_cost": "{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Put target creature into its owner's library second from the top. Its controller gains 3 life.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

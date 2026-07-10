@@ -1,0 +1,23 @@
+{
+  "id": "etali_primal_sickness",
+  "source": "scryfall",
+  "name": "Etali, Primal Sickness",
+  "mana_cost": "",
+  "type_line": "Legendary Creature — Phyrexian Elder Dinosaur",
+  "oracle_text": "Trample, indestructible\nWhenever Etali deals combat damage to a player, they get that many poison counters. (A player with ten or more poison counters loses the game.)",
+  "power": "11",
+  "toughness": "11",
+  "cmc": 7,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Indestructible",
+    "Transform",
+    "Trample"
+  ],
+  "full_name": "Etali, Primal Conqueror // Etali, Primal Sickness"
+}

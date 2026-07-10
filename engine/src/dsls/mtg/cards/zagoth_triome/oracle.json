@@ -1,0 +1,24 @@
+{
+  "id": "zagoth_triome",
+  "source": "scryfall",
+  "name": "Zagoth Triome",
+  "mana_cost": "",
+  "type_line": "Land — Swamp Forest Island",
+  "oracle_text": "({T}: Add {B}, {G}, or {U}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "U"
+  ]
+}

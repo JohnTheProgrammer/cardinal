@@ -1,0 +1,21 @@
+{
+  "id": "anger",
+  "source": "scryfall",
+  "name": "Anger",
+  "mana_cost": "{3}{R}",
+  "type_line": "Creature — Incarnation",
+  "oracle_text": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 4,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Haste"
+  ]
+}

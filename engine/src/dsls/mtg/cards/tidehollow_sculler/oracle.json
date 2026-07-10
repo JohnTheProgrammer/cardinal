@@ -1,0 +1,21 @@
+{
+  "id": "tidehollow_sculler",
+  "source": "scryfall",
+  "name": "Tidehollow Sculler",
+  "mana_cost": "{W}{B}",
+  "type_line": "Artifact Creature — Zombie",
+  "oracle_text": "When this creature enters, target opponent reveals their hand and you choose a nonland card from it. Exile that card.\nWhen this creature leaves the battlefield, return the exiled card to its owner's hand.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "B",
+    "W"
+  ],
+  "color_identity": [
+    "B",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

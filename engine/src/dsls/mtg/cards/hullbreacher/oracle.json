@@ -1,0 +1,29 @@
+{
+  "id": "hullbreacher",
+  "source": "scryfall",
+  "name": "Hullbreacher",
+  "mana_cost": "{2}{U}",
+  "type_line": "Creature — Merfolk Pirate",
+  "oracle_text": "Flash\nIf an opponent would draw a card except the first one they draw in each of their draw steps, instead you create a Treasure token. (It's an artifact with \"{T}, Sacrifice this token: Add one mana of any color.\")",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Treasure",
+    "Flash"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "id": "myr_token",
+  "name": "Myr",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Myr",
+  "oracle_text": "",
+  "source": "token"
+}

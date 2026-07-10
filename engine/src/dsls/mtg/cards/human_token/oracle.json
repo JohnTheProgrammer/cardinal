@@ -1,0 +1,8 @@
+{
+  "id": "human_token",
+  "name": "Human",
+  "mana_cost": "",
+  "type_line": "Creature — Human",
+  "oracle_text": "",
+  "source": "token"
+}

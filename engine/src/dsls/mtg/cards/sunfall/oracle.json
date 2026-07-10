@@ -1,0 +1,20 @@
+{
+  "id": "sunfall",
+  "source": "scryfall",
+  "name": "Sunfall",
+  "mana_cost": "{3}{W}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Exile all creatures. Incubate X, where X is the number of creatures exiled this way. (Create an Incubator token with X +1/+1 counters on it and \"{2}: Transform this token.\" It transforms into a 0/0 Phyrexian artifact creature.)",
+  "cmc": 5,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Incubate",
+    "Transform"
+  ]
+}

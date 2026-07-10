@@ -1,0 +1,21 @@
+{
+  "id": "vengevine",
+  "source": "scryfall",
+  "name": "Vengevine",
+  "mana_cost": "{2}{G}{G}",
+  "type_line": "Creature — Elemental",
+  "oracle_text": "Haste\nWhenever you cast a spell, if it's the second creature spell you cast this turn, you may return this card from your graveyard to the battlefield.",
+  "power": "4",
+  "toughness": "3",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Haste"
+  ]
+}

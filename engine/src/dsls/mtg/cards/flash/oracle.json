@@ -1,0 +1,17 @@
+{
+  "id": "flash",
+  "source": "scryfall",
+  "name": "Flash",
+  "mana_cost": "{1}{U}",
+  "type_line": "Instant",
+  "oracle_text": "You may put a creature card from your hand onto the battlefield. If you do, sacrifice it unless you pay its mana cost reduced by {2}.",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

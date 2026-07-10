@@ -1,0 +1,17 @@
+{
+  "id": "sheoldreds_edict",
+  "source": "scryfall",
+  "name": "Sheoldred's Edict",
+  "mana_cost": "{1}{B}",
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Each opponent sacrifices a nontoken creature of their choice.\n• Each opponent sacrifices a creature token of their choice.\n• Each opponent sacrifices a planeswalker of their choice.",
+  "cmc": 2,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

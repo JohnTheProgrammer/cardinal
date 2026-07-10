@@ -1,0 +1,24 @@
+{
+  "id": "jetmirs_garden",
+  "source": "scryfall",
+  "name": "Jetmir's Garden",
+  "mana_cost": "",
+  "type_line": "Land — Mountain Forest Plains",
+  "oracle_text": "({T}: Add {R}, {G}, or {W}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "R",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "G",
+    "R",
+    "W"
+  ]
+}

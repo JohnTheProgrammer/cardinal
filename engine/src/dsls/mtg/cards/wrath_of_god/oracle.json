@@ -1,0 +1,17 @@
+{
+  "id": "wrath_of_god",
+  "source": "scryfall",
+  "name": "Wrath of God",
+  "mana_cost": "{2}{W}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy all creatures. They can't be regenerated.",
+  "cmc": 4,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

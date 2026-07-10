@@ -1,0 +1,20 @@
+{
+  "id": "steam_vents",
+  "source": "scryfall",
+  "name": "Steam Vents",
+  "mana_cost": "",
+  "type_line": "Land — Island Mountain",
+  "oracle_text": "({T}: Add {U} or {R}.)\nAs this land enters, you may pay 2 life. If you don't, it enters tapped.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "R",
+    "U"
+  ]
+}

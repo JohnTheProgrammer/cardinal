@@ -1,0 +1,8 @@
+{
+  "id": "nissa_emblem",
+  "name": "Emblem — Nissa, Who Shakes the World",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Lands you control have indestructible.",
+  "source": "emblem"
+}

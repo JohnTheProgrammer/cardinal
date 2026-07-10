@@ -1,0 +1,19 @@
+{
+  "id": "formidable_speaker",
+  "source": "scryfall",
+  "name": "Formidable Speaker",
+  "mana_cost": "{2}{G}",
+  "type_line": "Creature — Elf Druid",
+  "oracle_text": "When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.\n{1}, {T}: Untap another target permanent.",
+  "power": "2",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

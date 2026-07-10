@@ -1,0 +1,20 @@
+{
+  "id": "celestial_colonnade",
+  "source": "scryfall",
+  "name": "Celestial Colonnade",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {W} or {U}.\n{3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "U",
+    "W"
+  ]
+}

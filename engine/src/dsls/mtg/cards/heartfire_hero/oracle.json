@@ -1,0 +1,21 @@
+{
+  "id": "heartfire_hero",
+  "source": "scryfall",
+  "name": "Heartfire Hero",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Mouse Soldier",
+  "oracle_text": "Valiant — Whenever this creature becomes the target of a spell or ability you control for the first time each turn, put a +1/+1 counter on it.\nWhen this creature dies, it deals damage equal to its power to each opponent.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Valiant"
+  ]
+}

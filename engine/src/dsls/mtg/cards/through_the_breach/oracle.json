@@ -1,0 +1,19 @@
+{
+  "id": "through_the_breach",
+  "source": "scryfall",
+  "name": "Through the Breach",
+  "mana_cost": "{4}{R}",
+  "type_line": "Instant — Arcane",
+  "oracle_text": "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice that creature at the beginning of the next end step.\nSplice onto Arcane {2}{R}{R} (As you cast an Arcane spell, you may reveal this card from your hand and pay its splice cost. If you do, add this card's effects to that spell.)",
+  "cmc": 5,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Splice"
+  ]
+}

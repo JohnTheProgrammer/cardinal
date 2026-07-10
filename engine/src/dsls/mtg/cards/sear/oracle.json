@@ -1,0 +1,17 @@
+{
+  "id": "sear",
+  "source": "scryfall",
+  "name": "Sear",
+  "mana_cost": "{1}{R}",
+  "type_line": "Instant",
+  "oracle_text": "Sear deals 4 damage to target creature or planeswalker.",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

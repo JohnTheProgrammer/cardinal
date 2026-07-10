@@ -1,0 +1,22 @@
+{
+  "id": "sentinel_of_the_nameless_city",
+  "source": "scryfall",
+  "name": "Sentinel of the Nameless City",
+  "mana_cost": "{2}{G}",
+  "type_line": "Creature — Merfolk Warrior Scout",
+  "oracle_text": "Vigilance\nWhenever this creature enters or attacks, create a Map token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+  "power": "3",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Vigilance",
+    "Explore"
+  ]
+}

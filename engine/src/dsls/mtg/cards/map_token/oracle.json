@@ -1,0 +1,8 @@
+{
+  "id": "map_token",
+  "name": "Map",
+  "mana_cost": "",
+  "type_line": "Artifact — Map",
+  "oracle_text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.",
+  "source": "token"
+}

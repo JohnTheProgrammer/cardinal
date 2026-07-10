@@ -1,0 +1,28 @@
+{
+  "id": "deathrite_shaman",
+  "source": "scryfall",
+  "name": "Deathrite Shaman",
+  "mana_cost": "{B/G}",
+  "type_line": "Creature — Elf Shaman",
+  "oracle_text": "{T}: Exile target land card from a graveyard. Add one mana of any color.\n{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.\n{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

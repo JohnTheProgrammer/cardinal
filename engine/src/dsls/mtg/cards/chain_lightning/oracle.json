@@ -1,0 +1,17 @@
+{
+  "id": "chain_lightning",
+  "source": "scryfall",
+  "name": "Chain Lightning",
+  "mana_cost": "{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Chain Lightning deals 3 damage to any target. Then that player or that permanent's controller may pay {R}{R}. If the player does, they may copy this spell and may choose a new target for that copy.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,19 @@
+{
+  "id": "vicious_rivalry",
+  "source": "scryfall",
+  "name": "Vicious Rivalry",
+  "mana_cost": "{2}{B}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "As an additional cost to cast this spell, pay X life.\nDestroy all artifacts and creatures with mana value X or less.",
+  "cmc": 4,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

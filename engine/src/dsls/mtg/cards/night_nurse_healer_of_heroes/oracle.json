@@ -1,0 +1,22 @@
+{
+  "id": "night_nurse_healer_of_heroes",
+  "source": "scryfall",
+  "name": "Night Nurse, Healer of Heroes",
+  "mana_cost": "{1}{W}",
+  "type_line": "Legendary Creature — Human Doctor Hero",
+  "oracle_text": "Flash\nLifelink\nWhen Night Nurse enters, choose target permanent card in your graveyard that was put there from anywhere this turn. Return it to your hand.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Lifelink",
+    "Flash"
+  ]
+}

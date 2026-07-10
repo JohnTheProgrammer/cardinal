@@ -1,0 +1,19 @@
+{
+  "id": "grizzly_bears",
+  "source": "scryfall",
+  "name": "Grizzly Bears",
+  "mana_cost": "{1}{G}",
+  "type_line": "Creature — Bear",
+  "oracle_text": "",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

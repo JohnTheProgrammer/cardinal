@@ -1,0 +1,21 @@
+{
+  "id": "esikas_chariot",
+  "source": "scryfall",
+  "name": "Esika's Chariot",
+  "mana_cost": "{3}{G}",
+  "type_line": "Legendary Artifact — Vehicle",
+  "oracle_text": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens.\nWhenever Esika's Chariot attacks, create a token that's a copy of target token you control.\nCrew 4",
+  "power": "4",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Crew"
+  ]
+}

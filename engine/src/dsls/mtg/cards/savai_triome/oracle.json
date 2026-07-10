@@ -1,0 +1,24 @@
+{
+  "id": "savai_triome",
+  "source": "scryfall",
+  "name": "Savai Triome",
+  "mana_cost": "",
+  "type_line": "Land — Mountain Plains Swamp",
+  "oracle_text": "({T}: Add {R}, {W}, or {B}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "R",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "B",
+    "R",
+    "W"
+  ]
+}

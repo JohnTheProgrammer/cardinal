@@ -1,0 +1,8 @@
+{
+  "id": "drone_token",
+  "name": "Drone",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Drone",
+  "oracle_text": "Flying\nThis token can block only creatures with flying.",
+  "source": "token"
+}

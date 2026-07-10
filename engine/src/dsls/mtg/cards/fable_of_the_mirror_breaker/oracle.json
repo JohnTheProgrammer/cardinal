@@ -1,0 +1,37 @@
+{
+  "id": "fable_of_the_mirror_breaker",
+  "source": "scryfall",
+  "name": "Fable of the Mirror-Breaker",
+  "mana_cost": "",
+  "type_line": "Enchantment — Saga // Enchantment Creature — Goblin Shaman",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Create a 2/2 red Goblin Shaman creature token with \"Whenever this token attacks, create a Treasure token.\"\nII — You may discard up to two cards. If you do, draw that many cards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.\n//\n{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform",
+    "Treasure"
+  ],
+  "card_faces": [
+    {
+      "name": "Fable of the Mirror-Breaker",
+      "mana_cost": "{2}{R}",
+      "type_line": "Enchantment — Saga",
+      "oracle_text": "(As this Saga enters and after your draw step, add a lore counter.)\nI — Create a 2/2 red Goblin Shaman creature token with \"Whenever this token attacks, create a Treasure token.\"\nII — You may discard up to two cards. If you do, draw that many cards.\nIII — Exile this Saga, then return it to the battlefield transformed under your control."
+    },
+    {
+      "name": "Reflection of Kiki-Jiki",
+      "mana_cost": "",
+      "type_line": "Enchantment Creature — Goblin Shaman",
+      "oracle_text": "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+      "power": "2",
+      "toughness": "2"
+    }
+  ],
+  "full_name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki"
+}

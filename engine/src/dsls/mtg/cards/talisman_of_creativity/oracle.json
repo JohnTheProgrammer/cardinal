@@ -1,0 +1,21 @@
+{
+  "id": "talisman_of_creativity",
+  "source": "scryfall",
+  "name": "Talisman of Creativity",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {C}.\n{T}: Add {U} or {R}. This artifact deals 1 damage to you.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C",
+    "R",
+    "U"
+  ]
+}

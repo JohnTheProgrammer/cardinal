@@ -1,0 +1,21 @@
+{
+  "id": "ivora_insatiable_heir",
+  "source": "scryfall",
+  "name": "Ivora, Insatiable Heir",
+  "mana_cost": "{1}{R}",
+  "type_line": "Legendary Creature — Vampire Warrior",
+  "oracle_text": "Trample\nWhen Ivora enters and whenever it deals combat damage to a player, create a Blood token. (It's an artifact with \"{1}, {T}, Discard a card, Sacrifice this token: Draw a card.\")\nWhenever you discard a card, put a +1/+1 counter on Ivora.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Trample"
+  ]
+}

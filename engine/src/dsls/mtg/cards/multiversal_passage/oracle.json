@@ -1,0 +1,13 @@
+{
+  "id": "multiversal_passage",
+  "source": "scryfall",
+  "name": "Multiversal Passage",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "As this land enters, choose a basic land type. Then you may pay 2 life. If you don't, it enters tapped.\nThis land is the chosen type.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

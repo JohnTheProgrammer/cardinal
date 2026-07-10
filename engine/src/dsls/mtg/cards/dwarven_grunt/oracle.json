@@ -1,0 +1,22 @@
+{
+  "id": "dwarven_grunt",
+  "source": "scryfall",
+  "name": "Dwarven Grunt",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Dwarf",
+  "oracle_text": "Mountainwalk (This creature can't be blocked as long as defending player controls a Mountain.)",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Landwalk",
+    "Mountainwalk"
+  ]
+}

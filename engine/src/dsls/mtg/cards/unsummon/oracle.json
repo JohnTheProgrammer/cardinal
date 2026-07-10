@@ -1,0 +1,17 @@
+{
+  "id": "unsummon",
+  "source": "scryfall",
+  "name": "Unsummon",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Return target creature to its owner's hand.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,8 @@
+{
+  "id": "chandra_emblem",
+  "name": "Emblem — Chandra",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast a spell, this emblem deals 5 damage to any target.",
+  "source": "emblem"
+}

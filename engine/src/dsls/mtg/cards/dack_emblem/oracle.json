@@ -1,0 +1,8 @@
+{
+  "id": "dack_emblem",
+  "name": "Emblem — Dack Fayden",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast a spell that targets one or more permanents, gain control of those permanents.",
+  "source": "emblem"
+}

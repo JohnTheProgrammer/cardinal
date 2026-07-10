@@ -1,0 +1,23 @@
+{
+  "id": "territorial_kavu",
+  "source": "scryfall",
+  "name": "Territorial Kavu",
+  "mana_cost": "{R}{G}",
+  "type_line": "Creature — Kavu",
+  "oracle_text": "Domain — Territorial Kavu's power and toughness are each equal to the number of basic land types among lands you control.\nWhenever this creature attacks, choose one —\n• Discard a card. If you do, draw a card.\n• Exile up to one target card from a graveyard.",
+  "power": "*",
+  "toughness": "*",
+  "cmc": 2,
+  "colors": [
+    "G",
+    "R"
+  ],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Domain"
+  ]
+}

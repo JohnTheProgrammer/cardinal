@@ -1,0 +1,8 @@
+{
+  "id": "blood_token",
+  "name": "Blood",
+  "mana_cost": "",
+  "type_line": "Artifact — Blood",
+  "oracle_text": "{1}, {T}, Discard a card, Sacrifice this token: Draw a card.",
+  "source": "token"
+}

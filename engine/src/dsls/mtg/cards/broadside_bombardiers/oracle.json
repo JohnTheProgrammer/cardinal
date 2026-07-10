@@ -1,0 +1,23 @@
+{
+  "id": "broadside_bombardiers",
+  "source": "scryfall",
+  "name": "Broadside Bombardiers",
+  "mana_cost": "{2}{R}",
+  "type_line": "Creature — Goblin Pirate",
+  "oracle_text": "Menace, haste\nBoast — Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target. (Activate only if this creature attacked this turn and only once each turn.)",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Boast",
+    "Haste",
+    "Menace"
+  ]
+}

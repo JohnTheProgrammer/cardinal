@@ -1,0 +1,19 @@
+{
+  "id": "doomed_traveler",
+  "source": "scryfall",
+  "name": "Doomed Traveler",
+  "mana_cost": "{W}",
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature dies, create a 1/1 white Spirit creature token with flying.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

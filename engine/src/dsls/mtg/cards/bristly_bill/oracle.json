@@ -1,0 +1,22 @@
+{
+  "id": "bristly_bill",
+  "source": "scryfall",
+  "name": "Bristly Bill, Spine Sower",
+  "mana_cost": "{1}{G}",
+  "type_line": "Legendary Creature — Plant Druid",
+  "oracle_text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature.\n{3}{G}{G}: Double the number of +1/+1 counters on each creature you control.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Double",
+    "Landfall"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "time_warp",
+  "source": "scryfall",
+  "name": "Time Warp",
+  "mana_cost": "{3}{U}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player takes an extra turn after this one.",
+  "cmc": 5,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

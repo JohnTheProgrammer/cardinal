@@ -1,0 +1,22 @@
+{
+  "id": "lorien_revealed",
+  "source": "scryfall",
+  "name": "Lórien Revealed",
+  "mana_cost": "{3}{U}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards.\nIslandcycling {1} ({1}, Discard this card: Search your library for an Island card, reveal it, put it into your hand, then shuffle.)",
+  "cmc": 5,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Islandcycling",
+    "Landcycling",
+    "Typecycling",
+    "Cycling"
+  ]
+}

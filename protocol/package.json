@@ -1,0 +1,17 @@
+{
+  "name": "@cardinal/protocol",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Cardinal wire protocol — the client↔server message types. Depends on @cardinal/engine for GameAction only.",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2"
+  }
+}

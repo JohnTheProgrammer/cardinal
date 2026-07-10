@@ -1,0 +1,22 @@
+{
+  "id": "six",
+  "source": "scryfall",
+  "name": "Six",
+  "mana_cost": "{2}{G}",
+  "type_line": "Legendary Creature — Treefolk",
+  "oracle_text": "Reach\nWhenever Six attacks, mill three cards. You may put a land card from among them into your hand.\nDuring your turn, nonland permanent cards in your graveyard have retrace. (You may cast permanent cards from your graveyard by discarding a land card in addition to paying their other costs.)",
+  "power": "2",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Reach",
+    "Mill"
+  ]
+}

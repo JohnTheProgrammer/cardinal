@@ -1,0 +1,21 @@
+{
+  "id": "jacked_rabbit",
+  "source": "scryfall",
+  "name": "Jacked Rabbit",
+  "mana_cost": "{X}{1}{W}",
+  "type_line": "Creature — Rabbit Warrior",
+  "oracle_text": "Ravenous (This creature enters with X +1/+1 counters on it. If X is 5 or more, draw a card when it enters.)\nWhenever this creature attacks, create a number of 1/1 white Rabbit creature tokens equal to this creature's power.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Ravenous"
+  ]
+}

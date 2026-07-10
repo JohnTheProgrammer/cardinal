@@ -1,0 +1,8 @@
+{
+  "id": "jaya_emblem",
+  "name": "Emblem — Jaya, Fiery Negotiator",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies.",
+  "source": "emblem"
+}

@@ -1,0 +1,8 @@
+{
+  "id": "mulligan",
+  "name": "Keep your opening hand or take a London mulligan",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

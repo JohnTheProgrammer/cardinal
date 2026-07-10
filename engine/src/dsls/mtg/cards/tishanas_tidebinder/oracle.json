@@ -1,0 +1,21 @@
+{
+  "id": "tishanas_tidebinder",
+  "source": "scryfall",
+  "name": "Tishana's Tidebinder",
+  "mana_cost": "{2}{U}",
+  "type_line": "Creature — Merfolk Wizard",
+  "oracle_text": "Flash\nWhen this creature enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as this creature remains on the battlefield. (Mana abilities can't be targeted.)",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "baloth_prime",
+  "source": "scryfall",
+  "name": "Baloth Prime",
+  "mana_cost": "{3}{G}",
+  "type_line": "Creature — Beast",
+  "oracle_text": "This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.\n{4}, Sacrifice a land: You gain 2 life.",
+  "power": "10",
+  "toughness": "10",
+  "cmc": 4,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

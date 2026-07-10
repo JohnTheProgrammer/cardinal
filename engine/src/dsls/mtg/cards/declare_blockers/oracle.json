@@ -1,0 +1,8 @@
+{
+  "id": "declare_blockers",
+  "name": "Declare blockers",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

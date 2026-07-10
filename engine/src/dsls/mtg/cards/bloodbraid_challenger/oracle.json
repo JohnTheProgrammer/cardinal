@@ -1,0 +1,25 @@
+{
+  "id": "bloodbraid_challenger",
+  "source": "scryfall",
+  "name": "Bloodbraid Challenger",
+  "mana_cost": "{3}{R}{G}",
+  "type_line": "Creature — Elf Berserker",
+  "oracle_text": "Cascade\nHaste\nEscape—{3}{R}{G}, Exile three other cards from your graveyard. (You may cast this card from your graveyard for its escape cost.)",
+  "power": "4",
+  "toughness": "3",
+  "cmc": 5,
+  "colors": [
+    "G",
+    "R"
+  ],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Haste",
+    "Escape",
+    "Cascade"
+  ]
+}

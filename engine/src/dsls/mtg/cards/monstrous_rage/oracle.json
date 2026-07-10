@@ -1,0 +1,19 @@
+{
+  "id": "monstrous_rage",
+  "source": "scryfall",
+  "name": "Monstrous Rage",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/+0 until end of turn. Create a Monster Role token attached to it. (If you control another Role on it, put that one into the graveyard. Enchanted creature gets +1/+1 and has trample.)",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Role token"
+  ]
+}

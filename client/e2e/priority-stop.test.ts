@@ -1,0 +1,135 @@
+// Unit proofs for the smart-priority behavior. PriorityControl only *type*-imports
+// from the engine, so it runs headless under tsx.
+//   npx tsx e2e/priority-stop.test.ts
+(globalThis as any).localStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} };
+const { PriorityControl } = await import('../src/runtime/priorityControl.ts');
+
+const COMBAT_STOPS = ['combat_attackers', 'combat_blockers'];
+const MINE = ['main1', ...COMBAT_STOPS, 'main2'];
+const THEIRS: string[] = []; // Arena default: opponent-turn stops are reactive, not fixed marks
+
+let failures = 0;
+const ok = (c: boolean, l: string) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${l}`); if (!c) failures++; };
+const pass = { type: 'EXCHANGE_PRIORITY', playerId: 'p1', payload: {} };
+const castOffer = { type: 'CAST_SPELL', playerId: 'p1', payload: { cardId: 'bolt' } };
+
+/** Build a control where `me` is the perspective, the active player is `active`,
+ *  in `phase`, with the given offered `actions`. Returns autoPassArmed after one
+ *  decision: true = it auto-passes, false = it holds and asks. */
+function decide(opts: {
+  active: string; me: string; phase: string; actions: any[]; mode?: 'full'; stack?: number; passTurn?: boolean;
+}): boolean {
+  const control = new (PriorityControl as any)({
+    storageKey: 'cgc-mtg-test',
+    defaultStopsMine: MINE,
+    defaultStopsTheirs: THEIRS,
+    forcedFull: opts.mode === 'full',
+    view: () => ({ turnState: { turnNumber: 3, activePlayerId: opts.active, phaseId: opts.phase }, fields: { pending_choices: [], stack: Array(opts.stack ?? 0).fill({}) } }),
+    actions: () => opts.actions,
+    perspective: () => opts.me,
+    passOffer: (acts: any[]) => acts.find(a => a.type === 'EXCHANGE_PRIORITY'),
+    extraHold: () => false,
+    isDisposed: () => false,
+    isGameOver: () => false,
+    submit: () => {},
+    setInput: () => {},
+    onHold: () => {},
+    onControlsChanged: () => {},
+    // mirror the MTG controller's wiring exactly
+    hasReactivePlay: () => opts.actions.some((a: any) => a.type === 'CAST_SPELL' || a.type === 'ACTIVATE_ABILITY'),
+  });
+  if (opts.passTurn) control.togglePassTurn(); // one-shot "pass turn" engaged (stamps turn 3)
+  control.maybeAutoPass();
+  return control.autoPassArmed; // true = auto-passed, false = held
+}
+
+// ── opponent-turn combat is REACTIVE now (Arena default THEIRS=[]): stop only
+//    when you actually hold a play, not on a fixed phase mark ──
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass] }) === true,
+  'defender AUTO-PASSES opponent combat_attackers with no play (Arena reactive default)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass, castOffer] }) === true,
+  'defender AUTO-PASSES opponent combat_attackers even holding an instant (empty stack, no mark — Arena does not stop on castability)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_blockers', actions: [pass] }) === true,
+  'defender AUTO-PASSES opponent combat_blockers with no play (real block declaration is a pending choice / extraHold)');
+// ── your OWN combat still stops by default (MINE keeps the combat marks) ──
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_attackers', actions: [pass] }) === false,
+  'attacker holds at their own combat_attackers');
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_blockers', actions: [pass] }) === false,
+  'attacker holds at their own combat_blockers (respond to blocks)');
+
+// ── the OLD castability hold is GONE: an unmarked empty opponent window never
+//    stops the sweep just because you HOLD an instant. You stop there only by
+//    MARKING the phase or with a live stack (see the stack-stop block below). ──
+ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass, castOffer] }) === true,
+  'defender AUTO-PASSES opponent main1 even holding an instant/flash (empty stack, unmarked — no castability stop)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass] }) === true,
+  'defender AUTO-PASSES opponent main1 with an empty hand — stays fluid');
+
+// ── an available ACTIVATED ABILITY (fetchland / man-land) likewise does NOT
+//    hold an empty opponent window ──
+const fetchOffer = { type: 'ACTIVATE_ABILITY', playerId: 'p1', payload: { source: 'bloodstained_mire' } };
+ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass, fetchOffer] }) === true,
+  'defender AUTO-PASSES opponent main1 with only a fetchland ability available (empty window is not a hold)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, fetchOffer] }) === true,
+  'defender AUTO-PASSES every empty opponent phase holding only a fetchland (no per-phase stop)');
+// but on a LIVE stack an ability IS a real response and still holds
+ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass, fetchOffer], stack: 1 }) === false,
+  'defender HOLDS on a live stack with a non-mana ability response (fetch/pump can respond to the stack)');
+
+// ── an unmarked own phase with an instant likewise auto-passes (own-turn fluid) ──
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_start', actions: [pass, castOffer] }) === true,
+  'active player auto-passes their own unmarked phase even holding an instant (own-turn stays fluid)');
+
+// ── smart stack-stop: a live stack only holds you if you can respond ──
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass], stack: 1 }) === true,
+  'live stack on an UNMARKED phase with no response auto-resolves (no dead pass click)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, castOffer], stack: 1 }) === false,
+  'live stack HOLDS when you have an instant/flash response');
+const abilityOffer = { type: 'ACTIVATE_ABILITY', playerId: 'p1', payload: {} };
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, abilityOffer], stack: 1 }) === false,
+  'live stack HOLDS when you have a non-mana ability response');
+// hold-priority preserved: after you cast (stack live) with another play, you keep priority
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_start', actions: [pass, castOffer], stack: 1 }) === false,
+  'hold-priority preserved: you keep priority to chain a second spell');
+// a MARKED stop still holds even with a stack you cannot respond to
+ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass], stack: 1 }) === false,
+  'marked stop (your main1) still holds even with an unanswerable stack');
+
+// ── PASS-TURN (one-shot) is Arena "auto-pass until something happens" ──
+ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass], passTurn: true }) === true,
+  'PASS-TURN skips empty opponent windows');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass], stack: 1, passTurn: true }) === true,
+  'PASS-TURN skips a stack spell you CANNOT respond to (keeps flowing)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, castOffer], stack: 1, passTurn: true }) === false,
+  'PASS-TURN disengages on a stack spell you CAN respond to (does not blind-skip a removal spell)');
+
+// ── PASS-TURN survives an OPPONENT's pending choice (their declare-attackers) ──
+// but still disengages on OUR OWN pending decision.
+function passTurnSurvives(ownChoice: boolean): boolean {
+  const control = new (PriorityControl as any)({
+    storageKey: 'cgc-mtg-test', defaultStopsMine: MINE, defaultStopsTheirs: THEIRS, forcedFull: false,
+    view: () => ({ turnState: { turnNumber: 3, activePlayerId: 'p2', phaseId: 'combat_attackers' }, fields: { pending_choices: [{}], stack: [] } }),
+    actions: () => [pass], perspective: () => 'p1',
+    passOffer: (acts: any[]) => acts.find(a => a.type === 'EXCHANGE_PRIORITY'),
+    extraHold: () => false, isDisposed: () => false, isGameOver: () => false,
+    submit: () => {}, setInput: () => {}, onHold: () => {}, onControlsChanged: () => {},
+    hasReactivePlay: () => false,
+    ownChoicePending: () => ownChoice,
+  });
+  control.togglePassTurn(); // stamps turn 3
+  control.maybeAutoPass();
+  return control.passingTurn;
+}
+ok(passTurnSurvives(false) === true,
+  "PASS-TURN STAYS engaged through the OPPONENT's pending choice (their declare-attackers — defender not dumped into a manual pass)");
+ok(passTurnSurvives(true) === false,
+  'PASS-TURN disengages on OUR OWN pending choice (a real decision for us)');
+
+// ── FULL control ignores all of it (never auto-passes) ──
+ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass], mode: 'full' }) === false,
+  'FULL mode never auto-passes (castability irrelevant)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass], stack: 1, mode: 'full' }) === false,
+  'FULL mode never auto-passes a live stack either');
+
+console.log(failures === 0 ? '\nALL PASS' : `\n${failures} FAILURE(S)`);
+process.exit(failures === 0 ? 0 : 1);

@@ -1,0 +1,21 @@
+{
+  "id": "astrologians_planisphere",
+  "source": "scryfall",
+  "name": "Astrologian's Planisphere",
+  "mana_cost": "{1}{U}",
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "Job select (When this Equipment enters, create a 1/1 colorless Hero creature token, then attach this to it.)\nEquipped creature is a Wizard in addition to its other types and has \"Whenever you cast a noncreature spell and whenever you draw your third card each turn, put a +1/+1 counter on this creature.\"\nDiana — Equip {2}",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Job select",
+    "Diana",
+    "Equip"
+  ]
+}

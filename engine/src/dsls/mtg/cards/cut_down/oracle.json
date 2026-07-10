@@ -1,0 +1,17 @@
+{
+  "id": "cut_down",
+  "source": "scryfall",
+  "name": "Cut Down",
+  "mana_cost": "{B}",
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature with total power and toughness 5 or less.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

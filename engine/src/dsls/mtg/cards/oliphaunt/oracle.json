@@ -1,0 +1,25 @@
+{
+  "id": "oliphaunt",
+  "source": "scryfall",
+  "name": "Oliphaunt",
+  "mana_cost": "{5}{R}",
+  "type_line": "Creature — Elephant",
+  "oracle_text": "Trample\nWhenever this creature attacks, another target creature you control gets +2/+0 and gains trample until end of turn.\nMountaincycling {1} ({1}, Discard this card: Search your library for a Mountain card, reveal it, put it into your hand, then shuffle.)",
+  "power": "6",
+  "toughness": "4",
+  "cmc": 6,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Mountaincycling",
+    "Landcycling",
+    "Trample",
+    "Typecycling",
+    "Cycling"
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "id": "imperial_seal",
+  "source": "scryfall",
+  "name": "Imperial Seal",
+  "mana_cost": "{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a card, then shuffle and put that card on top. You lose 2 life.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

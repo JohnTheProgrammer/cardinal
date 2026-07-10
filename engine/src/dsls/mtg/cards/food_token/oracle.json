@@ -1,0 +1,8 @@
+{
+  "id": "food_token",
+  "name": "Food",
+  "mana_cost": "",
+  "type_line": "Artifact — Food",
+  "oracle_text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+  "source": "token"
+}

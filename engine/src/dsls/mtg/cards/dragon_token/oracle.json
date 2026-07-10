@@ -1,0 +1,8 @@
+{
+  "id": "dragon_token",
+  "name": "Dragon",
+  "mana_cost": "",
+  "type_line": "Creature — Dragon",
+  "oracle_text": "Flying, firebending 4",
+  "source": "token"
+}

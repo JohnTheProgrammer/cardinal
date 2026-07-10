@@ -1,0 +1,39 @@
+{
+  "id": "brazen_borrower",
+  "source": "scryfall",
+  "name": "Brazen Borrower",
+  "mana_cost": "{1}{U}{U} // {1}{U}",
+  "type_line": "Creature — Faerie Rogue // Instant — Adventure",
+  "oracle_text": "Flash\nFlying\nThis creature can block only creatures with flying.\n//\nReturn target nonland permanent an opponent controls to its owner's hand.",
+  "power": "3",
+  "toughness": "1",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "adventure",
+  "keywords": [
+    "Flying",
+    "Flash"
+  ],
+  "card_faces": [
+    {
+      "name": "Brazen Borrower",
+      "mana_cost": "{1}{U}{U}",
+      "type_line": "Creature — Faerie Rogue",
+      "oracle_text": "Flash\nFlying\nThis creature can block only creatures with flying.",
+      "power": "3",
+      "toughness": "1"
+    },
+    {
+      "name": "Petty Theft",
+      "mana_cost": "{1}{U}",
+      "type_line": "Instant — Adventure",
+      "oracle_text": "Return target nonland permanent an opponent controls to its owner's hand."
+    }
+  ],
+  "full_name": "Brazen Borrower // Petty Theft"
+}

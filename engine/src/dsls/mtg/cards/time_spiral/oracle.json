@@ -1,0 +1,17 @@
+{
+  "id": "time_spiral",
+  "source": "scryfall",
+  "name": "Time Spiral",
+  "mana_cost": "{4}{U}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Exile Time Spiral. Each player shuffles their hand and graveyard into their library, then draws seven cards. You untap up to six lands.",
+  "cmc": 6,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

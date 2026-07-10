@@ -1,0 +1,22 @@
+{
+  "name": "@cardinal/server",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Match-hosting server for @cardinal/engine: WebSocket lobby + seat bridge. Runs LocalMatchSession hosts and streams each seat to a connected client, keeping the engine's redaction boundary between the wire and full truth.",
+  "scripts": {
+    "start": "tsx src/server.ts",
+    "start:lan": "HOST=0.0.0.0 tsx src/server.ts",
+    "typecheck": "tsc --noEmit",
+    "dev": "tsx watch src/server.ts"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "@types/ws": "^8.5.13",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2"
+  }
+}

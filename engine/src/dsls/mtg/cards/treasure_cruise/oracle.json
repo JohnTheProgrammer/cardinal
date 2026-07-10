@@ -1,0 +1,19 @@
+{
+  "id": "treasure_cruise",
+  "source": "scryfall",
+  "name": "Treasure Cruise",
+  "mana_cost": "{7}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Delve (Each card you exile from your graveyard while casting this spell pays for {1}.)\nDraw three cards.",
+  "cmc": 8,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Delve"
+  ]
+}

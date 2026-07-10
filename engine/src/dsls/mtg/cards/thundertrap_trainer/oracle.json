@@ -1,0 +1,21 @@
+{
+  "id": "thundertrap_trainer",
+  "source": "scryfall",
+  "name": "Thundertrap Trainer",
+  "mana_cost": "{1}{U}",
+  "type_line": "Creature — Otter Wizard",
+  "oracle_text": "Offspring {4} (You may pay an additional {4} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\nWhen this creature enters, look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Offspring"
+  ]
+}

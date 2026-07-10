@@ -1,0 +1,23 @@
+{
+  "id": "nadu_winged_wisdom",
+  "source": "scryfall",
+  "name": "Nadu, Winged Wisdom",
+  "mana_cost": "{1}{G}{U}",
+  "type_line": "Legendary Creature — Bird Wizard",
+  "oracle_text": "Flying\nCreatures you control have \"Whenever this creature becomes the target of a spell or ability, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand. This ability triggers only twice each turn.\"",
+  "power": "3",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "G",
+    "U"
+  ],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying"
+  ]
+}

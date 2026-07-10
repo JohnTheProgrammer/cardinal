@@ -1,0 +1,35 @@
+{
+  "id": "loot_the_pathfinder",
+  "source": "scryfall",
+  "name": "Loot, the Pathfinder",
+  "mana_cost": "{2}{G}{U}{R}",
+  "type_line": "Legendary Creature — Beast Noble",
+  "oracle_text": "Double strike, vigilance, haste\nExhaust — {G}, {T}: Add three mana of any one color. (Activate each exhaust ability only once.)\nExhaust — {U}, {T}: Draw three cards.\nExhaust — {R}, {T}: Loot deals 3 damage to any target.",
+  "power": "2",
+  "toughness": "4",
+  "cmc": 5,
+  "colors": [
+    "G",
+    "R",
+    "U"
+  ],
+  "color_identity": [
+    "G",
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Vigilance",
+    "Haste",
+    "Exhaust",
+    "Double strike"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

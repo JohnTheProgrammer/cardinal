@@ -1,0 +1,8 @@
+{
+  "id": "spirit_wst_token",
+  "name": "Spirit",
+  "mana_cost": "",
+  "type_line": "Creature — Spirit",
+  "oracle_text": "This token can't block or be blocked by non-Spirit creatures.",
+  "source": "token"
+}

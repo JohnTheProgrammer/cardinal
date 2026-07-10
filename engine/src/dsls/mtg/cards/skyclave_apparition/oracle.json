@@ -1,0 +1,19 @@
+{
+  "id": "skyclave_apparition",
+  "source": "scryfall",
+  "name": "Skyclave Apparition",
+  "mana_cost": "{1}{W}{W}",
+  "type_line": "Creature — Kor Spirit",
+  "oracle_text": "When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less.\nWhen this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

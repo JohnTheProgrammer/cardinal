@@ -1,0 +1,15 @@
+{
+  "id": "island",
+  "source": "scryfall",
+  "name": "Island",
+  "mana_cost": "",
+  "type_line": "Basic Land — Island",
+  "oracle_text": "({T}: Add {U}.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,1566 @@
+{
+  "generatedAt": "2026-07-10T02:40:20.976Z",
+  "spec": {
+    "stepCap": 2500,
+    "probeAll": true,
+    "mtg": {
+      "deckSlices": 8,
+      "matchesPerSlice": 2
+    },
+    "hearthstone": {
+      "matches": 10
+    },
+    "grandArchive": {
+      "matches": 8
+    }
+  },
+  "totalViolations": {
+    "STALL": 7,
+    "PARITY": 0,
+    "VISIBILITY": 0,
+    "JSON": 0,
+    "CRASH": 0
+  },
+  "games": [
+    {
+      "game": "mtg",
+      "matches": 16,
+      "terminal": 0,
+      "hitStepCap": 10,
+      "stopped": 6,
+      "stepStats": {
+        "min": 27,
+        "max": 2500,
+        "mean": 1666
+      },
+      "winners": {},
+      "violationCounts": {
+        "STALL": 6,
+        "PARITY": 0,
+        "VISIBILITY": 0,
+        "JSON": 0,
+        "CRASH": 0
+      },
+      "violationSamples": [
+        {
+          "game": "mtg",
+          "seed": "mtg-s0-m0",
+          "class": "STALL",
+          "step": 335,
+          "detail": "no seat has any offer but the game is not over"
+        },
+        {
+          "game": "mtg",
+          "seed": "mtg-s2-m0",
+          "class": "STALL",
+          "step": 27,
+          "detail": "no seat has any offer but the game is not over"
+        },
+        {
+          "game": "mtg",
+          "seed": "mtg-s3-m0",
+          "class": "STALL",
+          "step": 162,
+          "detail": "no seat has any offer but the game is not over"
+        },
+        {
+          "game": "mtg",
+          "seed": "mtg-s4-m0",
+          "class": "STALL",
+          "step": 441,
+          "detail": "no seat has any offer but the game is not over"
+        },
+        {
+          "game": "mtg",
+          "seed": "mtg-s4-m1",
+          "class": "STALL",
+          "step": 164,
+          "detail": "no seat has any offer but the game is not over"
+        },
+        {
+          "game": "mtg",
+          "seed": "mtg-s7-m1",
+          "class": "STALL",
+          "step": 522,
+          "detail": "no seat has any offer but the game is not over"
+        }
+      ],
+      "shapes": [
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{mulligan:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{mulligan:boolean},choiceId:string}",
+          "count": 37529,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "mulligan": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "EXCHANGE_PRIORITY::{}",
+          "actionType": "EXCHANGE_PRIORITY",
+          "shape": "{}",
+          "count": 1559,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_MANA_ABILITY::{cardId:string}",
+          "actionType": "ACTIVATE_MANA_ABILITY",
+          "shape": "{cardId:string}",
+          "count": 816,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_54"
+            },
+            "templateId": "mountain"
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_MANA_ABILITY::{abilityKey:string,cardId:string}",
+          "actionType": "ACTIVATE_MANA_ABILITY",
+          "shape": "{abilityKey:string,cardId:string}",
+          "count": 553,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_25",
+              "abilityKey": "g"
+            },
+            "templateId": "breeding_pool"
+          }
+        },
+        {
+          "fingerprint": "PLAY_LAND::{cardId:string}",
+          "actionType": "PLAY_LAND",
+          "shape": "{cardId:string}",
+          "count": 203,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_38"
+            },
+            "templateId": "swamp"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{target:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{target:string},choiceId:string}",
+          "count": 122,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "target": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{keep:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{keep:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "keep": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{toHand:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{toHand:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "toHand": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{play:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{play:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "play": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{sacrifice:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{sacrifice:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "sacrifice": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{land:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{land:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "land": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{discard:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{discard:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "discard": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{top:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{top:string},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "top": "player_1_main_card_26"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{targets:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{targets:[string]},choiceId:string}",
+          "count": 120,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "targets": [
+                  "player_1_main_card_26"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{attackerIds:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{attackerIds:[]},choiceId:string}",
+          "count": 70,
+          "example": {
+            "payload": {
+              "choiceId": "choice_declare_attackers_0_combat",
+              "answer": {
+                "attackerIds": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{cardId:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{cardId:string},choiceId:string}",
+          "count": 60,
+          "example": {
+            "payload": {
+              "choiceId": "choice_fetch_land_search_12_ability_verdant_catacombs_fetch_11_player_2_main_card_8",
+              "answer": {
+                "cardId": "player_2_main_card_50"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{bottom:[],keep:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{bottom:[],keep:boolean},choiceId:string}",
+          "count": 55,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "keep": true,
+                "bottom": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "CAST_SPELL::{cardId:string,targets:[]}",
+          "actionType": "CAST_SPELL",
+          "shape": "{cardId:string,targets:[]}",
+          "count": 44,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_0",
+              "targets": []
+            },
+            "templateId": "aang_and_la"
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_ABILITY::{abilityKey:string,sourceId:string,targets:[string]}",
+          "actionType": "ACTIVATE_ABILITY",
+          "shape": "{abilityKey:string,sourceId:string,targets:[string]}",
+          "count": 43,
+          "example": {
+            "payload": {
+              "sourceId": "player_1_main_card_14",
+              "abilityKey": "dampen",
+              "targets": [
+                "player_2_main_card_19"
+              ]
+            },
+            "templateId": "jace_telepath_unbound"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{payLife:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{payLife:boolean},choiceId:string}",
+          "count": 8,
+          "example": {
+            "payload": {
+              "choiceId": "choice_shockland_entry_1_0",
+              "answer": {
+                "payLife": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{attackerIds:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{attackerIds:[string]},choiceId:string}",
+          "count": 6,
+          "example": {
+            "payload": {
+              "choiceId": "choice_declare_attackers_14_combat",
+              "answer": {
+                "attackerIds": [
+                  "player_1_main_card_0"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{color:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{color:string},choiceId:string}",
+          "count": 5,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "color": "W"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_ABILITY::{abilityKey:string,sourceId:string,targets:[]}",
+          "actionType": "ACTIVATE_ABILITY",
+          "shape": "{abilityKey:string,sourceId:string,targets:[]}",
+          "count": 3,
+          "example": {
+            "payload": {
+              "sourceId": "player_2_main_card_8",
+              "abilityKey": "fetch",
+              "targets": []
+            },
+            "templateId": "verdant_catacombs"
+          }
+        },
+        {
+          "fingerprint": "CAST_SPELL::{cardId:string,optionTargets:{damage:[string]},options:[string],targets:[string]}",
+          "actionType": "CAST_SPELL",
+          "shape": "{cardId:string,optionTargets:{damage:[string]},options:[string],targets:[string]}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_5",
+              "targets": [
+                "player_1_main_card_0"
+              ],
+              "options": [
+                "damage"
+              ],
+              "optionTargets": {
+                "damage": [
+                  "player_1_main_card_0"
+                ]
+              }
+            },
+            "templateId": "abrade"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{blocks:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{blocks:[]},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_declare_blockers_16_combat",
+              "answer": {
+                "blocks": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{order:[number]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{order:[number]},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_order_triggers_1_player_2",
+              "answer": {
+                "order": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{player:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{player:string},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "player": "player_1"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{pay:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{pay:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "pay": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{toBottom:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{toBottom:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "toBottom": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{toGraveyard:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{toGraveyard:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "toGraveyard": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{mill:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{mill:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "mill": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{attach:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{attach:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "attach": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{draw:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{draw:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "draw": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{transform:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{transform:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "transform": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{create:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{create:boolean},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "create": true
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{sacrifice:number},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{sacrifice:number},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "sacrifice": 1
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "PLAY_LAND::{cardId:string,face:string}",
+          "actionType": "PLAY_LAND",
+          "shape": "{cardId:string,face:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_29",
+              "face": "back"
+            },
+            "templateId": "witch_enchanter"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{cardId:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{cardId:null},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_fetch_land_search_12_ability_verdant_catacombs_fetch_11_player_2_main_card_8",
+              "answer": {
+                "cardId": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "CAST_SPELL::{cardId:string,method:string,payment:{exileFromHand:[string]},targets:[]}",
+          "actionType": "CAST_SPELL",
+          "shape": "{cardId:string,method:string,payment:{exileFromHand:[string]},targets:[]}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_1",
+              "targets": [],
+              "method": "evoke",
+              "payment": {
+                "exileFromHand": [
+                  "player_2_main_card_3"
+                ]
+              }
+            },
+            "templateId": "fury"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {}
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{card:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{card:string},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "card": "player_1_main_card_49"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{target:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{target:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "target": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{card:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{card:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "card": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{keep:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{keep:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "keep": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{toHand:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{toHand:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "toHand": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{play:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{play:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "play": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{sacrifice:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{sacrifice:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "sacrifice": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{land:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{land:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "land": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{discard:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{discard:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "discard": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{top:null},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{top:null},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "top": null
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{spend:number},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{spend:number},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "spend": 0
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{cancel:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{cancel:boolean},choiceId:string}",
+          "count": 1,
+          "example": {
+            "payload": {
+              "choiceId": "choice_mox_diamond_pay_0_player_1_main_card_18",
+              "answer": {
+                "cancel": true
+              }
+            }
+          }
+        }
+      ],
+      "coverage": {
+        "appeared": 581,
+        "exercised": 33,
+        "pct": 5.7,
+        "exercisedSample": [
+          "aang_and_la",
+          "abrade",
+          "breeding_pool",
+          "forest",
+          "fury",
+          "island",
+          "jace_telepath_unbound",
+          "jetmirs_garden",
+          "lutri_the_spellchaser",
+          "mana_crypt",
+          "manamorphose",
+          "monastery_swiftspear",
+          "mountain",
+          "mox_diamond",
+          "mox_emerald",
+          "mox_opal",
+          "mox_ruby",
+          "mox_sapphire",
+          "plains",
+          "swamp",
+          "tropical_island",
+          "underworld_breach",
+          "urborg_tomb_of_yawgmoth",
+          "urzas_bauble",
+          "urzas_saga",
+          "vampiric_tutor",
+          "verdant_catacombs",
+          "volcanic_island",
+          "wasteland",
+          "wishclaw_talisman",
+          "witch_blessed_meadow",
+          "witch_enchanter",
+          "wooded_foothills"
+        ],
+        "unexercisedSample": [
+          "aang_swift_savior",
+          "aangs_iceberg",
+          "abandoned_air_temple",
+          "abhorrent_oculus",
+          "adeline",
+          "aether_spellbomb",
+          "agathas_soul_cauldron",
+          "ajani_nacatl_avenger",
+          "ajani_nacatl_pariah",
+          "alpha_deathclaw",
+          "ancestral_recall",
+          "ancient_tomb",
+          "anger",
+          "animate_dead",
+          "anjes_ravager",
+          "appa_steadfast_guardian",
+          "archon_of_cruelty",
+          "arena_of_glory",
+          "arid_mesa",
+          "arwen_mortal_queen",
+          "astrologians_planisphere",
+          "atraxa_grand_unifier",
+          "avacyns_pilgrim",
+          "avatar_roku",
+          "badgermole_cub",
+          "badlands",
+          "balance",
+          "baleful_strix",
+          "baloth_prime",
+          "barrowgoyf",
+          "basalt_monolith",
+          "basking_rootwalla",
+          "batroc_the_leaper",
+          "bayou",
+          "bazaar_of_baghdad",
+          "birds_of_paradise",
+          "bitter_triumph",
+          "black_lotus",
+          "black_widow_super_spy",
+          "blackcleave_cliffs"
+        ]
+      },
+      "submittedTypes": [
+        "ACTIVATE_ABILITY",
+        "ACTIVATE_MANA_ABILITY",
+        "CAST_SPELL",
+        "EXCHANGE_PRIORITY",
+        "PLAY_LAND",
+        "SUBMIT_CHOICE"
+      ]
+    },
+    {
+      "game": "hearthstone",
+      "matches": 10,
+      "terminal": 10,
+      "hitStepCap": 0,
+      "stopped": 0,
+      "stepStats": {
+        "min": 38,
+        "max": 135,
+        "mean": 87
+      },
+      "winners": {
+        "player_2": 7,
+        "player_1": 3
+      },
+      "violationCounts": {
+        "STALL": 0,
+        "PARITY": 0,
+        "VISIBILITY": 0,
+        "JSON": 0,
+        "CRASH": 0
+      },
+      "violationSamples": [],
+      "shapes": [
+        {
+          "fingerprint": "PLAY_CARD::{cardId:string}",
+          "actionType": "PLAY_CARD",
+          "shape": "{cardId:string}",
+          "count": 1474,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_7"
+            },
+            "templateId": "lights_justice"
+          }
+        },
+        {
+          "fingerprint": "DECLARE_ATTACK::{attackerId:string,defenderId:string}",
+          "actionType": "DECLARE_ATTACK",
+          "shape": "{attackerId:string,defenderId:string}",
+          "count": 1383,
+          "example": {
+            "payload": {
+              "attackerId": "hero_player_2",
+              "defenderId": "hero_player_1"
+            },
+            "templateId": "hero"
+          }
+        },
+        {
+          "fingerprint": "PLAY_CARD::{cardId:string,targetId:string}",
+          "actionType": "PLAY_CARD",
+          "shape": "{cardId:string,targetId:string}",
+          "count": 942,
+          "example": {
+            "payload": {
+              "cardId": "player_2_main_card_0",
+              "targetId": "player_1_main_card_9"
+            },
+            "templateId": "blessing_of_might"
+          }
+        },
+        {
+          "fingerprint": "HEARTHSTONE_END_TURN::{}",
+          "actionType": "HEARTHSTONE_END_TURN",
+          "shape": "{}",
+          "count": 845,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "USE_HERO_POWER::{targetId:string}",
+          "actionType": "USE_HERO_POWER",
+          "shape": "{targetId:string}",
+          "count": 782,
+          "example": {
+            "payload": {
+              "targetId": "hero_player_1"
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{replace:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{replace:[string]},choiceId:string}",
+          "count": 306,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "replace": [
+                  "player_1_main_card_24"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "USE_HERO_POWER::{}",
+          "actionType": "USE_HERO_POWER",
+          "shape": "{}",
+          "count": 225,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{replace:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{replace:[]},choiceId:string}",
+          "count": 30,
+          "example": {
+            "payload": {
+              "choiceId": "mulligan_opening_player_1",
+              "answer": {
+                "replace": []
+              }
+            }
+          }
+        }
+      ],
+      "coverage": {
+        "appeared": 28,
+        "exercised": 28,
+        "pct": 100,
+        "exercisedSample": [
+          "arcane_explosion",
+          "arcane_intellect",
+          "arcane_missile",
+          "blessing_of_might",
+          "bloodfen_raptor",
+          "boulderfist_ogre",
+          "fireball",
+          "gnomish_inventor",
+          "goldshire_footman",
+          "hammer_of_wrath",
+          "hand_of_protection",
+          "holy_light",
+          "ironforge_rifleman",
+          "lights_justice",
+          "lord_of_the_arena",
+          "murloc_raider",
+          "nightblade",
+          "novice_engineer",
+          "oasis_snapjaw",
+          "polymorph",
+          "raid_leader",
+          "river_crocolisk",
+          "senjin_shieldmasta",
+          "stonetusk_boar",
+          "stormpike_commando",
+          "stormwind_champion",
+          "stormwind_knight",
+          "wolfrider"
+        ],
+        "unexercisedSample": []
+      },
+      "submittedTypes": [
+        "DECLARE_ATTACK",
+        "HEARTHSTONE_END_TURN",
+        "PLAY_CARD",
+        "SUBMIT_CHOICE",
+        "USE_HERO_POWER"
+      ]
+    },
+    {
+      "game": "grand-archive",
+      "matches": 8,
+      "terminal": 7,
+      "hitStepCap": 0,
+      "stopped": 1,
+      "stepStats": {
+        "min": 160,
+        "max": 773,
+        "mean": 563
+      },
+      "winners": {
+        "player_2": 2,
+        "player_1": 5
+      },
+      "violationCounts": {
+        "STALL": 1,
+        "PARITY": 0,
+        "VISIBILITY": 0,
+        "JSON": 0,
+        "CRASH": 0
+      },
+      "violationSamples": [
+        {
+          "game": "grand-archive",
+          "seed": "ga-m5",
+          "class": "STALL",
+          "step": 477,
+          "detail": "no seat has any offer but the game is not over"
+        }
+      ],
+      "shapes": [
+        {
+          "fingerprint": "EXCHANGE_PRIORITY::{}",
+          "actionType": "EXCHANGE_PRIORITY",
+          "shape": "{}",
+          "count": 4404,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "DECLARE_ATTACK::{attacker:string,target:string}",
+          "actionType": "DECLARE_ATTACK",
+          "shape": "{attacker:string,target:string}",
+          "count": 2546,
+          "example": {
+            "payload": {
+              "attacker": "player_1_main_card_32",
+              "target": "player_2_material_card_0"
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE::{cardId:string,payment:[string]}",
+          "actionType": "ACTIVATE",
+          "shape": "{cardId:string,payment:[string]}",
+          "count": 714,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_10",
+              "payment": [
+                "player_1_main_card_0",
+                "player_1_main_card_8",
+                "player_1_main_card_26"
+              ]
+            },
+            "templateId": "esteemed_knight"
+          }
+        },
+        {
+          "fingerprint": "MATERIALIZE::{cardId:string}",
+          "actionType": "MATERIALIZE",
+          "shape": "{cardId:string}",
+          "count": 621,
+          "example": {
+            "payload": {
+              "cardId": "player_1_material_card_1"
+            },
+            "templateId": "lorraine_wandering_warrior"
+          }
+        },
+        {
+          "fingerprint": "DECLARE_ATTACK::{attacker:string,target:string,weapon:string}",
+          "actionType": "DECLARE_ATTACK",
+          "shape": "{attacker:string,target:string,weapon:string}",
+          "count": 538,
+          "example": {
+            "payload": {
+              "attacker": "player_1_material_card_0",
+              "target": "player_2_material_card_0",
+              "weapon": "player_1_material_card_8"
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE::{cardId:string,payment:[string],target:string}",
+          "actionType": "ACTIVATE",
+          "shape": "{cardId:string,payment:[string],target:string}",
+          "count": 452,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_8",
+              "payment": [
+                "player_1_main_card_10"
+              ],
+              "target": "player_1_material_card_0"
+            },
+            "templateId": "deflecting_edge"
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_REGALIA::{cardId:string,target:string}",
+          "actionType": "ACTIVATE_REGALIA",
+          "shape": "{cardId:string,target:string}",
+          "count": 102,
+          "example": {
+            "payload": {
+              "cardId": "player_2_material_card_5",
+              "target": "player_1_material_card_2"
+            },
+            "templateId": "endura_scepter_of_ignition"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{cardId:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{cardId:string},choiceId:string}",
+          "count": 68,
+          "example": {
+            "payload": {
+              "choiceId": "choice_creative_shock_discard_0_player_2_main_card_24",
+              "answer": {
+                "cardId": "player_2_main_card_13"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{banish:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{banish:boolean},choiceId:string}",
+          "count": 56,
+          "example": {
+            "payload": {
+              "choiceId": "choice_banish_for_draw_18_player_2_material_card_6",
+              "answer": {
+                "banish": false
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{weaponId:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{weaponId:string},choiceId:string}",
+          "count": 55,
+          "example": {
+            "payload": {
+              "choiceId": "choice_spirit_blade_ghost_strike_boon_55_player_1_main_card_54",
+              "answer": {
+                "weaponId": "player_1_main_card_8"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_REGALIA::{cardId:string}",
+          "actionType": "ACTIVATE_REGALIA",
+          "shape": "{cardId:string}",
+          "count": 53,
+          "example": {
+            "payload": {
+              "cardId": "player_1_material_card_6"
+            },
+            "templateId": "fire_resonance_bauble"
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{allyId:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{allyId:string},choiceId:string}",
+          "count": 37,
+          "example": {
+            "payload": {
+              "choiceId": "choice_spirit_blade_ghost_strike_boon_55_player_1_main_card_54",
+              "answer": {
+                "allyId": "player_1_main_card_8"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{target:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{target:string},choiceId:string}",
+          "count": 35,
+          "example": {
+            "payload": {
+              "choiceId": "choice_spirit_blade_ghost_strike_boon_55_player_1_main_card_54",
+              "answer": {
+                "target": "player_1_main_card_8"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{unitId:string},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{unitId:string},choiceId:string}",
+          "count": 35,
+          "example": {
+            "payload": {
+              "choiceId": "choice_spirit_blade_ghost_strike_boon_55_player_1_main_card_54",
+              "answer": {
+                "unitId": "player_1_main_card_8"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{order:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{order:[string]},choiceId:string}",
+          "count": 35,
+          "example": {
+            "payload": {
+              "choiceId": "choice_arcanists_prism_order_65_player_2_material_card_11",
+              "answer": {
+                "order": [
+                  "player_2_main_card_2",
+                  "player_2_main_card_14",
+                  "player_2_main_card_50",
+                  "player_2_main_card_9",
+                  "player_2_main_card_27"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{bottom:[],top:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{bottom:[],top:[string]},choiceId:string}",
+          "count": 27,
+          "example": {
+            "payload": {
+              "choiceId": "choice_glimpse_12_player_2_main_card_6",
+              "answer": {
+                "top": [
+                  "player_2_main_card_18",
+                  "player_2_main_card_51",
+                  "player_2_main_card_42",
+                  "player_2_main_card_52"
+                ],
+                "bottom": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{order:[number]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{order:[number]},choiceId:string}",
+          "count": 16,
+          "example": {
+            "payload": {
+              "choiceId": "choice_order_triggers_28_player_1",
+              "answer": {
+                "order": [
+                  0,
+                  1
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE::{cardId:string,payment:[]}",
+          "actionType": "ACTIVATE",
+          "shape": "{cardId:string,payment:[]}",
+          "count": 15,
+          "example": {
+            "payload": {
+              "cardId": "player_1_main_card_54",
+              "payment": []
+            },
+            "templateId": "spirit_blade_ghost_strike"
+          }
+        },
+        {
+          "fingerprint": "ACTIVATE_ENLIGHTEN::{}",
+          "actionType": "ACTIVATE_ENLIGHTEN",
+          "shape": "{}",
+          "count": 11,
+          "example": {
+            "payload": {}
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{bottom:[string],top:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{bottom:[string],top:[]},choiceId:string}",
+          "count": 8,
+          "example": {
+            "payload": {
+              "choiceId": "choice_glimpse_25_player_2_main_card_18",
+              "answer": {
+                "top": [],
+                "bottom": [
+                  "player_2_main_card_29"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{redirect:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{redirect:boolean},choiceId:string}",
+          "count": 8,
+          "example": {
+            "payload": {
+              "choiceId": "choice_intercept_14_combat_13",
+              "answer": {
+                "redirect": false
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{allyId:string,redirect:boolean},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{allyId:string,redirect:boolean},choiceId:string}",
+          "count": 8,
+          "example": {
+            "payload": {
+              "choiceId": "choice_intercept_14_combat_13",
+              "answer": {
+                "redirect": true,
+                "allyId": "player_2_main_card_7"
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{split:[{amount:number,target:string}],weapons:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{split:[{amount:number,target:string}],weapons:[string]},choiceId:string}",
+          "count": 8,
+          "example": {
+            "payload": {
+              "choiceId": "choice_spirit_blade_dispersion_resolve_114_player_1_main_card_51",
+              "answer": {
+                "weapons": [
+                  "player_1_material_card_9"
+                ],
+                "split": [
+                  {
+                    "target": "player_1_main_card_43",
+                    "amount": 3
+                  }
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{retaliators:[]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{retaliators:[]},choiceId:string}",
+          "count": 5,
+          "example": {
+            "payload": {
+              "choiceId": "choice_retaliation_16_combat_15",
+              "answer": {
+                "retaliators": []
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{retaliators:[string]},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{retaliators:[string]},choiceId:string}",
+          "count": 5,
+          "example": {
+            "payload": {
+              "choiceId": "choice_retaliation_16_combat_15",
+              "answer": {
+                "retaliators": [
+                  "player_2_main_card_21"
+                ]
+              }
+            }
+          }
+        },
+        {
+          "fingerprint": "SUBMIT_CHOICE::{answer:{},choiceId:string}",
+          "actionType": "SUBMIT_CHOICE",
+          "shape": "{answer:{},choiceId:string}",
+          "count": 2,
+          "example": {
+            "payload": {
+              "choiceId": "choice_spirit_blade_ghost_strike_boon_55_player_1_main_card_54",
+              "answer": {}
+            }
+          }
+        }
+      ],
+      "coverage": {
+        "appeared": 70,
+        "exercised": 59,
+        "pct": 84.3,
+        "exercisedSample": [
+          "arcane_blast",
+          "arcane_disposition",
+          "arcane_sight",
+          "arcanists_prism",
+          "banner_knight",
+          "barrier_servant",
+          "bauble_of_abundance",
+          "blitz_mage",
+          "careful_study",
+          "clarent_sword_of_peace",
+          "creative_shock",
+          "crusader_of_aesa",
+          "crystal_of_empowerment",
+          "deflecting_edge",
+          "disintegrate",
+          "endura_scepter_of_ignition",
+          "esteemed_knight",
+          "favorable_winds",
+          "fire_resonance_bauble",
+          "fireball",
+          "flame_rune_swordsman",
+          "focused_flames",
+          "honorable_vanguard",
+          "idle_thoughts",
+          "ignite_the_soul",
+          "impassioned_tutor",
+          "inspiring_call",
+          "library_witch",
+          "life_essence_amulet",
+          "lorraine_blademaster",
+          "lorraine_crux_knight",
+          "lorraine_wandering_warrior",
+          "magus_disciple",
+          "mana_limiter",
+          "opening_cut",
+          "ornamental_greatsword",
+          "peer_into_mana",
+          "phalanx_captain",
+          "prismatic_edge",
+          "purge_in_flames"
+        ],
+        "unexercisedSample": [
+          "anger_the_skies",
+          "cremation_ritual",
+          "crux_sight",
+          "hurricane_sweep",
+          "power_overwhelming",
+          "spellshield_arcane",
+          "spirit_blade_ascension",
+          "spirit_blade_infusion",
+          "spirit_of_fire",
+          "spirit_of_wind",
+          "spirits_blessing"
+        ]
+      },
+      "submittedTypes": [
+        "ACTIVATE",
+        "ACTIVATE_ENLIGHTEN",
+        "ACTIVATE_REGALIA",
+        "DECLARE_ATTACK",
+        "EXCHANGE_PRIORITY",
+        "MATERIALIZE",
+        "SUBMIT_CHOICE"
+      ]
+    }
+  ]
+}

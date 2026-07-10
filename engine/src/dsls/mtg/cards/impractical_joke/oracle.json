@@ -1,0 +1,17 @@
+{
+  "id": "impractical_joke",
+  "source": "scryfall",
+  "name": "Impractical Joke",
+  "mana_cost": "{R}",
+  "type_line": "Sorcery",
+  "oracle_text": "Damage can't be prevented this turn. Impractical Joke deals 3 damage to up to one target creature or planeswalker.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,8 @@
+{
+  "id": "order_triggers",
+  "name": "Order your simultaneous triggered abilities",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

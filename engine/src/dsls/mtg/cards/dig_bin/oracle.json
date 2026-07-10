@@ -1,0 +1,8 @@
+{
+  "id": "dig_bin",
+  "name": "Dig: take one to hand, bin the rest",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

@@ -1,0 +1,21 @@
+{
+  "id": "snapcaster_mage",
+  "source": "scryfall",
+  "name": "Snapcaster Mage",
+  "mana_cost": "{1}{U}",
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Flash\nWhen this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost. (You may cast that card from your graveyard for its flashback cost. Then exile it.)",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash"
+  ]
+}

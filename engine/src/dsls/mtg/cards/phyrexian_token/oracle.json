@@ -1,0 +1,8 @@
+{
+  "id": "phyrexian_token",
+  "name": "Phyrexian",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Phyrexian",
+  "oracle_text": "",
+  "source": "token"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "zuran_orb",
+  "source": "scryfall",
+  "name": "Zuran Orb",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "Sacrifice a land: You gain 2 life.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

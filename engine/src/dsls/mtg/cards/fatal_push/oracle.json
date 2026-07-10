@@ -1,0 +1,19 @@
+{
+  "id": "fatal_push",
+  "source": "scryfall",
+  "name": "Fatal Push",
+  "mana_cost": "{B}",
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature if it has mana value 2 or less.\nRevolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Revolt"
+  ]
+}

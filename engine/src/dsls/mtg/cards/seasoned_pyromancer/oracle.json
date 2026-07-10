@@ -1,0 +1,19 @@
+{
+  "id": "seasoned_pyromancer",
+  "source": "scryfall",
+  "name": "Seasoned Pyromancer",
+  "mana_cost": "{1}{R}{R}",
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "When this creature enters, discard two cards, then draw two cards. For each nonland card discarded this way, create a 1/1 red Elemental creature token.\n{3}{R}{R}, Exile this card from your graveyard: Create two 1/1 red Elemental creature tokens.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

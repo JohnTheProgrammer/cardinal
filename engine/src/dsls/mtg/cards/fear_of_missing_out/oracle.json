@@ -1,0 +1,21 @@
+{
+  "id": "fear_of_missing_out",
+  "source": "scryfall",
+  "name": "Fear of Missing Out",
+  "mana_cost": "{1}{R}",
+  "type_line": "Enchantment Creature — Nightmare",
+  "oracle_text": "When this creature enters, discard a card, then draw a card.\nDelirium — Whenever this creature attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.",
+  "power": "2",
+  "toughness": "3",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Delirium"
+  ]
+}

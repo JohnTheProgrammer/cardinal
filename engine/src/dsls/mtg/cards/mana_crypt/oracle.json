@@ -1,0 +1,16 @@
+{
+  "id": "mana_crypt",
+  "source": "scryfall",
+  "name": "Mana Crypt",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "At the beginning of your upkeep, flip a coin. If you lose the flip, this artifact deals 3 damage to you.\n{T}: Add {C}{C}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "dragons_rage_channeler",
+  "source": "scryfall",
+  "name": "Dragon's Rage Channeler",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Human Shaman",
+  "oracle_text": "Whenever you cast a noncreature spell, surveil 1. (Look at the top card of your library. You may put that card into your graveyard.)\nDelirium — As long as there are four or more card types among cards in your graveyard, this creature gets +2/+2, has flying, and attacks each combat if able.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Delirium",
+    "Surveil"
+  ]
+}

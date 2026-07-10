@@ -1,0 +1,19 @@
+{
+  "id": "preordain",
+  "source": "scryfall",
+  "name": "Preordain",
+  "mana_cost": "{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Scry 2, then draw a card. (To scry 2, look at the top two cards of your library, then put any number of them on the bottom and the rest on top in any order.)",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Scry"
+  ]
+}

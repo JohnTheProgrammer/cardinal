@@ -1,0 +1,23 @@
+{
+  "id": "leovold_emissary_of_trest",
+  "source": "scryfall",
+  "name": "Leovold, Emissary of Trest",
+  "mana_cost": "{B}{G}{U}",
+  "type_line": "Legendary Creature — Elf Advisor",
+  "oracle_text": "Each opponent can't draw more than one card each turn.\nWhenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 3,
+  "colors": [
+    "B",
+    "G",
+    "U"
+  ],
+  "color_identity": [
+    "B",
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

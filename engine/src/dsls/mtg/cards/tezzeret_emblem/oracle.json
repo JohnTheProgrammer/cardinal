@@ -1,0 +1,8 @@
+{
+  "id": "tezzeret_emblem",
+  "name": "Emblem — Tezzeret",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "At the beginning of combat on your turn, put three +1/+1 counters on target artifact you control. If it's not a creature, it becomes a 0/0 Robot artifact creature.",
+  "source": "emblem"
+}

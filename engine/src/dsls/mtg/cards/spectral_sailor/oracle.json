@@ -1,0 +1,22 @@
+{
+  "id": "spectral_sailor",
+  "source": "scryfall",
+  "name": "Spectral Sailor",
+  "mana_cost": "{U}",
+  "type_line": "Creature — Spirit Pirate",
+  "oracle_text": "Flash (You may cast this spell any time you could cast an instant.)\nFlying\n{3}{U}: Draw a card.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Flash"
+  ]
+}

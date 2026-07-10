@@ -1,0 +1,23 @@
+{
+  "id": "appa_steadfast_guardian",
+  "source": "scryfall",
+  "name": "Appa, Steadfast Guardian",
+  "mana_cost": "{2}{W}{W}",
+  "type_line": "Legendary Creature — Bison Ally",
+  "oracle_text": "Flash\nFlying\nWhen Appa enters, airbend any number of other target nonland permanents you control. (Exile them. While each one is exiled, its owner may cast it for {2} rather than its mana cost.)\nWhenever you cast a spell from exile, create a 1/1 white Ally creature token.",
+  "power": "3",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Airbend",
+    "Flash"
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "wistfulness",
+  "source": "scryfall",
+  "name": "Wistfulness",
+  "mana_cost": "{3}{G/U}{G/U}",
+  "type_line": "Creature — Elemental Incarnation",
+  "oracle_text": "When this creature enters, if {G}{G} was spent to cast it, exile target artifact or enchantment an opponent controls.\nWhen this creature enters, if {U}{U} was spent to cast it, draw two cards, then discard a card.\nEvoke {G/U}{G/U} (You may cast this spell for its evoke cost. If you do, it's sacrificed when it enters.)",
+  "power": "6",
+  "toughness": "5",
+  "cmc": 5,
+  "colors": [
+    "G",
+    "U"
+  ],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Evoke"
+  ]
+}

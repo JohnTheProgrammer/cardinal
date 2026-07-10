@@ -1,0 +1,22 @@
+{
+  "id": "malcolm_alluring_scoundrel",
+  "source": "scryfall",
+  "name": "Malcolm, Alluring Scoundrel",
+  "mana_cost": "{1}{U}",
+  "type_line": "Legendary Creature — Siren Pirate",
+  "oracle_text": "Flash\nFlying\nWhenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the discarded card without paying its mana cost.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Flash"
+  ]
+}

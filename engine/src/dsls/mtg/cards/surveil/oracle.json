@@ -1,0 +1,8 @@
+{
+  "id": "surveil",
+  "name": "Surveil 1: graveyard the top card, or leave it",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

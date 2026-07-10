@@ -1,0 +1,21 @@
+{
+  "id": "psychic_frog",
+  "source": "scryfall",
+  "name": "Psychic Frog",
+  "mana_cost": "{U}{B}",
+  "type_line": "Creature — Frog",
+  "oracle_text": "Whenever this creature deals combat damage to a player or planeswalker, draw a card.\nDiscard a card: Put a +1/+1 counter on this creature.\nExile three cards from your graveyard: This creature gains flying until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "B",
+    "U"
+  ],
+  "color_identity": [
+    "B",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

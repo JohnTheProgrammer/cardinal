@@ -1,0 +1,24 @@
+{
+  "id": "raffines_tower",
+  "source": "scryfall",
+  "name": "Raffine's Tower",
+  "mana_cost": "",
+  "type_line": "Land — Plains Island Swamp",
+  "oracle_text": "({T}: Add {W}, {U}, or {B}.)\nThis land enters tapped.\nCycling {3} ({3}, Discard this card: Draw a card.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Cycling"
+  ],
+  "produced_mana": [
+    "B",
+    "U",
+    "W"
+  ]
+}

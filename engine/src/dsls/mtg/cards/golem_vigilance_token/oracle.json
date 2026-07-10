@@ -1,0 +1,8 @@
+{
+  "id": "golem_vigilance_token",
+  "name": "Golem",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Golem",
+  "oracle_text": "",
+  "source": "token"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "krang_utrom_warlord",
+  "source": "scryfall",
+  "name": "Krang, Utrom Warlord",
+  "mana_cost": "{9}",
+  "type_line": "Legendary Artifact Creature — Utrom Robot",
+  "oracle_text": "Flying, trample, indestructible, haste\nOther artifact creatures you control have flying, trample, indestructible, and haste.",
+  "power": "9",
+  "toughness": "9",
+  "cmc": 9,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Indestructible",
+    "Haste",
+    "Trample"
+  ]
+}

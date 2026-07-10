@@ -1,0 +1,13 @@
+{
+  "id": "memory_jar",
+  "source": "scryfall",
+  "name": "Memory Jar",
+  "mana_cost": "{5}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven cards. At the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way.",
+  "cmc": 5,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

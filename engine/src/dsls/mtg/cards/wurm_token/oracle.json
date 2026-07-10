@@ -1,0 +1,8 @@
+{
+  "id": "wurm_token",
+  "name": "Wurm",
+  "mana_cost": "",
+  "type_line": "Creature — Wurm",
+  "oracle_text": "",
+  "source": "token"
+}

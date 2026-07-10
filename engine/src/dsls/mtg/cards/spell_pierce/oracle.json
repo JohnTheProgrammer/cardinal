@@ -1,0 +1,17 @@
+{
+  "id": "spell_pierce",
+  "source": "scryfall",
+  "name": "Spell Pierce",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target noncreature spell unless its controller pays {2}.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

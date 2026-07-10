@@ -1,0 +1,22 @@
+{
+  "id": "griselbrand",
+  "source": "scryfall",
+  "name": "Griselbrand",
+  "mana_cost": "{4}{B}{B}{B}{B}",
+  "type_line": "Legendary Creature — Demon",
+  "oracle_text": "Flying, lifelink\nPay 7 life: Draw seven cards.",
+  "power": "7",
+  "toughness": "7",
+  "cmc": 8,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Lifelink"
+  ]
+}

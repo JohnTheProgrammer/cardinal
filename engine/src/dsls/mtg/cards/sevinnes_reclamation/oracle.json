@@ -1,0 +1,19 @@
+{
+  "id": "sevinnes_reclamation",
+  "source": "scryfall",
+  "name": "Sevinne's Reclamation",
+  "mana_cost": "{2}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy.\nFlashback {4}{W} (You may cast this card from your graveyard for its flashback cost. Then exile it.)",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flashback"
+  ]
+}

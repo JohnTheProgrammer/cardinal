@@ -1,0 +1,17 @@
+{
+  "id": "tarfire",
+  "source": "scryfall",
+  "name": "Tarfire",
+  "mana_cost": "{R}",
+  "type_line": "Kindred Instant — Goblin",
+  "oracle_text": "Tarfire deals 2 damage to any target.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

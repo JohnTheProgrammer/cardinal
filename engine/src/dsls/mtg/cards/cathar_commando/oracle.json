@@ -1,0 +1,21 @@
+{
+  "id": "cathar_commando",
+  "source": "scryfall",
+  "name": "Cathar Commando",
+  "mana_cost": "{1}{W}",
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Flash\n{1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+  "power": "3",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flash"
+  ]
+}

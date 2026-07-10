@@ -1,0 +1,21 @@
+{
+  "id": "reflection_of_kiki_jiki",
+  "source": "scryfall",
+  "name": "Reflection of Kiki-Jiki",
+  "mana_cost": "",
+  "type_line": "Enchantment Creature — Goblin Shaman",
+  "oracle_text": "{1}, {T}: Create a token that's a copy of another target nonlegendary creature you control, except it has haste. Sacrifice it at the beginning of the next end step.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform",
+    "Treasure"
+  ],
+  "full_name": "Fable of the Mirror-Breaker // Reflection of Kiki-Jiki"
+}

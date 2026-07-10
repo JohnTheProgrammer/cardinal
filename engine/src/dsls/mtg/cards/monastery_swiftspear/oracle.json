@@ -1,0 +1,22 @@
+{
+  "id": "monastery_swiftspear",
+  "source": "scryfall",
+  "name": "Monastery Swiftspear",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Haste\nProwess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Prowess",
+    "Haste"
+  ]
+}

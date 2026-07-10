@@ -1,0 +1,8 @@
+{
+  "id": "ward_ransom",
+  "name": "Ward: pay, or the spell/ability is countered",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

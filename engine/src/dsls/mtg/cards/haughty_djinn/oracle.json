@@ -1,0 +1,21 @@
+{
+  "id": "haughty_djinn",
+  "source": "scryfall",
+  "name": "Haughty Djinn",
+  "mana_cost": "{1}{U}{U}",
+  "type_line": "Creature — Djinn",
+  "oracle_text": "Flying\nHaughty Djinn's power is equal to the number of instant and sorcery cards in your graveyard.\nInstant and sorcery spells you cast cost {1} less to cast.",
+  "power": "*",
+  "toughness": "4",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying"
+  ]
+}

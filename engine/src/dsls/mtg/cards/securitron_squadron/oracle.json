@@ -1,0 +1,22 @@
+{
+  "id": "securitron_squadron",
+  "source": "scryfall",
+  "name": "Securitron Squadron",
+  "mana_cost": "{1}{W}",
+  "type_line": "Artifact Creature — Robot",
+  "oracle_text": "Squad {3} (As an additional cost to cast this spell, you may pay {3} any number of times. When this creature enters, create that many tokens that are copies of it.)\nVigilance\nWhenever a creature token you control enters, put a +1/+1 counter on it.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Vigilance",
+    "Squad"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "serra_paragon",
+  "source": "scryfall",
+  "name": "Serra Paragon",
+  "mana_cost": "{2}{W}{W}",
+  "type_line": "Creature — Angel",
+  "oracle_text": "Flying\nOnce during each of your turns, you may play a land from your graveyard or cast a permanent spell with mana value 3 or less from your graveyard. If you do, it gains \"When this permanent is put into a graveyard from the battlefield, exile it and you gain 2 life.\"",
+  "power": "3",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying"
+  ]
+}

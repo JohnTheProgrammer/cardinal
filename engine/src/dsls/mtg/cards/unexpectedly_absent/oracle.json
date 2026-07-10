@@ -1,0 +1,17 @@
+{
+  "id": "unexpectedly_absent",
+  "source": "scryfall",
+  "name": "Unexpectedly Absent",
+  "mana_cost": "{X}{W}{W}",
+  "type_line": "Instant",
+  "oracle_text": "Put target nonland permanent into its owner's library just beneath the top X cards of that library.",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

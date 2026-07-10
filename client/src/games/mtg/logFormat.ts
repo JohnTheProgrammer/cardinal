@@ -1,0 +1,198 @@
+// ─── MTG step → game-log lines (Cockatrice Messages style) ──────────────────
+
+import type { GameAction, MState } from './engine';
+import { keyIn, nameOr, pretty, type LogEntry } from '../../runtime/logFormat';
+
+export interface MtgStepLike {
+  cause: GameAction;
+  delta: GameAction[];
+  view: MState;
+}
+
+// palette ---------------------------------------------------------------------
+const C = {
+  cast: 0xa8d8ff, land: 0xb8e8b0, ability: 0xa8d8ff, combat: 0xffb0a0,
+  resolve: 0xd8c8ff, draw: 0xb8e8b0, death: 0xc0c0c8, trigger: 0xf0c674,
+  counter: 0xff7a6a, phase: 0x8a8a92, turn: 0xffe08a, priority: 0x70707a,
+  choice: 0x9a9aa0, life: 0xff9a9a, exile: 0xd0a0e0, debug: 0xe08ae0,
+} as const;
+
+/** First payload field that resolves to a display name, else the fallback. */
+function nameFrom(view: LogView, p: Record<string, unknown>, keys: string[], fallback = 'a card'): string {
+  for (const k of keys) {
+    const v = p[k];
+    if (typeof v === 'string' && v !== '' && nameOr(view, v, '') !== '') return nameOr(view, v, fallback);
+  }
+  return fallback;
+}
+/** cardKey spread for the first id-bearing key that's a visible template. */
+function keyFrom(view: LogView, p: Record<string, unknown>, keys: string[]): { cardKey: string } | Record<string, never> {
+  for (const k of keys) {
+    const key = keyIn(view, p[k]);
+    if (key !== null) return { cardKey: key };
+  }
+  return {};
+}
+const idList = (view: LogView, v: unknown): string =>
+  Array.isArray(v) ? (v as unknown[]).map(x => nameOr(view, x, String(x))).join(', ') : '';
+
+type LogView = { fields: Record<string, unknown>; players: string[] };
+
+/** Human summary of a SUBMIT_CHOICE answer (targets, sacrifice, mode, …). */
+function describeChoice(view: LogView, pid: string, answer: Record<string, unknown>): string {
+  if ('mulligan' in answer) return `${pid} takes a mulligan`;
+  if ('keep' in answer) return `${pid} keeps their hand`;
+  const tgt = answer.target ?? answer.targets;
+  if (tgt !== undefined && tgt !== null) {
+    const names = Array.isArray(tgt) ? idList(view, tgt) : nameOr(view, tgt, String(tgt));
+    return names ? `${pid} chooses target: ${names}` : `${pid} chooses no target`;
+  }
+  if (Array.isArray(answer.sacrifice)) return `${pid} sacrifices ${idList(view, answer.sacrifice) || 'nothing'}`;
+  if (Array.isArray(answer.discard)) return `${pid} discards ${answer.discard.length} card(s)`;
+  if (Array.isArray(answer.attackerIds)) return `${pid} declares attackers: ${idList(view, answer.attackerIds) || 'none'}`;
+  if (Array.isArray(answer.blocks)) {
+    const bs = answer.blocks as { blockerId?: string; attackerId?: string }[];
+    return bs.length ? bs.map(b => `${nameOr(view, b.blockerId, 'A creature')} blocks ${nameOr(view, b.attackerId, 'an attacker')}`).join('; ')
+      : `${pid} declares no blocks`;
+  }
+  if ('toGraveyard' in answer) return `${pid} surveils (${answer.toGraveyard ? 'to graveyard' : 'kept on top'})`;
+  if (typeof answer.mode === 'string') return `${pid} chooses mode: ${pretty(answer.mode)}`;
+  if (typeof answer.name === 'string') return `${pid} names ${answer.name}`;
+  if ('pay' in answer) return `${pid} ${answer.pay ? 'pays the cost' : 'declines to pay'}`;
+  return `${pid} makes a choice`;
+}
+
+export function formatMtgStep(step: MtgStepLike): LogEntry[] {
+  const out: LogEntry[] = [];
+  const view = step.view as unknown as LogView;
+  const phaseId = (step.view as unknown as { turnState?: { phaseId?: string } }).turnState?.phaseId;
+  const cause = step.cause;
+  const p = (cause.payload ?? {}) as Record<string, unknown>;
+  const pid = cause.playerId ?? '?';
+
+  switch (cause.type) {
+    case 'CAST_SPELL': {
+      const name = nameOr(view, p.cardId, 'a spell');
+      const targets = Array.isArray(p.targets) && p.targets.length > 0
+        ? ` → ${(p.targets as string[]).map(t => nameOr(view, t, t)).join(', ')}` : '';
+      const options = Array.isArray(p.options) && p.options.length > 0 ? ` (+${(p.options as string[]).join(', ')})` : '';
+      out.push({
+        text: `${pid} casts ${name}${options}${targets}`, bold: true, color: C.cast,
+        ...keyFrom(view, p, ['cardId']),
+      });
+      break;
+    }
+    case 'PLAY_LAND':
+      out.push({
+        text: `${pid} plays ${nameOr(view, p.cardId, 'a land')}`, color: C.land,
+        ...keyFrom(view, p, ['cardId']),
+      });
+      break;
+    case 'ACTIVATE_MANA_ABILITY':
+      out.push({ text: `${pid} taps ${nameOr(view, p.cardId, 'a land')} for mana`, color: C.priority });
+      break;
+    case 'ACTIVATE_ABILITY': {
+      const targets = Array.isArray(p.targets) && p.targets.length > 0 ? ` → ${idList(view, p.targets)}` : '';
+      out.push({
+        text: `${pid} activates ${nameFrom(view, p, ['sourceId', 'cardId'], 'an ability')}${p.abilityKey ? `: ${pretty(String(p.abilityKey))}` : ''}${targets}`,
+        color: C.ability, ...keyFrom(view, p, ['sourceId', 'cardId']),
+      });
+      break;
+    }
+    case 'DECLARE_ATTACKERS': {
+      const names = Array.isArray(p.attackerIds) ? (p.attackerIds as string[]).map(a => nameOr(view, a, a)).join(', ') : '?';
+      out.push({ text: `${pid} attacks with ${names}`, bold: true, color: C.combat });
+      break;
+    }
+    case 'DECLARE_BLOCKERS': {
+      const blocks = Array.isArray(p.blocks) ? p.blocks as { blockerId: string; attackerId: string }[] : [];
+      if (blocks.length === 0) out.push({ text: `${pid} declares no blocks`, color: C.combat });
+      for (const b of blocks) {
+        out.push({ text: `${nameOr(view, b.blockerId, 'A creature')} blocks ${nameOr(view, b.attackerId, 'an attacker')}`, color: C.combat });
+      }
+      break;
+    }
+    case 'EXCHANGE_PRIORITY':
+      // Every priority pass, logged — the only way to SEE whether priority was
+      // granted, skipped, or auto-passed. Dim so it never drowns real events.
+      out.push({ text: `${pid} passes priority${phaseId ? ` (${pretty(phaseId)})` : ''}`, color: C.priority });
+      break;
+    case 'SUBMIT_CHOICE': {
+      const answer = (p.answer ?? {}) as Record<string, unknown>;
+      out.push({ text: describeChoice(view, String(pid), answer), color: C.choice });
+      break;
+    }
+    case 'DEBUG_UNDO':
+      out.push({ text: '— UNDO (debug) —', bold: true, color: C.debug });
+      break;
+    case 'TAKEBACK': {
+      const undone = (p.action ?? {}) as { type?: string };
+      out.push({ text: `— Takeback: rewound ${pretty(String(undone.type ?? 'action'))} —`, bold: true, color: C.debug });
+      break;
+    }
+    case 'DEBUG_STATE_EDIT':
+      out.push({ text: '— state edited (debug) —', bold: true, color: C.debug });
+      break;
+    default:
+      break;
+  }
+
+  for (const a of step.delta) {
+    const ap = (a.payload ?? {}) as Record<string, unknown>;
+    switch (a.type) {
+      case 'MOVE_TO_NEXT_PHASE':
+        if (typeof ap.phaseId === 'string') out.push({ text: `— ${pretty(ap.phaseId)} —`, color: C.phase });
+        break;
+      case 'START_TURN':
+        out.push({ text: `— Turn ${(ap.turnNumber as number ?? 0) + 1}: ${a.playerId} —`, bold: true, color: C.turn });
+        break;
+      case 'SPELL_COUNTERED':
+        out.push({
+          text: `${nameFrom(view, ap, ['cardId', 'spellId', 'entityId', 'targetId'], 'A spell')} is countered`,
+          bold: true, color: C.counter, ...keyFrom(view, ap, ['cardId', 'spellId', 'entityId', 'targetId']),
+        });
+        break;
+      case 'PERMANENT_ENTERED':
+        out.push({
+          text: `${nameFrom(view, ap, ['entityId', 'cardId', 'permanentId'], 'A permanent')} enters the battlefield`,
+          color: C.land, ...keyFrom(view, ap, ['entityId', 'cardId', 'permanentId']),
+        });
+        break;
+      case 'CREATURE_DIED':
+        out.push({
+          text: `${nameFrom(view, ap, ['entityId', 'cardId', 'creatureId'], 'A creature')} dies`,
+          color: C.death, ...keyFrom(view, ap, ['entityId', 'cardId', 'creatureId']),
+        });
+        break;
+      case 'DISCARD_CARD':
+      case 'DISCARD_AT_RANDOM':
+        out.push({ text: `${a.playerId ?? '?'} discards ${nameFrom(view, ap, ['cardId', 'entityId'])}`, color: C.death });
+        break;
+      case 'LIBRARY_SEARCHED':
+        out.push({ text: `${a.playerId ?? '?'} searches their library`, color: C.choice });
+        break;
+      case 'TRANSFORMED':
+        out.push({ text: `${nameFrom(view, ap, ['entityId', 'cardId'], 'A permanent')} transforms`, color: C.resolve });
+        break;
+      case 'MONARCH_CHANGED':
+        out.push({ text: `${a.playerId ?? nameFrom(view, ap, ['playerId'])} becomes the monarch`, color: C.turn });
+        break;
+      case 'MOVE_ENTITY':
+        if (ap.fromField === 'stack' && (ap.toField === 'battlefield' || ap.toField === 'graveyard')) {
+          out.push({ text: `${nameOr(view, ap.entityId, 'A spell')} resolves`, color: C.resolve });
+        } else if (ap.fromField === 'deck' && ap.toField === 'hand') {
+          out.push({ text: `${a.playerId ?? ap.toPlayerId} draws ${nameOr(view, ap.entityId)}`, color: C.draw });
+        } else if (ap.toField === 'exile') {
+          out.push({ text: `${nameOr(view, ap.entityId, 'A card')} is exiled`, color: C.exile });
+        }
+        // death is logged via CREATURE_DIED; battlefield→graveyard here would double it
+        break;
+      case 'DAMAGE_TARGET':
+        out.push({ text: `${nameOr(view, ap.sourceId, 'A source')} deals ${ap.amount} to ${nameOr(view, ap.targetId, 'a target')}`, color: C.life });
+        break;
+      default:
+        break;
+    }
+  }
+  return out;
+}

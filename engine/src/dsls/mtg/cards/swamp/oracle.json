@@ -1,0 +1,15 @@
+{
+  "id": "swamp",
+  "source": "scryfall",
+  "name": "Swamp",
+  "mana_cost": "",
+  "type_line": "Basic Land — Swamp",
+  "oracle_text": "({T}: Add {B}.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

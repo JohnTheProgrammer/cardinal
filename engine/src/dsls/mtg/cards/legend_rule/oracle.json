@@ -1,0 +1,8 @@
+{
+  "id": "legend_rule",
+  "name": "Legend rule: choose which copy to keep",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

@@ -1,0 +1,25 @@
+{
+  "id": "alpha_deathclaw",
+  "source": "scryfall",
+  "name": "Alpha Deathclaw",
+  "mana_cost": "{4}{B}{G}",
+  "type_line": "Creature — Lizard Mutant",
+  "oracle_text": "Menace, trample\nWhen this creature enters or becomes monstrous, destroy target permanent.\n{5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)",
+  "power": "6",
+  "toughness": "6",
+  "cmc": 6,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Trample",
+    "Menace",
+    "Monstrosity"
+  ]
+}

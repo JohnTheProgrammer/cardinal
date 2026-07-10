@@ -1,0 +1,21 @@
+{
+  "id": "harvester_of_misery",
+  "source": "scryfall",
+  "name": "Harvester of Misery",
+  "mana_cost": "{3}{B}{B}",
+  "type_line": "Creature — Spirit",
+  "oracle_text": "Menace\nWhen this creature enters, other creatures get -2/-2 until end of turn.\n{1}{B}, Discard this card: Target creature gets -2/-2 until end of turn.",
+  "power": "5",
+  "toughness": "4",
+  "cmc": 5,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Menace"
+  ]
+}

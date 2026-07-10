@@ -1,0 +1,22 @@
+{
+  "id": "ledger_shredder",
+  "source": "scryfall",
+  "name": "Ledger Shredder",
+  "mana_cost": "{1}{U}",
+  "type_line": "Creature — Bird Advisor",
+  "oracle_text": "Flying\nWhenever a player casts their second spell each turn, this creature connives. (Draw a card, then discard a card. If you discarded a nonland card, put a +1/+1 counter on this creature.)",
+  "power": "1",
+  "toughness": "3",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Connive"
+  ]
+}

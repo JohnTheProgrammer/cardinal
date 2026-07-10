@@ -1,0 +1,21 @@
+{
+  "id": "displacer_kitten",
+  "source": "scryfall",
+  "name": "Displacer Kitten",
+  "mana_cost": "{3}{U}",
+  "type_line": "Creature — Cat Beast",
+  "oracle_text": "Avoidance — Whenever you cast a noncreature spell, exile up to one target nonland permanent you control, then return that card to the battlefield under its owner's control.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 4,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Avoidance"
+  ]
+}

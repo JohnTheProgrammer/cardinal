@@ -1,0 +1,13 @@
+{
+  "id": "portal_to_phyrexia",
+  "source": "scryfall",
+  "name": "Portal to Phyrexia",
+  "mana_cost": "{9}",
+  "type_line": "Artifact",
+  "oracle_text": "When this artifact enters, each opponent sacrifices three creatures of their choice.\nAt the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control. It's a Phyrexian in addition to its other types.",
+  "cmc": 9,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}

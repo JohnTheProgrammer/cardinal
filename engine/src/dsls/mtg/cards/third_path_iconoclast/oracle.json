@@ -1,0 +1,21 @@
+{
+  "id": "third_path_iconoclast",
+  "source": "scryfall",
+  "name": "Third Path Iconoclast",
+  "mana_cost": "{U}{R}",
+  "type_line": "Creature — Human Monk",
+  "oracle_text": "Whenever you cast a noncreature spell, create a 1/1 colorless Soldier artifact creature token.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "R",
+    "U"
+  ],
+  "color_identity": [
+    "R",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

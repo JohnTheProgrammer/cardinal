@@ -1,0 +1,19 @@
+{
+  "id": "three_steps_ahead",
+  "source": "scryfall",
+  "name": "Three Steps Ahead",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Spree (Choose one or more additional costs.)\n+ {1}{U} — Counter target spell.\n+ {3} — Create a token that's a copy of target artifact or creature you control.\n+ {2} — Draw two cards, then discard a card.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Spree"
+  ]
+}

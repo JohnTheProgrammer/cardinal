@@ -1,0 +1,19 @@
+{
+  "id": "councils_judgment",
+  "source": "scryfall",
+  "name": "Council's Judgment",
+  "mana_cost": "{1}{W}{W}",
+  "type_line": "Sorcery",
+  "oracle_text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes.",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Will of the council"
+  ]
+}

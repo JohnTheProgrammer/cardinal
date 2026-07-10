@@ -1,0 +1,19 @@
+{
+  "id": "blightsteel_colossus",
+  "source": "scryfall",
+  "name": "Blightsteel Colossus",
+  "mana_cost": "{12}",
+  "type_line": "Artifact Creature — Phyrexian Golem",
+  "oracle_text": "Trample, infect, indestructible\nIf Blightsteel Colossus would be put into a graveyard from anywhere, reveal Blightsteel Colossus and shuffle it into its owner's library instead.",
+  "power": "11",
+  "toughness": "11",
+  "cmc": 12,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Indestructible",
+    "Trample",
+    "Infect"
+  ]
+}

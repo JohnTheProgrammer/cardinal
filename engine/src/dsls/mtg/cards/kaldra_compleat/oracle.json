@@ -1,0 +1,17 @@
+{
+  "id": "kaldra_compleat",
+  "source": "scryfall",
+  "name": "Kaldra Compleat",
+  "mana_cost": "{7}",
+  "type_line": "Legendary Artifact — Equipment",
+  "oracle_text": "Living weapon\nIndestructible\nEquipped creature gets +5/+5 and has first strike, trample, indestructible, haste, and \"Whenever this creature deals combat damage to a creature, exile that creature.\"\nEquip {7}",
+  "cmc": 7,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Indestructible",
+    "Equip",
+    "Living weapon"
+  ]
+}

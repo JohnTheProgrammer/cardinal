@@ -1,0 +1,22 @@
+{
+  "id": "faerie_mastermind",
+  "source": "scryfall",
+  "name": "Faerie Mastermind",
+  "mana_cost": "{1}{U}",
+  "type_line": "Creature — Faerie Rogue",
+  "oracle_text": "Flash\nFlying\nWhenever an opponent draws their second card each turn, you draw a card.\n{3}{U}: Each player draws a card.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Flying",
+    "Flash"
+  ]
+}

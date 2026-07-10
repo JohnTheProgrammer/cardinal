@@ -1,0 +1,18 @@
+{
+  "id": "narset_parter_of_veils",
+  "source": "scryfall",
+  "name": "Narset, Parter of Veils",
+  "mana_cost": "{1}{U}{U}",
+  "type_line": "Legendary Planeswalker — Narset",
+  "oracle_text": "Each opponent can't draw more than one card each turn.\n−2: Look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "loyalty": "5",
+  "cmc": 3,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

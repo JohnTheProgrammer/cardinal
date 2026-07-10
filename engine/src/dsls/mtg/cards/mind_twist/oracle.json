@@ -1,0 +1,17 @@
+{
+  "id": "mind_twist",
+  "source": "scryfall",
+  "name": "Mind Twist",
+  "mana_cost": "{X}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards X cards at random.",
+  "cmc": 1,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

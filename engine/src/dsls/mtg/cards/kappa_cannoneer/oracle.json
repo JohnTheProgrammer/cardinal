@@ -1,0 +1,22 @@
+{
+  "id": "kappa_cannoneer",
+  "source": "scryfall",
+  "name": "Kappa Cannoneer",
+  "mana_cost": "{5}{U}",
+  "type_line": "Artifact Creature — Turtle Warrior",
+  "oracle_text": "Improvise (Your artifacts can help cast this spell. Each artifact you tap after you're done activating mana abilities pays for {1}.)\nWard {4}\nWhenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.",
+  "power": "4",
+  "toughness": "4",
+  "cmc": 6,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Improvise",
+    "Ward"
+  ]
+}

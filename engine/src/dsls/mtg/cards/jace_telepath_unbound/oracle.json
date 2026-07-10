@@ -1,0 +1,20 @@
+{
+  "id": "jace_telepath_unbound",
+  "source": "scryfall",
+  "name": "Jace, Telepath Unbound",
+  "mana_cost": "",
+  "type_line": "Legendary Planeswalker — Jace",
+  "oracle_text": "+1: Up to one target creature gets -2/-0 until your next turn.\n−3: You may cast target instant or sorcery card from your graveyard this turn. If that spell would be put into your graveyard, exile it instead.\n−9: You get an emblem with \"Whenever you cast a spell, target opponent mills five cards.\"",
+  "loyalty": "5",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform",
+    "Mill"
+  ],
+  "full_name": "Jace, Vryn's Prodigy // Jace, Telepath Unbound"
+}

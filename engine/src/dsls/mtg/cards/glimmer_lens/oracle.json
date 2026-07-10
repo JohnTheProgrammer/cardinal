@@ -1,0 +1,20 @@
+{
+  "id": "glimmer_lens",
+  "source": "scryfall",
+  "name": "Glimmer Lens",
+  "mana_cost": "{1}{W}",
+  "type_line": "Artifact — Equipment",
+  "oracle_text": "For Mirrodin! (When this Equipment enters, create a 2/2 red Rebel creature token, then attach this to it.)\nWhenever equipped creature and at least one other creature attack, draw a card.\nEquip {1}{W}",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "For Mirrodin!",
+    "Equip"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "manifold_mouse",
+  "source": "scryfall",
+  "name": "Manifold Mouse",
+  "mana_cost": "{1}{R}",
+  "type_line": "Creature — Mouse Soldier",
+  "oracle_text": "Offspring {2} (You may pay an additional {2} as you cast this spell. If you do, when this creature enters, create a 1/1 token copy of it.)\nAt the beginning of combat on your turn, target Mouse you control gains your choice of double strike or trample until end of turn.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Offspring"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "id": "fire_covenant",
+  "source": "scryfall",
+  "name": "Fire Covenant",
+  "mana_cost": "{1}{B}{R}",
+  "type_line": "Instant",
+  "oracle_text": "As an additional cost to cast this spell, pay X life.\nFire Covenant deals X damage divided as you choose among any number of target creatures.",
+  "cmc": 3,
+  "colors": [
+    "B",
+    "R"
+  ],
+  "color_identity": [
+    "B",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

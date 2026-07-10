@@ -1,0 +1,19 @@
+{
+  "id": "get_lost",
+  "source": "scryfall",
+  "name": "Get Lost",
+  "mana_cost": "{1}{W}",
+  "type_line": "Instant",
+  "oracle_text": "Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens. (They're artifacts with \"{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.\")",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Explore"
+  ]
+}

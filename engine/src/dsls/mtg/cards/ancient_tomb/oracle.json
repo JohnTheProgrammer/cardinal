@@ -1,0 +1,16 @@
+{
+  "id": "ancient_tomb",
+  "source": "scryfall",
+  "name": "Ancient Tomb",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {C}{C}. This land deals 2 damage to you.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C"
+  ]
+}

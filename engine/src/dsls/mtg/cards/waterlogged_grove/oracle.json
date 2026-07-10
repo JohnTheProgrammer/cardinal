@@ -1,0 +1,20 @@
+{
+  "id": "waterlogged_grove",
+  "source": "scryfall",
+  "name": "Waterlogged Grove",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}, Pay 1 life: Add {G} or {U}.\n{1}, {T}, Sacrifice this land: Draw a card.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G",
+    "U"
+  ]
+}

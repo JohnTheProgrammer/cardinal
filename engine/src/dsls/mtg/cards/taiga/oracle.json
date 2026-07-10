@@ -1,0 +1,20 @@
+{
+  "id": "taiga",
+  "source": "scryfall",
+  "name": "Taiga",
+  "mana_cost": "",
+  "type_line": "Land — Mountain Forest",
+  "oracle_text": "({T}: Add {R} or {G}.)",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G",
+    "R"
+  ]
+}

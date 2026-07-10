@@ -1,0 +1,18 @@
+{
+  "id": "mox_emerald",
+  "source": "scryfall",
+  "name": "Mox Emerald",
+  "mana_cost": "{0}",
+  "type_line": "Artifact",
+  "oracle_text": "{T}: Add {G}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G"
+  ]
+}

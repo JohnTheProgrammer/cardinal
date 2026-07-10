@@ -1,0 +1,20 @@
+{
+  "id": "blooming_marsh",
+  "source": "scryfall",
+  "name": "Blooming Marsh",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or fewer other lands.\n{T}: Add {B} or {G}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G"
+  ]
+}

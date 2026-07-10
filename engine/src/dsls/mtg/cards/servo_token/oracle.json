@@ -1,0 +1,8 @@
+{
+  "id": "servo_token",
+  "name": "Servo",
+  "mana_cost": "",
+  "type_line": "Artifact Creature — Servo",
+  "oracle_text": "",
+  "source": "token"
+}

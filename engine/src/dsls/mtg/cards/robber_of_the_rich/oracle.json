@@ -1,0 +1,22 @@
+{
+  "id": "robber_of_the_rich",
+  "source": "scryfall",
+  "name": "Robber of the Rich",
+  "mana_cost": "{1}{R}",
+  "type_line": "Creature — Human Archer Rogue",
+  "oracle_text": "Reach, haste\nWhenever this creature attacks, if defending player has more cards in hand than you, exile the top card of their library. During any turn you attacked with a Rogue, you may cast that card and you may spend mana as though it were mana of any color to cast that spell.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Reach",
+    "Haste"
+  ]
+}

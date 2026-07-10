@@ -1,0 +1,17 @@
+{
+  "id": "stern_scolding",
+  "source": "scryfall",
+  "name": "Stern Scolding",
+  "mana_cost": "{U}",
+  "type_line": "Instant",
+  "oracle_text": "Counter target creature spell with power or toughness 2 or less.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

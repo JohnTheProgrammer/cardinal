@@ -1,0 +1,24 @@
+{
+  "id": "carnage_crimson_chaos",
+  "source": "scryfall",
+  "name": "Carnage, Crimson Chaos",
+  "mana_cost": "{2}{B}{R}",
+  "type_line": "Legendary Creature — Symbiote Villain",
+  "oracle_text": "Trample\nWhen Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains \"This creature attacks each combat if able\" and \"When this creature deals combat damage to a player, sacrifice it.\"\nMayhem {B}{R}",
+  "power": "4",
+  "toughness": "3",
+  "cmc": 4,
+  "colors": [
+    "B",
+    "R"
+  ],
+  "color_identity": [
+    "B",
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Mayhem",
+    "Trample"
+  ]
+}
