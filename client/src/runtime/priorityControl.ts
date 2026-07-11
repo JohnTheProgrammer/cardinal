@@ -39,6 +39,13 @@ export interface PriorityControlOpts {
    *  true, else it resolves; pass-turn also disengages on a respondable stack.
    *  Empty-handed ⇒ false ⇒ auto-pass. Never consulted in FULL mode. */
   hasReactivePlay?: () => boolean;
+  /** SMART only: phases whose EMPTY-STACK windows hold whenever
+   *  `hasReactivePlay` is true, marked stop or not (batch 6 E, Arena parity —
+   *  combat steps: once attackers/blocks are declared there is no later window
+   *  to act before blocks/damage, so a seat with a real play must be handed
+   *  the window; mana-only hands still sweep). Non-combat empty windows keep
+   *  auto-passing regardless of held instants. */
+  reactivePhases?: Set<string>;
   /** Is there a pending choice THIS seat must answer? A pending choice freezes the
    *  game, but an OPPONENT's choice (their declare-attackers, their scry) is not
    *  ours — it must not disengage our pass-turn. Falls back to "any pending choice
@@ -149,14 +156,20 @@ export class PriorityControl {
       if (topOurs) return pass;
       return reactive ? null : pass;
     }
-    // Empty stack, unmarked window ⇒ auto-pass. Arena does NOT stop you on an
-    // empty window just because you HOLD an instant/flash: being able to cast
-    // something is a PROACTIVE play you initiate yourself (click the card, or
-    // MARK the phase to stop there), not a reaction to anything. A stop here
-    // comes only from a marked phase (checked above) or a respondable stack
-    // (checked above) — so holding Opt on the opponent's upkeep no longer
-    // interrupts the sweep. To interact at instant speed on an unmarked empty
-    // window, mark that phase or use Full control.
+    // REACTIVE COMBAT WINDOWS (batch 6 E — Arena parity): an empty-stack
+    // window in a declared combat step is the LAST chance to act before
+    // blocks/damage, so it holds whenever the seat has a real play (instant/
+    // flash or non-mana ability; mana-only sweeps on) even without a marked
+    // stop. This is what "smart" means in Arena's combat: stop when you have
+    // available actions, never a dead click when you don't.
+    if (reactive && (o.reactivePhases?.has(view.turnState.phaseId ?? '') ?? false)) return null;
+    // Empty stack, unmarked NON-COMBAT window ⇒ auto-pass. Arena does NOT stop
+    // you on an empty window just because you HOLD an instant/flash: being
+    // able to cast something is a PROACTIVE play you initiate yourself (click
+    // the card, or MARK the phase to stop there), not a reaction to anything.
+    // A stop here comes only from a marked phase (checked above), a
+    // respondable stack (checked above), or a reactive combat window — so
+    // holding Opt on the opponent's upkeep still doesn't interrupt the sweep.
     return pass;
   }
 

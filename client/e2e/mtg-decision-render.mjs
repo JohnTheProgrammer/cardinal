@@ -65,7 +65,11 @@ const overlayCards = () => page.evaluate(() => {
   const visit = (n) => {
     if (typeof n.instanceId === 'string' && n.instanceId) {
       ids.push(n.instanceId);
-      detail.push({ id: n.instanceId, alpha: n.alpha, interactive: n.eventMode === 'static' });
+      // "interactive" = TAPPABLE. Since batch 6 A every overlay card is
+      // eventMode'd for hover-to-front (the fan's reading mechanic), so the
+      // tap affordance is the cursor: wirePick sets 'pointer' only on cards
+      // with an answer; context cards stay hover-only.
+      detail.push({ id: n.instanceId, alpha: n.alpha, interactive: n.eventMode === 'static' && n.cursor === 'pointer' });
     }
     (n.children || []).forEach(visit);
   };

@@ -18,10 +18,11 @@ const castOffer = { type: 'CAST_SPELL', playerId: 'p1', payload: { cardId: 'bolt
  *  decision: true = it auto-passes, false = it holds and asks. */
 function decide(opts: {
   active: string; me: string; phase: string; actions: any[]; mode?: 'full'; stack?: number; passTurn?: boolean;
+  stopsMine?: string[];
 }): boolean {
   const control = new (PriorityControl as any)({
     storageKey: 'cgc-mtg-test',
-    defaultStopsMine: MINE,
+    defaultStopsMine: opts.stopsMine ?? MINE,
     defaultStopsTheirs: THEIRS,
     forcedFull: opts.mode === 'full',
     view: () => ({ turnState: { turnNumber: 3, activePlayerId: opts.active, phaseId: opts.phase }, fields: { pending_choices: [], stack: Array(opts.stack ?? 0).fill({}) } }),
@@ -37,6 +38,7 @@ function decide(opts: {
     onControlsChanged: () => {},
     // mirror the MTG controller's wiring exactly
     hasReactivePlay: () => opts.actions.some((a: any) => a.type === 'CAST_SPELL' || a.type === 'ACTIVATE_ABILITY'),
+    reactivePhases: new Set(['combat_attackers', 'combat_blockers', 'combat_damage']),
   });
   if (opts.passTurn) control.togglePassTurn(); // one-shot "pass turn" engaged (stamps turn 3)
   control.maybeAutoPass();
@@ -47,8 +49,19 @@ function decide(opts: {
 //    when you actually hold a play, not on a fixed phase mark ──
 ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass] }) === true,
   'defender AUTO-PASSES opponent combat_attackers with no play (Arena reactive default)');
-ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass, castOffer] }) === true,
-  'defender AUTO-PASSES opponent combat_attackers even holding an instant (empty stack, no mark — Arena does not stop on castability)');
+// batch 6 E — REACTIVE COMBAT WINDOWS: a declared combat step is the last
+// chance to act before blocks/damage, so a real play HOLDS it even unmarked.
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass, castOffer] }) === false,
+  'defender HOLDS opponent combat_attackers with an instant (reactive combat window, batch 6 E)');
+const manaOffer = { type: 'ACTIVATE_MANA_ABILITY', playerId: 'p1', payload: { cardId: 'island' } };
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass, manaOffer] }) === true,
+  'defender AUTO-PASSES opponent combat_attackers with ONLY mana abilities (mana-only sweeps on)');
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_attackers', actions: [pass, castOffer], stopsMine: ['main1', 'main2'] }) === false,
+  "attacker HOLDS their own UNMARKED combat_attackers when holding a trick (the batch-6 report: stops toggled off must not blind-pass into blockers)");
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_attackers', actions: [pass], stopsMine: ['main1', 'main2'] }) === true,
+  'attacker with no play AUTO-PASSES their own unmarked combat_attackers (no dead click)');
+ok(decide({ active: 'p1', me: 'p1', phase: 'combat_damage', actions: [pass, castOffer], stopsMine: ['main1', 'main2'] }) === false,
+  'combat_damage is reactive too (first-strike/pump windows)');
 ok(decide({ active: 'p2', me: 'p1', phase: 'combat_blockers', actions: [pass] }) === true,
   'defender AUTO-PASSES opponent combat_blockers with no play (real block declaration is a pending choice / extraHold)');
 // ── your OWN combat still stops by default (MINE keeps the combat marks) ──
@@ -71,7 +84,9 @@ const fetchOffer = { type: 'ACTIVATE_ABILITY', playerId: 'p1', payload: { source
 ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass, fetchOffer] }) === true,
   'defender AUTO-PASSES opponent main1 with only a fetchland ability available (empty window is not a hold)');
 ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, fetchOffer] }) === true,
-  'defender AUTO-PASSES every empty opponent phase holding only a fetchland (no per-phase stop)');
+  'defender AUTO-PASSES combat_start holding only a fetchland (combat_start is NOT a declared-combat window)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass, fetchOffer] }) === false,
+  'defender HOLDS opponent combat_attackers with a non-mana ability (Arena counts any real action)');
 // but on a LIVE stack an ability IS a real response and still holds
 ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass, fetchOffer], stack: 1 }) === false,
   'defender HOLDS on a live stack with a non-mana ability response (fetch/pump can respond to the stack)');
@@ -102,6 +117,8 @@ ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass], stac
   'PASS-TURN skips a stack spell you CANNOT respond to (keeps flowing)');
 ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, castOffer], stack: 1, passTurn: true }) === false,
   'PASS-TURN disengages on a stack spell you CAN respond to (does not blind-skip a removal spell)');
+ok(decide({ active: 'p2', me: 'p1', phase: 'combat_attackers', actions: [pass, castOffer], passTurn: true }) === true,
+  'PASS-TURN sweeps a reactive combat window (explicit "to end of turn" outranks the combat hold)');
 
 // ── PASS-TURN survives an OPPONENT's pending choice (their declare-attackers) ──
 // but still disengages on OUR OWN pending decision.

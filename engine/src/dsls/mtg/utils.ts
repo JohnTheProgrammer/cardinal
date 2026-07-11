@@ -4177,7 +4177,12 @@ export function planManaPayment(
     state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
     playerId: string,
     cost: string,
-    opts: { forCreatureSpell?: boolean; forArtifactSpell?: boolean; forLegendarySpell?: boolean; forSpell?: boolean; excludeSourceId?: string } = {}
+    opts: { forCreatureSpell?: boolean; forArtifactSpell?: boolean; forLegendarySpell?: boolean; forSpell?: boolean; excludeSourceId?: string;
+        /** Manual-payment mode (full-control cast, batch 6 C): plan from the
+         *  FLOATING POOLS ONLY — never auto-tap a source. A null plan then
+         *  means "the float doesn't cover it yet", which is exactly the
+         *  disabled-CAST signal the client needs. */
+        poolsOnly?: boolean } = {}
 ): ManaTapPlan | null {
     if (cost.includes('(')) {
         // Hybrid pips: DON'T just take the first payable variant — that taps
@@ -4230,7 +4235,7 @@ export function planManaPayment(
         return (isCreatureNow(state, perm) ? 2 : 0) + (Object.keys(b.abilities ?? {}).length > 0 ? 1 : 0);
     };
     const sources: Source[] = [];
-    for (const perm of state.fields.battlefield[playerId] || []) {
+    for (const perm of opts.poolsOnly ? [] : (state.fields.battlefield[playerId] || [])) {
         if (perm.id === opts.excludeSourceId) continue; // {T}-cost source can't also pay mana
         if (perm.counters?.tapped) continue;
         const options: Source['options'] = [];

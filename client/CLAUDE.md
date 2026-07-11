@@ -34,7 +34,28 @@ confirm bar / choice overlay / combat commit:
 `ConfirmBar`/`RailConfirm` (`src/runtime/`) and the choice overlays
 (`games/mtg/choices.ts` `button`, `ui/shapes/shapeOverlay.ts`) already apply
 this — `choices.ts` centralizes it in `verbColor(label)` so a `CONFIRM…`/
-`CANCEL…`/`DECLINE…` label is colored by its verb automatically. Card-specific
+`CANCEL…`/`DECLINE…` label is colored by its verb automatically.
+
+**SMART CAST is its own dial** (user decision 2026-07-11, batch 6 C): auto-pay
+on cast (smart cast, default ON — 'Pay: Auto') is separate from auto-pass
+(smart priority). FULL control always pays manually regardless of the dial —
+never autocast there. Manual pay: the cast is HELD stamped `poolsOnly` (the
+ENGINE refuses to auto-tap — `planManaPayment` opts, DSL-level), the held card
+raises staged-orange out of the hand, non-participants dim, hand green goes
+dark (green = actionable NOW, only in mode 'none'), and CAST arms only when
+the float covers the cost. The payMana mode survives its own mana taps
+(`setInputEnabled` exempts it). Guard: `e2e/mtg-manual-pay.mjs`.
+
+**CONFIRM is visible from FIRST RENDER, disabled until armed** (user decision
+2026-07-11, batch 6): on every staged pattern the committing verb renders
+IMMEDIATELY; before a valid selection it is GRAYED and inert (`verbButton`'s
+`setEnabled` in both `choices.ts` and `shapeOverlay.ts`), never absent — a
+late-appearing confirm reads as "my selection tap commits". Validity gates by
+family: staged-pick → a card staged; count families → exact/windowed count
+reached; division → full amount divided; order → fully ordered; London
+mulligan → N bottomed. Keep the pre-existing invalid-tap toast as a belt.
+Guard: `e2e/mtg-choice-soup.mjs` asserts present+disabled pre-stage,
+armed post-stage. Card-specific
 choice verbs that are NOT one of the three words (e.g. "Pay {2}" / "Don't pay")
 stay neutral parchment — the three-verb language is for the generic
 stage/commit/skip controls, not per-card wording.
@@ -43,6 +64,56 @@ stage/commit/skip controls, not per-card wording.
 single-legal-target ability auto-COMPOSES its target and STAGES it (orange) with
 an explicit green CONFIRM — it must never submit on its own. `choices.ts`
 `stageForcedTarget` is the reference surface.
+
+**The Choice Overlay and its card surfaces** (named 2026-07-11, batch 6 — the
+modal that renders pending choices: mulligans, picks, non-active-field views;
+MTG's implementation is `games/mtg/choices.ts` `MtgChoiceOverlay`). Its three
+card-layout modes are a closed set:
+
+| surface | when | behavior |
+|---------|------|----------|
+| **Fan Row** (`cardRow`) | one row of cards (mulligan hand, reveals, staged picks) | overlap-don't-shrink: readable size, gap squeezes to 28% of card width under pressure |
+| **Card Grid** (`renderCardGrid`) | ≤24-card pools | height-first sizing, rows fan under width pressure |
+| **Scroll Grid** (`renderScrollGrid`) | 25+ pools / enlarged prefs | masked viewport, wheel scroll, type-to-filter |
+
+**Hover-to-front is the fan's READING mechanic, not an action affordance**:
+EVERY card on these surfaces floats to the front and grows on hover — display-
+only and inert context cards included (zIndex 450, under the 500 button tier).
+Tap-ability is wired separately and only where an answer exists. Batch 6
+regression lesson: gating hover on tap-ability killed mulligan-hand reading;
+the guard lives in `e2e/mtg-hotseat.mjs`.
+
+## The smart-priority contract (Arena parity; deviations are LISTED here)
+
+`runtime/priorityControl.ts` — one decision table, shared MTG/GA. SMART mode
+auto-passes a priority window unless one of these holds it (checked in order):
+
+1. **Own pending choice** — always a stop (an opponent's choice freezes the
+   game but is not ours).
+2. **Game-specific hold** (`extraHold`) — MTG: a block declaration is pending.
+3. **Marked phase stop** — the rail's per-phase marks; an explicit mark always
+   wins, even over an unanswerable stack.
+4. **Respondable live stack** — a stack holds only when `hasReactivePlay()`
+   (an affordable instant/flash CAST_SPELL offer or a non-mana
+   ACTIVATE_ABILITY; mana abilities never count). Your OWN fresh top-of-stack
+   auto-passes (no hold-priority-to-chain by default — batch 4 E).
+5. **Reactive combat window** (batch 6 E) — an empty-stack window in a
+   DECLARED combat step (`reactivePhases`: MTG combat_attackers /
+   combat_blockers / combat_damage) holds whenever `hasReactivePlay()` — the
+   last chance to act before blocks/damage. Mana-only hands sweep on.
+
+Everything else auto-passes — including empty non-combat windows while you
+hold an instant (castability is proactive, not a stop; mark the phase or use
+FULL). PASS-TURN (one-shot) sweeps everything except your own pending
+choices, `extraHold`, and a respondable stack — it outranks marked stops AND
+reactive combat windows by design. FULL mode never auto-passes anything.
+
+**Deliberate Arena deviations**: (a) your own fresh cast auto-passes instead
+of holding to chain; (b) PASS-TURN stops for a respondable stack even
+untargeted (Arena only stops when targeted); (c) GA's combat decisions ride
+pending choices, so rule 5's set is empty for GA. Unit proofs:
+`e2e/priority-stop.test.ts` (30 cases) — extend it with any behavior change,
+and record new deviations HERE in the same commit.
 
 ## Naming vocabulary (use these words EXACTLY — they are load-bearing)
 

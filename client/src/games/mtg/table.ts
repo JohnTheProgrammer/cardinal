@@ -37,6 +37,7 @@ import {
 import type { MtgCardDef } from './engine';
 import { MTG_GESTURE_CLAIMS, claimedTypes, unclaimedOffers, type GestureClaim } from './claims';
 import type { LayerInfo } from '../../ui/v2/infoColumn';
+import { commitFrame } from '../../core/commitFrame';
 
 interface MatchView {
   readonly state: MState;
@@ -82,7 +83,7 @@ type Mode =
   /** FULL-CONTROL manual mana (dogfood #5): a cast is staged and awaiting an
    *  explicit CAST after the player taps their own sources for mana. Holds the
    *  fully-composed CAST_SPELL action; battlefield taps float mana meanwhile. */
-  | { kind: 'payMana'; action: GameAction };
+  | { kind: 'payMana'; action: GameAction; cardId?: string };
 
 export class MtgTable extends Container {
   readonly fx: FxLayer;
@@ -200,6 +201,14 @@ export class MtgTable extends Container {
   private stagedBlocks = new Map<string, string>(); // blockerId → attackerId
   private inputEnabled = true;
   private fullControl = false; // mirror of the priority mode; drives manual pay-mana (#5)
+  /** Manual mana payment engaged (batch 6 C): full control ALWAYS pays
+   *  manually (no autocast there — user decision), and smart mode pays
+   *  manually when the separate SMART-CAST toggle is off. */
+  private manualCast = false;
+  private payButton!: Container;
+  private payLabel!: Text;
+  /** Flip the smart-cast (auto-pay) toggle — batch 6 C's second dial. */
+  onToggleSmartCast?: () => void;
   private keyHandler = (e: KeyboardEvent): void => {
     if (e.key === 'Escape') { this.cancelMode(); return; }
     // Modal card-size setting (dogfood #8): [ / ] shrink / grow the card faces
@@ -262,6 +271,10 @@ export class MtgTable extends Container {
     this.confirmButton.addChildAt(this.confirmAccent, 1);
     ({ button: this.modeButton, label: this.modeLabel } = this.buildButton(76, 580, 108));
     this.modeButton.on('pointertap', () => this.onCycleMode?.());
+    // SMART CAST is its own dial (batch 6 C): auto-pay when casting vs float
+    // mana yourself. Distinct from smart PRIORITY (the pass automation above).
+    ({ button: this.payButton, label: this.payLabel } = this.buildButton(76, 620, 108));
+    this.payButton.on('pointertap', () => this.onToggleSmartCast?.());
     ({ button: this.passTurnButton, label: this.passTurnLabel } = this.buildButton(76, 540, 108));
     {
       const cancel = this.buildButton(76, 540, 108);
@@ -422,7 +435,11 @@ export class MtgTable extends Container {
 
   setInputEnabled(on: boolean): void {
     this.inputEnabled = on;
-    if (!on) this.cancelMode();
+    // A stale mode dies when the seat loses control — EXCEPT manual pay
+    // (batch 6 C): its mana taps SUBMIT mid-mode, so input blinks off during
+    // the tap's own update cycle and the held cast must survive its own
+    // payment (this blink was the "tapping a land exits cast mode" report).
+    if (!on && this.mode.kind !== 'payMana') this.cancelMode();
   }
 
   /** Networked match with consent takebacks on: surface the REQUEST TAKEBACK
@@ -434,8 +451,13 @@ export class MtgTable extends Container {
   }
 
   /** Priority-control readout: mode button, pass-turn button, phase stop dots. */
-  setControls(mode: 'full' | 'smart', passingTurn: boolean, stopsMine: Set<string>, stopsTheirs: Set<string>): void {
+  setControls(mode: 'full' | 'smart', passingTurn: boolean, stopsMine: Set<string>, stopsTheirs: Set<string>, smartCast = true): void {
     this.fullControl = mode === 'full'; // gates the manual pay-mana cast flow (#5)
+    // Manual payment when: FULL control (never autocast there — batch 6 C) or
+    // the smart-cast dial is off. The pay readout mirrors the effective state.
+    this.manualCast = this.fullControl || !smartCast;
+    this.payLabel.text = this.manualCast ? 'Pay: Manual' : 'Pay: Auto';
+    this.payLabel.style.fill = this.manualCast ? COLORS.parchment : COLORS.playableGlow;
     this.modeLabel.text = mode === 'smart' ? 'Auto: Smart' : 'Auto: Full';
     this.modeLabel.style.fill = mode === 'smart' ? COLORS.playableGlow : COLORS.parchment;
     this.passTurnLabel.text = passingTurn ? 'Passing turn…' : 'Pass turn';
@@ -662,6 +684,7 @@ export class MtgTable extends Container {
     });
     const who = pid === this.match.perspective ? 'your' : `${pid}'s`;
     this.v2Browser.show(`Known cards in ${who} hidden zones`, faces);
+    commitFrame(this.app); // clickable immediately — see core/commitFrame.ts
   }
 
   private openZoneBrowser(pid: string, zone: 'graveyard' | 'exile'): void {
@@ -690,6 +713,7 @@ export class MtgTable extends Container {
       if (ids.size > 0) pick = { ids, onPick: (id) => { const c = cards.find(x => x.id === id); if (c) this.playFromZone(c); } };
     }
     this.v2Browser.show(`${who} ${zone}`, faces, pick ? { pick } : undefined);
+    commitFrame(this.app); // clickable immediately — see core/commitFrame.ts
   }
 
   /** Play/cast a card picked from a zone browser — a graveyard recast, a
@@ -796,6 +820,7 @@ export class MtgTable extends Container {
     this.syncStack(state);
     this.syncButtons(state, actions);
     this.syncFallback(state);
+    this.dressPayMana(); // CAST arms/grays as the floats change (batch 6 C)
   }
 
   /** Bucket every UNCLAIMED offer by the entity it names ('' = player-level).
@@ -1195,10 +1220,18 @@ export class MtgTable extends Container {
       const sprite = new MtgCardSprite(card, cardDefOf(card.entityId));
       sprite.scale.set(0.74);
       const staging = this.mode.kind === 'target' && this.mode.castCardId === card.id;
+      const paying = this.mode.kind === 'payMana' && this.mode.cardId === card.id;
       if (staging) {
         // the card being cast stays WHERE IT WAS DROPPED while its targets
         // stage (user: it snapped home and only the arrow marked the spot)
         sprite.position.set((this.mode as { fromX: number }).fromX, (this.mode as { fromY: number }).fromY);
+        sprite.zIndex = 500;
+        sprite.setOutline('selected');
+      } else if (paying) {
+        // MANUAL PAY (batch 6 C): the held cast is visibly STAGED — raised out
+        // of the row with the orange staged outline — instead of silently
+        // snapping home (the mode used to be invisible).
+        sprite.position.set(this.L.rowCenterX + (i - (n - 1) / 2) * gap, this.L.handY - 70);
         sprite.zIndex = 500;
         sprite.setOutline('selected');
       } else {
@@ -1207,7 +1240,13 @@ export class MtgTable extends Container {
       }
       const playable = this.handPlayable(card);
       const fallback = this.isFallbackSubject(card.id);
-      sprite.setOutline((playable || fallback) && this.inputEnabled ? 'select' : null);
+      // GREEN = actionable NOW (affordance language): in ANY engaged mode
+      // (targeting, manual pay, block pick) hand cards are NOT playable — the
+      // old unconditional glow lied (batch 6 C report). Non-participants also
+      // dim so the engaged mode reads as a mode.
+      const idle = this.mode.kind === 'none';
+      sprite.setOutline((playable || fallback) && this.inputEnabled && idle ? 'select' : null);
+      sprite.alpha = idle || staging || paying ? 1 : 0.55;
       sprite.eventMode = 'static';
       sprite.cursor = 'pointer';
       sprite.on('pointerdown', (e: FederatedPointerEvent) => {
@@ -1707,7 +1746,7 @@ export class MtgTable extends Container {
    *  player taps their own mana sources, then committed by an explicit CAST. In
    *  smart mode (and for non-cast intents) it submits immediately, as before. */
   private submitCast(action: GameAction): void {
-    if (this.fullControl && action.type === 'CAST_SPELL') { this.beginPayMana(action); return; }
+    if (this.manualCast && action.type === 'CAST_SPELL') { this.beginPayMana(action); return; }
     this.onIntent?.(action);
   }
 
@@ -1715,14 +1754,26 @@ export class MtgTable extends Container {
    *  Battlefield taps float mana while this is up; CANCEL leaves any mana floated
    *  (real MTG — mana in the pool stays), CAST fires the held action. */
   private beginPayMana(action: GameAction): void {
-    this.mode = { kind: 'payMana', action };
+    // NO AUTOCAST in manual payment (batch 6 C): the held action is stamped
+    // `poolsOnly`, so the ENGINE itself refuses to tap sources for it — CAST
+    // arms (probe passes) only once the floating pools cover the cost. The
+    // engine stays the affordability authority (restricted pools, hybrids).
     const cardId = (action.payload as { cardId?: string } | undefined)?.cardId;
+    const manual = { ...action, payload: { ...(action.payload as Record<string, unknown> ?? {}), poolsOnly: true } } as GameAction;
+    this.mode = { kind: 'payMana', action: manual, ...(cardId !== undefined ? { cardId } : {}) };
     const card = cardId ? findVisibleInstance(this.match.state, cardId) : null;
     const cost = card ? (cardDefOf(card.entityId)?.manaCost ?? '') : '';
     this.confirmBar.show();
-    this.confirmBar.setConfirm(true, 'CAST');
-    this.toast.show(cost ? `Full control: tap sources for {${cost}}, then CAST` : 'Full control: tap sources, then CAST');
-    this.refreshDress();
+    this.toast.show(cost ? `Manual pay: float {${cost}} by tapping sources, then CAST` : 'Manual pay: tap sources, then CAST');
+    this.sync(); // re-dress: hand glow off, staged card marked, CAST armed-or-gray
+  }
+
+  /** CAST arms only when the engine accepts the pools-only cast (batch 6 C —
+   *  the disabled-until-armed language from the choice overlays, same rule). */
+  private dressPayMana(): void {
+    if (this.mode.kind !== 'payMana') return;
+    const payable = this.match.probe(this.mode.action) === null;
+    this.confirmBar.setConfirm(payable, 'CAST');
   }
 
   private commitPayMana(): void {
@@ -2169,6 +2220,7 @@ export class MtgTable extends Container {
   }
 
   private refreshDress(): void {
+    this.dressPayMana(); // CAST arms/grays as floats change (batch 6 C)
     for (const sprite of this.permSprites.values()) {
       this.dressPermanent(sprite, this.match.actions, this.match.perspective);
     }
@@ -2319,6 +2371,9 @@ export class MtgTable extends Container {
 
     layer.addChild(confirm, cancel);
     this.pickerLayer.addChild(layer);
+    // Fresh picker must be clickable IMMEDIATELY — see core/commitFrame.ts
+    // (batch 6 A root-cause; this popup was the historic cast-dialog flake).
+    commitFrame(this.app);
   }
 
   private closePicker(): void {

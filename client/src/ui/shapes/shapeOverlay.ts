@@ -223,12 +223,28 @@ export class ShapeOverlay extends Container {
   }
 
   private button(label: string, x: number, y: number, onTap: () => void, w = 300, labelColor?: number): Container {
+    return this.verbButton(label, x, y, onTap, w, labelColor).node;
+  }
+
+  /** A button with a DISABLED state (batch 6 B — closed-language rule: the
+   *  committing verb is visible from FIRST RENDER; before a valid selection it
+   *  renders GRAYED and inert, never absent). Mirror of the MTG overlay's
+   *  verbButton — this is the generic (HS/GA) half of the same sweep. */
+  private verbButton(label: string, x: number, y: number, onTap: () => void, w = 300, labelColor?: number):
+    { node: Container; setEnabled: (on: boolean) => void; setLabel: (s: string) => void } {
     const { button, label: labelText } = flatButton(label, w, 40);
+    const activeFill = labelColor !== undefined ? labelColor : labelText.style.fill;
     if (labelColor !== undefined) labelText.style.fill = labelColor;
     button.position.set(x, y);
     button.on('pointertap', onTap);
     this.addChild(button);
-    return button;
+    const setEnabled = (on: boolean): void => {
+      button.eventMode = on ? 'static' : 'none';
+      button.cursor = on ? 'pointer' : 'default';
+      button.alpha = on ? 1 : 0.45;
+      labelText.style.fill = on ? activeFill : 0x8a8a90;
+    };
+    return { node: button, setEnabled, setLabel: (t: string) => { labelText.text = t; } };
   }
 
   /** A centered row of labeled buttons submitting fixed answers. An option may
@@ -397,10 +413,14 @@ export class ShapeOverlay extends Container {
     this.hint('Click items in the order they should resolve (first click resolves first).');
     const chosen: number[] = [];
     const badges: Text[] = [];
-    const repaint = (): void => items.forEach((_v, i) => {
-      const at = chosen.indexOf(i);
-      badges[i]!.text = at >= 0 ? String(at + 1) : '';
-    });
+    let paintConfirm: () => void = () => {};
+    const repaint = (): void => {
+      items.forEach((_v, i) => {
+        const at = chosen.indexOf(i);
+        badges[i]!.text = at >= 0 ? String(at + 1) : '';
+      });
+      paintConfirm();
+    };
     const n = items.length;
     const gap = Math.min(300, n > 1 ? 1000 / (n - 1) : 0);
     items.forEach((el, i) => {
@@ -421,10 +441,13 @@ export class ShapeOverlay extends Container {
       this.addChild(badge);
       badges.push(badge);
     });
-    this.button('CONFIRM ORDER', STAGE_W / 2, STAGE_H - 110, () => {
+    const confirmOrder = this.verbButton('CONFIRM ORDER', STAGE_W / 2, STAGE_H - 110, () => {
       if (chosen.length !== items.length) { host.toast(`Order all ${items.length} items first.`); return; }
       host.submit({ [shape.key]: chosen.map(i => items[i]) });
     }, 320, COLORS.confirmGreen);
+    // grayed until fully ordered (batch 6 B); repaint keeps it in sync
+    paintConfirm = () => confirmOrder.setEnabled(chosen.length === items.length);
+    paintConfirm();
   }
 
   private renderPartition(shape: Extract<InteractionShape, { kind: 'partition' }>, host: ShapeHost): void {
@@ -504,15 +527,19 @@ export class ShapeOverlay extends Container {
       this.button('−', x - 60, STAGE_H / 2 + 60, () => step(-1), 60);
       this.button('+', x + 60, STAGE_H / 2 + 60, () => step(1), 60);
     });
-    const confirm = this.button(`CONFIRM (${total}/${total})`, STAGE_W / 2, STAGE_H - 90, () => {
+    const confirm = this.verbButton(`CONFIRM (0/${total})`, STAGE_W / 2, STAGE_H - 90, () => {
       const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
       if (sum !== total) { host.toast(`Assign all ${total} (currently ${sum}).`); return; }
       const division: Record<string, number> = {};
       alloc.forEach((v, id) => { if (v > 0) division[id] = v; });
       host.submit({ [shape.key]: division });
     }, 320, COLORS.confirmGreen);
-    const confirmText = confirm.children[1] as Text;
-    refresh = () => { confirmText.text = `CONFIRM (${[...alloc.values()].reduce((a, b) => a + b, 0)}/${total})`; };
+    refresh = () => { // grayed until the full amount is divided (batch 6 B)
+      const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
+      confirm.setLabel(`CONFIRM (${sum}/${total})`);
+      confirm.setEnabled(sum === total);
+    };
+    refresh();
   }
 
   private renderPalette(shape: Extract<InteractionShape, { kind: 'palette' }>, host: ShapeHost): void {
@@ -525,7 +552,8 @@ export class ShapeOverlay extends Container {
       text: '', style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 40, fontWeight: 'bold', fill: 0xffffff, stroke: { color: 0x000000, width: 5 } }),
     });
     readout.anchor.set(0.5); readout.position.set(STAGE_W / 2, STAGE_H / 2 - 90); this.addChild(readout);
-    const paint = (): void => { readout.text = picked.join(' '); };
+    let paintConfirm: () => void = () => {};
+    const paint = (): void => { readout.text = picked.join(' '); paintConfirm(); };
     shape.symbols.forEach((sym, i) => {
       const x = STAGE_W / 2 + (i - (shape.symbols.length - 1) / 2) * 120;
       this.button(sym, x, STAGE_H / 2, () => {
@@ -534,10 +562,12 @@ export class ShapeOverlay extends Container {
       }, 96);
     });
     this.button('Undo', STAGE_W / 2 - 180, STAGE_H - 110, () => { picked.pop(); paint(); }, 200, COLORS.cancelDullRed);
-    this.button('CONFIRM', STAGE_W / 2 + 180, STAGE_H - 110, () => {
+    const confirm = this.verbButton('CONFIRM', STAGE_W / 2 + 180, STAGE_H - 110, () => {
       if (picked.length !== count) { host.toast(`Choose exactly ${count}.`); return; }
       host.submit({ [shape.key]: picked.join('') });
     }, 200, COLORS.confirmGreen);
+    paintConfirm = () => confirm.setEnabled(picked.length === count); // grayed until complete (batch 6 B)
+    paintConfirm();
   }
 
   private renderName(shape: Extract<InteractionShape, { kind: 'name' }>, host: ShapeHost): void {
@@ -619,15 +649,18 @@ export class ShapeOverlay extends Container {
       badges.set(id, badge);
     });
     const label = (): string => `CONFIRM (${picked.length}${opts.min === opts.max ? `/${opts.max}` : ''})`;
-    const confirm = this.button(label(), STAGE_W / 2, STAGE_H - 90, () => {
+    const confirm = this.verbButton(label(), STAGE_W / 2, STAGE_H - 90, () => {
       if (picked.length < opts.min || picked.length > opts.max) {
         host.toast(opts.min === opts.max ? `Choose ${opts.min} first.` : `Choose ${opts.min}–${opts.max} first.`);
         return;
       }
       host.submit(build([...picked]));
     }, 320, COLORS.confirmGreen);
-    const confirmText = confirm.children[1] as Text;
-    refresh = () => { confirmText.text = label(); };
+    refresh = () => { // grayed until the pick window is satisfied (batch 6 B)
+      confirm.setLabel(label());
+      confirm.setEnabled(picked.length >= opts.min && picked.length <= opts.max);
+    };
+    refresh();
     repaint();
   }
 

@@ -17,6 +17,7 @@ import { wait } from '../../core/tween';
 import { Z } from '../../theme';
 import { cardDef, type HSCardInstance } from './engine';
 import { CardSprite } from './cardSprite';
+import { commitFrame } from '../../core/commitFrame';
 import { ShapeOverlay, shapeForChoice, type ShapeHost, type Answer } from '../../ui/shapes/shapeOverlay';
 
 export class Controller {
@@ -215,6 +216,7 @@ export class Controller {
    *  everything else). */
   private async runMulligan(humanChoice: HSCardInstance): Promise<void> {
     await this.mulligan.show(this.match.state.fields.hand[HUMAN] || []);
+    commitFrame(this.app); // clickable immediately — see core/commitFrame.ts
     const replace = await new Promise<string[]>(resolve => (this.mulligan.onConfirm = resolve));
     await this.mulligan.dismiss();
     this.table.suppressBanners = false; // the game-start banner rides START_TURN
@@ -265,6 +267,7 @@ export class Controller {
       labelForId: id => instanceOf(id)?.name ?? cardDef(id)?.name ?? id,
     };
     this.shapes.render(shapeForChoice(choice.entityId, cardDef), host);
+    commitFrame(this.app); // clickable immediately — see core/commitFrame.ts
   }
 
   // ─── human actions ──────────────────────────────────────────────────────────
@@ -322,5 +325,6 @@ export class Controller {
       this.table.setInputEnabled(true);
       this.table.sync(this.match.state);
     }
+    commitFrame(this.app); // rebuilt board clickable immediately — see core/commitFrame.ts
   }
 }

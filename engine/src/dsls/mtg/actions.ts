@@ -626,6 +626,9 @@ function payAndTap(
     quote: CastCostQuote,
     payment: Record<string, unknown>,
     cardId: string,
+    /** Manual payment (batch 6 C): mirror of the guard's poolsOnly — the plan
+     *  must not tap sources; the guard already proved the float covers it. */
+    poolsOnly = false,
 ): { payActions: GameAction[]; tapActions: GameAction[]; poolActions: GameAction[] } {
     const payActions: GameAction[] = [];
     for (const comp of quote.components) {
@@ -650,7 +653,7 @@ function payAndTap(
     const hastePool = state.counters.floating_mana_haste[pid] ?? '';
     // guard proved a plan exists; recompute it (same pure inputs →
     // same plan), tap its sources, and pay from the effective pools
-    const plan = planManaPayment(state, pid, cost, { forSpell: true, forCreatureSpell: isCreature, forArtifactSpell: isArtifact, forLegendarySpell: isLegendary })!;
+    const plan = planManaPayment(state, pid, cost, { forSpell: true, poolsOnly, forCreatureSpell: isCreature, forArtifactSpell: isArtifact, forLegendarySpell: isLegendary })!;
     let effectiveGeneral = pool;
     let effectiveRestricted = restrictedPool;
     let effectiveArtifact = artifactPool;
@@ -1129,13 +1132,20 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 // to cast that spell" — rewrite colored pips to generic so any
                 // color pays (mirrors the ACTIVATE_ABILITY any-color path).
                 const castMana = card.counters?.castAnyColor ? spendAsAnyColor(quote.mana) : quote.mana;
+                // Manual payment (batch 6 C, full-control cast): a client that
+                // wants "never auto-tap for me" stamps `poolsOnly` on the cast —
+                // the plan may then use only the floating pools, so the guard's
+                // verdict doubles as the client's disabled-CAST signal.
+                const poolsOnly = action.payload?.poolsOnly === true;
                 if (planManaPayment(state, pid, castMana, {
-                    forSpell: true,
+                    forSpell: true, poolsOnly,
                     forCreatureSpell: behavior.types.includes('creature'),
                     forArtifactSpell: behavior.types.includes('artifact'),
                     forLegendarySpell: behavior.supertypes?.includes('Legendary') === true,
                 }) === null) {
-                    return `Cannot pay '${card.name}' cost '${castMana}' — not enough mana (floating + untapped sources).`;
+                    return poolsOnly
+                        ? `Cannot pay '${card.name}' cost '${castMana}' from floating mana alone — float the mana first (manual payment).`
+                        : `Cannot pay '${card.name}' cost '${castMana}' — not enough mana (floating + untapped sources).`;
                 }
 
                 if (behavior.validateTargets) {
@@ -1197,7 +1207,7 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
 
                 // Three seams (defined above): pay the cost + settle pools; stamp
                 // the persisted cast-time choices; run the flag-gated riders.
-                const { payActions, tapActions, poolActions } = payAndTap(state, pid, card, behavior, quote, payment, cardId);
+                const { payActions, tapActions, poolActions } = payAndTap(state, pid, card, behavior, quote, payment, cardId, action.payload?.poolsOnly === true);
                 const stampActions = castStampActions(state, pid, card, cardId, behavior, action, quote, fromZone, options);
                 const riderActions = castTimeRiders(state, pid, card, cardId, behavior, action, targets);
 

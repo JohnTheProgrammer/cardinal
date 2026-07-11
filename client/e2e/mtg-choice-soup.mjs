@@ -30,6 +30,21 @@ const offers = await page.evaluate(() =>
   window.__game.debugActions.filter(a => a.type === 'SUBMIT_CHOICE').map(a => a.payload.answer));
 if (offers.length !== 2) fail(`soup should surface exactly the two {keep} arms, got ${JSON.stringify(offers)}`);
 
+// GUARD (batch 6 B): the committing verb is visible from FIRST RENDER and
+// DISABLED until a selection arms it — a late-appearing confirm reads as
+// "my tap commits". Assert CONFIRM exists NOW (pre-stage) and is inert.
+const preStage = await page.evaluate(() => {
+  let hit = null;
+  const visit = (n) => {
+    if (!hit && typeof n.text === 'string' && n.text.trim().toUpperCase().startsWith('CONFIRM')) hit = n.parent;
+    (n.children || []).forEach(visit);
+  };
+  visit(window.__game.choices);
+  return hit ? { present: true, enabled: hit.eventMode === 'static' } : { present: false };
+});
+if (!preStage.present) fail('CONFIRM must be VISIBLE before any selection (batch 6 B rule)');
+if (preStage.enabled) fail('CONFIRM must be DISABLED before any selection (batch 6 B rule)');
+
 // Single-id-key picks STAGE + CONFIRM now (batch 5 D — the confirmation is
 // the only executor). Drive by tree-walk (locate-by-real-position rule),
 // never raw coordinates.
@@ -50,17 +65,20 @@ const staged = await page.evaluate(() => {
 if (!staged) fail('no interactive legend card to stage');
 await page.waitForTimeout(200);
 const confirmed = await page.evaluate(() => {
+  // (batch 6 B) staging must ARM the confirm: only a live (eventMode static)
+  // button may be tapped — a synthetic emit on a disabled node would lie.
   let hit = null;
   const visit = (n) => {
     if (!hit && typeof n.text === 'string' && n.text.trim().toUpperCase().startsWith('CONFIRM')) hit = n.parent;
     (n.children || []).forEach(visit);
   };
   visit(window.__game.choices);
-  if (!hit) return false;
+  if (!hit) return 'missing';
+  if (hit.eventMode !== 'static') return 'still-disabled';
   hit.emit('pointertap');
-  return true;
+  return 'tapped';
 });
-if (!confirmed) fail('no CONFIRM after staging the legend pick');
+if (confirmed !== 'tapped') fail(`CONFIRM after staging: ${confirmed} (must be armed by the stage)`);
 await page.waitForFunction(
   () => (window.__game?.debugState?.fields.pending_choices?.length ?? 0) === 0,
   null, { timeout: 10000 },

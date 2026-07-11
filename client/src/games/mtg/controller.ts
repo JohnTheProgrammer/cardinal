@@ -22,6 +22,7 @@ import { isTestMode } from '../../core/testmode';
 import { PriorityControl } from '../../runtime/priorityControl';
 import { mtgArt } from './art';
 import { playPromptChime, toggleAudioMuted } from '../../core/audio';
+import { commitFrame } from '../../core/commitFrame';
 import { COLORS, Z } from '../../theme';
 
 /**
@@ -85,6 +86,9 @@ export class MtgController {
   private terminated = false;
   private config: MatchConfig | undefined;
   private priority!: PriorityControl;
+  /** SMART CAST (batch 6 C): auto-pay when casting. Its own dial, separate
+   *  from smart PRIORITY — full control always pays manually regardless. */
+  private smartCast = localStorage.getItem('cgc-mtg-smartcast') !== '0';
   private pumping = false;
   private hotseat: boolean;
   /** Registered gesture claims (mirrors the table's) — the affordance hook keys
@@ -145,6 +149,10 @@ export class MtgController {
       // a "response"). Drives the stack-stop and pass-turn disengagement.
       hasReactivePlay: () =>
         this.match.actions.some(a => a.type === 'CAST_SPELL' || a.type === 'ACTIVATE_ABILITY'),
+      // Declared combat steps hold whenever a real play exists (batch 6 E —
+      // Arena parity), marked stop or not; mana-only hands still sweep.
+      // combat_damage included: first-strike/pump windows are real decisions.
+      reactivePhases: new Set(['combat_attackers', 'combat_blockers', 'combat_damage']),
       // A pending choice only stops US when it's OURS to answer — the opponent's
       // declare-attackers / scry freezes the game but mustn't kill our pass-turn.
       ownChoicePending: () =>
@@ -157,6 +165,12 @@ export class MtgController {
       onControlsChanged: () => this.pushControls(),
     });
     this.table.onCycleMode = () => this.priority.cycleMode();
+    this.table.onToggleSmartCast = () => {
+      this.smartCast = !this.smartCast;
+      localStorage.setItem('cgc-mtg-smartcast', this.smartCast ? '1' : '0');
+      this.table.toast.show(this.smartCast ? 'Smart cast: auto-pay on CAST' : 'Manual pay: float mana, then CAST');
+      this.pushControls();
+    };
     this.table.onPassTurn = () => this.priority.togglePassTurn();
     this.table.onModalSizeChanged = () => this.choices.rescale();
     this.table.onToggleStop = (phase, side) => this.priority.toggleStop(phase, side);
@@ -544,7 +558,7 @@ export class MtgController {
   }
 
   private pushControls(): void {
-    this.table.setControls(this.priority.passMode, this.priority.passingTurn, this.priority.stopsMine, this.priority.stopsTheirs);
+    this.table.setControls(this.priority.passMode, this.priority.passingTurn, this.priority.stopsMine, this.priority.stopsTheirs, this.smartCast);
   }
 
   /** Bot mode: play queued steps in order, then hand control back. */
@@ -598,6 +612,13 @@ export class MtgController {
     const choice = headChoice(state);
     if (choice && chooserOf(choice) === perspective && !isCombatChoice(choice)) {
       this.choices.showChoice(state, choice, choiceAnswersFor(this.match.actions, choice.id));
+      // A rebuilt MODAL must be clickable IMMEDIATELY (batch 6 A root-cause):
+      // without this the fresh overlay is hit-test-stale until the next
+      // rendered frame and a quick click falls through to the backdrop.
+      // Scoped to overlay rebuilds ONLY — an unconditional per-update render
+      // doubled SwiftShader work and blew the browser tier's budget (long
+      // games render thousands of extra frames the ticker would coalesce).
+      commitFrame(this.app);
     } else {
       this.choices.hideChoice();
     }

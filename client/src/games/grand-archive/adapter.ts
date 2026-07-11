@@ -3,6 +3,7 @@
 // offer-driven and stay dark until GA enumerate hooks land engine-side.
 
 import type { Application, Container } from 'pixi.js';
+import { commitFrame } from '../../core/commitFrame';
 import type { GameAdapter, MatchConfig } from '../../runtime/adapter';
 import { GaHotseat, LORRAINE_STARTER, RAI_STARTER, grandArchiveDsl, type GameAction, type GACardDef } from './engine';
 import { GaTable } from './table';
@@ -17,6 +18,7 @@ const GA_DEFAULT_STOPS_MINE = ['materialize', 'main'];
 const GA_DEFAULT_STOPS_THEIRS: string[] = [];
 
 class GaController {
+  private app: Application;
   private match: GaHotseat;
   private table: GaTable;
   private disposed = false;
@@ -31,6 +33,7 @@ class GaController {
     const params = new URLSearchParams(location.search);
     this.hotseat = params.get('hotseat') === '1';
     this.match = new GaHotseat(seed, { hotseat: this.hotseat, ...(config !== undefined ? { config } : {}) });
+    this.app = app;
     this.table = new GaTable(app, this.match);
     this.table.zIndex = Z.board;
     root.addChild(this.table);
@@ -144,6 +147,7 @@ class GaController {
     this.priority.maybeAutoPass();
     if (!this.priority.autoPassArmed && !this.match.hasQueued) this.table.setInputEnabled(true);
     this.table.sync();
+    commitFrame(this.app); // rebuilt board clickable immediately — see core/commitFrame.ts
   }
 
   private pushControls(): void {

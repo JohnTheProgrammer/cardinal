@@ -296,6 +296,15 @@ export class MtgChoiceOverlay extends Container {
   }
 
   private button(label: string, x: number, y: number, onTap: () => void, wide = false, labelColor?: number): Container {
+    return this.verbButton(label, x, y, onTap, wide, labelColor).node;
+  }
+
+  /** A button with a DISABLED state (batch 6 B — closed-language rule: on
+   *  every staged pattern the committing verb is visible FROM FIRST RENDER;
+   *  before a valid selection it renders GRAYED and inert, never absent, so
+   *  the user always knows the selection tap is not the executor). */
+  private verbButton(label: string, x: number, y: number, onTap: () => void, wide = false, labelColor?: number):
+    { node: Container; setEnabled: (on: boolean) => void; setLabel: (s: string) => void } {
     // STACKING TIERS (batch 5 — the fan's sortableChildren flipped the overlay
     // from insertion-order to zIndex-order and z0 buttons fell UNDER fan
     // cards, eating clicks; probe-proven on the mulligan KEEP): cards 0..n,
@@ -304,23 +313,29 @@ export class MtgChoiceOverlay extends Container {
     c.zIndex = 500;
     const w = wide ? 320 : 220;
     const g = new Graphics();
-    g.rect(-w / 2, -17, w, 34).fill({ color: 0x3b3b41 });
-    g.rect(-w / 2, -17, w, 34).stroke({ width: 1, color: 0x77777d });
-    c.addChild(g);
     const t = new Text({
       text: label,
       style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 16, fontWeight: 'bold', fill: labelColor ?? verbColor(label), wordWrap: true, wordWrapWidth: w - 24, align: 'center' }),
     });
     t.anchor.set(0.5);
-    c.addChild(t);
+    const paint = (enabled: boolean): void => {
+      g.clear();
+      g.rect(-w / 2, -17, w, 34).fill({ color: enabled ? 0x3b3b41 : 0x2a2a2e });
+      g.rect(-w / 2, -17, w, 34).stroke({ width: 1, color: enabled ? 0x77777d : 0x48484d });
+      t.style.fill = enabled ? (labelColor ?? verbColor(t.text)) : 0x6a6a70;
+      c.eventMode = enabled ? 'static' : 'none';
+      c.cursor = enabled ? 'pointer' : 'default';
+      c.alpha = enabled ? 1 : 0.85;
+      if (!enabled) c.scale.set(1); // never stuck mid-hover
+    };
+    c.addChild(g, t);
     c.position.set(x, y);
-    c.eventMode = 'static';
-    c.cursor = 'pointer';
     c.on('pointertap', onTap);
     c.on('pointerover', () => c.scale.set(1.05));
     c.on('pointerout', () => c.scale.set(1));
+    paint(true);
     this.addChild(c);
-    return c;
+    return { node: c, setEnabled: paint, setLabel: (s: string) => { t.text = s; } };
   }
 
   private renderButtons(options: { label: string; answer: Answer }[]): void {
@@ -363,13 +378,16 @@ export class MtgChoiceOverlay extends Container {
       sprite.alpha = 0;
       animateProps(sprite, { alpha: 1 }, { duration: 200, delay: i * 40 });
       this.sortableChildren = true;
+      // Hover-to-front is the fan's READING mechanic — every row gets it,
+      // display-only included (batch 6 A: gating it on onTap was a batch-4
+      // over-fix that killed mulligan hover). The batch-4 click-eater this
+      // gate guarded against is dead twice over: the band cap keeps rows out
+      // of the button band, and the STACKING TIERS (buttons 500 > hover 450)
+      // make buttons win every hit-test regardless (scenario F guards it).
+      sprite.eventMode = 'static';
+      sprite.on('pointerover', () => { sprite.zIndex = 450; sprite.scale.set(scale * 1.08); });
+      sprite.on('pointerout', () => { sprite.zIndex = i; sprite.scale.set(scale); });
       if (onTap) {
-        // Interactive rows get hover-to-front (the fan mechanic); DISPLAY-ONLY
-        // rows stay pointer-transparent — an eventMode'd card overlapping a
-        // button EATS its clicks (broke the mulligan KEEP button, batch 4).
-        sprite.eventMode = 'static';
-        sprite.on('pointerover', () => { sprite.zIndex = 450; sprite.scale.set(scale * 1.08); });
-        sprite.on('pointerout', () => { sprite.zIndex = i; sprite.scale.set(scale); });
         sprite.cursor = 'pointer';
         sprite.on('pointertap', () => onTap(card, sprite));
       }
@@ -400,7 +418,6 @@ export class MtgChoiceOverlay extends Container {
       this.addChild(hint);
     }
 
-    let keepText: Text | null = null;
     const keepLabel = (): string =>
       needBottom ? `Keep (${this.selected.size}/${bottomCount} to bottom)` : 'Keep this hand';
 
@@ -414,17 +431,23 @@ export class MtgChoiceOverlay extends Container {
       } else {
         this.onToast?.(`Already ${bottomCount} selected — unselect one first.`);
       }
-      if (keepText) keepText.text = keepLabel();
+      refreshKeep();
     } : undefined);
 
-    const keepButton = this.button(keepLabel(), STAGE_W / 2 - 190, STAGE_H - 150, () => {
+    const keepButton = this.verbButton(keepLabel(), STAGE_W / 2 - 190, STAGE_H - 150, () => {
       if (needBottom && this.selected.size !== bottomCount) {
         this.onToast?.(`Select ${bottomCount} card(s) to put on the bottom first.`);
         return;
       }
       this.submit({ keep: true, bottom: [...this.selected] });
     }, true);
-    keepText = keepButton.children[1] as Text;
+    // London bottoming: Keep is visible but GRAYED until N cards are chosen
+    // (batch 6 B); a plain keep (no bottoming) is enabled from the start.
+    keepButton.setEnabled(!needBottom);
+    const refreshKeep = (): void => {
+      keepButton.setLabel(keepLabel());
+      keepButton.setEnabled(!needBottom || this.selected.size === bottomCount);
+    };
     this.button('Mulligan (redraw 7)', STAGE_W / 2 + 190, STAGE_H - 150, () => this.submit({ mulligan: true }), true);
   }
 
@@ -700,17 +723,16 @@ export class MtgChoiceOverlay extends Container {
    *  submit on first tap routes through here. */
   private stageCardRow(cards: MtgCardInstance[], y: number, answerOf: (card: MtgCardInstance) => Answer): void {
     let staged: MtgCardInstance | null = null;
-    let confirmBtn: Container | null = null;
+    // CONFIRM visible from FIRST RENDER, disabled until a card is staged
+    // (batch 6 B — a late-appearing confirm reads as "my tap commits").
+    const confirm = this.verbButton('CONFIRM', STAGE_W / 2, STAGE_H - 56,
+      () => { if (staged) this.submit(answerOf(staged)); }, true);
+    confirm.setEnabled(false);
     const sprites: MtgCardSprite[] = this.cardRow(cards, y, (card, sprite) => {
       staged = staged?.id === card.id ? null : card;
       sprites.forEach(sp => { if (!sp.destroyed) sp.setOutline(null); });
       if (staged) sprite.setOutline('selected');
-      if (staged && !confirmBtn) {
-        confirmBtn = this.button('CONFIRM', STAGE_W / 2, STAGE_H - 56, () => { if (staged) this.submit(answerOf(staged)); }, true);
-      } else if (!staged && confirmBtn) {
-        confirmBtn.destroy({ children: true });
-        confirmBtn = null;
-      }
+      confirm.setEnabled(staged !== null);
     });
   }
 
@@ -930,7 +952,7 @@ export class MtgChoiceOverlay extends Container {
     });
 
     const hasAlts = (spec.alternatives?.length ?? 0) > 0;
-    const confirm = this.button(label(), STAGE_W / 2 - (hasAlts ? 190 : 0), STAGE_H - 150, () => {
+    const confirm = this.verbButton(label(), STAGE_W / 2 - (hasAlts ? 190 : 0), STAGE_H - 150, () => {
       if (this.pickOrder.length < min || this.pickOrder.length > max) {
         this.onToast?.(min === max ? `Pick ${min} card(s) first.` : `Pick ${min}–${max} card(s) first.`);
         return;
@@ -938,8 +960,13 @@ export class MtgChoiceOverlay extends Container {
       const rest = cards.map(c => c.id).filter(id => !this.pickOrder.includes(id));
       this.submit(spec.build([...this.pickOrder], rest)); // probe is the authority on a short pool
     }, true);
-    const confirmText = confirm.children[1] as Text;
-    refreshConfirm = () => { confirmText.text = label(); };
+    // visible from first render, GRAYED until the pick window is satisfied
+    // (batch 6 B); the toast above stays as a belt for raced taps.
+    refreshConfirm = () => {
+      confirm.setLabel(label());
+      confirm.setEnabled(this.pickOrder.length >= min && this.pickOrder.length <= max);
+    };
+    refreshConfirm();
     spec.alternatives?.forEach((alt, i) =>
       this.button(alt.label, STAGE_W / 2 + 190 + i * 340, STAGE_H - 150, () => this.submit(alt.answer), true));
   }
@@ -1023,15 +1050,19 @@ export class MtgChoiceOverlay extends Container {
       this.button('−', sx - 44, y, () => step(-1), true);
       this.button('+', sx + 44, y, () => step(1), true);
     });
-    const confirm = this.button('CONFIRM (0/' + total + ')', STAGE_W / 2, STAGE_H - 150, () => {
+    const confirm = this.verbButton('CONFIRM (0/' + total + ')', STAGE_W / 2, STAGE_H - 150, () => {
       const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
       if (sum !== total) { this.onToast?.(`Assign all ${total} (currently ${sum}).`); return; }
       const division: Record<string, number> = {};
       alloc.forEach((v, id) => { if (v > 0) division[id] = v; });
       this.submit(spec.build(division));
     }, true);
-    const confirmText = confirm.children[1] as Text;
-    refreshTotal = () => { confirmText.text = `CONFIRM (${[...alloc.values()].reduce((a, b) => a + b, 0)}/${total})`; };
+    refreshTotal = () => { // grayed until the full amount is divided (batch 6 B)
+      const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
+      confirm.setLabel(`CONFIRM (${sum}/${total})`);
+      confirm.setEnabled(sum === total);
+    };
+    refreshTotal();
   }
 
   /** Pick `count` symbols from a fixed palette, repeats allowed. */
@@ -1041,7 +1072,11 @@ export class MtgChoiceOverlay extends Container {
     const picked: string[] = [];
     const readout = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 40, fontWeight: 'bold', fill: 0xffffff, stroke: { color: 0x000000, width: 5 } }) });
     readout.anchor.set(0.5); readout.position.set(STAGE_W / 2, STAGE_H / 2 - 90); this.addChild(readout);
-    const paint = (): void => { readout.text = picked.join(' '); };
+    // paint refreshes the readout AND the confirm's armed state (batch 6 B —
+    // grayed until the exact count is chosen). Declared before confirm via
+    // forward reference so the symbol/undo buttons share one refresher.
+    let paintConfirm: () => void = () => {};
+    const paint = (): void => { readout.text = picked.join(' '); paintConfirm(); };
     spec.symbols.forEach((sym, i) => {
       const x = STAGE_W / 2 + (i - (spec.symbols.length - 1) / 2) * 120;
       this.button(sym.label, x, STAGE_H / 2, () => {
@@ -1050,10 +1085,12 @@ export class MtgChoiceOverlay extends Container {
       }, true);
     });
     this.button('Undo', STAGE_W / 2 - 190, STAGE_H - 150, () => { picked.pop(); paint(); }, true);
-    this.button('CONFIRM', STAGE_W / 2 + 190, STAGE_H - 150, () => {
+    const confirm = this.verbButton('CONFIRM', STAGE_W / 2 + 190, STAGE_H - 150, () => {
       if (picked.length !== count) { this.onToast?.(`Choose exactly ${count}.`); return; }
       this.submit(spec.build([...picked]));
     }, true);
+    paintConfirm = () => confirm.setEnabled(picked.length === count);
+    paintConfirm();
   }
 
   /** Type-to-search a name from the candidate list; submit the exact match. */
@@ -1109,14 +1146,17 @@ export class MtgChoiceOverlay extends Container {
       const badge = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 34, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 5 } }) });
       badge.anchor.set(0.5); badge.position.set(sprites[i]!.x, sprites[i]!.y - MTG_CARD_H / 2 - 26); this.addChild(badge); badges.set(c.id, badge);
     });
-    const confirm = this.button(`CONFIRM (0/${need})`, STAGE_W / 2, STAGE_H - 150, () => {
+    const confirm = this.verbButton(`CONFIRM (0/${need})`, STAGE_W / 2, STAGE_H - 150, () => {
       if (picked.length !== need) { this.onToast?.(`Pick ${need} card(s) first.`); return; }
       const untap = (state.fields.battlefield[chooser] || [])
         .filter(p => p.counters?.tapped && behaviorOf(p).types.includes('land')).slice(0, 3).map(p => p.id);
       this.submit({ discard: [...picked], untap });
     }, true);
-    const confirmText = confirm.children[1] as Text;
-    refresh = () => { confirmText.text = `CONFIRM (${picked.length}/${need})`; };
+    refresh = () => { // grayed until the exact count is picked (batch 6 B)
+      confirm.setLabel(`CONFIRM (${picked.length}/${need})`);
+      confirm.setEnabled(picked.length === need);
+    };
+    refresh();
   }
 
   /** Ajani, Nacatl Avenger: keep exactly one nonland permanent of EACH type you
@@ -1148,14 +1188,17 @@ export class MtgChoiceOverlay extends Container {
         this.addChild(sprite); outlines.set(card.id, sprite);
       });
     });
-    const confirm = this.button('CONFIRM (0/' + rows.length + ')', STAGE_W / 2, STAGE_H - 100, () => {
+    const confirm = this.verbButton('CONFIRM (0/' + rows.length + ')', STAGE_W / 2, STAGE_H - 100, () => {
       if (keep.size !== rows.length) { this.onToast?.('Choose one to keep for each type.'); return; }
       const answer: Record<string, string> = {};
       keep.forEach((id, type) => { answer[type] = id; });
       this.submit({ keep: answer });
     }, true);
-    const confirmText = confirm.children[1] as Text;
-    refresh = () => { confirmText.text = `CONFIRM (${keep.size}/${rows.length})`; };
+    refresh = () => { // grayed until every type has a keeper (batch 6 B)
+      confirm.setLabel(`CONFIRM (${keep.size}/${rows.length})`);
+      confirm.setEnabled(keep.size === rows.length);
+    };
+    refresh();
   }
 
   private hintText(text: string): void {
@@ -1394,7 +1437,11 @@ export class MtgChoiceOverlay extends Container {
 
     let stagedId: string | null = null;
     let stagedAnswer: Answer | null = null;
-    let confirmBtn: Container | null = null;
+    // CONFIRM visible from FIRST RENDER, disabled until a card is staged
+    // (batch 6 B — a late-appearing confirm reads as "my tap commits").
+    const confirm = this.verbButton('CONFIRM', STAGE_W / 2, STAGE_H - 56,
+      () => { if (stagedAnswer) this.submit(stagedAnswer); }, true);
+    confirm.setEnabled(false);
     const appliers = new Map<string, (o: 'select' | 'selected') => void>();
     const poolMode: PoolMode = {
       staged: () => stagedId,
@@ -1403,10 +1450,7 @@ export class MtgChoiceOverlay extends Container {
         stagedId = card.id;
         stagedAnswer = answer;
         for (const [id, apply] of appliers) apply(id === stagedId ? 'selected' : 'select');
-        if (!confirmBtn) {
-          confirmBtn = this.button('CONFIRM', STAGE_W / 2, STAGE_H - 56,
-            () => { if (stagedAnswer) this.submit(stagedAnswer); }, true);
-        }
+        confirm.setEnabled(true);
       },
     };
     this.renderCardGrid(pool, poolMode);
@@ -1512,8 +1556,15 @@ export class MtgChoiceOverlay extends Container {
     scale: number,
     pool?: PoolMode
   ): void {
-    if (pick.answer === null) return; // context card — visible, inert
+    // Hover-to-front for EVERY card, context (inert) cards included — it's the
+    // fan's READING mechanic, not an action affordance (batch 6 A: the early
+    // null-answer return also skipped hover, so overlapped context cards
+    // couldn't be read).
     sprite.eventMode = 'static';
+    const baseZ = sprite.zIndex; // fan position — restored after hover-to-front
+    sprite.on('pointerover', () => { sprite.scale.set(scale * 1.12); sprite.zIndex = 450; });
+    sprite.on('pointerout', () => { sprite.scale.set(scale); sprite.zIndex = baseZ; });
+    if (pick.answer === null) return; // context card — readable, never actionable
     sprite.cursor = 'pointer';
     if (pool) {
       const apply = (o: 'select' | 'selected'): void => { if (!sprite.destroyed) sprite.setOutline(o); };
@@ -1523,9 +1574,6 @@ export class MtgChoiceOverlay extends Container {
     } else {
       sprite.on('pointertap', () => this.submit(pick.answer!));
     }
-    const baseZ = sprite.zIndex; // fan position — restored after hover-to-front
-    sprite.on('pointerover', () => { sprite.scale.set(scale * 1.12); sprite.zIndex = 450; });
-    sprite.on('pointerout', () => { sprite.scale.set(scale); sprite.zIndex = baseZ; });
   }
 
   /** 25+ card pools (full-library tutors): masked viewport, wheel scroll,
