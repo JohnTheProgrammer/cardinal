@@ -38,6 +38,16 @@ export const tamiyo_collector_of_tales = {
             choices: {
                 name_a_card: {
                     name: 'Tamiyo +1: name a nonland card, then dig the top four',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: () => {
+                        const names = new Set<string>();
+                        for (const def of Object.values(getMtgDsl().cards ?? {})) {
+                            if (def.name && !def.types.includes('land') && !def.types.includes('choice') && !def.types.includes('ability')) names.add(def.name);
+                            if (names.size >= 60) break; // bounded — totality needs SOME, the client's type-to-search composes the rest
+                        }
+                        return [...names].map(name => ({ name }));
+                    },
                     validateAnswer: (_state, _choice, answer) => {
                         const nm = (answer as { name?: unknown })?.name;
                         if (typeof nm !== 'string') return 'Answer must be { name: <a nonland card name> }.';

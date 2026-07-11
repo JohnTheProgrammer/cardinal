@@ -318,8 +318,17 @@ function handleRequestTakeback(conn: ClientConn): void {
   const lobby = currentLobby(conn);
   const member = lobby?.members.find(m => m.conn === conn);
   if (!lobby?.host || !member?.playerId) return;
-  if (!lobby.allowTakebacks) return void send(conn, { t: 'error', message: 'Takebacks are disabled for this table.' });
   if (lobby.pendingTakeback) return void send(conn, { t: 'error', message: 'A takeback request is already pending.' });
+  // Local legal undo (Arena-style, deferred-strengthening item 6b): when the
+  // requester's last root action was information-neutral and consequence-free
+  // (the session PROVES it — e.g. untapping a land whose mana is unspent), it
+  // rewinds INSTANTLY: no consent modal, and available even when the lobby
+  // disabled consent takebacks (there is nothing to consent to — the opponent
+  // observed no consequence). Everything else falls through to consent.
+  if (lobby.host.localUndo(member.playerId)) {
+    return void send(conn, { t: 'takebackResolved', accepted: true });
+  }
+  if (!lobby.allowTakebacks) return void send(conn, { t: 'error', message: 'Takebacks are disabled for this table.' });
   if (!lobby.host.canTakeback(member.playerId)) return void send(conn, { t: 'error', message: 'Nothing to take back yet.' });
   lobby.pendingTakeback = member.playerId;
   // route the consent prompt to the opponent(s)

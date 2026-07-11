@@ -27,6 +27,10 @@ export const lutri_the_spellchaser = {
             choices: {
                 echo_pick: {
                     name: 'Lutri: copy which instant or sorcery spell you control?',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state, _choice, chooserId) =>
+                        state.fields.stack.filter(c => c.counters?.controller === chooserId).map(c => ({ spell: c.id })),
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { spell?: unknown })?.spell;
                         if (typeof t !== 'string') return 'Answer must be { spell: <stack spell id> }.';

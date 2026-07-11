@@ -54,13 +54,43 @@ if (offers.length !== 5) fail(`expected 5 enumerated offers (5 cards, no decline
 
 await page.screenshot({ path: process.env.SCRATCH + '/enum-choice-grid.png' });
 
-// grid is alphabetical: brainstorm, island, lightning_bolt, ponder, swamp
-// 5 cards, one row → gap 180, centered on 960, y = 250 + 105
-await page.mouse.click(960 + (3 - 2) * 180, 355); // ponder
+// Single-id-key picks STAGE + CONFIRM now (batch 5 D — the confirmation is
+// the only executor). Drive by tree-walk (locate-by-real-position rule),
+// never raw coordinates.
+const staged = await page.evaluate(() => {
+  const ponderId = window.__game.debugState.fields.deck.player_1
+    .find(c => c.entityId === 'ponder')?.id;
+  let hit = null;
+  const visit = (n) => {
+    if (!hit && n.instanceId === ponderId && n.eventMode === 'static') hit = n;
+    (n.children || []).forEach(visit);
+  };
+  visit(window.__game.choices);
+  if (!hit) return false;
+  hit.emit('pointertap');
+  return true;
+});
+if (!staged) fail('no interactive ponder card to stage');
+await page.waitForTimeout(200);
+const stillPending = await page.evaluate(
+  () => (window.__game?.debugState?.fields.pending_choices?.length ?? 0) > 0);
+if (!stillPending) fail('card click committed WITHOUT confirm — staging law broken');
+const confirmed = await page.evaluate(() => {
+  let hit = null;
+  const visit = (n) => {
+    if (!hit && typeof n.text === 'string' && n.text.trim().toUpperCase().startsWith('CONFIRM')) hit = n.parent;
+    (n.children || []).forEach(visit);
+  };
+  visit(window.__game.choices);
+  if (!hit) return false;
+  hit.emit('pointertap');
+  return true;
+});
+if (!confirmed) fail('no CONFIRM after staging the tutor pick');
 await page.waitForFunction(
   () => (window.__game?.debugState?.fields.pending_choices?.length ?? 0) === 0,
   null, { timeout: 10000 },
-).catch(() => fail('choice did not resolve after clicking a card'));
+).catch(() => fail('choice did not resolve after staging + CONFIRM'));
 const hand = await page.evaluate(() => window.__game.debugState.fields.hand.player_1.map(c => c.entityId));
 console.log('hand after tutor:', hand);
 if (!hand.includes('ponder')) fail('ponder not tutored to hand');

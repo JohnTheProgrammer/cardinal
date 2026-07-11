@@ -26,6 +26,15 @@ export const the_mightstone_and_weakstone = {
             choices: {
                 mode: {
                     name: 'Mightstone and Weakstone: draw two, or -5/-5 a creature',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state) => {
+                        const out: unknown[] = [{ mode: 'draw' }];
+                        for (const pid of state.players) {
+                            for (const c of state.fields.battlefield[pid] || []) out.push({ mode: 'weaken', target: c.id });
+                        }
+                        return out;
+                    },
                     validateAnswer: (state, _choice, answer) => {
                         const a = answer as { mode?: unknown; target?: unknown };
                         if (a?.mode === 'draw') return true;

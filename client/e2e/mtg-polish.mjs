@@ -115,8 +115,26 @@ const BASE = process.argv[2] ?? 'http://localhost:4611/';
   });
   if (!ponderAt) fail('filtered ponder card sprite not found on screen');
   await page.mouse.click(ponderAt.x, ponderAt.y);
+  // Single-id-key picks STAGE + CONFIRM now (batch 5 D — the confirmation is
+  // the only executor): the card click must NOT commit on its own.
+  await page.waitForTimeout(200);
+  const stillPending = await page.evaluate(
+    () => (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0);
+  if (!stillPending) fail('filtered card click committed WITHOUT confirm — staging law broken');
+  const confirmed = await page.evaluate(() => {
+    let hit = null;
+    const visit = n => {
+      if (!hit && typeof n.text === 'string' && n.text.trim().toUpperCase().startsWith('CONFIRM')) hit = n.parent;
+      (n.children || []).forEach(visit);
+    };
+    visit(window.__game.choices);
+    if (!hit) return false;
+    hit.emit('pointertap');
+    return true;
+  });
+  if (!confirmed) fail('no CONFIRM after staging the filtered pick');
   await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) === 0, null, { timeout: 10000 })
-    .catch(() => fail('filtered card click did not resolve the choice'));
+    .catch(() => fail('staged filtered pick did not resolve after CONFIRM'));
   const hand = await page.evaluate(() => window.__game.debugState.fields.hand.player_1.map(c => c.entityId));
   console.log('B hand:', JSON.stringify(hand));
   if (!hand.includes('ponder')) fail('ponder should be tutored to hand via the filtered grid');

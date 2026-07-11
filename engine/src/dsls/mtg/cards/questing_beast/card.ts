@@ -33,6 +33,10 @@ export const questing_beast = {
             choices: {
                 strike: {
                     name: 'Questing Beast: deal that much damage to a planeswalker the player controls',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state, choice) =>
+                        (state.fields.battlefield[choice.counters?.victim as string] || []).map(c => ({ target: c.id })),
                     validateAnswer: (state, choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;
                         if (typeof t !== 'string') return 'Answer must be { target: <planeswalker id> }.';

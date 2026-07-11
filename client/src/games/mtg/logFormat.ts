@@ -130,6 +130,11 @@ export function formatMtgStep(step: MtgStepLike): LogEntry[] {
       out.push({ text: `— Takeback: rewound ${pretty(String(undone.type ?? 'action'))} —`, bold: true, color: C.debug });
       break;
     }
+    case 'LOCAL_UNDO': { // consent-free legal undo (information-neutral action)
+      const undone = (p.action ?? {}) as { type?: string };
+      out.push({ text: `— Undo: ${pretty(String(undone.type ?? 'action'))} —`, bold: true, color: C.debug });
+      break;
+    }
     case 'DEBUG_STATE_EDIT':
       out.push({ text: '— state edited (debug) —', bold: true, color: C.debug });
       break;

@@ -34,6 +34,19 @@ export const territorial_kavu = {
             choices: {
                 marauder: {
                     name: 'Territorial Kavu attacks: choose one — discard then draw, or exile a card from a graveyard',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the
+                    // answer key is not soup-brewable — the choice was latent-
+                    // unanswerable at the seat until enumerated here.
+                    enumerateAnswers: (state, _choice, chooser) => {
+                        const out: unknown[] = [];
+                        for (const c of state.fields.hand[chooser] || []) out.push({ mode: 'loot', discard: c.id });
+                        if ((state.fields.hand[chooser] || []).length === 0) out.push({ mode: 'loot' });
+                        out.push({ mode: 'exile' }); // "up to one" — may exile none
+                        for (const pid of state.players) {
+                            for (const c of state.fields.graveyard[pid] || []) out.push({ mode: 'exile', card: c.id });
+                        }
+                        return out;
+                    },
                     validateAnswer: (state, _choice, answer, chooser) => {
                         const a = answer as { mode?: unknown; discard?: unknown; card?: unknown };
                         if (a?.mode === 'loot') {

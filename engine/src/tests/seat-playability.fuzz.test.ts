@@ -40,6 +40,7 @@
 // numbers are reproducible.
 
 import { runCampaign, type CampaignSpec, type Census, type ViolationClass } from '../conformance/campaign.js';
+import { harvestFixture } from '../conformance/repro-harvest.js';
 import { mtgDsl } from '../dsls/mtg/index.js';
 import { hearthstoneDsl } from '../dsls/hearthstone/index.js';
 import { grandArchiveDsl } from '../dsls/grand-archive/index.js';
@@ -74,6 +75,16 @@ const SPEC: CampaignSpec = {
     mtg: { deckSlices: 3, matchesPerSlice: 1 },
     hearthstone: { matches: 3 },
     grandArchive: { matches: 3 },
+    // REPRO-HARVEST (deferred-strengthening item 3): a violating match is
+    // auto-serialized — transcript + violations + harness meta — into
+    // src/tests/fixtures/repro/, where repro-regression.test.ts replays it
+    // forever. Commit the fixture together with the fix; the harvest path is
+    // printed with the red run.
+    onMatch: (r, meta) => {
+        const file = harvestFixture(r, meta);
+        // eslint-disable-next-line no-console
+        if (file) console.error(`repro-harvest: violating match serialized → ${file}`);
+    },
 };
 
 // KNOWN-violation baseline for SPEC (ratchet — see header). Regenerate via

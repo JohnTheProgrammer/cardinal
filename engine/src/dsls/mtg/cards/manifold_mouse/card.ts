@@ -48,6 +48,11 @@ export const manifold_mouse = {
                 combat_mode: {
                     name: 'Manifold Mouse: target Mouse gains double strike or trample until end of turn',
                     text: 'Target Mouse you control gains your choice of double strike or trample until end of turn.',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state, _choice, chooserId) =>
+                        (state.fields.battlefield[chooserId] || []).flatMap(c =>
+                            [{ mode: 'doubleStrike', target: c.id }, { mode: 'trample', target: c.id }]),
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const a = answer as { mode?: unknown; target?: unknown };
                         if (a?.mode !== 'doubleStrike' && a?.mode !== 'trample') {

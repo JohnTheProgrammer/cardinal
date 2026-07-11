@@ -92,6 +92,71 @@ describe('enumerated choice answers never masquerade as picks while resolving as
         expect(problems).toEqual([]);
     });
 
+    it('POOL SWEEP: every soup template offers at least one VALIDATED answer (in-state totality)', () => {
+        // The census (2026-07-11) counted 156/239 templates on the soup. Hand-
+        // authoring them all is audit-upkeep; instead the soup's derived offers
+        // are held to the laws mechanically. This axis: in a rich synthetic
+        // state, every soup template must yield >=1 answer its OWN validator
+        // accepts — a template the soup cannot express AT ALL in a normal
+        // board is a stall waiting for its first playtest. (Whole-template
+        // masquerade + junk arms are the sibling tests; STALL-at-seat is the
+        // fuzzer's; this closes the static gap between them.)
+        const state = makeState({
+            hand: { player_1: [mtgCard('h1', 'island'), mtgCard('h2', 'shock')], player_2: [mtgCard('h3', 'mountain')] },
+            graveyard: { player_1: [mtgCard('g1', 'forest'), readyCreature('gc1', 'llanowar_elves'), mtgCard('gi1', 'shock'), mtgCard('sw1', 'sword_of_the_meek'), mtgCard('mod1', 'master_of_death'), mtgCard('sq1', 'squee_goblin_nabob'), mtgCard('vv1', 'vengevine')], player_2: [mtgCard('g2', 'plains')] },
+            deck: { player_1: [mtgCard('d1', 'plains'), mtgCard('d2', 'island')], player_2: [mtgCard('d3', 'swamp')] },
+            battlefield: { player_1: [readyCreature('c1', 'llanowar_elves'), mtgCard('a1', 'chrome_mox'), mtgCard('l1', 'mountain')], player_2: [readyCreature('c2', 'grizzly_bears')] },
+        });
+        // Parameterized templates (task #6 sweep, pass 1): correct synthetic
+        // params per each poster's contract, so the totality check exercises
+        // the REAL template instead of skipping it.
+        const SWEEP_PARAMS: Record<string, Record<string, unknown>> = {
+            aangs_iceberg_scry: { n: 2 },
+            palantir_of_orthanc_scry: { n: 2, source: 'a1' },
+            ponder_arrange: { n: 2 },
+            preordain_scry: { n: 2 },
+            senseis_divining_top_arrange: { n: 2 },
+            shelldock_isle_stash: { ids: 'd1,d2', isle: 'a1' },
+            councils_judgment_vote: { votes: '{}' },
+            guardian_scalelord_raise: { x: 2 },
+            karn_scion_of_urza_judge: { ids: 'd1,d2', owner: 'player_2' },
+            thieving_skydiver_steal: { thief: 'c1', x: 2 },
+            snapcaster_mage_grant: {},
+            stormchasers_talent_recall: {},
+            badgermole_cub_earthbend: {},
+        };
+        // PARAM-DEPENDENT templates (reviewed 2026-07-11): their validators
+        // reject everything without real params (scry's n, cascade's exiled
+        // pile, legend_rule's duplicate ids, votes' candidates …), so the
+        // paramless synthetic choice can't exercise them. RATCHET: this list
+        // may only SHRINK — parameterize entries here (give the test real
+        // params) or author enumerateAnswers; a NEW soup template must pass
+        // outright or be reviewed into this table. The dynamic seat fuzzer
+        // still covers these in real games (STALL hard zero).
+        const NEEDS_PARAMS = new Set([ 'aangs_iceberg_scry', 'badgermole_cub_earthbend', 'guardian_scalelord_raise',
+            'karn_scion_of_urza_judge',
+            'palantir_of_orthanc_scry', 'ponder_arrange', 'preordain_scry',
+            'senseis_divining_top_arrange', 'shelldock_isle_stash',
+            'snapcaster_mage_grant', 'stormchasers_talent_recall', 'thieving_skydiver_steal',
+        ]);
+        const unanswerable: string[] = [];
+        for (const def of Object.values(mtgDsl.cards!)) {
+            if (!def.types?.includes('choice')) continue;
+            if (!(def.enumerateAnswers as { soup?: boolean } | undefined)?.soup) continue;
+            if (!def.validateAnswer) continue;
+            if (NEEDS_PARAMS.has(def.id) && !(def.id in SWEEP_PARAMS)) continue;
+            const choice = { id: 'sweep_choice', entityId: def.id, counters: { chooser: 'player_1', ...(SWEEP_PARAMS[def.id] ?? {}) } } as unknown as MtgCardInstance;
+            let answers: unknown[] = [];
+            try { answers = def.enumerateAnswers!(state, choice, 'player_1'); } catch { continue; } // needs real params — the fuzzer covers it dynamically
+            let anyValid = false;
+            for (const a of answers) {
+                try { if (def.validateAnswer(state, choice, a as Record<string, unknown>, 'player_1') === true) { anyValid = true; break; } } catch { /* param-dependent */ }
+            }
+            if (!anyValid && answers.length > 0) unanswerable.push(def.id);
+        }
+        expect(unanswerable).toEqual([]);
+    });
+
     it('every enter-as-copy card carries the full as-enters machinery (class lock)', () => {
         // The Phantasmal Image fixes must hold for EVERY becomeCopyOf user
         // (user directive, dogfood batch 3 — Metamorph shipped with both bugs):

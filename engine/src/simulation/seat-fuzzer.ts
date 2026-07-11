@@ -96,6 +96,14 @@ export interface MatchResult {
     exercised: Map<string, Set<string>>;
     /** Every distinct action type the driver actually submitted (progress proof). */
     submittedTypes: Set<string>;
+    /** Every root action submitted, in order — the POLICY-INDEPENDENT repro
+     *  transcript. Replaying it via `RunOptions.script` reproduces the exact
+     *  trajectory even after the driver's selection policy changes (the repro-
+     *  harvest fixture format, deferred-strengthening item 3). */
+    transcript: { seat: string; action: GameAction }[];
+    /** JSON of each seat's final redacted view — the replay-gate comparison
+     *  surface (same transcript ⇒ byte-identical seat-visible outcome). */
+    finalViews: Record<string, string>;
 }
 
 // ─── The game harness a caller supplies ──────────────────────────────────────
@@ -256,6 +264,12 @@ export interface RunOptions {
      *  When false, only the chosen offer is probed (fast long runs still get
      *  full PARITY on realized moves). Default true. */
     probeAll?: boolean;
+    /** REPLAY MODE (repro-harvest): drive from this recorded transcript instead
+     *  of the seeded policy — step i submits script[i] (probed first; a scripted
+     *  action that is no longer offered or no longer accepted records PARITY).
+     *  Every per-step invariant (VISIBILITY, JSON, STALL, decision-information)
+     *  still runs; the match ends when the script is exhausted. */
+    script?: { seat: string; action: GameAction }[];
 }
 
 /** Play one full match through the seat boundary, collecting violations, the
@@ -272,7 +286,7 @@ export function runMatch(harness: GameHarness, seed: string, opts: RunOptions): 
         game: harness.game, seed, steps: 0, terminal: false, hitStepCap: false,
         stopped: false, violations: [], shapes: new Map(),
         appeared: deckTemplates ?? new Set(), exercised: new Map(),
-        submittedTypes: new Set(),
+        submittedTypes: new Set(), transcript: [], finalViews: {},
     };
     const record = (v: Omit<Violation, 'game' | 'seed'>) =>
         result.violations.push({ game: harness.game, seed, ...v });
@@ -395,19 +409,35 @@ export function runMatch(harness: GameHarness, seed: string, opts: RunOptions): 
             }
         }
 
-        // Choose a move. Policy: with p=0.7 prefer a NON-pass move (so the board
-        // develops and cards get cast); else uniform over all. Deterministic.
-        const pool = probeAll ? submittable : flat;
-        if (pool.length === 0) {
-            // every offer failed PARITY — a deadlock the client can't escape.
-            result.stopped = true; result.stopReason = 'all-offers-illegal'; break;
+        // Choose a move. SCRIPT MODE: follow the recorded transcript verbatim
+        // (every loop iteration below this point submits exactly once, so the
+        // submitted count always equals `step` — script[step] is the next entry).
+        // LIVE MODE: with p=0.7 prefer a NON-pass move (so the board develops
+        // and cards get cast); else uniform over all. Deterministic either way.
+        let chosen: { seat: string; action: GameAction };
+        if (opts.script) {
+            if (step >= opts.script.length) break; // transcript exhausted — normal end
+            chosen = opts.script[step]!;
+            const stillOffered = flat.some(o => o.seat === chosen.seat
+                && JSON.stringify(o.action) === JSON.stringify(chosen.action));
+            if (!stillOffered) {
+                record({ class: 'PARITY', step, seat: chosen.seat, offer: chosen.action,
+                    detail: 'replayed transcript action is no longer among the seat\'s offers' });
+            }
+        } else {
+            const pool = probeAll ? submittable : flat;
+            if (pool.length === 0) {
+                // every offer failed PARITY — a deadlock the client can't escape.
+                result.stopped = true; result.stopReason = 'all-offers-illegal'; break;
+            }
+            const meaningful = pool.filter(o => !isLowValueOffer(o.action, harness.passActionTypes));
+            const bucket = (meaningful.length > 0 && rng.float() < 0.7) ? meaningful : pool;
+            chosen = rng.pick(bucket);
         }
-        const meaningful = pool.filter(o => !isLowValueOffer(o.action, harness.passActionTypes));
-        const bucket = (meaningful.length > 0 && rng.float() < 0.7) ? meaningful : pool;
-        const chosen = rng.pick(bucket);
 
-        // When not probing all, probe the chosen move for PARITY now.
-        if (!probeAll) {
+        // When not probing all (or replaying a script), probe the chosen move
+        // for PARITY now.
+        if (!probeAll || opts.script) {
             const r = safeProbe(chosen.seat, chosen.action);
             if ('crash' in r) {
                 record({ class: 'CRASH', step, seat: chosen.seat, offer: chosen.action, detail: `chosen offer probe threw: ${r.crash}` });
@@ -426,6 +456,7 @@ export function runMatch(harness: GameHarness, seed: string, opts: RunOptions): 
             set.add(chosen.action.type); result.exercised.set(tid, set);
         }
         result.submittedTypes.add(chosen.action.type);
+        result.transcript.push(chosen);
 
         // Submit through the seat. A synchronous throw is a CRASH (reducer bug).
         try {
@@ -438,5 +469,10 @@ export function runMatch(harness: GameHarness, seed: string, opts: RunOptions): 
     }
 
     result.steps = step;
+    // The replay-gate comparison surface: each seat's final redacted view.
+    // (A boundary crash was already recorded above; don't let it mask the run.)
+    try {
+        for (const p of players) result.finalViews[p] = JSON.stringify(seats.get(p)!.view());
+    } catch { /* CRASH already recorded */ }
     return result;
 }

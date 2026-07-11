@@ -45,13 +45,10 @@ export class Controller {
     this.shapes = new ShapeOverlay();
     this.shapes.zIndex = Z.overlay + 2;
     root.addChild(this.table, this.mulligan, this.shapes);
-    // Session meta-controls above ALL modal overlays (retrospective G4, MTG
-    // parity): the mulligan/shape overlays' full-stage dims must never block
-    // the LEAVE GAME button.
-    if (this.table.sessionLayer) {
-      this.table.sessionLayer.zIndex = Z.overlay + 3;
-      root.addChild(this.table.sessionLayer);
-    }
+    // Session meta-controls above ALL modal overlays (retrospective G4) —
+    // ONLY the controls strip: elevating the whole InfoColumn put card info +
+    // log above modals (dogfood batch 4 A).
+    this.table.sessionLayer?.mountControlsAbove(root, Z.overlay + 3);
 
     this.table.onIntent = a => this.handleHumanIntent(a);
     this.table.onEndTurn = () => this.handleHumanIntent({ type: 'HEARTHSTONE_END_TURN', playerId: HUMAN });

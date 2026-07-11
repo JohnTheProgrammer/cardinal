@@ -10,6 +10,13 @@ import { MtgCardDef, primaryType } from '../../types.js';
          */
 export const legend_rule = {
             id: 'legend_rule', name: 'Legend rule: choose which copy to keep', types: ['choice'],
+            // Authored enumeration (batch-5 pool sweep): although 'keep' IS a
+            // soup key, the soup sprays every visible id — authored answers are
+            // exactly the same-named copies (the real decision space).
+            enumerateAnswers: (state, choice, chooserId) =>
+                (state.fields.battlefield[chooserId] || [])
+                    .filter(c => c.name === (choice.counters?.name as string))
+                    .map(c => ({ keep: c.id })),
             validateAnswer: (state, choice, answer, chooserId) => {
                 const keep = (answer as { keep?: unknown })?.keep;
                 if (typeof keep !== 'string') return 'Answer must be { keep: <permanent id> }.';

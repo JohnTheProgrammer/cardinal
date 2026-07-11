@@ -66,6 +66,10 @@ export const subtlety = {
                 },
                 tuck: {
                     name: 'Subtlety: put your spell on the top or bottom of your library',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state) =>
+                        [{ target: null }, ...state.fields.stack.map(c => ({ target: c.id }))],
                     validateAnswer: (_state, _choice, answer) => {
                         const w = (answer as { where?: unknown })?.where;
                         return w === 'top' || w === 'bottom' ? true : "Answer must be { where: 'top' | 'bottom' }.";

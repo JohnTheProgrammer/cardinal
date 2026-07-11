@@ -265,12 +265,13 @@ export class GaTable extends Container {
     this.info.onUndo = () => {
       (window as unknown as { __game?: { debugUndo?: () => void } }).__game?.debugUndo?.();
     };
-    // Session meta-controls above ALL modal overlays (retrospective G4, MTG/HS
-    // parity): GA's choice/shape layers live INSIDE the table at Z.overlay, so
-    // the bar outranks them here (the table is sortableChildren).
-    this.info.zIndex = Z.overlay + 3;
+    // Session meta-controls above ALL modal overlays (retrospective G4): GA's
+    // choice/shape layers live INSIDE the table, so elevate WITHIN it — and
+    // ONLY the controls strip (batch-4 A: the whole column above modals put
+    // card info/log in front of choices).
     this.addChild(this.info);
     this.logPane = this.info.log;
+    this.info.mountControlsAbove(this, Z.overlay + 3);
 
     this.browser = new ZoneBrowser();
     this.addChild(this.browser);

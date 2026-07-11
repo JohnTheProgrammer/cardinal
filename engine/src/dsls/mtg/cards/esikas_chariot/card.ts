@@ -45,6 +45,10 @@ export const esikas_chariot = {
             choices: {
                 copycat: {
                     name: "Esika's Chariot: copy which token you control?",
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state, _choice, chooserId) =>
+                        (state.fields.battlefield[chooserId] || []).filter(c => c.isToken === true).map(c => ({ target: c.id })),
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;
                         if (typeof t !== 'string') return 'Answer must be { target: <token id you control> }.';

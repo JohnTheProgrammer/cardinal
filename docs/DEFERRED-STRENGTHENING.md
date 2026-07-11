@@ -17,6 +17,14 @@ generalizes it to arbitrary sessions (esp. playtest sessions) so any
 nondeterminism regression is caught immediately. **Value:** protects the
 replayability invariant the whole engine rests on. **Cost:** medium — need a
 session recorder + replay harness in `src/session/`.
+**DELIVERED 2026-07-11.** The seat-fuzzer now records every match's
+root-action transcript (`MatchResult.transcript`) and can be driven FROM one
+(`RunOptions.script` — all per-step invariants stay live) plus each seat's
+final redacted view (`finalViews`). `src/tests/replay-gate.test.ts` plays a
+seeded fuzz match per game (MTG/HS/GA), rebuilds the session, replays the
+transcript, and asserts every seat's final view is byte-identical. The same
+script mechanism is the repro-harvest spine (item 3) and mirrors the takeback
+replay path, so all three share one proven mechanism.
 
 ## 2. Conservation invariants (bug-class killer)
 Assert global conservation laws after every dispatch in fuzz/golden runs: card
@@ -26,6 +34,14 @@ effects, counter totals reconcile. **Value:** catches an entire class of "card
 leaked / duplicated / debuff applied for free" bugs generically instead of
 one-card-at-a-time. **Cost:** low–medium — a post-dispatch invariant checker
 hooked into the existing fuzz loop.
+**DELIVERED 2026-07-11 (card conservation, the highest-value law).** The
+full-truth self-play driver (`mtg-enumeration-soundness.test.ts`) asserts every
+25 steps that the MULTISET of deck-origin cards (`/_card_\d+$/` ids) across all
+zones is byte-identical to step 0 for the entire game — deck cards may only
+move zones, never vanish or duplicate (tokens/abilities mint+cease freely).
+Placed in the full-truth suite rather than the seat fuzzer deliberately: seat
+views are redacted, so only the host side can count hidden zones honestly.
+Remaining laws (mana non-negativity, life-change provenance) stay on the radar.
 
 ## 3. Repro-harvest loop (playtesting force-multiplier — keep on radar)
 When a playtest session (human or fuzz) hits an error/wedge/violation,
@@ -35,6 +51,18 @@ into a locked test with zero manual authoring. **Value:** directly serves the
 playtesting phase — this is HOW playtest findings become permanent coverage.
 Of the four, this is the one most worth pulling forward if playtesting starts
 surfacing bugs faster than we can hand-write tests. **Cost:** medium.
+**DELIVERED 2026-07-11 (fuzz side).** A violating seat-fuzz match is
+auto-serialized (game, seed, harness meta, violations, root-action TRANSCRIPT —
+policy-independent, unlike a seed-only repro) into
+`engine/src/tests/fixtures/repro/<game>-<seed>.json` by
+`src/conformance/repro-harvest.ts`, wired via `CampaignSpec.onMatch` in the
+fuzz suite. `repro-regression.test.ts` replays every checked-in fixture with
+all invariants live and asserts it stays clean; falsification tests prove a
+divergent/regressed transcript records PARITY rather than passing vacuously.
+Workflow: red fuzz run prints the fixture path → fix → commit fixture with the
+fix. REMAINING (human side): harvesting a HUMAN playtest session needs the
+server to expose its LocalMatchSession root-action log (already kept for
+takebacks) — pull that when a dogfood bug next needs a hand-authored repro.
 
 ## 4. Wire-contract goldens (premium-client enabler)
 Snapshot the exact `playerView` / `playerDelta` / `availableActions` /
@@ -44,6 +72,16 @@ dedicated premium client builds against this wire contract; goldens make the
 contract a stable, versioned surface that can't drift silently under the client.
 **Cost:** low — serialize + snapshot at the seat boundary (JSON already
 round-trips there).
+**DELIVERED 2026-07-11.** `engine/src/tests/wire-contract-golden.test.ts` +
+its snapshot file freeze (1) the STATIC contract — the full choice-template →
+answerShape-kind table — and (2) the DYNAMIC surface via a scripted
+LocalMatchSession match driven ONLY through offered actions: initial redacted
+view, availableActions offers, per-seat SeatUpdate events (P1's own keep vs
+P2's scrubbed copy — verified zero identity leak), a pending choice with its
+enumerated SUBMIT_CHOICE offers, and the SeatError shape. Deterministic
+(re-run in --ci reproduces all 9 snapshots). Regenerate with
+`npx jest -u src/tests/wire-contract-golden` in the same commit as any
+intended contract change.
 
 ## 5. Offer-driven bot (deferred 2026-07-10)
 Replace the hand-coded bot heuristics (open TODO about re-teaching it rules)
@@ -93,6 +131,22 @@ tap during combat):
   triggered side effects. **Origin:** 2026-07-10 dogfooding (accidental land tap
   during combat). **Cost:** (b) low–medium (needs an engine "reversible action"
   predicate), (a) medium (consent protocol + rewind, leans on item 1).
+  **DELIVERED 2026-07-11 (b).** SESSION-level neutrality proof (engine core
+  untouched): `LocalMatchSession.canLocalUndo/localUndo` rewinds a seat's LAST
+  root action iff its journal contains only raw counter writes (DSL entries are
+  pure nodes; unknown primitives fail closed), consumed no randomness, every
+  seat's playerDelta equals the true journal (nothing redacted from anyone), no
+  later root built on it, re-dispatch reproduces the live state byte-for-byte,
+  and its type isn't game-vetoed (`localUndoExclude` — MTG/GA EXCHANGE_PRIORITY,
+  HS END_TURN: journal-neutral but strategically meaningful). SERVER: a
+  takeback request tries localUndo FIRST — instant rewind (cause LOCAL_UNDO),
+  no consent modal, works even with consent takebacks disabled; everything else
+  falls through to the consent protocol unchanged. ZERO new client UI (same
+  REQUEST TAKEBACK button; instant resolution + a log line). Tests:
+  `engine/src/tests/local-undo.test.ts` (6 proofs incl. byte-identical
+  restoration at both seats) + `client/e2e/net-takeback.test.ts` scenario C
+  (24/24 over a real socket; A/B prove non-neutral actions still route through
+  consent).
 
 ## 7. Art delivery: runtime static, not build-baked (deferred 2026-07-11)
 Art is currently baked into the client build (`import.meta.glob('@assets/…')`),

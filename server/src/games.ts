@@ -72,6 +72,9 @@ const mtg: GameModule = {
       bots: {}, // all seats are human clients in a networked match
       maxBotActions: 5000,
       allowTakebacks: opts?.allowTakebacks,
+      // A bare priority pass only flips the priority counter (journal-neutral)
+      // but un-passing would retract "no responses" — never a free undo.
+      localUndoExclude: new Set(['EXCHANGE_PRIORITY']),
     });
   },
 };
@@ -93,7 +96,11 @@ const hearthstone: GameModule = {
       if (s.deck.heroPower) heroPowers[s.playerId] = s.deck.heroPower;
     }
     const raw = buildHearthstoneState({ seed, decks, heroPowers, validateDecks: true });
-    return new LocalMatchSession({ dsl: hearthstoneDsl, initialState: raw, bots: {}, maxBotActions: 5000, allowTakebacks: opts?.allowTakebacks });
+    return new LocalMatchSession({
+      dsl: hearthstoneDsl, initialState: raw, bots: {}, maxBotActions: 5000,
+      allowTakebacks: opts?.allowTakebacks,
+      localUndoExclude: new Set(['HEARTHSTONE_END_TURN']),
+    });
   },
 };
 
@@ -110,7 +117,11 @@ const grandArchive: GameModule = {
     const decks: Record<string, { main: string[]; material: string[] }> = {};
     for (const s of seats) decks[s.playerId] = { main: s.deck.cards, material: s.deck.material ?? [] };
     const raw = buildGrandArchiveState({ seed, decks, validateDecks: true });
-    return new LocalMatchSession({ dsl: grandArchiveDsl, initialState: raw, bots: {}, maxBotActions: 5000, allowTakebacks: opts?.allowTakebacks });
+    return new LocalMatchSession({
+      dsl: grandArchiveDsl, initialState: raw, bots: {}, maxBotActions: 5000,
+      allowTakebacks: opts?.allowTakebacks,
+      localUndoExclude: new Set(['EXCHANGE_PRIORITY']),
+    });
   },
 };
 

@@ -311,6 +311,59 @@ await page.waitForTimeout(300);
     'typecycling stage+CONFIRM takes the Plains to hand', JSON.stringify(end));
 }
 
+// ── F: BUTTON HIT-TEST guard — every rendered button must WIN the hit-test at
+// its own center (the class bit 3× in two days: session bar over modals, fan
+// cards over the mulligan KEEP, sortableChildren flipping z0 buttons under the
+// fan). Uses pixi's OWN EventBoundary hit-test — the real click arbiter.
+await loadScenario('hitrender', {
+  fields: {
+    deck: { player_1: [{ id: 'hp1', entityId: 'plains' }, { id: 'hp2', entityId: 'plains' }, { id: 'hm1', entityId: 'mountain' }], player_2: [] },
+    graveyard: { player_1: [], player_2: [] },
+    battlefield: { player_1: [], player_2: [] },
+    pending_choices: [{ id: 'hit1', entityId: 'cycling_search_pick', counters: { chooser: 'player_1', subtypes: '["Plains"]' } }],
+  },
+  reveals: [
+    { entityId: 'hp1', toPlayers: ['player_1'] },
+    { entityId: 'hp2', toPlayers: ['player_1'] },
+    { entityId: 'hm1', toPlayers: ['player_1'] },
+  ],
+  counters: { health: { player_1: 20, player_2: 20 } },
+});
+await page.waitForFunction(() => window.__game?.choices?.visible === true, null, { timeout: 6000 }).catch(() => {});
+await page.waitForTimeout(300);
+await tapCard('hp1'); // stage → CONFIRM appears alongside DECLINE
+await page.waitForTimeout(200);
+{
+  const losers = await page.evaluate(() => {
+    const app = window.__game.table?.app ?? window.__game.app;
+    const boundary = app?.renderer?.events?.rootBoundary;
+    if (!boundary) return ['NO-BOUNDARY: expose app for the hit-test guard'];
+    if (!boundary.rootTarget) boundary.rootTarget = app.stage; // out-of-band hitTest needs the root seeded
+    // collect labeled buttons in the overlay (static container with a short Text child)
+    const buttons = [];
+    const visit = (n) => {
+      if (n.eventMode === 'static' && (n.children ?? []).some((c) => typeof c.text === 'string' && c.text.trim() && c.text.length < 30)) {
+        const b = n.getBounds();
+        if (b.width > 40 && b.width < 420 && b.height < 60) {
+          buttons.push({ n, label: n.children.find((c) => typeof c.text === 'string').text.trim(), cx: b.x + b.width / 2, cy: b.y + b.height / 2 });
+        }
+      }
+      (n.children || []).forEach(visit);
+    };
+    visit(window.__game.choices);
+    const bad = [];
+    for (const btn of buttons) {
+      const winner = boundary.hitTest(btn.cx, btn.cy);
+      // the winner must be the button or inside it
+      let ok = false;
+      for (let w = winner; w; w = w.parent) { if (w === btn.n) { ok = true; break; } }
+      if (!ok) bad.push(`${btn.label} loses its center to ${winner?.constructor?.name ?? 'nothing'}`);
+    }
+    return buttons.length === 0 ? ['NO BUTTONS FOUND (guard vacuous)'] : bad;
+  });
+  check(losers.length === 0, 'every overlay button WINS the hit-test at its own center', JSON.stringify(losers));
+}
+
 await browser.close();
 if (fails.length) { console.log(`\n${fails.length} FAILURE(S): ${fails.join('; ')}`); process.exit(1); }
 console.log('\nALL PASS — decision-information rendering guards green.');

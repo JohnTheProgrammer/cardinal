@@ -11,6 +11,20 @@ export const councils_judgment = {
             choices: {
                 vote: {
                     name: "Council's Judgment: vote for a nonland permanent you don't control",
+                    // Authored enumeration (batch-5 pool sweep, task #6): 'vote'
+                    // is not a soup-brewable key — the vote was latent-unanswerable
+                    // at the seat until enumerated here.
+                    enumerateAnswers: (state, choice) => {
+                        const caster = choice.counters?.caster as string | undefined;
+                        const out: unknown[] = [{ vote: null }];
+                        for (const pid of state.players) {
+                            if (pid === caster) continue;
+                            for (const perm of state.fields.battlefield[pid] || []) {
+                                if (!currentTypes(state, perm).includes('land')) out.push({ vote: perm.id });
+                            }
+                        }
+                        return out;
+                    },
                     validateAnswer: (state, choice, answer, _chooserId) => {
                         // "each player votes for a nonland permanent YOU don't
                         // control" — "you" is the SPELL'S controller (the caster),

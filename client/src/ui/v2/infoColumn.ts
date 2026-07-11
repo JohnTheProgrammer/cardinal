@@ -110,6 +110,20 @@ export class InfoColumn extends Container {
     this.buildSessionBar();
   }
 
+  /** Re-parent ONLY the session CONTROLS strip above the game's modal
+   *  overlays (LEAVE GAME / REQUEST TAKEBACK must stay clickable mid-choice —
+   *  retrospective G4). The strip alone is meta-UI; the column's card-info
+   *  pages and log stay at table depth (elevating the WHOLE column put card
+   *  info and log messages in front of choice modals — dogfood batch 4 A).
+   *  Position is preserved by converting the strip's world coords into the
+   *  new parent's space. */
+  mountControlsAbove(parent: Container, zIndex: number): void {
+    const global = this.sessionBar.getGlobalPosition();
+    parent.addChild(this.sessionBar);
+    this.sessionBar.position.copyFrom(parent.toLocal(global));
+    this.sessionBar.zIndex = zIndex;
+  }
+
   /** Build (or rebuild) the slim 3-up session bar. In a networked match with
    *  takebacks allowed the third slot is REQUEST TAKEBACK (neutral parchment,
    *  the shared flatButton style) instead of the locally-only UNDO. */

@@ -950,7 +950,7 @@ function genericChoiceAnswers(
                 : null;
         } catch { baseline = null; }
         if (baseline !== null) {
-            return out.filter(a => {
+            const filtered = out.filter(a => {
                 const rec = a as Record<string, unknown>;
                 // Explicit declines (all-null values, incl. {}) and boolean arms
                 // ({pay:false} — the real "don't" half of a pair) are legitimate
@@ -965,6 +965,57 @@ function genericChoiceAnswers(
                     return JSON.stringify(def.resolveChoice!(state, choice, a, chooserId) ?? []) !== baseline;
                 } catch { return true; }
             });
+            // JUNK-ARM SUPPRESSION (dogfood batch 4 C — Stoneforge's "don't to
+            // bottom / to bottom / mill / decline ×9" row): when the template
+            // has REAL picks (id-bearing answers that escape the baseline), the
+            // remaining baseline-equal boolean/null arms are soup noise for
+            // THIS template — its decision is "pick a card or decline". Keep
+            // the escapers + exactly ONE canonical decline. Pure-boolean
+            // templates (no real picks) keep their arms untouched.
+            const escapes = (a: unknown): boolean => {
+                try {
+                    if (def.validateAnswer!(state, choice, a as Record<string, unknown>, chooserId) !== true) return false;
+                    return JSON.stringify(def.resolveChoice!(state, choice, a, chooserId) ?? []) !== baseline;
+                } catch { return false; }
+            };
+            const hasRealPick = filtered.some(a => {
+                const rec = a as Record<string, unknown>;
+                return Object.values(rec).some(v => typeof v === 'string'
+                    && (state.players.includes(v) || findEntity(state, v) !== null)) && escapes(a);
+            });
+            // Boolean PAIRS where BOTH arms resolve as the baseline are junk
+            // for THIS template (a real pair's true-arm escapes); and multiple
+            // all-null decline arms collapse to ONE regardless of real picks
+            // (boolean templates still rendered Decline ×N — batch 5 B).
+            let declineKept = false;
+            const tidy = filtered.filter(a => {
+                const rec = a as Record<string, unknown>;
+                const vals = Object.values(rec);
+                const isNullish = vals.length === 0 || vals.every(v => v === null || v === undefined);
+                if (isNullish) {
+                    if (declineKept) return false;
+                    declineKept = true;
+                    return true;
+                }
+                if (vals.some(v => typeof v === 'boolean') && !escapes(a)) {
+                    // keep a baseline-equal boolean arm only if its PAIR twin
+                    // escapes (a genuine do/don't pair)
+                    const key = Object.keys(rec)[0]!;
+                    const twin = { ...rec, [key]: !(rec[key] as boolean) };
+                    return escapes(twin);
+                }
+                return true;
+            });
+            if (hasRealPick) {
+                let dk = false;
+                return tidy.filter(a => {
+                    if (escapes(a)) return true;
+                    if (dk) return false;
+                    dk = true; // the one canonical decline arm
+                    return true;
+                });
+            }
+            return tidy;
         }
     }
     return out;

@@ -17,7 +17,8 @@ const ok = (c: boolean, l: string) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${l
 
 /** Raw ws opponent that joins, readies, and can answer a takeback offer. */
 function rawOpponent(lobbyId: string): {
-  ready(): void; respondTakeback(accept: boolean): void; close(): void;
+  ready(): void; respondTakeback(accept: boolean): void;
+  submitAction(action: unknown): void; close(): void;
   open: Promise<void>; offers: { from: string }[];
 } {
   const ws = new WebSocket(URL);
@@ -32,6 +33,7 @@ function rawOpponent(lobbyId: string): {
   return {
     ready: () => { send({ t: 'joinLobby', lobbyId, deck: { name: 'Red', cards: [...MTG_DECKS[1]!.cards] } }); setTimeout(() => send({ t: 'setReady', ready: true }), 200); },
     respondTakeback: (accept: boolean) => send({ t: 'respondTakeback', accept }),
+    submitAction: (action: unknown) => send({ t: 'submit', action }),
     close: () => ws.close(),
     open, offers,
   };
@@ -43,18 +45,18 @@ interface Host {
   allowTakebacks: boolean; opp: ReturnType<typeof rawOpponent>;
 }
 
-/** Drive a host from connect → started match, with takebacks ON. */
-async function hostToMatch(name: string): Promise<Host> {
+/** Drive a host from connect → started match. Takebacks ON unless overridden. */
+async function hostToMatch(name: string, opts?: { allowTakebacks?: boolean; seed?: string }): Promise<Host> {
+  const wantTakebacks = opts?.allowTakebacks ?? true;
   const conn = new ServerConnection(URL, name);
   const events: any[] = [];
   const signals: TakebackSignal[] = [];
   let opp: ReturnType<typeof rawOpponent> | undefined;
   let allowTakebacks = false;
   const started = new Promise<RemoteSeat>((resolve) => {
-    // create the lobby with takebacks enabled (6th arg)
-    conn.handlers.onOpen = () => conn.createLobby('Table', 'mtg', { name: 'Blue', cards: [...MTG_DECKS[0]!.cards] }, undefined, false, true);
+    conn.handlers.onOpen = () => conn.createLobby('Table', 'mtg', { name: 'Blue', cards: [...MTG_DECKS[0]!.cards] }, opts?.seed, false, wantTakebacks);
     conn.handlers.onLobbyJoined = (lobby) => {
-      ok(lobby.allowTakebacks === true, 'lobby surfaces allowTakebacks=true (LobbyInfo)');
+      ok(lobby.allowTakebacks === wantTakebacks, `lobby surfaces allowTakebacks=${wantTakebacks} (LobbyInfo)`);
       conn.setReady(true);
       opp = rawOpponent(lobby.id);
       opp.open.then(() => opp!.ready());
@@ -129,6 +131,62 @@ async function main() {
     const updatesAfter = h.events.filter(e => e.kind === 'update').length;
     ok(updatesAfter === updatesBefore, 'no new updates after a refusal (state untouched)');
     ok(h.signals.some(s => s.kind === 'resolved' && !s.accepted), 'requester was told the takeback was REFUSED');
+
+    h.conn.disconnect();
+    h.opp.close();
+    await wait(100);
+  }
+
+  // ── scenario C: LOCAL LEGAL UNDO — a neutral action (mana tap) rewinds
+  //    INSTANTLY with no consent offer, even in a lobby where consent
+  //    takebacks are DISABLED; a non-neutral follow-up gets no such pass ─────
+  {
+    const h = await hostToMatch('Carol', { allowTakebacks: false, seed: 'undo-net-1' });
+    ok(h.allowTakebacks === false, 'matchStart carries allowTakebacks=false');
+
+    // Both seats keep their openers (Bob over raw ws — the choice id is the
+    // deterministic mulligan template instance for player_2).
+    h.seat.submit(h.seat.initialActions[0] as any);
+    h.opp.submitAction({
+      type: 'SUBMIT_CHOICE', playerId: 'player_2',
+      payload: { choiceId: 'mulligan_opening_player_2', answer: { keep: true, bottom: [] } },
+    });
+    await wait(400);
+
+    // Drive to a tapped-for-mana state via OFFERED actions only: play a land,
+    // then tap it. When Alice has no offer, Bob blind-passes priority (an
+    // illegal pass only errors HIS socket — harmless pump).
+    let tapped = false;
+    for (let i = 0; i < 50 && !tapped; i++) {
+      const latest = [...h.events].reverse().find(e => e.kind === 'update' && Array.isArray(e.actions));
+      const acts: any[] = latest?.actions ?? [];
+      const tap = acts.find(a => a.type === 'ACTIVATE_MANA_ABILITY');
+      const play = acts.find(a => a.type === 'PLAY_LAND');
+      const pass = acts.find(a => a.type === 'EXCHANGE_PRIORITY');
+      if (tap) { h.seat.submit(tap); tapped = true; }
+      else if (play) h.seat.submit(play);
+      else if (pass) h.seat.submit(pass);
+      else h.opp.submitAction({ type: 'EXCHANGE_PRIORITY', playerId: 'player_2' });
+      await wait(150);
+    }
+    ok(tapped, 'reached a mana tap over the wire');
+    await wait(300);
+
+    const offersBefore = h.opp.offers.length;
+    h.seat.requestTakeback();
+    await wait(400);
+    const undoStep = h.events.find(e => e.kind === 'update' && e.cause?.type === 'LOCAL_UNDO');
+    ok(!!undoStep, 'instant LOCAL_UNDO rewind streamed to the seat (no consent round-trip)');
+    ok(h.opp.offers.length === offersBefore, 'NO consent offer reached the opponent');
+    ok(h.signals.some(s => s.kind === 'resolved' && s.accepted), 'requester saw the undo instantly accepted');
+
+    // Non-neutral last action + takebacks disabled ⇒ no rewind of any kind.
+    h.seat.requestTakeback();
+    await wait(300);
+    const rewinds = h.events.filter(e => e.kind === 'update'
+      && (e.cause?.type === 'LOCAL_UNDO' || e.cause?.type === 'TAKEBACK')).length;
+    ok(rewinds === 1, 'a non-neutral request in a takebacks-OFF lobby does not rewind');
+    ok(h.opp.offers.length === offersBefore, 'and still sends no consent offer');
 
     h.conn.disconnect();
     h.opp.close();

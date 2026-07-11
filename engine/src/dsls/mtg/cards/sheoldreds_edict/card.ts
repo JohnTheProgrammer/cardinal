@@ -33,6 +33,10 @@ export const sheoldreds_edict = {
             choices: {
                 pick: {
                     name: "Sheoldred's Edict: choose a permanent to sacrifice",
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (state, _choice, chooserId) =>
+                        (state.fields.battlefield[chooserId] || []).map(c => ({ sacrifice: c.id })),
                     validateAnswer: (state, choice, answer, chooserId) => {
                         const t = (answer as { sacrifice?: unknown })?.sacrifice;
                         if (typeof t !== 'string') return 'Answer must be { sacrifice: <permanent id> }.';

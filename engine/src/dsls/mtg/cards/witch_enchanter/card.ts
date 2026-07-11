@@ -28,6 +28,20 @@ export const witch_enchanter = {
             choices: {
                 dispel: {
                     name: "Witch Enchanter: destroy an opponent's artifact or enchantment",
+                    // Authored enumeration (batch-5 pool sweep, task #6): the
+                    // answer key is not soup-brewable — the choice was latent-
+                    // unanswerable at the seat until enumerated here.
+                    enumerateAnswers: (state, _choice, chooserId) => {
+                        const out: unknown[] = [];
+                        for (const pid of state.players) {
+                            if (pid === chooserId) continue;
+                            for (const perm of state.fields.battlefield[pid] || []) {
+                                const t = currentTypes(state, perm);
+                                if (t.includes('artifact') || t.includes('enchantment')) out.push({ target: perm.id });
+                            }
+                        }
+                        return out;
+                    },
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;
                         if (typeof t !== 'string') return 'Answer must be { target: <artifact or enchantment id> }.';

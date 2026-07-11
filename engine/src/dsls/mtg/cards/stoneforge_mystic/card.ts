@@ -30,6 +30,15 @@ export const stoneforge_mystic = {
                 },
                 drop: {
                     name: 'Stoneforge Mystic: put an Equipment from your hand onto the battlefield? (or decline)',
+                    // Authored answers (batch 4 C — this was the 4th sighting of
+                    // the optional-key/no-enumeration disease): hand Equipment +
+                    // the explicit decline; the soup never runs.
+                    enumerateAnswers: (state, _choice, chooserId) => [
+                        { card: null },
+                        ...(state.fields.hand[chooserId] || [])
+                            .filter(c => (getCardBehavior(getMtgDsl(), c).subtypes ?? []).includes('Equipment'))
+                            .map(c => ({ card: c.id })),
+                    ],
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { card?: unknown })?.card;
                         if (t === null || t === undefined) return true;

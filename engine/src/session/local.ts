@@ -39,6 +39,13 @@ export interface LocalSessionConfig<
      * enables the rewind mechanism itself.
      */
     allowTakebacks?: boolean;
+    /**
+     * Root action types NEVER locally undoable (see `localUndo`) even when
+     * their journal is neutral — game-supplied policy, e.g. MTG's
+     * EXCHANGE_PRIORITY: a bare priority pass only flips a counter, but
+     * un-passing would retract the strategic statement "no responses".
+     */
+    localUndoExclude?: Set<string>;
 }
 
 export class LocalMatchSession<
@@ -55,6 +62,7 @@ export class LocalMatchSession<
     private bots: Record<string, BotDriver<TCounters, TFields, TCardDef, TEntityDef>>;
     private maxBotActions: number;
     private allowTakebacks: boolean;
+    private localUndoExclude: Set<string>;
     private listeners = new Map<string, Set<(e: SeatEvent<TCounters, TFields, TCardDef, TEntityDef>) => void>>();
     private draining = false;
     // Debug undo: pre-submit snapshots. States are immutable (deep-frozen),
@@ -73,6 +81,7 @@ export class LocalMatchSession<
         this.bots = cfg.bots ?? {};
         this.maxBotActions = cfg.maxBotActions ?? 200;
         this.allowTakebacks = cfg.allowTakebacks ?? false;
+        this.localUndoExclude = cfg.localUndoExclude ?? new Set();
 
         const settled = settleState(this.dsl, cfg.initialState);
         this.state = settled.state;
@@ -212,6 +221,91 @@ export class LocalMatchSession<
         // No drainBots: the rewind target is a `requester`-to-move state (they
         // submitted from it), so no host-driven seat has a move to make.
         return rewound;
+    }
+
+    // ─── local legal undo (Arena-style: no consent, no lobby toggle) ─────────
+    // A seat may INSTANTLY undo its own most recent root action when that
+    // action was information-neutral and consequence-free — the canonical case
+    // is untapping a land tapped for mana that hasn't been spent (the
+    // 2026-07-10 dogfood find). Unlike consent takeback this needs no
+    // `allowTakebacks`: an action whose journal every seat saw in full, that
+    // moved no entity, consumed no randomness, and that no later root action
+    // built on, has no observable consequence to retract.
+
+    /** Engine PRIMITIVES a locally-undoable journal may contain: raw counter
+     *  writes only. Every other primitive (zone moves, entity placement or
+     *  removal, effects, randomness, visibility, ordering) is a consequence or
+     *  an information event. DSL-DEFINED entries (the root itself, semantic
+     *  markers like MTG's BECAME_TAPPED) are pure nodes — anything they DID
+     *  appears as further primitive entries in the same journal — so they
+     *  pass. An unrecognized primitive fails CLOSED. */
+    private static readonly LOCAL_UNDO_PRIMITIVES = new Set(['MODIFY_COUNTER', 'MODIFY_ENTITY_COUNTER']);
+
+    /** True when `seat`'s last root action qualifies for a consent-free undo —
+     *  the gate for resolving a takeback request instantly. */
+    canLocalUndo(seat: string): boolean {
+        return this.localUndoTarget(seat) !== null;
+    }
+
+    /**
+     * Undo `requester`'s last root action iff it is provably neutral (see
+     * `localUndoTarget`). Restores the exact pre-action state (the submit
+     * snapshot — no replay needed) and streams it to every seat through the
+     * normal redacted path. Returns the undone action, or null when the last
+     * action does not qualify (callers then fall back to consent takeback).
+     */
+    localUndo(requester: string): GameAction | null {
+        const target = this.localUndoTarget(requester);
+        if (target === null) return null;
+        this.log.pop();
+        this.undoStack.pop();
+        const prev = this.state;
+        this.commit(
+            { type: 'LOCAL_UNDO', payload: { requester, action: target.action } } as unknown as GameAction,
+            prev, target.pre, [],
+        );
+        // No drainBots: the restored state is the same requester-to-move state
+        // the action was originally submitted from.
+        return target.action;
+    }
+
+    /**
+     * The neutrality proof. `seat`'s last root action qualifies iff:
+     *   1. it is the LAST root action overall (no seat or bot built on it);
+     *   2. its type is not game-vetoed (`localUndoExclude` — e.g. a priority
+     *      pass, whose journal is neutral but whose MEANING is not);
+     *   3. its journal contains only raw counter writes (plus pure DSL nodes);
+     *   4. it consumed no randomness (nonce unchanged);
+     *   5. it was information-neutral: every seat's playerDelta of it equals
+     *      the true journal (nothing was redacted from anyone);
+     *   6. re-dispatching it from the submit snapshot reproduces the LIVE
+     *      state byte-for-byte (alignment guard — a debug edit or any drift
+     *      disqualifies rather than restoring a stale world).
+     * The re-dispatch is cheap (one dispatch on demand) and deterministic, so
+     * the journal inspected here is exactly the journal that ran.
+     */
+    private localUndoTarget(seat: string): { pre: GameState<TCounters, TFields, TCardDef, TEntityDef>; action: GameAction } | null {
+        const last = this.log[this.log.length - 1];
+        if (!last || last.seat !== seat || seat in this.bots) return null;
+        if (this.localUndoExclude.has(last.action.type)) return null;
+        const pre = this.undoStack[this.undoStack.length - 1];
+        if (!pre) return null;
+        const res = dispatch(this.dsl, pre, last.action);
+        if (res.error) return null;
+        if (res.state.nonce !== pre.nonce) return null;
+        if ((res.state.counters as { game_over?: unknown }).game_over) return null;
+        const dslActions = this.dsl.gameActions ?? {};
+        for (const entry of res.delta) {
+            if (LocalMatchSession.LOCAL_UNDO_PRIMITIVES.has(entry.type)) continue;
+            if (entry.type in dslActions) continue; // pure node — effects are journaled separately
+            return null;
+        }
+        const trueJson = JSON.stringify(res.delta);
+        for (const pid of this.players) {
+            if (JSON.stringify(playerDelta(this.dsl, pre, res.delta, pid)) !== trueJson) return null;
+        }
+        if (JSON.stringify(res.state) !== JSON.stringify(this.state)) return null;
+        return { pre, action: last.action };
     }
 
     /**

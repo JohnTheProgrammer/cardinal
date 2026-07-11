@@ -40,8 +40,34 @@ describe('MTG enumeration soundness across full self-play games', () => {
             seed, decks: { [P1]: [...BLUE_TEMPO], [P2]: [...RED_AGGRO] },
         })).state;
 
+        // CONSERVATION (deferred item 2, batch-5 cleanup): the multiset of
+        // DECK-ORIGIN cards is invariant for the whole game — deck cards move
+        // zones but are never created or destroyed (tokens/abilities mint and
+        // cease via PLACE/REMOVE; decklist cards may not). Catches the whole
+        // "card vanished / duplicated" bug class generically, every step.
+        const deckCensus = (st: MState): string => {
+            const ids: string[] = [];
+            const take = (arr?: { id: string }[]): void => { for (const c of arr ?? []) if (/_card_\d+$/.test(c.id)) ids.push(c.id); };
+            for (const pid of [P1, P2]) {
+                take(st.fields.hand[pid]); take(st.fields.deck[pid]);
+                take(st.fields.graveyard[pid]); take(st.fields.exile[pid]);
+                take(st.fields.battlefield[pid]);
+            }
+            take(st.fields.stack);
+            return ids.sort().join(',');
+        };
+        const census0 = deckCensus(state);
+
         let steps = 0;
         for (; steps < STEP_CAP && !state.counters.game_over; steps++) {
+            if (steps % 25 === 0) {
+                const now = deckCensus(state);
+                if (now !== census0) {
+                    const a = new Set(census0.split(',')); const b = new Set(now.split(','));
+                    const lost = [...a].filter(x => !b.has(x)); const gained = [...b].filter(x => !a.has(x));
+                    throw new Error(`seed ${seed} step ${steps}: CONSERVATION violated — lost=[${lost.slice(0,5)}] gained=[${gained.slice(0,5)}]`);
+                }
+            }
             // (1) SOUNDNESS: every action offered to either seat must dispatch clean.
             for (const pid of [P1, P2]) {
                 for (const offer of availableActions(mtgDsl, state, pid)) {

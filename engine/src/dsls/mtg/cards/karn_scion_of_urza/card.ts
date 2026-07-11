@@ -42,6 +42,10 @@ export const karn_scion_of_urza = {
             choices: {
                 judge: {
                     name: "Karn: choose which revealed card goes to their hand",
+                    // Authored enumeration (batch-5 pool sweep, task #6): the answer
+                    // key is not soup-brewable — latent-unanswerable until enumerated.
+                    enumerateAnswers: (_state, choice) =>
+                        (((choice.counters?.ids as string) || '').split(',').filter(Boolean)).map(card => ({ card })),
                     validateAnswer: (_state, choice, answer) => {
                         const t = (answer as { card?: unknown })?.card;
                         const ids = ((choice.counters!.ids as string) || '').split(',').filter(Boolean);
@@ -71,6 +75,12 @@ export const karn_scion_of_urza = {
                 },
                 retrieve: {
                     name: 'Karn: put which silver-countered card into your hand?',
+                    // Authored enumeration (batch-5 pool sweep): silver-countered
+                    // exiles you own — latent-unanswerable via the soup otherwise.
+                    enumerateAnswers: (state, _choice, chooserId) =>
+                        (state.fields.exile[chooserId] || [])
+                            .filter(c => c.counters?.silverBy === chooserId)
+                            .map(c => ({ card: c.id })),
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { card?: unknown })?.card;
                         if (typeof t !== 'string') return 'Answer must be { card: <exiled card id> }.';

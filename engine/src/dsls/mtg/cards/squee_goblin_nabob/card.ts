@@ -1,6 +1,6 @@
 import { findEntity } from '../../../../engine/index.js';
 import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields, choiceTemplateId } from '../../types.js';
-import { postChoice } from '../../utils.js';
+import { booleanAnswers, postChoice } from '../../utils.js';
 import { moveEntity } from '../../writes.js';
 
 export const squee_goblin_nabob = {
@@ -23,6 +23,10 @@ export const squee_goblin_nabob = {
             choices: {
                 return: {
                     name: 'Squee: return him from the graveyard to your hand? (or decline)',
+                    // 'return' is not a soup-brewable key — without this the choice was
+                    // UNANSWERABLE at the seat (latent hard stall; found by the
+                    // batch-5 pool sweep, task #6).
+                    enumerateAnswers: booleanAnswers('return'),
                     validateAnswer: (_state, _choice, answer) =>
                         typeof (answer as { return?: unknown })?.return === 'boolean'
                             ? true : 'Answer must be { return: boolean }.',

@@ -20,6 +20,9 @@ export interface CampaignSpec {
     mtg: { deckSlices: number; matchesPerSlice: number };
     hearthstone: { matches: number };
     grandArchive: { matches: number };
+    /** Per-match tap, called with each finished MatchResult + the harness meta
+     *  needed to rebuild its session (the repro-harvest writer plugs in here). */
+    onMatch?: (result: MatchResult, meta: { mtgDeckIndex?: number }) => void;
 }
 
 export interface CoverageStats {
@@ -122,7 +125,9 @@ export function runCampaign(spec: CampaignSpec): Census {
     for (let slice = 0; slice < spec.mtg.deckSlices; slice++) {
         const h = mtgHarness(slice);
         for (let m = 0; m < spec.mtg.matchesPerSlice; m++) {
-            mtgResults.push(runMatch(h, `mtg-s${slice}-m${m}`, opts));
+            const r = runMatch(h, `mtg-s${slice}-m${m}`, opts);
+            spec.onMatch?.(r, { mtgDeckIndex: slice });
+            mtgResults.push(r);
         }
     }
     games.push(aggregate('mtg', mtgResults));
@@ -130,13 +135,21 @@ export function runCampaign(spec: CampaignSpec): Census {
     // Hearthstone
     const hsH = hearthstoneHarness();
     const hsResults: MatchResult[] = [];
-    for (let m = 0; m < spec.hearthstone.matches; m++) hsResults.push(runMatch(hsH, `hs-m${m}`, opts));
+    for (let m = 0; m < spec.hearthstone.matches; m++) {
+        const r = runMatch(hsH, `hs-m${m}`, opts);
+        spec.onMatch?.(r, {});
+        hsResults.push(r);
+    }
     games.push(aggregate('hearthstone', hsResults));
 
     // Grand Archive
     const gaH = grandArchiveHarness();
     const gaResults: MatchResult[] = [];
-    for (let m = 0; m < spec.grandArchive.matches; m++) gaResults.push(runMatch(gaH, `ga-m${m}`, opts));
+    for (let m = 0; m < spec.grandArchive.matches; m++) {
+        const r = runMatch(gaH, `ga-m${m}`, opts);
+        spec.onMatch?.(r, {});
+        gaResults.push(r);
+    }
     games.push(aggregate('grand-archive', gaResults));
 
     const totalViolations = zeroCounts();

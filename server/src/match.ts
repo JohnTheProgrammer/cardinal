@@ -112,6 +112,15 @@ export class MatchHost {
     return this.session.takeback(playerId);
   }
 
+  /** Local legal undo (Arena-style): instantly rewind `playerId`'s last root
+   *  action iff the session proves it information-neutral and consequence-free
+   *  (see LocalMatchSession.localUndo). No consent, no lobby toggle. Returns
+   *  the undone action, or null when it doesn't qualify (the caller then falls
+   *  back to the consent-takeback protocol). */
+  localUndo(playerId: string): GameAction | null {
+    return this.session.localUndo(playerId);
+  }
+
   private rec(playerId: string): SeatRec {
     const rec = this.seats.get(playerId);
     if (!rec) throw new Error(`MatchHost has no seat '${playerId}'`);

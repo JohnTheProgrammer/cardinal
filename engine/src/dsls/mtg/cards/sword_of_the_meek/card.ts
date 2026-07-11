@@ -1,6 +1,6 @@
 import { findEntity, modifyEntityCounter } from '../../../../engine/index.js';
 import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields, choiceTemplateId } from '../../types.js';
-import { calculatePower, calculateToughness, enterBattlefield, isCreatureNow, postChoice } from '../../utils.js';
+import { booleanAnswers, calculatePower, calculateToughness, enterBattlefield, isCreatureNow, postChoice } from '../../utils.js';
 import { equipmentDef } from '../shared/builders.js';
 
 // The "you may return" is a pending choice — same graveyard-resident
@@ -32,7 +32,11 @@ export const sword_of_the_meek = equipmentDef({
                 choices: {
                     return: {
                         name: 'Sword of the Meek: return it from your graveyard and attach it to that 1/1?',
-                        validateAnswer: (_state, _choice, answer) =>
+                        // 'return' is not a soup-brewable key — without this the choice was
+                    // UNANSWERABLE at the seat (latent hard stall; found by the
+                    // batch-5 pool sweep, task #6).
+                    enumerateAnswers: booleanAnswers('return'),
+                    validateAnswer: (_state, _choice, answer) =>
                             typeof (answer as { return?: unknown })?.return === 'boolean'
                                 ? true : 'Answer must be { return: boolean }.',
                         resolveChoice: (state, choice, answer, chooserId) => {

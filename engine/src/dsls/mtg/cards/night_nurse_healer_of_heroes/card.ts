@@ -26,6 +26,13 @@ export const night_nurse_healer_of_heroes = {
             choices: {
                 heal: {
                     name: 'Night Nurse: return which permanent card that died this turn?',
+                    // Authored enumeration (batch-5 pool sweep, task #6): the
+                    // answer key is not soup-brewable — the choice was latent-
+                    // unanswerable at the seat until enumerated here.
+                    enumerateAnswers: (state, _choice, chooserId) =>
+                        (state.fields.graveyard[chooserId] || [])
+                            .filter(c => c.counters?.diedOnTurn === state.turnState.turnNumber)
+                            .map(c => ({ target: c.id })),
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;
                         if (typeof t !== 'string') return 'Answer must be { target: <graveyard card id> }.';

@@ -137,9 +137,18 @@ export class PriorityControl {
     const reactive = o.hasReactivePlay?.() ?? false;
     // Arena smart stack-stop: a live stack only holds you when you can actually
     // respond to it (an instant/flash or a non-mana ability). With no response
-    // it resolves — no dead "pass" click. This also PRESERVES hold-priority:
-    // after you cast, if you still have a play you keep priority and can chain.
-    if ((view.fields.stack ?? []).length > 0) return reactive ? null : pass;
+    // it resolves — no dead "pass" click.
+    if ((view.fields.stack ?? []).length > 0) {
+      // Smart mode auto-passes YOUR OWN freshly-stacked spell/ability (user
+      // directive, batch 4 E): holding priority to chain is FULL control's
+      // behavior, not the default — retention made every cast cost an extra
+      // click. An OPPONENT's stack object still holds you when you can respond
+      // (protect-your-creature case above stays intact).
+      const stack = view.fields.stack as { counters?: { controller?: unknown } }[];
+      const topOurs = stack[stack.length - 1]?.counters?.controller === o.perspective();
+      if (topOurs) return pass;
+      return reactive ? null : pass;
+    }
     // Empty stack, unmarked window ⇒ auto-pass. Arena does NOT stop you on an
     // empty window just because you HOLD an instant/flash: being able to cast
     // something is a PROACTIVE play you initiate yourself (click the card, or

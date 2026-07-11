@@ -1,6 +1,6 @@
 import { findEntity, revealEntity } from '../../../../engine/index.js';
 import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields, choiceTemplateId } from '../../types.js';
-import { expireSourceNotOnBattlefield, postChoice } from '../../utils.js';
+import { booleanAnswers, expireSourceNotOnBattlefield, postChoice } from '../../utils.js';
 import { modifyCounter, moveEntity } from '../../writes.js';
 
 /** Master of Death — surveil 2 (shared surveil_bin) + a
@@ -42,6 +42,10 @@ export const master_of_death = {
             choices: {
                 rise: {
                     name: 'Master of Death: pay 1 life to return it to your hand?',
+                    // 'rise' is not a soup-brewable key — without this the choice was
+                    // UNANSWERABLE at the seat (latent hard stall; found by the
+                    // batch-5 pool sweep, task #6).
+                    enumerateAnswers: booleanAnswers('rise'),
                     validateAnswer: (_state, _choice, answer) =>
                         typeof (answer as { rise?: unknown })?.rise === 'boolean' ? true : 'Answer must be { rise: boolean }.',
                     resolveChoice: (state, choice, answer, chooserId) => {

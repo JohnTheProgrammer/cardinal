@@ -60,6 +60,18 @@ export const wan_shi_tong_all_knowing = {
             choices: {
                 aim: {
                     name: "Wan Shi Tong: choose a target nonland permanent to put into its owner's library",
+                    // Authored enumeration (batch-5 pool sweep, task #6): the
+                    // answer key is not soup-brewable — the choice was latent-
+                    // unanswerable at the seat until enumerated here.
+                    enumerateAnswers: (state) => {
+                        const out: unknown[] = [];
+                        for (const pid of state.players) {
+                            for (const perm of state.fields.battlefield[pid] || []) {
+                                if (!currentTypes(state, perm).includes('land')) out.push({ target: perm.id });
+                            }
+                        }
+                        return out;
+                    },
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;
                         if (typeof t !== 'string') return 'Answer must be { target: <nonland permanent id> }.';
@@ -73,6 +85,9 @@ export const wan_shi_tong_all_knowing = {
                 },
                 place: {
                     name: 'Wan Shi Tong: put it second from the top of your library, or on the bottom?',
+                    // Authored enumeration (batch-5 pool sweep): 'position' string
+                    // arms are not soup-brewable — latent-unanswerable until here.
+                    enumerateAnswers: () => [{ position: 'second' }, { position: 'bottom' }],
                     validateAnswer: (_state, _choice, answer) => {
                         const pos = (answer as { position?: unknown })?.position;
                         return pos === 'second' || pos === 'bottom' ? true : "Answer must be { position: 'second' | 'bottom' }.";

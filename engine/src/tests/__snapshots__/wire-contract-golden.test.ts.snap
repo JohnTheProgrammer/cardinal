@@ -1,0 +1,1559 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: main1: P1 availableActions (offers) 1`] = `
+[
+  {
+    "playerId": "player_1",
+    "type": "EXCHANGE_PRIORITY",
+  },
+  {
+    "payload": {
+      "cardId": "player_1_main_card_5",
+    },
+    "playerId": "player_1",
+    "type": "PLAY_LAND",
+  },
+  {
+    "payload": {
+      "cardId": "player_1_main_card_3",
+    },
+    "playerId": "player_1",
+    "type": "PLAY_LAND",
+  },
+  {
+    "payload": {
+      "cardId": "player_1_main_card_2",
+    },
+    "playerId": "player_1",
+    "type": "PLAY_LAND",
+  },
+]
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: mulligan keep: update at P1 (own seat) 1`] = `
+{
+  "actions": [],
+  "cause": {
+    "payload": {
+      "answer": {
+        "bottom": [],
+        "keep": true,
+      },
+      "choiceId": "mulligan_opening_player_1",
+    },
+    "playerId": "player_1",
+    "type": "SUBMIT_CHOICE",
+  },
+  "delta": [
+    {
+      "payload": {
+        "answer": {
+          "bottom": [],
+          "keep": true,
+        },
+        "choiceId": "mulligan_opening_player_1",
+      },
+      "playerId": "player_1",
+      "type": "SUBMIT_CHOICE",
+    },
+    {
+      "payload": {
+        "counterId": "consecutive_passes",
+        "operation": "set",
+        "value": 0,
+      },
+      "type": "MODIFY_COUNTER",
+    },
+    {
+      "payload": {
+        "entityId": "mulligan_opening_player_1",
+      },
+      "type": "REMOVE_ENTITY",
+    },
+  ],
+  "kind": "update",
+  "view": {
+    "counters": {
+      "cant_gain_life": {
+        "player_1": false,
+        "player_2": false,
+      },
+      "cards_drawn_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "cards_left_graveyard_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "city_blessing": {
+        "player_1": false,
+        "player_2": false,
+      },
+      "combat_reentry": false,
+      "consecutive_passes": 0,
+      "creature_spells_cast_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "creatures_attacked_this_turn": 0,
+      "damage_prevention_off_turn": 0,
+      "decked": {
+        "player_1": false,
+        "player_2": false,
+      },
+      "energy": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "entity_seq": 0,
+      "experience": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "extra_combats": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "extra_turns": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "first_strike_combat": false,
+      "floating_mana": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_artifact": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_combat": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_haste": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_legendary": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_restricted": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "game_over": false,
+      "health": {
+        "player_1": 20,
+        "player_2": 20,
+      },
+      "lands_played_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "life_gained_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "life_lost_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "monarch": "",
+      "mulligans_taken": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "permanents_left_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "poison": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "priority": "player_1",
+      "spells_cast_this_game": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "spells_cast_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "winner": "",
+    },
+    "effects": [
+      {
+        "instanceId": "crown_steal_row",
+        "key": "crown_steal",
+        "kind": "trigger",
+        "order": 0,
+        "sourceInstanceId": "player_1",
+        "sourceTemplateId": "palace_jailer",
+      },
+    ],
+    "fields": {
+      "battlefield": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "command": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "deck": {
+        "player_1": [
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+        ],
+        "player_2": [
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+        ],
+      },
+      "exile": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "graveyard": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "hand": {
+        "player_1": [
+          {
+            "choices": {
+              "scry": {
+                "name": "Scry 1 — keep the top card, or put it on the bottom?",
+              },
+            },
+            "entityId": "opt",
+            "id": "player_1_main_card_7",
+            "manaCost": "U",
+            "name": "Opt",
+            "owner": "player_1",
+            "text": "Scry 1. Draw a card.",
+            "types": [
+              "instant",
+            ],
+          },
+          {
+            "entityId": "island",
+            "id": "player_1_main_card_5",
+            "name": "Island",
+            "owner": "player_1",
+            "producesMana": "U",
+            "subtypes": [
+              "Island",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "island",
+            "id": "player_1_main_card_3",
+            "name": "Island",
+            "owner": "player_1",
+            "producesMana": "U",
+            "subtypes": [
+              "Island",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "island",
+            "id": "player_1_main_card_2",
+            "name": "Island",
+            "owner": "player_1",
+            "producesMana": "U",
+            "subtypes": [
+              "Island",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "choices": {
+              "scry": {
+                "name": "Scry 1 — keep the top card, or put it on the bottom?",
+              },
+            },
+            "entityId": "opt",
+            "id": "player_1_main_card_6",
+            "manaCost": "U",
+            "name": "Opt",
+            "owner": "player_1",
+            "text": "Scry 1. Draw a card.",
+            "types": [
+              "instant",
+            ],
+          },
+          {
+            "choices": {
+              "scry": {
+                "name": "Scry 1 — keep the top card, or put it on the bottom?",
+              },
+            },
+            "entityId": "opt",
+            "id": "player_1_main_card_8",
+            "manaCost": "U",
+            "name": "Opt",
+            "owner": "player_1",
+            "text": "Scry 1. Draw a card.",
+            "types": [
+              "instant",
+            ],
+          },
+          {
+            "choices": {
+              "scry": {
+                "name": "Scry 1 — keep the top card, or put it on the bottom?",
+              },
+            },
+            "entityId": "opt",
+            "id": "player_1_main_card_9",
+            "manaCost": "U",
+            "name": "Opt",
+            "owner": "player_1",
+            "text": "Scry 1. Draw a card.",
+            "types": [
+              "instant",
+            ],
+          },
+        ],
+        "player_2": [
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+        ],
+      },
+      "pending_choices": [
+        {
+          "counters": {
+            "chooser": "player_2",
+          },
+          "entityId": "mulligan",
+          "id": "mulligan_opening_player_2",
+          "name": "Keep your opening hand or take a London mulligan",
+          "types": [
+            "choice",
+          ],
+        },
+      ],
+      "stack": [],
+    },
+    "players": [
+      "player_1",
+      "player_2",
+    ],
+    "turnState": {
+      "activePlayerId": "player_1",
+      "phaseId": "setup",
+      "playerTurnCounts": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "turnId": "standard_turn",
+      "turnNumber": 0,
+    },
+    "viewerId": "player_1",
+  },
+}
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: mulligan keep: update at P2 (opponent, scrubbed) 1`] = `
+{
+  "actions": [
+    {
+      "payload": {
+        "answer": {
+          "bottom": [],
+          "keep": true,
+        },
+        "choiceId": "mulligan_opening_player_2",
+      },
+      "playerId": "player_2",
+      "type": "SUBMIT_CHOICE",
+    },
+    {
+      "payload": {
+        "answer": {
+          "mulligan": true,
+        },
+        "choiceId": "mulligan_opening_player_2",
+      },
+      "playerId": "player_2",
+      "type": "SUBMIT_CHOICE",
+    },
+  ],
+  "cause": {
+    "payload": {
+      "answer": {
+        "bottom": [],
+        "keep": true,
+      },
+      "choiceId": "mulligan_opening_player_1",
+    },
+    "playerId": "player_1",
+    "type": "SUBMIT_CHOICE",
+  },
+  "delta": [
+    {
+      "payload": {
+        "answer": {
+          "bottom": [],
+          "keep": true,
+        },
+        "choiceId": "mulligan_opening_player_1",
+      },
+      "playerId": "player_1",
+      "type": "SUBMIT_CHOICE",
+    },
+    {
+      "payload": {
+        "counterId": "consecutive_passes",
+        "operation": "set",
+        "value": 0,
+      },
+      "type": "MODIFY_COUNTER",
+    },
+    {
+      "payload": {
+        "entityId": "mulligan_opening_player_1",
+      },
+      "type": "REMOVE_ENTITY",
+    },
+  ],
+  "kind": "update",
+  "view": {
+    "counters": {
+      "cant_gain_life": {
+        "player_1": false,
+        "player_2": false,
+      },
+      "cards_drawn_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "cards_left_graveyard_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "city_blessing": {
+        "player_1": false,
+        "player_2": false,
+      },
+      "combat_reentry": false,
+      "consecutive_passes": 0,
+      "creature_spells_cast_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "creatures_attacked_this_turn": 0,
+      "damage_prevention_off_turn": 0,
+      "decked": {
+        "player_1": false,
+        "player_2": false,
+      },
+      "energy": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "entity_seq": 0,
+      "experience": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "extra_combats": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "extra_turns": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "first_strike_combat": false,
+      "floating_mana": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_artifact": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_combat": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_haste": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_legendary": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "floating_mana_restricted": {
+        "player_1": "",
+        "player_2": "",
+      },
+      "game_over": false,
+      "health": {
+        "player_1": 20,
+        "player_2": 20,
+      },
+      "lands_played_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "life_gained_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "life_lost_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "monarch": "",
+      "mulligans_taken": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "permanents_left_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "poison": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "priority": "player_1",
+      "spells_cast_this_game": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "spells_cast_this_turn": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "winner": "",
+    },
+    "effects": [
+      {
+        "instanceId": "crown_steal_row",
+        "key": "crown_steal",
+        "kind": "trigger",
+        "order": 0,
+        "sourceInstanceId": "player_1",
+        "sourceTemplateId": "palace_jailer",
+      },
+    ],
+    "fields": {
+      "battlefield": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "command": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "deck": {
+        "player_1": [
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+        ],
+        "player_2": [
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+        ],
+      },
+      "exile": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "graveyard": {
+        "player_1": [],
+        "player_2": [],
+      },
+      "hand": {
+        "player_1": [
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+          {
+            "entityId": "",
+            "hidden": true,
+            "id": "",
+          },
+        ],
+        "player_2": [
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_2",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_6",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_8",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_3",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_5",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_0",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+          {
+            "entityId": "mountain",
+            "id": "player_2_main_card_7",
+            "name": "Mountain",
+            "owner": "player_2",
+            "producesMana": "R",
+            "subtypes": [
+              "Mountain",
+            ],
+            "supertypes": [
+              "Basic",
+            ],
+            "types": [
+              "land",
+            ],
+          },
+        ],
+      },
+      "pending_choices": [
+        {
+          "counters": {
+            "chooser": "player_2",
+          },
+          "entityId": "mulligan",
+          "id": "mulligan_opening_player_2",
+          "name": "Keep your opening hand or take a London mulligan",
+          "types": [
+            "choice",
+          ],
+        },
+      ],
+      "stack": [],
+    },
+    "players": [
+      "player_1",
+      "player_2",
+    ],
+    "turnState": {
+      "activePlayerId": "player_1",
+      "phaseId": "setup",
+      "playerTurnCounts": {
+        "player_1": 0,
+        "player_2": 0,
+      },
+      "turnId": "standard_turn",
+      "turnNumber": 0,
+    },
+    "viewerId": "player_2",
+  },
+}
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: opt resolved: enumerated SUBMIT_CHOICE offers 1`] = `
+[
+  {
+    "payload": {
+      "answer": {
+        "toBottom": true,
+      },
+      "choiceId": "choice_opt_scry_0_player_1",
+    },
+    "playerId": "player_1",
+    "type": "SUBMIT_CHOICE",
+  },
+  {
+    "payload": {
+      "answer": {
+        "toBottom": false,
+      },
+      "choiceId": "choice_opt_scry_0_player_1",
+    },
+    "playerId": "player_1",
+    "type": "SUBMIT_CHOICE",
+  },
+]
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: opt resolved: pending choice in P1 view 1`] = `
+[
+  {
+    "counters": {
+      "chooser": "player_1",
+    },
+    "entityId": "opt_scry",
+    "id": "choice_opt_scry_0_player_1",
+    "name": "Scry 1 — keep the top card, or put it on the bottom?",
+  },
+]
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: pregame: P1 availableActions 1`] = `
+[
+  {
+    "payload": {
+      "answer": {
+        "bottom": [],
+        "keep": true,
+      },
+      "choiceId": "mulligan_opening_player_1",
+    },
+    "playerId": "player_1",
+    "type": "SUBMIT_CHOICE",
+  },
+  {
+    "payload": {
+      "answer": {
+        "mulligan": true,
+      },
+      "choiceId": "mulligan_opening_player_1",
+    },
+    "playerId": "player_1",
+    "type": "SUBMIT_CHOICE",
+  },
+]
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: pregame: P1 redacted view 1`] = `
+{
+  "counters": {
+    "cant_gain_life": {
+      "player_1": false,
+      "player_2": false,
+    },
+    "cards_drawn_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "cards_left_graveyard_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "city_blessing": {
+      "player_1": false,
+      "player_2": false,
+    },
+    "combat_reentry": false,
+    "consecutive_passes": 0,
+    "creature_spells_cast_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "creatures_attacked_this_turn": 0,
+    "damage_prevention_off_turn": 0,
+    "decked": {
+      "player_1": false,
+      "player_2": false,
+    },
+    "energy": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "entity_seq": 0,
+    "experience": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "extra_combats": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "extra_turns": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "first_strike_combat": false,
+    "floating_mana": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "floating_mana_artifact": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "floating_mana_combat": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "floating_mana_haste": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "floating_mana_legendary": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "floating_mana_restricted": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "game_over": false,
+    "health": {
+      "player_1": 20,
+      "player_2": 20,
+    },
+    "lands_played_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "life_gained_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "life_lost_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "monarch": "",
+    "mulligans_taken": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "permanents_left_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "poison": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "priority": "player_1",
+    "spells_cast_this_game": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "spells_cast_this_turn": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "winner": "",
+  },
+  "effects": [
+    {
+      "instanceId": "crown_steal_row",
+      "key": "crown_steal",
+      "kind": "trigger",
+      "order": 0,
+      "sourceInstanceId": "player_1",
+      "sourceTemplateId": "palace_jailer",
+    },
+  ],
+  "fields": {
+    "battlefield": {
+      "player_1": [],
+      "player_2": [],
+    },
+    "command": {
+      "player_1": [],
+      "player_2": [],
+    },
+    "deck": {
+      "player_1": [
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+      ],
+      "player_2": [
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+      ],
+    },
+    "exile": {
+      "player_1": [],
+      "player_2": [],
+    },
+    "graveyard": {
+      "player_1": [],
+      "player_2": [],
+    },
+    "hand": {
+      "player_1": [
+        {
+          "choices": {
+            "scry": {
+              "name": "Scry 1 — keep the top card, or put it on the bottom?",
+            },
+          },
+          "entityId": "opt",
+          "id": "player_1_main_card_7",
+          "manaCost": "U",
+          "name": "Opt",
+          "owner": "player_1",
+          "text": "Scry 1. Draw a card.",
+          "types": [
+            "instant",
+          ],
+        },
+        {
+          "entityId": "island",
+          "id": "player_1_main_card_5",
+          "name": "Island",
+          "owner": "player_1",
+          "producesMana": "U",
+          "subtypes": [
+            "Island",
+          ],
+          "supertypes": [
+            "Basic",
+          ],
+          "types": [
+            "land",
+          ],
+        },
+        {
+          "entityId": "island",
+          "id": "player_1_main_card_3",
+          "name": "Island",
+          "owner": "player_1",
+          "producesMana": "U",
+          "subtypes": [
+            "Island",
+          ],
+          "supertypes": [
+            "Basic",
+          ],
+          "types": [
+            "land",
+          ],
+        },
+        {
+          "entityId": "island",
+          "id": "player_1_main_card_2",
+          "name": "Island",
+          "owner": "player_1",
+          "producesMana": "U",
+          "subtypes": [
+            "Island",
+          ],
+          "supertypes": [
+            "Basic",
+          ],
+          "types": [
+            "land",
+          ],
+        },
+        {
+          "choices": {
+            "scry": {
+              "name": "Scry 1 — keep the top card, or put it on the bottom?",
+            },
+          },
+          "entityId": "opt",
+          "id": "player_1_main_card_6",
+          "manaCost": "U",
+          "name": "Opt",
+          "owner": "player_1",
+          "text": "Scry 1. Draw a card.",
+          "types": [
+            "instant",
+          ],
+        },
+        {
+          "choices": {
+            "scry": {
+              "name": "Scry 1 — keep the top card, or put it on the bottom?",
+            },
+          },
+          "entityId": "opt",
+          "id": "player_1_main_card_8",
+          "manaCost": "U",
+          "name": "Opt",
+          "owner": "player_1",
+          "text": "Scry 1. Draw a card.",
+          "types": [
+            "instant",
+          ],
+        },
+        {
+          "choices": {
+            "scry": {
+              "name": "Scry 1 — keep the top card, or put it on the bottom?",
+            },
+          },
+          "entityId": "opt",
+          "id": "player_1_main_card_9",
+          "manaCost": "U",
+          "name": "Opt",
+          "owner": "player_1",
+          "text": "Scry 1. Draw a card.",
+          "types": [
+            "instant",
+          ],
+        },
+      ],
+      "player_2": [
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+        {
+          "entityId": "",
+          "hidden": true,
+          "id": "",
+        },
+      ],
+    },
+    "pending_choices": [
+      {
+        "counters": {
+          "chooser": "player_1",
+        },
+        "entityId": "mulligan",
+        "id": "mulligan_opening_player_1",
+        "name": "Keep your opening hand or take a London mulligan",
+        "types": [
+          "choice",
+        ],
+      },
+      {
+        "counters": {
+          "chooser": "player_2",
+        },
+        "entityId": "mulligan",
+        "id": "mulligan_opening_player_2",
+        "name": "Keep your opening hand or take a London mulligan",
+        "types": [
+          "choice",
+        ],
+      },
+    ],
+    "stack": [],
+  },
+  "players": [
+    "player_1",
+    "player_2",
+  ],
+  "turnState": {
+    "activePlayerId": "player_1",
+    "phaseId": "setup",
+    "playerTurnCounts": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "turnId": "standard_turn",
+    "turnNumber": 0,
+  },
+  "viewerId": "player_1",
+}
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scripted match — every payload a seat receives: rejected submit: SeatError at P2 1`] = `
+{
+  "action": {
+    "payload": {
+      "cardId": "nonsense",
+    },
+    "playerId": "player_2",
+    "type": "PLAY_LAND",
+  },
+  "kind": "error",
+  "message": "Waiting for 'player_1' to decide: 'Scry 1 — keep the top card, or put it on the bottom?'.",
+}
+`;
+
+exports[`wire-contract goldens — the seat-facing surface, frozen static: choice-template interaction-shape table 1`] = `
+{
+  "aang_swift_savior_lift": "enumerable",
+  "aangs_iceberg_freeze_pick": "enumerable",
+  "aangs_iceberg_scry": "enumerable",
+  "abhorrent_oculus_manifest_dread": "enumerable",
+  "agathas_soul_cauldron_grant_target": "enumerable",
+  "ajani_nacatl_avenger_aim": "enumerable",
+  "ajani_nacatl_avenger_spare": "enumerable",
+  "ajani_nacatl_pariah_avenge": "enumerable",
+  "alpha_deathclaw_maul_target": "enumerable",
+  "appa_steadfast_guardian_lift": "enumerable",
+  "archon_of_cruelty_sac": "enumerable",
+  "archon_of_cruelty_toss": "enumerable",
+  "assign_combat_damage": "compose-declaration",
+  "atraxa_grand_unifier_gather": "enumerable",
+  "badgermole_cub_earthbend": "enumerable",
+  "balance_keep": "pick-n",
+  "barrowgoyf_plunder": "enumerable",
+  "barrowgoyf_salvage": "enumerable",
+  "batroc_the_leaper_leap": "enumerable",
+  "bazaar_of_baghdad_discard": "pick-n",
+  "black_widow_super_spy_spoils": "enumerable",
+  "blood_artist_drain_target": "enumerable",
+  "brainstorm_putback": "pick-n",
+  "brightglass_gearhulk_fetch": "enumerable",
+  "bristly_bill_aim": "enumerable",
+  "carnage_crimson_chaos_incarnate_target": "enumerable",
+  "cascade": "confirm-decline",
+  "chain_lightning_chain": "enumerable",
+  "chain_of_smog_chain": "mode-select",
+  "chain_of_smog_toss": "pick-n",
+  "chandra_emblem_aim": "enumerable",
+  "chandra_torch_of_defiance_spark_window": "enumerable",
+  "chrome_mox_imprint": "enumerable",
+  "cleanup_discard": "pick-n",
+  "cloak_and_dagger_entwined_exile": "enumerable",
+  "coalition_relic_hues": "palette",
+  "concealing_curtains_extract": "enumerable",
+  "consider_surveil": "confirm-decline",
+  "copy_retarget": "targeted",
+  "cori_steel_cutter_attach": "enumerable",
+  "councils_judgment_vote": "targeted",
+  "currency_converter_bank": "enumerable",
+  "currency_converter_toss": "pick-n",
+  "cycling_search_pick": "enumerable",
+  "dack_fayden_toss": "pick-n",
+  "death_greeters_champion_back": "enumerable",
+  "deathrite_shaman_anycolor": "enumerable",
+  "declare_attackers": "compose-declaration",
+  "declare_blockers": "compose-declaration",
+  "deep_cavern_bat_exile": "enumerable",
+  "demonic_tutor_search": "enumerable",
+  "dig_bin": "enumerable",
+  "dig_hand_bottom": "pick-n",
+  "displacer_kitten_aim": "enumerable",
+  "doomsday_pile": "pick-n",
+  "duress_pick": "enumerable",
+  "elite_spellbinder_bind_pick": "enumerable",
+  "emeritus_of_ideation_reprepare": "enumerable",
+  "emeritus_of_truce_inkling": "enumerable",
+  "emperor_of_bones_raise": "enumerable",
+  "emperor_of_bones_reap": "enumerable",
+  "emrakul_the_aeons_torn_annihilate": "enumerable",
+  "endurance_bottom": "enumerable",
+  "entomb_search": "enumerable",
+  "ephemerate_rebound_window": "enumerable",
+  "esikas_chariot_copycat": "enumerable",
+  "eternal_witness_pick": "enumerable",
+  "exhume_raise": "enumerable",
+  "expedition_map_search": "enumerable",
+  "expressive_iteration_sort": "partition",
+  "fable_of_the_mirror_breaker_rummage": "enumerable",
+  "fabled_passage_search": "enumerable",
+  "faebloom_trick_snare": "enumerable",
+  "faithless_looting_toss": "pick-n",
+  "fear_of_missing_out_loot": "enumerable",
+  "fear_of_missing_out_pick": "enumerable",
+  "fetch_land_search": "enumerable",
+  "fire_covenant_divide": "division",
+  "flash_keep": "enumerable",
+  "flash_sneak": "enumerable",
+  "flickerwisp_pick": "enumerable",
+  "formidable_speaker_offer": "enumerable",
+  "formidable_speaker_search": "enumerable",
+  "frantic_search_churn": "enumerable",
+  "fury_divide": "division",
+  "galvanic_discharge_spend": "enumerable",
+  "generous_plunderer_stash": "enumerable",
+  "giver_of_runes_hue": "enumerable",
+  "goblin_engineer_search": "enumerable",
+  "green_suns_zenith_search": "enumerable",
+  "grist_the_hunger_tide_feed": "enumerable",
+  "guardian_scalelord_back": "enumerable",
+  "guardian_scalelord_raise": "enumerable",
+  "guide_of_souls_anoint": "enumerable",
+  "gut_true_soul_zealot_raid": "enumerable",
+  "imperial_seal_search": "enumerable",
+  "inti_seneschal_pump": "enumerable",
+  "jace_the_mind_sculptor_seal": "enumerable",
+  "jace_vryns_prodigy_toss": "enumerable",
+  "jaya_fiery_negotiator_pick_impulse": "enumerable",
+  "kaito_bane_of_nightmares_surveil": "pick-n",
+  "karn_scion_of_urza_judge": "enumerable",
+  "karn_scion_of_urza_retrieve": "enumerable",
+  "ledger_shredder_shred": "enumerable",
+  "legend_rule": "targeted",
+  "legion_extruder_aim": "enumerable",
+  "leovold_emissary_of_trest_may_draw": "enumerable",
+  "leyline_binding_bind_pick": "enumerable",
+  "liliana_of_the_veil_condemn_pile": "enumerable",
+  "liliana_of_the_veil_split": "pick-n",
+  "liliana_of_the_veil_toss": "enumerable",
+  "loran_of_the_third_path_aim": "enumerable",
+  "luminarch_aspirant_bless": "enumerable",
+  "lutri_the_spellchaser_echo_pick": "targeted",
+  "madness_window": "enumerable",
+  "magda_brazen_outlaw_search": "enumerable",
+  "malcolm_alluring_scoundrel_toss": "enumerable",
+  "mana_vault_rewind": "enumerable",
+  "manamorphose_fix": "palette",
+  "manifold_mouse_combat_mode": "enumerable",
+  "map_token_sift": "enumerable",
+  "master_of_death_rise": "confirm-decline",
+  "melded_moxite_rummage": "enumerable",
+  "metamorphosis_fanatic_raise": "enumerable",
+  "minsc_and_boo_aim_hurl": "enumerable",
+  "minsc_and_boo_summon_boo": "enumerable",
+  "minsc_and_boo_throw": "enumerable",
+  "miracle_cast": "confirm-decline",
+  "miracle_reveal": "confirm-decline",
+  "moloid_token_grind": "enumerable",
+  "mox_diamond_pay": "enumerable",
+  "mulligan": "compose-declaration",
+  "multiversal_passage_attune": "mode-select",
+  "myr_battlesphere_charge": "pick-n",
+  "mystical_tutor_search": "enumerable",
+  "narset_parter_of_veils_dig": "enumerable",
+  "natural_order_search": "enumerable",
+  "night_nurse_healer_of_heroes_heal": "enumerable",
+  "nissa_who_shakes_the_world_fetch_forests": "pick-n",
+  "oath_of_druids_oath": "enumerable",
+  "occult_epiphany_toss": "pick-n",
+  "okoye_mighty_and_adored_aim": "enumerable",
+  "oliphaunt_aim": "enumerable",
+  "once_upon_a_time_dig": "enumerable",
+  "opt_scry": "enumerable",
+  "orcish_bowmasters_aim": "enumerable",
+  "order_triggers": "order",
+  "overlord_of_the_balemurk_reclaim": "enumerable",
+  "palace_jailer_pick_prisoner": "enumerable",
+  "palantir_of_orthanc_oracle": "enumerable",
+  "palantir_of_orthanc_scry": "enumerable",
+  "path_basic_search": "enumerable",
+  "pay_or_counter": "confirm-decline",
+  "phantasmal_image_mirror": "enumerable",
+  "phelia_exuberant_shepherd_fetch": "enumerable",
+  "phlage_aim": "enumerable",
+  "phyrexian_dragon_engine_wheel": "enumerable",
+  "phyrexian_metamorph_mirror": "enumerable",
+  "pillage_the_bog_delve": "targeted",
+  "ponder_arrange": "order",
+  "portable_hole_bind_pick": "enumerable",
+  "portal_to_phyrexia_pick": "enumerable",
+  "portal_to_phyrexia_toll": "pick-n",
+  "preordain_scry": "pick-n",
+  "profts_eidetic_memory_aim": "enumerable",
+  "pyrogoyf_aim": "enumerable",
+  "questing_beast_strike": "enumerable",
+  "relic_of_sauron_toss": "enumerable",
+  "screaming_nemesis_reflect": "enumerable",
+  "scythecat_cub_aim": "enumerable",
+  "seasoned_pyromancer_kindle": "pick-n",
+  "sensational_she_hulk_smash": "enumerable",
+  "senseis_divining_top_arrange": "order",
+  "sewer_veillance_cam_twist": "enumerable",
+  "shelldock_isle_stash": "enumerable",
+  "sheoldreds_edict_pick": "enumerable",
+  "shockland_entry": "confirm-decline",
+  "shorikai_genesis_engine_stash": "enumerable",
+  "show_and_tell_reveal": "enumerable",
+  "skyclave_apparition_seize": "enumerable",
+  "sleight_of_hand_pick": "enumerable",
+  "smugglers_copter_loot": "enumerable",
+  "smugglers_copter_stash": "enumerable",
+  "snapcaster_mage_grant": "enumerable",
+  "sneak_attack_pick": "enumerable",
+  "solitude_banish": "enumerable",
+  "soul_guide_lantern_exile": "enumerable",
+  "spellseeker_search": "enumerable",
+  "springheart_nantuko_landfall_pay": "enumerable",
+  "squee_goblin_nabob_return": "confirm-decline",
+  "stoneforge_mystic_drop": "enumerable",
+  "stoneforge_mystic_search": "enumerable",
+  "stormchasers_talent_recall": "enumerable",
+  "subtlety_aim": "enumerable",
+  "subtlety_tuck": "mode-select",
+  "superior_spider_man_mind_swap": "enumerable",
+  "surveil": "confirm-decline",
+  "surveil_bin": "pick-n",
+  "survival_of_the_fittest_search": "enumerable",
+  "sword_of_the_meek_return": "confirm-decline",
+  "tamiyo_collector_of_tales_name_a_card": "name",
+  "teferi_emblem_aim": "enumerable",
+  "teferi_hero_of_dominaria_untap": "pick-n",
+  "territorial_kavu_marauder": "mode-select",
+  "tersa_lightshatter_loot": "pick-n",
+  "tezzeret_cruel_captain_search": "enumerable",
+  "tezzeret_emblem_aim": "enumerable",
+  "thassas_oracle_arrange": "order",
+  "the_legend_of_roku_attune": "enumerable",
+  "the_mightstone_and_weakstone_mode": "mode-select",
+  "the_wondrous_wasp_aim": "enumerable",
+  "thieving_skydiver_steal": "enumerable",
+  "three_steps_ahead_discard": "pick-n",
+  "through_the_breach_pick": "enumerable",
+  "thundertrap_trainer_pick": "enumerable",
+  "tidehollow_sculler_exile": "enumerable",
+  "time_spiral_unwind": "enumerable",
+  "tinker_search": "enumerable",
+  "tishanas_tidebinder_aim": "enumerable",
+  "titania_protector_of_argoth_pick_land": "enumerable",
+  "torsten_founder_of_benalia_sift": "pick-n",
+  "traumatic_critique_toss": "pick-n",
+  "twilight_diviner_pick": "targeted",
+  "ugin_eye_of_the_storms_aim": "enumerable",
+  "ugin_eye_of_the_storms_tutor": "pick-n",
+  "uro_landfall": "enumerable",
+  "urzas_saga_relic": "enumerable",
+  "vampiric_tutor_search": "enumerable",
+  "vengevine_rise": "confirm-decline",
+  "vibrance_blaze": "enumerable",
+  "vibrance_fetch": "enumerable",
+  "wan_shi_tong_all_knowing_aim": "enumerable",
+  "wan_shi_tong_all_knowing_place": "mode-select",
+  "ward_ransom": "confirm-decline",
+  "wishclaw_talisman_search": "enumerable",
+  "wistfulness_toss": "pick-n",
+  "wistfulness_uproot": "enumerable",
+  "witch_enchanter_dispel": "enumerable",
+  "woodfall_primus_smash_target": "enumerable",
+}
+`;

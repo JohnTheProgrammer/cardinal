@@ -98,6 +98,12 @@ export const twilight_diviner = {
             choices: {
                 pick: {
                     name: "Twilight Diviner: choose which entered creature to copy",
+                    // Authored enumeration (batch-5 pool sweep, task #6): the
+                    // answer key is not soup-brewable — the choice was latent-
+                    // unanswerable at the seat until enumerated here.
+                    enumerateAnswers: (_state, choice) =>
+                        (((choice.counters?.candidates as string | undefined) ?? '').split(',').filter(Boolean))
+                            .map(id => ({ copy: id })),
                     validateAnswer: (_state, choice, answer) => {
                         const t = (answer as { copy?: unknown })?.copy;
                         if (typeof t !== 'string') return 'Answer must be { copy: <entered creature id> }.';

@@ -10,6 +10,7 @@ import { MtgRemoteMatch } from './remoteMatch';
 import type { MatchConfig } from '../../runtime/adapter';
 import { DebugLog, logUpdate, type DebugLogEntry, type Scenario } from '../../runtime/debugTools';
 import { MtgTable } from './table';
+import type { InfoColumn } from '../../ui/v2/infoColumn';
 import { resolveClaims, type GestureClaim } from './claims';
 import { computeAffordances, deckableCardMetas, rigScenario, type AffordanceModel } from './affordances';
 import { MtgChoiceOverlay } from './choices';
@@ -116,9 +117,10 @@ export class MtgController {
     // GAME clicks — out-of-band session actions must never be blocked by an
     // in-game modal. The bar keeps its coordinates (both parents sit at the
     // root origin).
+    // Elevate ONLY the controls strip — re-mounting the whole InfoColumn put
+    // card info + log ABOVE choice modals (dogfood batch 4 A regression).
     const mountMeta = (layer: Container): void => {
-      layer.zIndex = Z.overlay + 3;
-      root.addChild(layer);
+      (layer as InfoColumn).mountControlsAbove(root, Z.overlay + 3);
     };
     this.table.sessionLayerReady = mountMeta;
     if (this.table.sessionLayer) mountMeta(this.table.sessionLayer);

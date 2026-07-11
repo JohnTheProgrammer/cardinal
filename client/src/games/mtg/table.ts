@@ -59,9 +59,13 @@ const PHASES = ['untap', 'upkeep', 'draw', 'main1', 'combat_start', 'combat_atta
 // both players' creatures face off across the middle, lands sit at the outer
 // edges. A permanent that becomes a creature (crewed Vehicle, animated land) is
 // re-categorised each sync and slides up into the creature row.
+// Row pitch 140 (was 125 vs 118-tall sprites — chips/badges/tap-tilt ate the
+// 7px air and rows visibly kissed; dogfood batch 4 D). Each band still fits
+// its 400px field: 75−59=16 (opp top), 355+59=414 < seam 426, 495−59=436
+// (own top), 775+59=834 < 836.
 const ROW_V2 = {
-  oppLands: 90, oppPerms: 215, oppCreatures: 340,
-  ownCreatures: 512, ownPerms: 637, ownLands: 762,
+  oppLands: 75, oppPerms: 215, oppCreatures: 355,
+  ownCreatures: 495, ownPerms: 635, ownLands: 775,
 };
 
 // Canonical click-stage-confirm (docs/interactions.md): target clicks STAGE;
@@ -980,7 +984,7 @@ export class MtgTable extends Container {
     // semantic band now — creatures/perms/lands — so there's no spare line to
     // wrap onto). Cards tuck closer together, like a hand fan, when a row is full.
     const baseUnit = PERM_W + 18;
-    const avail = GRID.play.w - 80;
+    const avail = GRID.play.w - 40; // wider battlefield rows (batch 4 D)
     const unit = total * baseUnit > avail && total > 0 ? avail / total : baseUnit;
     let cum = 0;
     cards.forEach((card, i) => {
@@ -1186,7 +1190,7 @@ export class MtgTable extends Container {
     this.handSprites = [];
     const hand = state.fields.hand[perspective] || [];
     const n = hand.length;
-    const gap = Math.min(112, n > 1 ? 900 / (n - 1) : 0);
+    const gap = Math.min(112, n > 1 ? 1020 / (n - 1) : 0); // slimmer hand padding (batch 4 D)
     hand.forEach((card, i) => {
       const sprite = new MtgCardSprite(card, cardDefOf(card.entityId));
       sprite.scale.set(0.74);

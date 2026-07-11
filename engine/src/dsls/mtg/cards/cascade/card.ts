@@ -13,6 +13,10 @@ import { moveEntity } from '../../writes.js';
          */
 export const cascade = {
             id: 'cascade', name: 'Cascade: cast the exiled card without paying its mana cost?', types: ['choice'],
+            // Authored enumeration (batch-5 pool sweep): 'cast' is not a
+            // soup-brewable boolean key — latent-unanswerable until here.
+            enumerateAnswers: (_state, choice) =>
+                choice.counters?.hit ? [{ cast: true }, { cast: false }] : [{ cast: false }],
             validateAnswer: (_state, choice, answer) => {
                 const c = (answer as { cast?: unknown })?.cast;
                 if (typeof c !== 'boolean') return 'Answer must be { cast: boolean }.';

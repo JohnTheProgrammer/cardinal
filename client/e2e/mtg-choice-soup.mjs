@@ -30,7 +30,37 @@ const offers = await page.evaluate(() =>
   window.__game.debugActions.filter(a => a.type === 'SUBMIT_CHOICE').map(a => a.payload.answer));
 if (offers.length !== 2) fail(`soup should surface exactly the two {keep} arms, got ${JSON.stringify(offers)}`);
 
-await page.mouse.click(870, 355); // left card in the 2-card grid
+// Single-id-key picks STAGE + CONFIRM now (batch 5 D — the confirmation is
+// the only executor). Drive by tree-walk (locate-by-real-position rule),
+// never raw coordinates.
+const staged = await page.evaluate(() => {
+  const legal = new Set(window.__game.debugActions
+    .filter(a => a.type === 'SUBMIT_CHOICE' && typeof a.payload.answer?.keep === 'string')
+    .map(a => a.payload.answer.keep));
+  let hit = null;
+  const visit = (n) => {
+    if (!hit && typeof n.instanceId === 'string' && legal.has(n.instanceId) && n.eventMode === 'static') hit = n;
+    (n.children || []).forEach(visit);
+  };
+  visit(window.__game.choices);
+  if (!hit) return false;
+  hit.emit('pointertap');
+  return true;
+});
+if (!staged) fail('no interactive legend card to stage');
+await page.waitForTimeout(200);
+const confirmed = await page.evaluate(() => {
+  let hit = null;
+  const visit = (n) => {
+    if (!hit && typeof n.text === 'string' && n.text.trim().toUpperCase().startsWith('CONFIRM')) hit = n.parent;
+    (n.children || []).forEach(visit);
+  };
+  visit(window.__game.choices);
+  if (!hit) return false;
+  hit.emit('pointertap');
+  return true;
+});
+if (!confirmed) fail('no CONFIRM after staging the legend pick');
 await page.waitForFunction(
   () => (window.__game?.debugState?.fields.pending_choices?.length ?? 0) === 0,
   null, { timeout: 10000 },
