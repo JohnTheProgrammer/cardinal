@@ -7,6 +7,7 @@ export const pest_infestation = {
             id: 'pest_infestation', name: 'Pest Infestation', types: ['sorcery'], manaCost: 'XXG',
             text: 'Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with "When this token dies, you gain 1 life."',
             independentTargets: true, // CR 608.2b/c — survivors are still destroyed; the Pests still come
+            targetArity: { max: 'x' }, // "up to X targets" — client composes the multi-target cast
             validateTargets: (state, targets, _casterId, _card) => {
                 // "Up to X": X isn't visible to the cast-time guard (it rides
                 // payload.x), so the guard validates TYPES and resolution

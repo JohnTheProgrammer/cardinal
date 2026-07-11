@@ -10,7 +10,7 @@ import { glowTexture } from '../../core/draw';
 import { animateProps, easings, killTweensOf } from '../../core/tween';
 import { mtgArt } from './art';
 import type { MState, MtgCardInstance, MtgCardDef } from './engine';
-import { artKeyFor, baseCardKey, behaviorOf, calculatePower, calculateToughness, isCreatureNow, primaryType } from './engine';
+import { artKeyFor, baseCardKey, behaviorOf, calculatePower, calculateToughness, hasKeyword, isCreatureNow, primaryType } from './engine';
 
 export const MTG_CARD_W = 150;
 export const MTG_CARD_H = 210;
@@ -403,10 +403,17 @@ export class PermanentSprite extends Container {
       this.ptText.text = '';
     }
 
+    // STATUS BADGES ARE LIVE (dogfood batch 3): every predicate reads the
+    // rules FOLDS (hasKeyword — printed + granted + modifiers), never a raw
+    // counter or printed prop. A hasted creature is NOT sick even though its
+    // summoningSickness counter is true (the counter tracks entry timing; the
+    // RULE is sickness-minus-haste), and a creature GRANTED flying shows the
+    // wing the moment the grant lands.
     const badges: string[] = [];
     if (c.attacking) badges.push('⚔');
     if (typeof c.blocking === 'string' && c.blocking !== '') badges.push('🛡');
-    if (c.summoningSickness && creatureNow) badges.push('z');
+    if (c.summoningSickness && creatureNow && !faceDown && !hasKeyword(state, card, 'haste')) badges.push('z');
+    if (creatureNow && !faceDown && hasKeyword(state, card, 'flying')) badges.push('☁');
     this.badge.text = badges.join('');
 
     const chips: string[] = [];

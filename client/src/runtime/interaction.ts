@@ -66,4 +66,10 @@ export class TargetStage {
   get canConfirm(): boolean {
     return this.stagedIds.length >= this.min && this.stagedIds.length <= this.max;
   }
+
+  /** The staging cap — >1 means a multi-target composition (tables label the
+   *  running count, e.g. "CONFIRM (2/3)"). */
+  get maxTargets(): number {
+    return this.max;
+  }
 }

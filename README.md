@@ -53,15 +53,18 @@ the normal redacted seat feed. Untick the toggle for competitive tables.
 ## Deploy on a VPS (always-on)
 
 Put it behind **Caddy** (auto-TLS) on a small VPS: Caddy serves the built client
-and reverse-proxies the WebSocket to the Node server (bound to localhost). The
-client auto-derives `wss://<your-domain>` same-origin, so there is nothing to
-configure. Full walkthrough — exact Caddyfile, systemd unit, ports, and the
-raw-IP fallback — in **[docs/RUN-REMOTE.md § VPS (IONOS)](docs/RUN-REMOTE.md#vps-ionos--a-permanent-always-on-home)**.
+from **`/srv/cardinal`** (not the repo — Caddy runs as the `caddy` user, and a
+root under `/root/` 403s) and reverse-proxies the WebSocket to the Node server
+(bound to localhost). The client auto-derives `wss://<your-domain>` same-origin,
+so there is nothing to configure. Full walkthrough — exact Caddyfile, systemd
+unit, ports, the raw-IP fallback, and VPS troubleshooting — in
+**[docs/RUN-REMOTE.md § VPS (IONOS)](docs/RUN-REMOTE.md#vps-ionos--a-permanent-always-on-home)**.
 
 ```bash
-git pull && npm install
+cd ~/cardinal && git pull && npm install
 npm run build -w @cardinal/client
-HOST=localhost PORT=4620 npm start -w @cardinal/server   # behind Caddy
+sudo rsync -a --delete --chmod=Do+rx,Fo+r client/dist/ /srv/cardinal/
+sudo systemctl restart cardinal          # only when server/ or engine/ code changed
 ```
 
 ## Tests

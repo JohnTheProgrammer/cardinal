@@ -122,6 +122,17 @@ export class MtgTable extends Container {
   });
   private v2Rail: PhaseRail | null = null;
   private v2Info: InfoColumn | null = null;
+  /** Fired when the session bar (InfoColumn) exists — the CONTROLLER re-mounts
+   *  it ABOVE the modal overlays so session meta-controls (REQUEST TAKEBACK,
+   *  LEAVE GAME) stay reachable while a choice dialog covers the board
+   *  (dogfood batch 3: takebacks were unrequestable mid-choice, locking
+   *  consecutive choice-heavy turns out of the feature entirely). */
+  sessionLayerReady?: (layer: Container) => void;
+  /** The session bar container, if built (v2Info is constructor-created, so
+   *  callers assigning `sessionLayerReady` after construction read this). */
+  get sessionLayer(): Container | null {
+    return this.v2Info;
+  }
   private v2Browser: ZoneBrowser | null = null;
   private v2StackWin: FloatingWindow | null = null;
   private combatCancelButton: Container | null = null;
@@ -612,6 +623,7 @@ export class MtgTable extends Container {
     };
     this.addChild(this.v2Info);
     this.logPane = this.v2Info.log;
+    this.sessionLayerReady?.(this.v2Info);
 
     this.v2Browser = new ZoneBrowser();
     this.addChild(this.v2Browser);
@@ -1567,7 +1579,7 @@ export class MtgTable extends Container {
       const pool = candidatePool().filter(c => !picked.includes(c.id) && legalElement(c.id));
       if (pool.length === 0) { then(group); return; } // nothing composable — safe fallback
       this.openPicker(
-        pool.map(c => ({ label: `${spec.verb} ${c.name}`, onPick: () => { picked.push(c.id); step(); } })),
+        pool.map(c => ({ label: `${spec.verb} ${c.name}`, card: c, onPick: () => { picked.push(c.id); step(); } })),
         STAGE_W / 2, STAGE_H / 2,
       );
     };
@@ -1611,7 +1623,15 @@ export class MtgTable extends Container {
     // CONFIRM (an earlier revision auto-submitted here; that silently resolved
     // e.g. a pitched Force of Will the moment its payment was picked).
     const lone = offers.size === 1 && !untargeted ? [...offers.keys()][0]! : null;
-    const stage = new TargetStage({ validTargets: [...offers.keys()], onChange: () => this.dressTargetStage() });
+    // Multi-target arity (dogfood batch 3 — Pest Infestation X=2 staged one):
+    // enumerated offers stay SINGLES; `maxTargets` on them declares the spell's
+    // arity ('x' resolves against the cast's chosen X riding the same payload).
+    // TargetStage already models multi (min/max) — it was just never wired.
+    const anyOffer = [...offers.values()][0]?.payload as { maxTargets?: number | 'x' | 'any'; x?: number } | undefined;
+    const max = anyOffer?.maxTargets === 'x' ? Math.max(1, anyOffer?.x ?? 1)
+        : anyOffer?.maxTargets === 'any' ? Math.max(1, offers.size) // "any number of targets" — every legal target may join
+        : typeof anyOffer?.maxTargets === 'number' ? Math.max(1, anyOffer.maxTargets) : 1;
+    const stage = new TargetStage({ validTargets: [...offers.keys()], min: 1, max, onChange: () => this.dressTargetStage() });
     this.mode = {
       kind: 'target', offers, stage, ...(untargeted ? { untargeted } : {}), fromX, fromY,
       ...(this.castingCardId ? { castCardId: this.castingCardId } : {}),
@@ -1643,11 +1663,16 @@ export class MtgTable extends Container {
   private dressTargetStage(): void {
     if (this.mode.kind !== 'target') return;
     this.refreshDress(); // outlines track the staged id
-    const staged = this.mode.stage.stagedOne;
+    const stagedAll = this.mode.stage.staged;
+    const staged = stagedAll[stagedAll.length - 1] ?? null; // arrow tracks the latest pick
     if (staged) {
       const pos = this.targetPosition(staged);
       if (pos) this.arrow.aim(pos.x, pos.y);
-      this.confirmBar.setConfirm(true, 'CONFIRM');
+      // Multi-target spells label the running count so "up to X" reads as an
+      // invitation to keep picking; CONFIRM commits at any n ≥ 1.
+      const max = this.mode.stage.maxTargets;
+      const label = max > 1 ? `CONFIRM (${stagedAll.length}/${max})` : 'CONFIRM';
+      this.confirmBar.setConfirm(this.mode.stage.canConfirm, label);
     } else if (this.mode.untargeted) {
       this.confirmBar.setConfirm(true, 'CAST — NO TARGET');
     } else {
@@ -1658,8 +1683,14 @@ export class MtgTable extends Container {
   private confirmTarget(): void {
     if (this.mode.kind !== 'target') return;
     const { offers, stage, untargeted } = this.mode;
-    const staged = stage.stagedOne;
-    const intent = staged ? offers.get(staged) : untargeted;
+    const stagedAll = stage.staged;
+    // Multi-target: compose the REAL declaration from any staged offer's base
+    // payload with the full staged target list (the enumeration contract —
+    // offers are singles, the client composes; the guard validates).
+    const base = stagedAll.length > 0 ? offers.get(stagedAll[0]!) : untargeted;
+    const intent = base && stagedAll.length > 1
+        ? { ...base, payload: { ...(base.payload as Record<string, unknown>), targets: [...stagedAll] } } as GameAction
+        : base;
     this.cancelMode();
     if (intent) this.submitCast(intent);
   }
@@ -2023,6 +2054,7 @@ export class MtgTable extends Container {
       this.openPicker(
         pool.map(c => ({
           label: kind === 'tapCreatures' ? `Tap ${c.name} (${calculatePower(state, c)})` : `${verb} ${c.name}`,
+          card: c,
           onPick: () => { picked.push(c.id); step(); },
         })),
         fromX, fromY,
@@ -2149,7 +2181,10 @@ export class MtgTable extends Container {
   /** FULL-SCREEN mode picker (docs/interactions.md pattern 3): large option
    *  panels, a click SELECTS, the confirm pill below commits. `x`/`y` are
    *  ignored (kept for call-site stability). */
-  private openPicker(options: { label: string; onPick: () => void }[], _x: number, _y: number): void {
+  // `card` on an option renders the actual card FACE above the label (payment
+  // picks — crew taps, pitch exiles — are decisions about cards; a name-only
+  // row hides the one thing the player is deciding about. Dogfood batch 3).
+  private openPicker(options: { label: string; onPick: () => void; card?: MtgCardInstance }[], _x: number, _y: number): void {
     this.closePicker();
     this.hideInspector();
     this.unqueueInspect();
@@ -2175,8 +2210,9 @@ export class MtgTable extends Container {
     layer.addChild(title);
 
     let selected = -1;
+    const hasFaces = options.some(o => o.card);
     const cardW = 250;
-    const cardH = 150;
+    const cardH = hasFaces ? 330 : 150;
     const gap = Math.min(290, (STAGE_W - 300) / Math.max(1, options.length));
     const frames: Graphics[] = [];
 
@@ -2231,6 +2267,14 @@ export class MtgTable extends Container {
         style: new TextStyle({ fontFamily: FONT_BODY, fontSize: 16, fontWeight: 'bold', fill: COLORS.parchment, wordWrap: true, wordWrapWidth: cardW - 28, align: 'center' }),
       });
       t.anchor.set(0.5);
+      if (opt.card) {
+        const face = new MtgCardSprite(opt.card, cardDefOf(opt.card.entityId));
+        face.scale.set(235 / MTG_CARD_H);
+        face.position.set(0, -34);
+        face.eventMode = 'none'; // panel owns the tap
+        panel.addChild(face);
+        t.position.set(0, cardH / 2 - 26);
+      }
       panel.addChild(frame, t);
       panel.position.set(STAGE_W / 2 + (i - (options.length - 1) / 2) * gap, STAGE_H / 2 - 10);
       panel.eventMode = 'static';

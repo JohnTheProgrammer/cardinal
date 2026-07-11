@@ -94,7 +94,25 @@ tap during combat):
   during combat). **Cost:** (b) low–medium (needs an engine "reversible action"
   predicate), (a) medium (consent protocol + rewind, leans on item 1).
 
+## 7. Art delivery: runtime static, not build-baked (deferred 2026-07-11)
+Art is currently baked into the client build (`import.meta.glob('@assets/…')`),
+so every build machine needs the gitignored 128M `assets/` present BEFORE
+`vite build` — an assets-less build silently ships with no card images (bit the
+live VPS deploy 2026-07-10). Refactor to runtime static URLs (Caddy/any static
+host serves `assets/`; art changes need no rebuild). Fold into the client
+promotion pass; also the right shape for the premium client.
+
+## 8. Dockerized deploy + CI/CD (planned NEXT WEEK, 2026-07-11)
+User will restart the VPS fresh. Deliverables: Dockerfile(s) + compose (Caddy
+container: static + wss proxy; server container; client built inside the image),
+asset fetch during image build/init (never rsync-from-laptop), push-to-main
+auto-deploy (Actions build + webhook/watchtower or a VPS runner — simplest
+wins), one fresh-VPS setup script, docs replace the manual /srv+systemd ritual.
+Interim: `scripts/deploy-vps.sh` (in repo) does pull→build→publish→conditional
+restart today. **Origin:** manual-deploy friction after the live IONOS setup.
+
 ---
 When picking these up, sequence suggested at defer time: **2 then 1** (cheap,
 high bug-catch), **3** when playtesting is active, **4** right before starting a
-dedicated client, **5** when playtesting wants a stronger opponent.
+dedicated client, **5** when playtesting wants a stronger opponent, **7** inside
+the promotion pass, **8** next week (user-scheduled).

@@ -25,6 +25,15 @@ import {
 
 type Answer = Record<string, unknown>;
 
+/** Staging bridge for the search family: grids report their legal sprites via
+ *  `register` and route taps to `stage` instead of submitting; the family
+ *  repaints outlines (green actionable → orange staged) and owns CONFIRM. */
+type PoolMode = {
+  staged: () => string | null;
+  register: (id: string, apply: (o: 'select' | 'selected') => void) => void;
+  stage: (card: MtgCardInstance, answer: Answer) => void;
+};
+
 /** The button-language color for a label (user ruling 2026-07-10, codified in
  *  client/CLAUDE.md "UI language"): CONFIRM = green, CANCEL (reversible undo) =
  *  dull red, DECLINE (irreversible choice) = bright red. Any other label keeps
@@ -1267,10 +1276,78 @@ export class MtgChoiceOverlay extends Container {
     const dedupPicks = cardPicks.filter(p => (seenCard.has(p.card.id) ? false : (seenCard.add(p.card.id), true)));
 
     dedupPicks.sort((a, b) => (a.card.name ?? '').localeCompare(b.card.name ?? ''));
+    // SEARCH-PICK family (fetch / tutor / typecycling — every searchAnswerHooks
+    // user): all card arms are single-key {cardId}. Render the WHOLE revealed
+    // deck pool — legal picks upfront with the green actionable outline, the
+    // rest dulled and inert — and STAGE + CONFIRM instead of submit-on-tap;
+    // the decline arm is a bright-red DECLINE (irreversible). Dogfood batch 3:
+    // batch 2's grid rendered legal-only and committed on first tap.
+    const searchPick = dedupPicks.length > 0 && dedupPicks.every(p => {
+      const keys = Object.keys(p.answer);
+      return keys.length === 1 && keys[0] === 'cardId' && typeof p.answer['cardId'] === 'string';
+    });
+    if (searchPick) {
+      this.renderSearchPick(state, dedupPicks, buttons);
+      return;
+    }
     if (dedupPicks.length > 0) this.renderCardGrid(dedupPicks);
+    // WIDTH-AWARE button rows (dogfood batch 3 — Manamorphose's color-pair
+    // buttons overlapped): wrap into as many rows as needed instead of
+    // cramming one row with a fixed 360px stride.
+    const perRow = Math.max(1, Math.floor((STAGE_W - 200) / 360));
     buttons.forEach((opt, i) => {
-      const x = STAGE_W / 2 + (i - (buttons.length - 1) / 2) * 360;
-      this.button(opt.label, x, STAGE_H - 96, () => this.submit(opt.answer), true);
+      const row = Math.floor(i / perRow);
+      const col = i % perRow;
+      const inRow = Math.min(perRow, buttons.length - row * perRow);
+      const x = STAGE_W / 2 + (col - (inRow - 1) / 2) * 360;
+      const y = STAGE_H - 96 - (Math.ceil(buttons.length / perRow) - 1 - row) * 46;
+      this.button(opt.label, x, y, () => this.submit(opt.answer), true);
+    });
+  }
+
+  /** Search family: the whole revealed deck as one pile — legal finds first
+   *  (green, clickable), non-matching cards visible but dulled/inert (the
+   *  player sees what they're shuffling back). Tap a legal card to STAGE it
+   *  (orange) — an explicit green CONFIRM commits; DECLINE (bright red) is the
+   *  fail-to-find arm. One family for every searchAnswerHooks template. */
+  private renderSearchPick(
+    state: MState,
+    picks: { card: MtgCardInstance; answer: Answer }[],
+    buttons: { label: string; answer: Answer }[]
+  ): void {
+    const legal = new Map(picks.map(p => [p.card.id, p.answer] as const));
+    const ownerId = state.players.find(pid =>
+      (state.fields.deck[pid] ?? []).some(c => c.id === picks[0]!.card.id));
+    const deck = (ownerId ? state.fields.deck[ownerId] ?? [] : []).filter(c => c.entityId !== '');
+    const pool: { card: MtgCardInstance; answer: Answer | null }[] = [
+      ...deck.filter(c => legal.has(c.id)).map(c => ({ card: c, answer: legal.get(c.id)! })),
+      ...deck.filter(c => !legal.has(c.id)).map(c => ({ card: c, answer: null })),
+    ];
+    // an offer referencing a card outside the deck field still renders (defensive)
+    for (const p of picks) if (!pool.some(e => e.card.id === p.card.id)) pool.unshift(p);
+
+    let stagedId: string | null = null;
+    let stagedAnswer: Answer | null = null;
+    let confirmBtn: Container | null = null;
+    const appliers = new Map<string, (o: 'select' | 'selected') => void>();
+    const poolMode: PoolMode = {
+      staged: () => stagedId,
+      register: (id, apply) => { appliers.set(id, apply); },
+      stage: (card, answer) => {
+        stagedId = card.id;
+        stagedAnswer = answer;
+        for (const [id, apply] of appliers) apply(id === stagedId ? 'selected' : 'select');
+        if (!confirmBtn) {
+          confirmBtn = this.button('CONFIRM', STAGE_W / 2, STAGE_H - 56,
+            () => { if (stagedAnswer) this.submit(stagedAnswer); }, true);
+        }
+      },
+    };
+    this.renderCardGrid(pool, poolMode);
+    buttons.forEach((opt, i) => {
+      const label = opt.answer && Object.values(opt.answer).every(v => v == null)
+        ? 'DECLINE' : opt.label;
+      this.button(label, 300 + i * 340, STAGE_H - 56, () => this.submit(opt.answer), true);
     });
   }
 
@@ -1305,20 +1382,32 @@ export class MtgChoiceOverlay extends Container {
 
   /** Clickable cards in centered rows, scaled down as the pool grows (a full
    *  library search shows every legal find at once). Large pools switch to a
-   *  scrolling, type-to-filter view. */
-  private renderCardGrid(picks: { card: MtgCardInstance; answer: Answer }[]): void {
+   *  scrolling, type-to-filter view. `answer: null` entries are context cards
+   *  (dulled, inert — the illegal remainder of a search pool). With a
+   *  `PoolMode`, legal taps STAGE (green→orange outline) instead of submitting. */
+  private renderCardGrid(picks: { card: MtgCardInstance; answer: Answer | null }[], pool?: PoolMode): void {
     // Big pools, OR any request to ENLARGE (card-size pref > 1), go to the
     // scrolling grid — a fixed grid can't grow cards without overlapping, but the
     // scroll view fits fewer per row and scrolls (dogfood #8).
     if (picks.length > 24 || modalCardScale() > 1) {
-      this.renderScrollGrid(picks);
+      this.renderScrollGrid(picks, pool);
       return;
     }
     const n = picks.length;
-    const perRow = n <= 8 ? n : Math.ceil(n / Math.ceil(n / 10));
+    // FILL-THE-VIEWPORT default (dogfood batch 3 — "cards too small by
+    // default"): instead of a fixed shrink ladder, try each row count and keep
+    // the largest scale that fits both the width and the modal's card band.
+    const availW = STAGE_W - 240;
+    const availH = STAGE_H - 250 - 170; // below the title, above the buttons
+    let perRow = n;
+    let best = 0;
+    for (let rows = 1; rows <= 4; rows++) {
+      const cols = Math.ceil(n / rows);
+      const s = Math.min(availW / (cols * (170 + 12)), availH / (rows * (MTG_CARD_H + 16)), 1.25);
+      if (s > best) { best = s; perRow = cols; }
+    }
     const rowCount = Math.ceil(n / perRow);
-    // ms ≤ 1 here (enlarge routed away), so multiplying only shrinks — never overlaps.
-    const scale = (rowCount <= 1 ? 1 : rowCount === 2 ? 0.85 : rowCount === 3 ? 0.7 : 0.58) * modalCardScale();
+    const scale = best * modalCardScale();
     const rowGap = MTG_CARD_H * scale + 16;
     const topY = 250 + (MTG_CARD_H * scale) / 2;
 
@@ -1331,24 +1420,48 @@ export class MtgChoiceOverlay extends Container {
       sprite.scale.set(scale);
       sprite.position.set(STAGE_W / 2 + (col - (inRow - 1) / 2) * gap, topY + row * rowGap);
       sprite.alpha = 0;
-      animateProps(sprite, { alpha: 1 }, { duration: 200, delay: Math.min(i * 25, 500) });
-      sprite.eventMode = 'static';
-      sprite.cursor = 'pointer';
-      sprite.on('pointertap', () => this.submit(pick.answer));
-      sprite.on('pointerover', () => { sprite.scale.set(scale * 1.12); sprite.zIndex = 10; });
-      sprite.on('pointerout', () => { sprite.scale.set(scale); sprite.zIndex = 0; });
+      animateProps(sprite, { alpha: pick.answer === null ? 0.45 : 1 }, { duration: 200, delay: Math.min(i * 25, 500) });
+      this.wirePick(sprite, pick, scale, pool);
       this.addChild(sprite);
     });
     this.sortableChildren = true;
   }
 
+  /** Shared per-sprite interaction wiring for both grids: null-answer context
+   *  cards stay inert; pool mode stages (green actionable → orange staged);
+   *  plain mode submits on tap. */
+  private wirePick(
+    sprite: MtgCardSprite,
+    pick: { card: MtgCardInstance; answer: Answer | null },
+    scale: number,
+    pool?: PoolMode
+  ): void {
+    if (pick.answer === null) return; // context card — visible, inert
+    sprite.eventMode = 'static';
+    sprite.cursor = 'pointer';
+    if (pool) {
+      const apply = (o: 'select' | 'selected'): void => { if (!sprite.destroyed) sprite.setOutline(o); };
+      apply(pool.staged() === pick.card.id ? 'selected' : 'select');
+      pool.register(pick.card.id, apply);
+      sprite.on('pointertap', () => pool.stage(pick.card, pick.answer!));
+    } else {
+      sprite.on('pointertap', () => this.submit(pick.answer!));
+    }
+    sprite.on('pointerover', () => { sprite.scale.set(scale * 1.12); sprite.zIndex = 10; });
+    sprite.on('pointerout', () => { sprite.scale.set(scale); sprite.zIndex = 0; });
+  }
+
   /** 25+ card pools (full-library tutors): masked viewport, wheel scroll,
    *  type-to-filter by card name (Backspace erases; Ctrl-chords pass through). */
-  private renderScrollGrid(picks: { card: MtgCardInstance; answer: Answer }[]): void {
-    // Card-size pref (dogfood #8): scale the cards and shrink the column count to
-    // fit the width; the masked scroll viewport absorbs the extra rows, so this
-    // path never overlaps at any size. (ms=1 ⇒ 0.8 scale, 9 cols — unchanged.)
-    const scale = 0.8 * modalCardScale();
+  private renderScrollGrid(picks: { card: MtgCardInstance; answer: Answer | null }[], pool?: PoolMode): void {
+    // FILL-THE-VIEWPORT default (dogfood batch 3): size cards so the pool
+    // roughly fills the scroll viewport's AREA (a 15-card pool gets big cards;
+    // a 60-card deck shrinks toward the floor), then apply the taste pref. The
+    // masked viewport absorbs overflow rows, so no size ever overlaps.
+    const availW0 = STAGE_W - 360;
+    const availH0 = STAGE_H - 246 - 126;
+    const fill = Math.sqrt((availW0 * availH0) / (Math.max(1, picks.length) * (MTG_CARD_W + 12) * (MTG_CARD_H + 14)));
+    const scale = Math.min(1.2, Math.max(0.55, fill)) * modalCardScale();
     const gapX = MTG_CARD_W * scale + 12;
     const perRow = Math.max(1, Math.floor((STAGE_W - 360) / gapX));
     const rowGap = MTG_CARD_H * scale + 14;
@@ -1391,11 +1504,8 @@ export class MtgChoiceOverlay extends Container {
           STAGE_W / 2 + (col - (perRow - 1) / 2) * gapX,
           viewTop + (MTG_CARD_H * scale) / 2 + 10 + row * rowGap,
         );
-        sprite.eventMode = 'static';
-        sprite.cursor = 'pointer';
-        sprite.on('pointertap', () => this.submit(pick.answer));
-        sprite.on('pointerover', () => { sprite.scale.set(scale * 1.1); });
-        sprite.on('pointerout', () => { sprite.scale.set(scale); });
+        if (pick.answer === null) sprite.alpha = 0.45; // context card — inert
+        this.wirePick(sprite, pick, scale, pool);
         content.addChild(sprite);
       });
       contentH = Math.ceil(shown.length / perRow) * rowGap + 20;

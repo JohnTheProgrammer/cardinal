@@ -7,6 +7,7 @@ export const phantasmal_image = {
             id: 'phantasmal_image', name: 'Phantasmal Image', types: ['creature'], manaCost: '1U',
             text: 'You may have this creature enter as a copy of any creature on the battlefield, except it\'s an Illusion in addition to its other types and it has "When this creature becomes the target of a spell or ability, sacrifice it."',
             subtypes: ['Illusion'], power: 0, toughness: 0,
+            asEntersDecision: true, // SBA-exempt until the mirror resolves (see types.ts)
             triggers: {
                 enter_copy: {
                     on: 'PERMANENT_ENTERED',
@@ -40,9 +41,26 @@ export const phantasmal_image = {
             choices: {
                 mirror: {
                     name: 'Phantasmal Image: enter as a copy of which creature? (or stay a 0/0)',
+                    // Authored enumeration: the legal copy targets + the explicit
+                    // decline. Without this the generic soup's pseudo-answers
+                    // ({card: x}, {keep: y} — target undefined) all validated as
+                    // DECLINES, so the client rendered fake "targets" whose pick
+                    // silently declined → 0/0 shell → SBA death ("it just dies",
+                    // dogfood batch 3 — the cycling_search disease, 2nd instance).
+                    enumerateAnswers: (state, choice, _chooserId) => {
+                        const shell = choice.counters?.shell;
+                        const out: unknown[] = [{ target: null }];
+                        for (const pid of state.players) {
+                            for (const c of state.fields.battlefield[pid] || []) {
+                                if (c.id !== shell && isCreatureNow(state, c)) out.push({ target: c.id });
+                            }
+                        }
+                        return out;
+                    },
                     validateAnswer: (state, choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;
-                        if (t === null || t === undefined) return true;
+                        if (t === null) return true; // the one explicit decline arm
+                        if (t === undefined) return 'Answer must be { target: <creature id> } or { target: null }.';
                         if (typeof t !== 'string') return 'Answer must be { target: <creature id> } or { target: null }.';
                         if (t === choice.counters?.shell) return 'A clone cannot copy itself.';
                         const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, t);
@@ -52,12 +70,19 @@ export const phantasmal_image = {
                     resolveChoice: (state, choice, answer, chooserId) => {
                         const t = (answer as { target?: string | null }).target;
                         const shell = choice.counters!.shell as string;
-                        if (!t) return [];
+                        // EVERY arm stamps asEntersResolved — re-arms the SBA
+                        // (a declined shell is a 0/0 that then dies normally).
+                        const resolved = { type: 'MODIFY_ENTITY_COUNTER' as const, payload: { entityId: shell, counterKey: 'asEntersResolved', operation: 'set' as const, value: true } };
+                        if (!t) return [resolved];
                         const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, t);
-                        if (!loc) return [];
+                        if (!loc) return [resolved];
                         const { base: seq, bump } = mintFromSeq(state, 2);
                         return [
+                            // resolved stamp AFTER the copy: becomeCopyOf rewrites
+                            // the instance's counters wholesale (serial application
+                            // order) and would clobber an earlier stamp.
                             ...becomeCopyOf(state, shell, loc.entity as MtgCardInstance, chooserId),
+                            resolved,
                             bump,
                             // The two printed exceptions ride as dynamic rows.
                             addModifier({ modifier: {

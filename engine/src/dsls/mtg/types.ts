@@ -451,6 +451,24 @@ export interface MtgCardDef {
      *  disembodied-effect rule): conditional or externally-granted entry
      *  modifications are `kind: 'replacement'` effects instead. */
     entersTapped?: boolean;
+    /** The card enters with a pending AS-ENTERS decision (Phantasmal Image's
+     *  copy choice — a REPLACEMENT in paper, CR 614.13: the card never exists
+     *  as its printed self). While the decision pends, creature SBAs skip the
+     *  shell (else the 0/0 dies before the choice is answered — a phantom
+     *  death + spurious death triggers). The resolution MUST stamp the
+     *  instance counter `asEntersResolved: true` in EVERY arm — that re-arms
+     *  the SBA (a declined 0/0 then dies normally). Behavior-flag pattern:
+     *  printed def data, no entity-id hardcoding. */
+    asEntersDecision?: boolean;
+    /** Multi-target cast arity ("destroy up to X/two target …"). Enumerated
+     *  cast offers stay SINGLES (the enumeration contract); this stamps
+     *  `maxTargets` on them so the CLIENT can compose the real multi-target
+     *  declaration (`'x'` = the cast's chosen X, resolved client-side from the
+     *  payload it composes). validateTargets remains the authority; resolution
+     *  enforces the count. Without the stamp the client staged exactly ONE
+     *  target for every spell (dogfood batch 3: Pest Infestation X=2 allowed
+     *  1 artifact). Undeclared = single-target (the overwhelming default). */
+    targetArity?: { max: number | 'x' | 'any' };
     /** "Artifacts and creatures your OPPONENTS control enter tapped"
      *  (Spider-Woman's Venom Blast). A static scanned by `enterBattlefield`
      *  across the OTHER players' battlefields — mirrors `manaProductionBonus`'s

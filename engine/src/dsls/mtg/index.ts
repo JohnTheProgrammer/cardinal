@@ -296,6 +296,15 @@ export const mtgDsl: MtgDsl = {
             for (const perm of state.fields.battlefield[pid] || []) {
                 const behavior = getCardBehavior(mtgDsl, perm);
                 if (!isCreatureNow(state, perm)) continue;
+                // As-enters shells (behavior flag, see types.ts): a permanent
+                // whose enter-as-copy decision hasn't resolved is SBA-exempt —
+                // in paper the choice is a REPLACEMENT (CR 614.13); killing the
+                // 0/0 shell first narrates a phantom death and mis-fires death
+                // triggers (dogfood batch 3). The choice resolution stamps
+                // `asEntersResolved` in every arm, re-arming the SBA. A printed
+                // flag (not a pending-choice lookup) so the exemption holds in
+                // the SAME settle pass that posts the choice.
+                if (behavior.asEntersDecision && perm.counters?.asEntersResolved !== true) continue;
                 const toughness = calculateToughness(state, perm);
                 const damage = (perm.counters?.damage as number | undefined) ?? 0;
                 // 704.5f: toughness 0 or less dies REGARDLESS of indestructible
@@ -420,6 +429,17 @@ export const mtgDsl: MtgDsl = {
             // until an infect/poison source exists, but no longer a silently
             // missing rule.
             && (state.counters.poison[p] ?? 0) < 10)));
+
+        // Game over VOIDS pending choices: once a winner is latched, an
+        // unanswerable choice screen soft-locks the client (dogfood batch 3 —
+        // lethal mid-combat with the trigger-order choice still up; its CONFIRM
+        // toasted "the game is over" forever). Runs the settle AFTER the latch
+        // (settles cascade), so the client's next sync clears the overlay.
+        if (state.counters.game_over === true) {
+            for (const c of state.fields.pending_choices ?? []) {
+                actions.push({ type: 'REMOVE_ENTITY', payload: { entityId: c.id } });
+            }
+        }
 
         return actions;
     },
@@ -879,8 +899,47 @@ function genericChoiceAnswers(
     // keep-arm BEFORE mulligan-arm: a naive first-offer consumer (bot,
     // smoke driver) should default to keeping, not to mulling forever
     out.push({ cancel: true }, { keep: true, bottom: [] }, { mulligan: true });
+
+    // MASQUERADE FILTER (dogfood batch 3 — the cycling/Phantasmal/Tishana
+    // class, 63 templates linted): a "missing key ⇒ decline" validator accepts
+    // soup candidates whose keys it never reads, so every id-bearing pseudo-
+    // answer becomes a fake clickable pick that silently DECLINES. Chokepoint
+    // fix: drop any candidate that (a) names a real entity id, (b) validates,
+    // and (c) resolves IDENTICALLY to the accepted no-op {} baseline —
+    // resolveChoice is pure (returns actions), so the comparison is exact.
+    // Templates whose {} is rejected (strict validators) have no baseline and
+    // filter nothing; authored enumerateAnswers never reach this code.
+    const def = mtgDsl.cards![choice.entityId];
+    if (def?.validateAnswer && def.resolveChoice) {
+        let baseline: string | null = null;
+        try {
+            baseline = def.validateAnswer(state, choice, {}, chooserId) === true
+                ? JSON.stringify(def.resolveChoice(state, choice, {}, chooserId) ?? [])
+                : null;
+        } catch { baseline = null; }
+        if (baseline !== null) {
+            return out.filter(a => {
+                const rec = a as Record<string, unknown>;
+                // Explicit declines (all-null values, incl. {}) and boolean arms
+                // ({pay:false} — the real "don't" half of a pair) are legitimate
+                // baseline-equal answers. Everything else that LOOKS meaningful
+                // (entity/player ids, colors, numbers) but resolves as the
+                // baseline is a masquerade — the client would render it as a
+                // real pick whose click silently declines.
+                const looksMeaningful = Object.values(rec).some(v => v !== null && v !== undefined && typeof v !== 'boolean');
+                if (!looksMeaningful) return true;
+                try {
+                    if (def.validateAnswer!(state, choice, a, chooserId) !== true) return true; // downstream validation drops it
+                    return JSON.stringify(def.resolveChoice!(state, choice, a, chooserId) ?? []) !== baseline;
+                } catch { return true; }
+            });
+        }
+    }
     return out;
 }
+// Tagged so guards can tell soup-fallback templates from authored ones (the
+// decline-masquerade lint keys off this — see tests/choice-decline-masquerade-lint).
+(genericChoiceAnswers as { soup?: boolean }).soup = true;
 for (const def of Object.values(mtgDsl.cards!)) {
     if (def.types.includes('choice') && !def.enumerateAnswers) def.enumerateAnswers = genericChoiceAnswers;
 }

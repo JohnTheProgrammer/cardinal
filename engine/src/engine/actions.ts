@@ -633,10 +633,39 @@ export const engineActionRegistry: Record<
         if (!findEntity(state, entityId)) {
             throw new Error(`MODIFY_ENTITY_COUNTER failed: Entity '${entityId}' not found in state.`);
         }
+        // Payload-shape strictness (approved hardening 2026-07-11): a typo'd or
+        // missing payload key used to land the write on counters['undefined']
+        // silently — the same vanishing-write disease the entity check above
+        // cures. Purely STRUCTURAL validation (game-agnostic): key/operation/
+        // value are checked by shape, never content — counter semantics stay
+        // the DSL's business.
+        if (typeof counterKey !== 'string' || counterKey === '') {
+            throw new Error(`MODIFY_ENTITY_COUNTER failed: payload.counterKey must be a non-empty string (got ${JSON.stringify(counterKey)}). Check the payload key names.`);
+        }
+        if (operation !== 'add' && operation !== 'set') {
+            throw new Error(`MODIFY_ENTITY_COUNTER failed: payload.operation must be 'add' or 'set' (got ${JSON.stringify(operation)}).`);
+        }
+        if (value === undefined) {
+            throw new Error(`MODIFY_ENTITY_COUNTER failed: payload.value is required (counter '${counterKey}').`);
+        }
         return updateEntityInState(state, entityId, (entity) => {
             const nextCounters = { ...entity.counters };
-            const currentVal = nextCounters[counterKey] ?? 0;
-            nextCounters[counterKey] = operation === 'add' ? currentVal + (value as number) : value;
+            if (operation === 'add') {
+                // Mirrors MODIFY_COUNTER's add policy: numbers sum, strings
+                // concatenate; the identity for an unset counter is TYPE-CORRECT
+                // (0 + 'R' would otherwise corrupt to '0R'); add on any other
+                // type is always a bug.
+                if (typeof value !== 'number' && typeof value !== 'string') {
+                    throw new Error(`MODIFY_ENTITY_COUNTER failed: 'add' needs a number or string value (counter '${counterKey}', got ${typeof value}).`);
+                }
+                const current = nextCounters[counterKey] ?? (typeof value === 'string' ? '' : 0);
+                if (typeof current !== typeof value) {
+                    throw new Error(`MODIFY_ENTITY_COUNTER failed: 'add' type mismatch on '${counterKey}' (${typeof value} onto ${typeof current}).`);
+                }
+                nextCounters[counterKey] = (current as number) + (value as number);
+            } else {
+                nextCounters[counterKey] = value;
+            }
             return {
                 ...entity,
                 counters: nextCounters

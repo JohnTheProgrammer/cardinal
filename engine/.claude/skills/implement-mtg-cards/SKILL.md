@@ -129,6 +129,38 @@ recipe*. If something here disagrees with the code, the code wins; fix the skill
   hard deadlock.
 - **dsl-ref**: DSL modules never import their own `index.ts`; use `dsl-ref.ts`.
 
+## FOUNDATIONS CHECKLIST — use the shared mechanism, never a bespoke clone
+(Dogfooding retrospective 2026-07-11, docs/DOGFOOD-RETROSPECTIVE.md: every one
+of these had a bespoke reimplementation ship a live bug. Lints catch most —
+but reach for the foundation FIRST, not after the lint fails.)
+
+- **Library/zone SEARCH choice** ("search your library for…") →
+  `searchAnswerHooks(filterOf)` (utils.ts): ONE filter thunk yields BOTH
+  validateAnswer + enumerateAnswers ({cardId} singles + decline). Never
+  hand-roll an optional-key validator — the masquerade lint flags the shape.
+- **Multi-target cast** ("up to X / any number of / one or two target …") →
+  declare `targetArity: { max: n | 'x' | 'any' }` on the def. Offers stay
+  singles; the client composes. Grep trap: audit by ARITY (validateTargets
+  accepting >1), not by the phrase "up to".
+- **Enter-as-copy** (becomeCopyOf) → the THREE-part machinery, all mandatory
+  (class lint enforces): `asEntersDecision: true` on the def; EVERY
+  resolveChoice arm stamps `asEntersResolved` AFTER becomeCopyOf (it rewrites
+  counters wholesale); authored enumerateAnswers + strict validator.
+- **"Whenever one or more X…" trigger** → `coalesceBatch: true` and scan
+  `payload.coalescedActions` (Ajani/Eorlingas reference). Firing per event
+  spams the trigger-order screen even when the effect is idempotent.
+- **Choice about hidden-zone cards** → reveal-with-post + conceal-in-
+  continuation, AND name the subject ids in the choice params (surveilLand
+  reference) — the DECISION_INFO fuzzer arm checks resolvability.
+- **Display names**: every ability/trigger/choice that can surface in the UI
+  gets a human name (no underscores, self-identifying) — naming lint.
+- **New token template** → fetch its art crop (`scripts/audit-token-art.mjs`
+  fails on a minted template without `assets/mtg/<id>.jpg`).
+- **A fix is DONE when four things exist**: the instance fix, the class
+  mechanism (chokepoint if possible), the SIBLING SWEEP (audit by shape, not
+  by the reporter's phrasing), and a GUARD that fails on the next bespoke
+  sibling. Fixing only the reported card is how batch-3's recurrences happened.
+
 ## Batch-orchestration recipe (for a large wave)
 
 The pattern that ran the final-six wave. The orchestrator (you) owns quality; the

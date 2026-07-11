@@ -7,8 +7,11 @@
 // readable. 1 = the tuned default; clamped to a sane range.
 
 const SCALE_KEY = 'cgc-modal-card-scale';
-const SCALE_MIN = 0.7;
-const SCALE_MAX = 2.0;
+// Wide bounds (dogfood batch 3): the DEFAULT is computed fill-to-viewport per
+// modal, so the pref is a taste multiplier on top — allow real extremes for
+// small monitors / accessibility rather than a timid ±30%.
+const SCALE_MIN = 0.5;
+const SCALE_MAX = 3.0;
 
 const clampScale = (n: number): number =>
   Math.max(SCALE_MIN, Math.min(SCALE_MAX, Number.isFinite(n) ? n : 1));

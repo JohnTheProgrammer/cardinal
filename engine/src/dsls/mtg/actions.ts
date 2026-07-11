@@ -297,7 +297,10 @@ function enumCastShapes(
     // targets on untargeted spells, so without this filter every Opt would
     // "offer" a dozen meaningless aimed casts
     if (behavior.validateTargets) {
-        for (const t of universe) shapes.push({ cardId: card.id, targets: [t] });
+        // Multi-target casts (targetArity, types.ts): offers stay SINGLES but
+        // carry the arity stamp so the client composes the full declaration.
+        const arity = behavior.targetArity ? { maxTargets: behavior.targetArity.max } : {};
+        for (const t of universe) shapes.push({ cardId: card.id, targets: [t], ...arity });
     }
     for (const [key, opt] of Object.entries(behavior.optionalCosts?.options ?? {})) {
         if (opt.targets && opt.targets.min > 0) {

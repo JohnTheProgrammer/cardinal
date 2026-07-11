@@ -255,7 +255,10 @@ describe('MTG full-game golden — blue tempo vs red aggro, real decklists', () 
         // per wrapped firing, +50 this seed. The greedy driver doesn't respond
         // to the new windows, so winner/turns/health are IDENTICAL — this is a
         // pure delta-churn shift, not an outcome change.)
-        expect(r.deltaCount).toBe(2303);
+        // 2303→2311: enterBattlefieldReset re-arms as-enters decisions (one
+        // asEntersResolved write per battlefield entry, CR 400.7 — dogfood
+        // batch 3); winner/turns/health identical.
+        expect(r.deltaCount).toBe(2311);
     });
 
     it('seed mtg-golden-2: blue wins turn 14 at 12 life', () => {
@@ -278,6 +281,9 @@ describe('MTG full-game golden — blue tempo vs red aggro, real decklists', () 
         // 2508 -> 2523: untap parks `priority` to null on entry (CR 502.4 — no
         // priority during untap), one MODIFY_COUNTER per untap step, +15 this
         // seed; winner/turns/health identical.
-        expect(r.deltaCount).toBe(2523); // 2445→2446: discardedOnTurn stamp per hand→graveyard discard (Mayhem's "if you discarded it this turn", 1 discard on this seed); 2433→2445: CARD_PUT_INTO_GRAVEYARD semantic marker per graveyard arrival (Moonshadow's "put into a graveyard from anywhere" event, 12 arrivals); 2431→2433: DECLARE_BLOCKERS hands priority to the active player (CR 509.4a) — one priority write per block declaration, 2 here; 2418→2431: SPELL_CAST semantic marker per spell cast (13 casts; cast-triggers now watch it — prepared copies fire prowess); 2409→2418: attackedOnTurn stamp per attacker (boast); 2402→2409: creature_spells_cast_this_turn per creature cast (Vengevine); 2363→2402: diedOnTurn stamp per graveyard arrival; 2336→2363: MAIN2_BEGAN per turn + spells_cast_this_game per cast; 2322→2336: DRAW_STEP_BEGAN per draw step; 2310→2322: LEFT_BATTLEFIELD provenance per exit; 2294→2310: enteredOnTurn stamp per entry; 2279→2294: UPKEEP_BEGAN per turn; 2264→2278: MAIN1_BEGAN per turn; 2240→2264: spells_cast_this_turn counting; 2220→2240: universal entry sickness (live-type read); 2206→2220: END_STEP_BEGAN per end step; 2190→2206: PERMANENT_ENTERED emitted per entry; 2199→2190: first-turn draw step truly skipped (CR 103.8a, upkeep.next); 2196→2205: blockers step opens with defender priority (CR 509); 2198→2196: DECK_HYDRATED gone; 2205→2199: enterBattlefield chokepoint + exile-on-death as replacement
+        // 2523→2529: enterBattlefieldReset re-arms as-enters decisions (one
+        // asEntersResolved write per battlefield entry, CR 400.7 — dogfood
+        // batch 3); winner/turns/health identical.
+        expect(r.deltaCount).toBe(2529); // 2445→2446: discardedOnTurn stamp per hand→graveyard discard (Mayhem's "if you discarded it this turn", 1 discard on this seed); 2433→2445: CARD_PUT_INTO_GRAVEYARD semantic marker per graveyard arrival (Moonshadow's "put into a graveyard from anywhere" event, 12 arrivals); 2431→2433: DECLARE_BLOCKERS hands priority to the active player (CR 509.4a) — one priority write per block declaration, 2 here; 2418→2431: SPELL_CAST semantic marker per spell cast (13 casts; cast-triggers now watch it — prepared copies fire prowess); 2409→2418: attackedOnTurn stamp per attacker (boast); 2402→2409: creature_spells_cast_this_turn per creature cast (Vengevine); 2363→2402: diedOnTurn stamp per graveyard arrival; 2336→2363: MAIN2_BEGAN per turn + spells_cast_this_game per cast; 2322→2336: DRAW_STEP_BEGAN per draw step; 2310→2322: LEFT_BATTLEFIELD provenance per exit; 2294→2310: enteredOnTurn stamp per entry; 2279→2294: UPKEEP_BEGAN per turn; 2264→2278: MAIN1_BEGAN per turn; 2240→2264: spells_cast_this_turn counting; 2220→2240: universal entry sickness (live-type read); 2206→2220: END_STEP_BEGAN per end step; 2190→2206: PERMANENT_ENTERED emitted per entry; 2199→2190: first-turn draw step truly skipped (CR 103.8a, upkeep.next); 2196→2205: blockers step opens with defender priority (CR 509); 2198→2196: DECK_HYDRATED gone; 2205→2199: enterBattlefield chokepoint + exile-on-death as replacement
     });
 });

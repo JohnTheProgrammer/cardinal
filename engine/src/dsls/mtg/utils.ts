@@ -2067,6 +2067,13 @@ export function enterBattlefieldReset(entityId: string): GameAction[] {
         // replacement EFFECT it anchors to its target and the liveness sweep
         // removes it the moment the creature leaves the battlefield.)
         modifyEntityCounter({ entityId, counterKey: 'plus1', operation: 'set', value: 0 }),
+        // As-enters decisions re-arm on re-entry (CR 400.7 — new object): a
+        // blinked/reanimated Phantasmal Image gets a FRESH copy choice, so its
+        // shell needs the SBA exemption again. If the resolved stamp survived
+        // re-entry, the premature-death bug would return on exactly that path
+        // (caught in review before it shipped — locked by the card's re-entry
+        // test).
+        modifyEntityCounter({ entityId, counterKey: 'asEntersResolved', operation: 'set', value: false }),
     ];
 }
 

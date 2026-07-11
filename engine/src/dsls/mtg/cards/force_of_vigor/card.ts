@@ -16,6 +16,7 @@ export const force_of_vigor = {
                 },
             },
             independentTargets: true, // CR 608.2b/c — one dead target doesn't spare the other
+            targetArity: { max: 2 }, // "up to two targets" — client composes the multi-target cast
             validateTargets: (state, targets) => {
                 if (targets.length < 1 || targets.length > 2) return 'Choose one or two target artifacts and/or enchantments.';
                 if (new Set(targets).size !== targets.length) return 'Duplicate targets.';

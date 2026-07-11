@@ -128,7 +128,36 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
   console.log('A offers:', JSON.stringify(offers));
   // X=1 → only the two mv-1 green creatures + fail-to-find. X=0 would offer only null.
   if (offers.length !== 3) fail(`X=1 search should offer 2 creatures + decline, got ${offers.length}`);
-  await page.mouse.click(870, 355); // left card in the 2-card grid
+  // Search family (dogfood batch 3): whole-deck pile, tap STAGES a legal find
+  // (no submit), green CONFIRM commits. Drive by tree-walk, never coordinates.
+  const staged = await page.evaluate(() => {
+    const legal = new Set(window.__game.debugActions
+      .filter(a => a.type === 'SUBMIT_CHOICE' && typeof a.payload.answer?.cardId === 'string')
+      .map(a => a.payload.answer.cardId));
+    let hit = null;
+    const visit = (n) => {
+      if (!hit && typeof n.instanceId === 'string' && legal.has(n.instanceId) && n.eventMode === 'static') hit = n;
+      (n.children || []).forEach(visit);
+    };
+    visit(window.__game.choices);
+    if (!hit) return false;
+    hit.emit('pointertap');
+    return true;
+  });
+  if (!staged) fail('no interactive legal find in the search pile');
+  await page.waitForTimeout(200);
+  const confirmed = await page.evaluate(() => {
+    let hit = null;
+    const visit = (n) => {
+      if (!hit && typeof n.text === 'string' && n.text.trim().toUpperCase() === 'CONFIRM') hit = n.parent;
+      (n.children || []).forEach(visit);
+    };
+    visit(window.__game.choices);
+    if (!hit) return false;
+    hit.emit('pointertap');
+    return true;
+  });
+  if (!confirmed) fail('search CONFIRM button not found after staging');
   await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) === 0, null, { timeout: 10000 });
   const bf = await page.evaluate(() =>
     window.__game.debugState.fields.battlefield.player_1.map(c => c.entityId));

@@ -2,7 +2,7 @@
 // creature tokens with trample and haste. Whenever one or more creatures you
 // control deal combat damage to one or more players this turn, you become the
 // monarch."
-import { MState, mtgCard, makeState, readyCreature, act, drainStack, passUntil, declareAttackers, hasKeyword, calculatePower, calculateToughness } from '../../tests/harness.js';
+import { MState, mtgCard, makeState, readyCreature, act, drainStack, passUntil, declareAttackers, hasKeyword, calculatePower, calculateToughness, settleState, mtgDsl, MtgCardInstance } from '../../tests/harness.js';
 
 const knights = (s: MState) => (s.fields.battlefield.player_1 || []).filter(c => c.entityId === 'knight_token');
 const monarchRow = (anchor = 'player_1', src = 'fe') =>
@@ -67,6 +67,10 @@ describe('Forth Eorlingas!', () => {
         s = { ...s, effects: [...(s.effects ?? []), monarchRow()] } as MState;
         s = declareAttackers(s, 'player_1', ['a1', 'a2']).state;
         s = passUntil(s, 'combat_damage', 'player_1');
+        // ONE firing per damage batch (coalesceBatch — dogfood batch 3): two
+        // connecting attackers must NOT spawn a trigger-order choice of N
+        // identical monarch entries.
+        expect(s.fields.pending_choices.filter(c => c.entityId.includes('order_triggers'))).toHaveLength(0);
         s = drainStack(s);
         expect(s.counters.health.player_2).toBe(16);       // both connected (2 + 2)
         expect(s.counters.monarch).toBe('player_1');        // crowned — idempotent across the batch
@@ -87,5 +91,25 @@ describe('Forth Eorlingas!', () => {
         s = drainStack(s);
         expect(s.counters.health.player_1).toBe(18); // you took the hit
         expect(s.counters.monarch).toBe('');          // not crowned — only YOUR creatures crown you
+    });
+
+    it('game over VOIDS pending choices (no post-game soft-lock)', () => {
+        // Dogfood batch 3: lethal mid-combat left the trigger-order choice up;
+        // its CONFIRM toasted "the game is over" forever. The settle now
+        // removes every pending choice once game_over is latched (systemic —
+        // any choice template, not just this card's).
+        let s = makeState({});
+        s = {
+            ...s,
+            counters: { ...s.counters, game_over: true, winner: 'player_1' },
+            fields: {
+                ...s.fields,
+                pending_choices: [
+                    { id: 'stuck1', entityId: 'surveil', counters: { chooser: 'player_1' } } as unknown as MtgCardInstance,
+                ],
+            },
+        } as MState;
+        const settled = settleState(mtgDsl, s).state;
+        expect(settled.fields.pending_choices).toHaveLength(0);
     });
 });

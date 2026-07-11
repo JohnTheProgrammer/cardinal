@@ -180,20 +180,37 @@ Bind the Node server to `localhost` so the only way in is through Caddy (TLS).
 
 ### 1. Deploy / update the code
 
-```bash
-# one-time: clone; thereafter: pull
-git clone <your-repo-url> ~/cardinal    # first time
-cd ~/cardinal && git pull               # updates
+Caddy serves the client from **`/srv/cardinal`**, not the repo. Caddy runs as
+the unprivileged `caddy` user; a site root under `/root/` **403s** ("access was
+denied") because `/root` is mode `700` and `caddy` can't traverse into it —
+hit live. The repo stays wherever you cloned it (`~/cardinal`); every deploy
+copies the fresh `client/dist/` out to `/srv/cardinal` for Caddy to serve.
 
-npm install                             # installs all workspaces
-node engine/scripts/fetch-mtg-art.mjs   # or rsync assets/ from a machine that has it — art is
-                                        # BAKED INTO THE BUILD (assets/ is gitignored); an
-                                        # assets-less build ships with no card images
-npm run build -w @cardinal/client       # → client/dist/  (Caddy serves this)
+```bash
+# one-time: clone the repo, and create the serve directory
+git clone <your-repo-url> ~/cardinal
+sudo mkdir -p /srv/cardinal
 ```
 
-Re-run `git pull && npm install && npm run build -w @cardinal/client` on every
-update, then restart the server service (below).
+**The canonical update ritual** — run every deploy, one line at a time (pasting
+the whole block into some VPS shells silently drops lines — hit live):
+
+```bash
+cd ~/cardinal && git pull && npm install
+node engine/scripts/fetch-mtg-art.mjs   # first time only, or rsync assets/ in —
+                                        # art is BAKED INTO THE BUILD (assets/ is
+                                        # gitignored); an assets-less build ships
+                                        # with no card images
+npm run build -w @cardinal/client
+sudo rsync -a --delete --chmod=Do+rx,Fo+r client/dist/ /srv/cardinal/
+sudo systemctl restart cardinal          # only when server/ or engine/ code changed
+```
+
+`--chmod=Do+rx,Fo+r` guards against a restrictive root umask leaving the
+copied files unreadable by `caddy` even when the directory itself is right. A
+client-only change needs just the rsync — `restart cardinal` only bounces the
+WebSocket/match process, it does not touch the static files and it does
+**not** reload Caddy (see the Caddyfile section below).
 
 ### 2. Run the match server (localhost:4620)
 
@@ -251,8 +268,8 @@ HOST=localhost PORT=4620 npm start -w @cardinal/server
 ```
 
 Note: the Node server hosts ONLY the WebSocket (and `/healthz`) — it never serves
-the client. **Caddy** owns `client/dist/`, so the client build must be present
-for Caddy to serve it.
+the client. **Caddy** owns `/srv/cardinal` (the rsynced copy of `client/dist/`),
+so the deploy ritual's rsync step must have run for Caddy to serve it.
 
 ### 3. The Caddyfile (serve dist/ + proxy the ws)
 
@@ -279,9 +296,11 @@ raw-IP hosting (no domain, no DNS) as well as a domain:
     }
     reverse_proxy @ws localhost:4620
 
-    # Everything else = the built client (Caddy owns the static files).
+    # Everything else = the built client. Root is /srv/cardinal, NOT a repo path —
+    # Caddy runs as the `caddy` user and a root under /root/ 403s (mode 700, hit
+    # live). Deploy rsyncs client/dist/ out to /srv/cardinal; see § Deploy above.
     # SPA-fallback unknown routes to index.html so deep links (?game=…) resolve.
-    root * /root/cardinal/client/dist
+    root * /srv/cardinal
     try_files {path} /index.html
     file_server
 }
@@ -290,10 +309,15 @@ raw-IP hosting (no domain, no DNS) as well as a domain:
 **Domain variant (auto-TLS):** replace the first line `:80 {` with
 `your.domain.com {` (point the domain's DNS **A record** at the VPS IP first) —
 Caddy then fetches a free Let's Encrypt cert and the app is `https://` + `wss://`
-with no other change.
+with no other change. A free dynamic-DNS name (e.g. [DuckDNS](https://www.duckdns.org/))
+works identically — it's a one-line swap for real auto-TLS instead of the
+raw-IP setup below.
 
 ```bash
-sudo systemctl reload caddy            # apply
+sudo systemctl reload caddy            # apply — REQUIRED after any Caddyfile edit.
+# `systemctl restart cardinal` does NOT reload Caddy — they're separate units.
+# Conflating the two (editing the Caddyfile, then only restarting cardinal,
+# and wondering why nothing changed) cost 30 min live.
 ```
 
 That's it. Open the site → **Play online ▸**. On the `:80` raw-IP setup the page
@@ -317,10 +341,45 @@ you have a hostname.
   self-signed CA browsers reject for `wss://` unless each client imports the CA —
   not worth it. Get a cheap domain (or a free one) and use the auto-TLS path
   above instead.
+- **Browsers can silently upgrade the URL to https** (HSTS preload lists,
+  extensions, autocomplete history) even though you typed `http://<vps-ip>/` —
+  it then fails with no cert on a bare IP. Hit live. Fix: retype
+  `http://<vps-ip>` fresh in the address bar, or open a private/incognito
+  window. A free domain (DuckDNS, see above) sidesteps this entirely by making
+  real auto-TLS one line away.
 
 Open the public port in the IONOS firewall (cloud panel) **and** the OS firewall
 (`sudo ufw allow 80,443/tcp`; Caddy fronts both the app and the ws, so `4620`
 stays localhost-only).
+
+### Troubleshooting the VPS (all of the below hit live)
+
+- **403 "access was denied"** — Caddy (running as the `caddy` user) can't read
+  or traverse the site root. Diagnose as `caddy`, not as yourself/root:
+  `sudo -u caddy ls <siteroot>`. If that errors, the root is wrong or
+  unreadable — serve from `/srv/cardinal` (§ Deploy above), not a path under
+  `/root/`.
+- **Config edits seem ignored** — ask the *running* Caddy what it actually
+  loaded, don't trust the file on disk:
+  `curl -s localhost:2019/config/apps/http/servers | python3 -m json.tool | grep -E 'root|dial'`.
+  If it still shows the old root/upstream, the reload never fired —
+  `sudo systemctl reload caddy`. Also sanity-check the file itself:
+  `sudo caddy validate --config /etc/caddy/Caddyfile`.
+- **Reachable locally but not from outside** — compare
+  `curl -s -o /dev/null -w '%{http_code}\n' http://localhost/` run on the VPS
+  against the same `curl` against the **public IP from another machine**. If
+  local works and remote doesn't, it's a firewall: check the hosting panel's
+  firewall (IONOS opens 80/443 by default — verify) and the OS firewall
+  (`sudo ufw status`); also rule out the browser https auto-upgrade above.
+- **systemd exit 127** — npm's `#!/usr/bin/env node` shebang can't find `node`
+  on systemd's bare PATH (nvm installs aren't on it). Fix:
+  `Environment=PATH=<nvm bin dir>:/usr/bin:/bin` in the unit (§ 2 above).
+- **systemd exit 217/USER** — the `User=` line still has a placeholder that
+  isn't a real account. Leave `User=` commented (runs as root) or replace it
+  with a real account name — never paste the placeholder verbatim (§ 2 above).
+- **Multi-line paste drops commands** — pasting a whole command block into the
+  VPS shell can silently swallow lines mid-paste. Run deploy commands one line
+  at a time.
 
 ---
 

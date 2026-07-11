@@ -111,6 +111,17 @@ export class MtgController {
     this.choices = new MtgChoiceOverlay();
     this.choices.zIndex = Z.overlay + 2;
     root.addChild(this.table, this.choices);
+    // Session meta-controls above ALL modal overlays (dogfood batch 3): the
+    // choice dialog's full-stage dim used to swallow REQUEST TAKEBACK / LEAVE
+    // GAME clicks — out-of-band session actions must never be blocked by an
+    // in-game modal. The bar keeps its coordinates (both parents sit at the
+    // root origin).
+    const mountMeta = (layer: Container): void => {
+      layer.zIndex = Z.overlay + 3;
+      root.addChild(layer);
+    };
+    this.table.sessionLayerReady = mountMeta;
+    if (this.table.sessionLayer) mountMeta(this.table.sessionLayer);
 
     this.table.onIntent = a => this.intent(a);
     this.priority = new PriorityControl({

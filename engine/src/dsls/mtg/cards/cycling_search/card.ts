@@ -2,7 +2,7 @@ import { concealEntity, getCardBehavior, revealEntity, shuffleField as shuffleFi
 import { GameAction } from '../../../../engine/types.js';
 import { getMtgDsl } from '../../dsl-ref.js';
 import { MtgCardDef, choiceTemplateId } from '../../types.js';
-import { postChoice } from '../../utils.js';
+import { postChoice, searchAnswerHooks } from '../../utils.js';
 import { moveEntity } from '../../writes.js';
 
 /** Typecycling's search (system ability, minted by CYCLE_CARD). */
@@ -19,16 +19,27 @@ export const cycling_search = {
             choices: {
                 pick: {
                     name: 'Typecycling: take a matching card to hand (or decline)',
-                    validateAnswer: (state, choice, answer, chooserId) => {
-                        const t = (answer as { cardId?: unknown })?.cardId;
-                        if (t === null || t === undefined) return true;
-                        if (typeof t !== 'string') return 'Answer must be { cardId } or { cardId: null }.';
-                        const card = (state.fields.deck[chooserId] || []).find(c => c.id === t);
-                        if (!card) return `'${t}' is not in your library.`;
-                        const wanted = JSON.parse(choice.counters!.subtypes as string) as string[];
-                        const subs = getCardBehavior(getMtgDsl(), card).subtypes ?? [];
-                        return wanted.some(w => subs.includes(w)) ? true : `'${card.name}' does not match.`;
-                    },
+                    // searchAnswerHooks derives BOTH hooks from one filter: the
+                    // seat's enumerated offers are the real legal picks (plus the
+                    // decline arm), never the generic soup. The old hand-rolled
+                    // validateAnswer had no enumerateAnswers sibling, so the soup
+                    // (whose key list lacks `cardId`) offered ONLY answers this
+                    // template read as declines — every conformance guard stayed
+                    // green while the seat literally could not express a take
+                    // (dogfood batch 3: "choosing a legal target didn't give me a
+                    // card"). One filter, both hooks — the legality predicate is
+                    // never written twice.
+                    ...searchAnswerHooks((_state, choice, _chooserId) => {
+                        // Defensive on params: a choice missing `subtypes` matches
+                        // nothing — restricted:true keeps the decline arm, so the
+                        // choice stays answerable in ANY state (totality law).
+                        const raw = choice.counters?.subtypes;
+                        const wanted = typeof raw === 'string' ? (JSON.parse(raw) as string[]) : [];
+                        return {
+                            restricted: true, // typed search — may fail to find (CR 701.19.5)
+                            matches: (behavior) => wanted.some(w => (behavior.subtypes ?? []).includes(w)),
+                        };
+                    }),
                     resolveChoice: (state, _choice, answer, chooserId) => {
                         const t = (answer as { cardId?: string | null }).cardId;
                         const seen = (state.fields.deck[chooserId] || []).map(c => c.id);

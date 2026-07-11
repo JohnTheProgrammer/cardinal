@@ -60,10 +60,30 @@ async function resolveToChoice() {
 }
 const overlayCards = () => page.evaluate(() => {
   const ov = window.__game.choices;
-  if (!ov?.visible) return { visible: false, cards: [] };
-  const ids = []; const visit = (n) => { if (typeof n.instanceId === 'string' && n.instanceId) ids.push(n.instanceId); (n.children || []).forEach(visit); };
-  visit(ov); return { visible: true, cards: ids };
+  if (!ov?.visible) return { visible: false, cards: [], detail: [] };
+  const ids = []; const detail = [];
+  const visit = (n) => {
+    if (typeof n.instanceId === 'string' && n.instanceId) {
+      ids.push(n.instanceId);
+      detail.push({ id: n.instanceId, alpha: n.alpha, interactive: n.eventMode === 'static' });
+    }
+    (n.children || []).forEach(visit);
+  };
+  visit(ov); return { visible: true, cards: ids, detail };
 });
+// Emit a pointertap directly on an overlay card sprite / button label — wiring
+// guards drive the HANDLER, not canvas hit-testing (coordinates stay layout-free).
+const tapCard = (instanceId) => page.evaluate((iid) => {
+  let hit = null; const visit = (n) => { if (n.instanceId === iid) hit = n; (n.children || []).forEach(visit); };
+  visit(window.__game.choices);
+  if (!hit) return false; hit.emit('pointertap'); return true;
+}, instanceId);
+const tapLabel = (label) => page.evaluate((want) => {
+  let hit = null;
+  const visit = (n) => { if (typeof n.text === 'string' && n.text.trim().toUpperCase() === want) hit = n.parent; (n.children || []).forEach(visit); };
+  visit(window.__game.choices);
+  if (!hit) return false; hit.emit('pointertap'); return true;
+}, label.toUpperCase());
 const playLand = (ent) => page.evaluate((ent) => {
   const c = window.__game.debugState.fields.hand.player_1.find((c) => c.entityId === ent);
   const o = window.__game.debugActions.find((a) => a.type === 'PLAY_LAND' && a.payload?.cardId === c?.id);
@@ -197,7 +217,11 @@ await loadScenario('searchrender', {
     deck: { player_1: [{ id: 'f1', entityId: 'forest' }, { id: 'f2', entityId: 'forest' }, { id: 'i1', entityId: 'island' }], player_2: [] },
     graveyard: { player_1: [{ id: 'gyf', entityId: 'forest' }], player_2: [] },
     battlefield: { player_1: [], player_2: [] },
-    pending_choices: [{ id: 'srch1', entityId: 'nissa_who_shakes_the_world_fetch_forests', counters: { chooser: 'player_1' } }],
+    // fetch_land_search = the shared single-pick search (12 fetchlands); the
+    // single-{cardId} shape is what routes the search family. (Nissa's
+    // fetch_forests is an id-ARRAY {cards:[…]} multi-pick — a different shape,
+    // covered by the array-answer family work.)
+    pending_choices: [{ id: 'srch1', entityId: 'fetch_land_search', counters: { chooser: 'player_1', subtypes: '["Forest"]' } }],
   },
   // A real search reveals the library to the chooser; mirror that so the seat
   // view shows the deck cards instead of face-down stubs.
@@ -219,9 +243,72 @@ await page.waitForTimeout(300);
       gy: (st.fields.graveyard.player_1 || []).map((c) => c.id),
     };
   });
-  const pileMatchesDeck = ov.cards.length === info.deckForests.length && info.deckForests.every((id) => ov.cards.includes(id));
-  check(ov.visible && pileMatchesDeck && !info.gy.some((id) => ov.cards.includes(id)),
-    'library-search pile equals the deck field contents (no graveyard/decklist leak)', `pile=${JSON.stringify(ov.cards)} deckForests=${JSON.stringify(info.deckForests)} gy=${JSON.stringify(info.gy)}`);
+  // NEW DESIGN (dogfood batch 3): the pile is the WHOLE revealed deck — legal
+  // finds interactive (green), the rest visible but dulled/inert; nothing from
+  // the graveyard/decklist. Tap stages (no submit); CONFIRM commits.
+  const deckIds = ['f1', 'f2', 'i1'];
+  const pileIsWholeDeck = ov.cards.length === deckIds.length && deckIds.every((id) => ov.cards.includes(id));
+  const legalInteractive = ov.detail.filter((d) => d.interactive).map((d) => d.id).sort().join() === info.deckForests.sort().join();
+  const illegalInert = ov.detail.find((d) => d.id === 'i1');
+  check(ov.visible && pileIsWholeDeck && !info.gy.some((id) => ov.cards.includes(id)),
+    'library-search pile is the WHOLE deck field (no graveyard/decklist leak)', `pile=${JSON.stringify(ov.cards)} gy=${JSON.stringify(info.gy)}`);
+  check(legalInteractive && illegalInert && !illegalInert.interactive && illegalInert.alpha < 0.6,
+    'search pile: legal finds interactive, non-matching card dulled + inert',
+    `detail=${JSON.stringify(ov.detail)}`);
+  // Staging: tapping a legal find must NOT submit — the choice stays pending
+  // and a CONFIRM appears; CONFIRM commits the pick.
+  await tapCard('f1');
+  await page.waitForTimeout(150);
+  const afterTap = await page.evaluate(() => ({
+    pending: window.__game.debugState.fields.pending_choices.length,
+  }));
+  check(afterTap.pending === 1, 'search tap STAGES (choice still pending, no auto-submit)');
+  const confirmed = await tapLabel('CONFIRM');
+  await page.waitForTimeout(250);
+  const afterConfirm = await page.evaluate(() => ({
+    pending: window.__game.debugState.fields.pending_choices.length,
+    fetched: (window.__game.debugState.fields.battlefield.player_1 || []).some((c) => c.id === 'f1'),
+  }));
+  check(confirmed && afterConfirm.pending === 0 && afterConfirm.fetched,
+    'search CONFIRM commits the staged pick (fetched to battlefield, choice resolved)',
+    JSON.stringify(afterConfirm));
+}
+
+// ── E: FAMILY coverage — cycling_search_pick routes through the SAME search
+// family (the batch-3 straggler: it had no enumerateAnswers, so the soup
+// degraded every click to a decline while all conformance stayed green).
+await loadScenario('cyclingrender', {
+  fields: {
+    deck: { player_1: [{ id: 'p1c', entityId: 'plains' }, { id: 'p2c', entityId: 'plains' }, { id: 'm1c', entityId: 'mountain' }], player_2: [] },
+    graveyard: { player_1: [], player_2: [] },
+    battlefield: { player_1: [], player_2: [] },
+    pending_choices: [{ id: 'cyc1', entityId: 'cycling_search_pick', counters: { chooser: 'player_1', subtypes: '["Plains"]' } }],
+  },
+  reveals: [
+    { entityId: 'p1c', toPlayers: ['player_1'] },
+    { entityId: 'p2c', toPlayers: ['player_1'] },
+    { entityId: 'm1c', toPlayers: ['player_1'] },
+  ],
+  counters: { health: { player_1: 20, player_2: 20 } },
+});
+await page.waitForFunction(() => window.__game?.choices?.visible === true, null, { timeout: 6000 }).catch(() => {});
+await page.waitForTimeout(300);
+{
+  const ov = await overlayCards();
+  const legal = ov.detail.filter((d) => d.interactive).map((d) => d.id).sort();
+  check(ov.visible && ov.cards.length === 3 && legal.join() === ['p1c', 'p2c'].join(),
+    'typecycling renders via the search family (whole deck, Plains-only interactive)',
+    `cards=${JSON.stringify(ov.cards)} legal=${JSON.stringify(legal)}`);
+  await tapCard('p1c');
+  await page.waitForTimeout(150);
+  const ok = await tapLabel('CONFIRM');
+  await page.waitForTimeout(250);
+  const end = await page.evaluate(() => ({
+    pending: window.__game.debugState.fields.pending_choices.length,
+    inHand: (window.__game.debugState.fields.hand.player_1 || []).some((c) => c.id === 'p1c'),
+  }));
+  check(ok && end.pending === 0 && end.inHand,
+    'typecycling stage+CONFIRM takes the Plains to hand', JSON.stringify(end));
 }
 
 await browser.close();

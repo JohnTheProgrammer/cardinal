@@ -5,6 +5,7 @@ import { isCreatureNow } from '../../utils.js';
 
 export const pyrokinesis = {
             id: 'pyrokinesis', name: 'Pyrokinesis', types: ['instant'], manaCost: '4RR',
+            targetArity: { max: 'any' }, // "any number of targets" — client composes the multi-target cast
             text: "You may exile a red card from your hand rather than pay this spell's mana cost. Pyrokinesis deals 4 damage divided as you choose among any number of target creatures.",
             damageDivision: { total: 4, among: 'creatures' },
             independentTargets: true, // divided damage — a dead target loses only its portion (CR 608.2c)

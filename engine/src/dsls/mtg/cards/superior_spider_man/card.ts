@@ -19,6 +19,9 @@ export const superior_spider_man = {
             id: 'superior_spider_man', name: 'Superior Spider-Man', types: ['creature'], manaCost: '2UB',
             text: "Mind Swap — You may have Superior Spider-Man enter as a copy of any creature card in a graveyard, except his name is Superior Spider-Man and he's a 4/4 Spider Human Hero in addition to his other types. When you do, exile that card.",
             supertypes: ['Legendary'], colors: ['U', 'B'], subtypes: ['Spider', 'Human', 'Hero'], power: 4, toughness: 4,
+            // Enter-as-copy class (types.ts): a healthy 4/4 shell still gets the
+            // exemption — a static debuff could otherwise SBA it mid-choice.
+            asEntersDecision: true,
             triggers: {
                 mind_swap: {
                     on: 'PERMANENT_ENTERED',
@@ -54,20 +57,26 @@ export const superior_spider_man = {
                     ],
                     resolveChoice: (state, choice, answer, chooserId) => {
                         const a = answer as { decline?: boolean; card?: string };
-                        if (a.decline === true || !a.card) return [];
                         const shell = choice.counters!.shell as string;
+                        // Every arm stamps asEntersResolved (see types.ts — the
+                        // as-enters SBA exemption re-arms; stamp AFTER the copy,
+                        // which rewrites counters wholesale). Enter-as-copy class
+                        // audit, dogfood batch 3.
+                        const resolved = { type: 'MODIFY_ENTITY_COUNTER' as const, payload: { entityId: shell, counterKey: 'asEntersResolved', operation: 'set' as const, value: true } };
+                        if (a.decline === true || !a.card) return [resolved];
                         let corpse: MtgCardInstance | undefined;
                         for (const p of state.players) {
                             const c = (state.fields.graveyard[p] || []).find(x => x.id === a.card);
                             if (c) { corpse = c; break; }
                         }
-                        if (!corpse) return [];
+                        if (!corpse) return [resolved];
                         const owner = (corpse.owner as string | undefined) ?? findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, corpse.id)?.playerId;
                         return [
                             ...becomeCopyOf(state, shell, corpse, chooserId, {
                                 keepName: 'Superior Spider-Man', power: 4, toughness: 4,
                                 addSubtypes: ['Spider', 'Human', 'Hero'],
                             }),
+                            resolved,
                             // "When you do, exile that card."
                             moveEntity({ entityId: corpse.id, toField: 'exile', toPlayerId: owner ?? chooserId }),
                         ];

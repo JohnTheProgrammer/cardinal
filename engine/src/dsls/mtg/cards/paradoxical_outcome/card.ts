@@ -9,6 +9,7 @@ import { moveEntity } from '../../writes.js';
          *  single-target, the spree-mode gap). */
 export const paradoxical_outcome = {
             id: 'paradoxical_outcome', name: 'Paradoxical Outcome', types: ['instant'], manaCost: '3U',
+            targetArity: { max: 'any' }, // "any number of targets" — client composes the multi-target cast
             text: "Return any number of target nonland, nontoken permanents you control to their owners' hands. Draw a card for each card returned to your hand this way.",
             validateTargets: (state, targets, casterId) => {
                 if (new Set(targets).size !== targets.length) return 'Duplicate targets.';
