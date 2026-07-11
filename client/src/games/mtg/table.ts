@@ -269,11 +269,15 @@ export class MtgTable extends Container {
       .rect(-54, -16, 108, 32).stroke({ width: 2, color: COLORS.confirmGreenBorder });
     this.confirmAccent.visible = false;
     this.confirmButton.addChildAt(this.confirmAccent, 1);
-    ({ button: this.modeButton, label: this.modeLabel } = this.buildButton(76, 580, 108));
+    // SETTINGS cluster (batch 7 B): smart-pass and auto-pay are DIALS, not
+    // game actions — they live bottom-aligned in their own cluster, visually
+    // apart from the action verbs (pass/confirm/pass-turn) above. UI language:
+    // controls = verbs (do a thing now); settings = dials (change behavior).
+    ({ button: this.modeButton, label: this.modeLabel } = this.buildButton(76, STAGE_H - 76, 108));
     this.modeButton.on('pointertap', () => this.onCycleMode?.());
     // SMART CAST is its own dial (batch 6 C): auto-pay when casting vs float
     // mana yourself. Distinct from smart PRIORITY (the pass automation above).
-    ({ button: this.payButton, label: this.payLabel } = this.buildButton(76, 620, 108));
+    ({ button: this.payButton, label: this.payLabel } = this.buildButton(76, STAGE_H - 36, 108));
     this.payButton.on('pointertap', () => this.onToggleSmartCast?.());
     ({ button: this.passTurnButton, label: this.passTurnLabel } = this.buildButton(76, 540, 108));
     {
@@ -452,10 +456,9 @@ export class MtgTable extends Container {
 
   /** Priority-control readout: mode button, pass-turn button, phase stop dots. */
   setControls(mode: 'full' | 'smart', passingTurn: boolean, stopsMine: Set<string>, stopsTheirs: Set<string>, smartCast = true): void {
-    this.fullControl = mode === 'full'; // gates the manual pay-mana cast flow (#5)
-    // Manual payment when: FULL control (never autocast there — batch 6 C) or
-    // the smart-cast dial is off. The pay readout mirrors the effective state.
-    this.manualCast = this.fullControl || !smartCast;
+    // FULLY independent dials (batch 7 A, supersedes batch 6 C's coupling):
+    // the PAY dial alone decides payment; priority mode alone decides passing.
+    this.manualCast = !smartCast;
     this.payLabel.text = this.manualCast ? 'Pay: Manual' : 'Pay: Auto';
     this.payLabel.style.fill = this.manualCast ? COLORS.parchment : COLORS.playableGlow;
     this.modeLabel.text = mode === 'smart' ? 'Auto: Smart' : 'Auto: Full';
@@ -1147,8 +1150,11 @@ export class MtgTable extends Container {
   private dressPermanent(sprite: PermanentSprite, actions: GameAction[], perspective: string): void {
     void perspective;
     const id = sprite.instanceId;
-    const stagedTarget = this.mode.kind === 'target' ? this.mode.stage.stagedOne : null;
-    const selected = id === stagedTarget
+    // MULTI-target staging (batch 7 F): membership in the WHOLE staged set —
+    // the singular stagedOne dropped every pick after the first (Pest
+    // Infestation's second target lost its orange).
+    const stagedSet = this.mode.kind === 'target' ? this.mode.stage.staged : null;
+    const selected = (stagedSet?.includes(id) ?? false)
       || this.selectedAttackers.has(id)
       || this.stagedBlocks.has(id);
     let selectable = false;
@@ -1175,6 +1181,14 @@ export class MtgTable extends Container {
     }
     sprite.setOutline(selected ? 'selected' : selectable ? 'select' : null);
     sprite.setGlow(null);
+    // Paint order = affordance priority (batch 7 F): battlefield rows overlap
+    // slightly, so a later sibling's GREEN outline painted OVER a staged
+    // ORANGE one. Elevate staged above selectable above rest, RELATIVE to the
+    // build-time z (attachment tuck ordering — host 10, attachments 10-k —
+    // survives inside each tier).
+    const dressed = sprite as PermanentSprite & { dressBaseZ?: number };
+    dressed.dressBaseZ ??= sprite.zIndex;
+    sprite.zIndex = dressed.dressBaseZ + (selected ? 40 : selectable ? 20 : 0);
 
     // Per-attacker target chip (item C redesign): a STAGED attacker shows a
     // small "→ <target>" pill, visibly a TOGGLE (matches the outline

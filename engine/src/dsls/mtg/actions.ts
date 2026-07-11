@@ -3109,13 +3109,13 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
 
         /** REVEAL_RANDOM_HAND_CARD — GENERATE_RANDOM continuation (Urza's
          *  Bauble): the injected `_random` indexes the target's hand; that
-         *  card is revealed to the peeker only. A momentary look with no
-         *  decision window (unlike Opt/surveil, nothing follows to conceal
-         *  it in a continuation), so reveal and conceal fire in the SAME
-         *  batch — the delta still shows the peek, but the reveals store
-         *  doesn't carry a permanent hole into that hand (the phantom-reveal
-         *  class: an unconcealed reveal of a private-zone card outlives its
-         *  moment and resurfaces in later, unrelated view/dialog contexts). */
+         *  card is revealed to the peeker and an ACKNOWLEDGE choice holds the
+         *  look open (batch 7 G: the old same-batch reveal+conceal gave the
+         *  client no moment to show the card — a decision-information gap).
+         *  The choice's continuation conceals, so the reveals store still
+         *  carries no permanent hole into that hand (the phantom-reveal
+         *  class stays dead); the params name the card for the VISIBILITY
+         *  invariant + the client's contextCards face render. */
         REVEAL_RANDOM_HAND_CARD: {
             id: 'REVEAL_RANDOM_HAND_CARD',
             guard: internalOnly,
@@ -3124,7 +3124,10 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 const hand = state.fields.hand[p.playerId] || [];
                 const card = hand[Math.min(p._random ?? 0, hand.length - 1)];
                 return card
-                    ? [revealEntity({ entityIds: [card.id], toPlayers: [p.toPlayer] }), concealEntity({ entityIds: [card.id] })]
+                    ? [
+                        revealEntity({ entityIds: [card.id], toPlayers: [p.toPlayer] }),
+                        ...postChoice(state, choiceTemplateId('urzas_bauble', 'peek'), p.toPlayer, { cardId: card.id }, card.id),
+                    ]
                     : [];
             },
         },

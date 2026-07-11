@@ -19,13 +19,15 @@ const castOffer = { type: 'CAST_SPELL', playerId: 'p1', payload: { cardId: 'bolt
 function decide(opts: {
   active: string; me: string; phase: string; actions: any[]; mode?: 'full'; stack?: number; passTurn?: boolean;
   stopsMine?: string[];
+  /** entityId of the top stack object + its controller (defaults: spell shape, opponent's). */
+  topEntity?: string; topOurs?: boolean;
 }): boolean {
   const control = new (PriorityControl as any)({
     storageKey: 'cgc-mtg-test',
     defaultStopsMine: opts.stopsMine ?? MINE,
     defaultStopsTheirs: THEIRS,
     forcedFull: opts.mode === 'full',
-    view: () => ({ turnState: { turnNumber: 3, activePlayerId: opts.active, phaseId: opts.phase }, fields: { pending_choices: [], stack: Array(opts.stack ?? 0).fill({}) } }),
+    view: () => ({ turnState: { turnNumber: 3, activePlayerId: opts.active, phaseId: opts.phase }, fields: { pending_choices: [], stack: Array(opts.stack ?? 0).fill({ entityId: opts.topEntity ?? 'lightning_bolt', counters: { controller: opts.topOurs ? opts.me : 'someone_else' } }) } }),
     actions: () => opts.actions,
     perspective: () => opts.me,
     passOffer: (acts: any[]) => acts.find(a => a.type === 'EXCHANGE_PRIORITY'),
@@ -103,9 +105,18 @@ ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, castO
 const abilityOffer = { type: 'ACTIVATE_ABILITY', playerId: 'p1', payload: {} };
 ok(decide({ active: 'p2', me: 'p1', phase: 'combat_start', actions: [pass, abilityOffer], stack: 1 }) === false,
   'live stack HOLDS when you have a non-mana ability response');
-// hold-priority preserved: after you cast (stack live) with another play, you keep priority
+// a live OPPONENT stack object with a response in hand holds (the classic case)
 ok(decide({ active: 'p1', me: 'p1', phase: 'combat_start', actions: [pass, castOffer], stack: 1 }) === false,
-  'hold-priority preserved: you keep priority to chain a second spell');
+  'opponent stack object + response in hand holds');
+// ── OWN-TOP rule (batch 4 E): your own fresh top-of-stack auto-passes ──
+ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass, castOffer], stack: 1, topOurs: true, topEntity: 'lightning_bolt', stopsMine: [] }) === true,
+  'your own fresh SPELL auto-passes even holding another instant (batch 4 — no per-cast click)');
+ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass, castOffer], stack: 1, topOurs: true, topEntity: 'agathas_soul_cauldron_ability', stopsMine: [] }) === true,
+  'your own ABILITY likewise auto-passes (batch 4; a batch-7 hold here was built on a misread report and reverted)');
+// an opponent ABILITY on the stack holds when you can respond — the ACTUAL
+// batch-7 scenario (the cast-availability half lives in the engine suites)
+ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass, castOffer], stack: 1, topEntity: 'agathas_soul_cauldron_ability', stopsMine: [] }) === false,
+  "an OPPONENT's ability + a response in hand HOLDS the window (batch 7 E true scenario)");
 // a MARKED stop still holds even with a stack you cannot respond to
 ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass], stack: 1 }) === false,
   'marked stop (your main1) still holds even with an unanswerable stack');

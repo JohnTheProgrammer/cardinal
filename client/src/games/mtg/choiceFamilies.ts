@@ -360,6 +360,16 @@ export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
       { label: `Copy → yourself`, answer: { copy: true, target: c } },
     ],
   },
+  // Bauble looks (batch 7 G): the acknowledge choice that holds a momentary
+  // peek open — the card face renders via the params-named cardId.
+  urzas_bauble_peek: {
+    family: 'fixed', hint: 'A random card from their hand:',
+    options: () => [{ label: 'OK', answer: { done: true } }],
+  },
+  mishras_bauble_look: {
+    family: 'fixed', hint: 'The top card of their library:',
+    options: () => [{ label: 'OK', answer: { done: true } }],
+  },
   miracle_reveal: {
     family: 'fixed', hint: 'You drew a Miracle card. Reveal it?',
     options: () => [

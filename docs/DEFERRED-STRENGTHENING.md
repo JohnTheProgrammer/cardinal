@@ -41,7 +41,14 @@ zones is byte-identical to step 0 for the entire game — deck cards may only
 move zones, never vanish or duplicate (tokens/abilities mint+cease freely).
 Placed in the full-truth suite rather than the seat fuzzer deliberately: seat
 views are redacted, so only the host side can count hidden zones honestly.
-Remaining laws (mana non-negativity, life-change provenance) stay on the radar.
+**Remaining laws DELIVERED 2026-07-11**: (2) mana-pool WELL-FORMEDNESS — every
+floating pool (general/restricted/artifact/legendary/combat/haste) must stay a
+pure mana-symbol string every step; (3) LIFE-CHANGE PROVENANCE — each step's
+health movement must equal the sum of that step's journaled health writes.
+The provenance ledger encodes the life-loss chokepoint's journal shape (a
+negative health add appears twice: the replaced original and the applied
+`ll: true` re-emission — only the marked twin counts), which the law itself
+surfaced on its first run. Same full-truth driver as the card law.
 
 ## 3. Repro-harvest loop (playtesting force-multiplier — keep on radar)
 When a playtest session (human or fuzz) hits an error/wedge/violation,
@@ -96,6 +103,19 @@ bot, so there is no urgency. Pull it forward when playtesting wants a stronger
 opponent, or when bot upkeep next causes friction. Host-side `BotDriver`
 policies run over full truth (`src/simulation/greedy.ts` is the stepwise HS
 reference); `simulate.ts` stays untouched (goldens lock its trajectory).
+**IN PROGRESS 2026-07-11 (architecture delivered, strength open).** New
+`bots/` workspace (`@cardinal/bots` — user call: a bot that plays through the
+enumerated offer surface is a CLIENT of the session API, a peer of the browser
+client, so it doesn't belong inside the engine; the engine keeps simulate.ts
+goldens + the conformance fuzzer). `bots/src/mtg-offer-bot.ts` plays full
+games exclusively through availableActions/choice offers (casts the whole
+cube, zero per-card code, never-illegal by construction) with
+dispatch→quiescence-rollout→evaluate scoring at ~2ms/move.
+`bots/scripts/arena.ts` is the fitness function (vs greedy, decks alternated).
+Measured 4-8 vs greedy (a race-pressure eval variant measured 0-12): board is
+over-valued vs damage, so it under-attacks developed boards. Greedy remains
+the client's play bot until the arena shows parity; eval changes require an
+arena run in the same commit.
 
 ## 6. Undo support (deferred 2026-07-10)
 Two distinct undo affordances, both surfaced by dogfooding (an accidental land

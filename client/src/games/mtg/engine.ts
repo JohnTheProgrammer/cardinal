@@ -8,7 +8,7 @@
 
 import { LocalMatchSession } from '@cardinal/engine/session/index.js';
 import type { SeatHandle, SeatUpdate } from '@cardinal/engine/session/index.js';
-import { greedyMtgBot } from '@cardinal/engine/simulation/mtg-greedy.js';
+import { defaultMtgBot as greedyMtgBot } from '@cardinal/bots';
 import { getCardBehavior } from '@cardinal/engine/engine/index.js';
 import type { GameAction, GameState, PlayerViewOf } from '@cardinal/engine/engine/types.js';
 import type { MatchConfig } from '../../runtime/adapter';

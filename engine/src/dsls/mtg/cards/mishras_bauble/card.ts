@@ -1,4 +1,6 @@
 import { addEffect, concealEntity, removeEffect, revealEntity } from '../../../../engine/index.js';
+import { choiceTemplateId } from '../../types.js';
+import { postChoice } from '../../utils.js';
 import { mintFromSeq } from '../../../shared.js';
 import { MtgCardDef } from '../../types.js';
 
@@ -16,13 +18,15 @@ export const mishras_bauble = {
                         const { base: seq, bump } = mintFromSeq(state);
                         const top = (state.fields.deck[targets[0]!] || [])[0];
                         return [
-                            // A momentary look with no decision window — reveal
-                            // and conceal in the SAME batch, so the state doesn't
-                            // carry a permanent hole into that library (the
-                            // phantom-reveal class).
+                            // The look HOLDS open behind an acknowledge choice
+                            // (batch 7 G sibling of Urza's Bauble: reveal+conceal
+                            // in one batch gave the client no moment to show the
+                            // card). Reveal with the post, conceal in the
+                            // continuation — the Opt reference pattern; the
+                            // choice params name the card for decision-info.
                             ...(top ? [
                                 revealEntity({ entityIds: [top.id], toPlayers: [controllerId] }),
-                                concealEntity({ entityIds: [top.id] }),
+                                ...postChoice(state, choiceTemplateId('mishras_bauble', 'look'), controllerId, { cardId: top.id }, top.id),
                             ] : []),
                             bump,
                             // Delayed draw: a one-shot row on the NEXT upkeep
@@ -37,6 +41,19 @@ export const mishras_bauble = {
                     },
                 },
             },
+            choices: {
+                look: {
+                    name: "Mishra's Bauble — the top card of their library",
+                    validateAnswer: (_state, _choice, answer) =>
+                        (typeof answer === 'object' && answer !== null && (answer as { done?: unknown }).done === true)
+                        || 'Answer must be { done: true }.',
+                    enumerateAnswers: () => [{ done: true }],
+                    resolveChoice: (_state, choice, _answer) => {
+                        const cardId = choice.counters?.cardId as string | undefined;
+                        return cardId ? [concealEntity({ entityIds: [cardId] })] : [];
+                    },
+                },
+            },
             triggers: {
                 delayed_draw: {
                     on: 'UPKEEP_BEGAN',
@@ -48,7 +65,7 @@ export const mishras_bauble = {
                         // pick — and double-remove — row[0], orphaning the rest.
                         // Consume the row at this firing's ordinal (the simultaneity
                         // law's index construction) so N rows fire N independent draws.
-                        const rows = (state.effects ?? []).filter(e => e.key === 'delayed_draw' && e.sourceInstanceId === self.id);
+                        const rows = (state.effects ?? []).filter(e => e.key === 'delayed_draw' && e.sourceInstanceId === self.id && e.sourceTemplateId === 'mishras_bauble');
                         const row = rows[index] ?? rows[0];
                         if (!row) return [];
                         return [

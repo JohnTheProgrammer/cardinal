@@ -1,0 +1,17 @@
+{
+  "name": "@cardinal/bots",
+  "version": "0.1.0",
+  "description": "Cardinal — host-side bot policies. Bots that play through the seat contract (enumerated offers + choice answers) are CLIENTS of the session API, peers of the browser client — not part of the rules engine. The engine keeps its golden-fixture driver (simulate.ts) and conformance fuzzer; the PLAYING policies live here.",
+  "type": "module",
+  "main": "src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*"
+  },
+  "scripts": {
+    "arena": "tsx scripts/arena.ts"
+  },
+  "dependencies": {
+    "@cardinal/engine": "*"
+  }
+}

@@ -1,4 +1,9 @@
-# Dogfooding batch 6 (2026-07-11)
+# Dogfooding batch 6 (2026-07-11) — COMPLETE
+Engine 4,608/4,608 (goldens unshifted) · headless 13/13 · browser confirm
+sweep 25/26 in 689s (under budget); the one red (mtg-polish) was a
+contention-timing flake, de-flaked to a state-driven retry and verified
+standalone ×2 after 3× standalone green on the same build. New permanent
+script: mtg-manual-pay.mjs. D answered + deferred pending user verdict.
 
 [ ] open [~] in progress [x] done [>] deferred.
 
@@ -70,13 +75,18 @@
     proven pre-float. Full engine suite + browser tier below.
 
 ## D. Activated abilities: gate behind CONFIRM? (question — answer first)
-[>] RECOMMENDATION (delivered in the batch reply): keep NO-DECISION
-    activations immediate; anything that opens a decision already stages.
-    The stage+confirm language is for SELECTION AMONG CANDIDATES, not for
-    every click; a permanent's ability click is itself the explicit choice
-    (Arena behaves identically), and local legal undo (6b) now covers the
-    accidental-tap case. Deferred pending the user's verdict — if they want
-    the gate anyway, add a confirm stage to openPicker single-option flows.
+[>] USER VERDICT (2026-07-11): current behavior is a good playable experience
+    WITH UNDOS — no confirm gate now. The refined map: mana abilities never
+    confirm; targeted ABILITIES probably don't need it; targeted SPELLS keep
+    their confirm (liked). The REAL open design problem is PREDICTABILITY,
+    not confirmation: a single-ability card activates instantly on click
+    while a multi-ability card opens a picker, so a green battlefield card
+    gives "I don't know what's going to happen next" — the click's
+    CONSEQUENCE is invisible before the click. Candidate directions when
+    fleshed out (future batch): hover affordance previews (tooltip naming
+    what a click will do / listing the abilities), or a consistent
+    click-consequence rule per card class. Parked as a NAMED design question,
+    not a bug.
 
 ## E. Smart priority: Arena-parity stops (post-attackers window)
 [x] ROOT CAUSE: the empty-stack branch auto-passed ALL unmarked windows —

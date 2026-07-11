@@ -414,7 +414,9 @@ export class PermanentSprite extends Container {
     if (typeof c.blocking === 'string' && c.blocking !== '') badges.push('🛡');
     if (c.summoningSickness && creatureNow && !faceDown && !hasKeyword(state, card, 'haste')) badges.push('z');
     if (creatureNow && !faceDown && hasKeyword(state, card, 'flying')) badges.push('☁');
-    this.badge.text = badges.join('');
+    // Space-separated: emoji glyphs (☁/⚔/🛡) overflow their advance width and
+    // clash with neighbors when concatenated bare (batch 7 C — flying + sick).
+    this.badge.text = badges.join(' ');
 
     const chips: string[] = [];
     if ((c.plus1 as number | undefined ?? 0) > 0) chips.push(`+${c.plus1}/+${c.plus1}`);

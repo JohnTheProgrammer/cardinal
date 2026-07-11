@@ -36,10 +36,12 @@ confirm bar / choice overlay / combat commit:
 this — `choices.ts` centralizes it in `verbColor(label)` so a `CONFIRM…`/
 `CANCEL…`/`DECLINE…` label is colored by its verb automatically.
 
-**SMART CAST is its own dial** (user decision 2026-07-11, batch 6 C): auto-pay
-on cast (smart cast, default ON — 'Pay: Auto') is separate from auto-pass
-(smart priority). FULL control always pays manually regardless of the dial —
-never autocast there. Manual pay: the cast is HELD stamped `poolsOnly` (the
+**SMART CAST is its own dial** (user decision 2026-07-11, batch 6 C; made
+FULLY independent in batch 7 A): auto-pay on cast (smart cast, default ON —
+'Pay: Auto') and auto-pass (smart priority) are independent dials — the pay
+dial ALONE decides payment, in every priority mode. Both are SETTINGS, not
+game actions: they live bottom-aligned in their own rail cluster, apart from
+the action verbs (batch 7 B — controls are verbs, settings are dials). Manual pay: the cast is HELD stamped `poolsOnly` (the
 ENGINE refuses to auto-tap — `planManaPayment` opts, DSL-level), the held card
 raises staged-orange out of the hand, non-participants dim, hand green goes
 dark (green = actionable NOW, only in mode 'none'), and CAST arms only when
@@ -112,8 +114,8 @@ reactive combat windows by design. FULL mode never auto-passes anything.
 of holding to chain; (b) PASS-TURN stops for a respondable stack even
 untargeted (Arena only stops when targeted); (c) GA's combat decisions ride
 pending choices, so rule 5's set is empty for GA. Unit proofs:
-`e2e/priority-stop.test.ts` (30 cases) — extend it with any behavior change,
-and record new deviations HERE in the same commit.
+`e2e/priority-stop.test.ts` — extend it with any behavior change, and record
+new deviations HERE in the same commit.
 
 ## Naming vocabulary (use these words EXACTLY — they are load-bearing)
 

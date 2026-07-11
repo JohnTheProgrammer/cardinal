@@ -11,7 +11,14 @@ const fail = m => { console.log('FAIL:', m); process.exit(1); };
 let pageErr = null;
 page.on('pageerror', e => { pageErr = String(e).slice(0, 300); });
 
-const TURN_LIMIT = 14;
+// Headroom pass (batch 6): the 449-481s tier times (grazing this script's own
+// 480s ceiling) were ~600 playwright ROUND TRIPS at contention prices, not
+// game length — the reference seed game-overs at turn 7 regardless. The fix
+// is the BATCHED in-page driver below (~10× fewer round trips); the cap
+// (14→10) is only a backstop trim — it doesn't bind on this seed, and 10
+// turns still crosses mulligans, drops, casts, combats, and dozens of
+// priority windows. Exhaustive offer coverage is the affordance suite's job.
+const TURN_LIMIT = 10;
 await page.goto((process.argv[2] ?? 'http://localhost:4611/') + '?game=mtg&seed=cube-smoke-1&testmode=1');
 await page.waitForFunction(() => !!window.__game?.debugState, null, { timeout: 60000 });
 await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
@@ -41,7 +48,8 @@ for (let i = 0; i < 900; i++) {
   else if (Date.now() - lastBeat > 15000) { lastBeat = Date.now(); console.log(`… still on turn ${st.turn} ${st.phase} (i=${i})`); }
   if (st.over || st.turn >= TURN_LIMIT) break;
   if (st.sig !== lastSig) { lastSig = st.sig; lastProgress = i; }
-  if (i - lastProgress > 80) {
+  // each iteration is now a ~2s BATCHED round, so 15 rounds ≈ 30s of true no-progress
+  if (i - lastProgress > 15) {
     const dump = await page.evaluate(() => ({
       phase: window.__game.debugState.turnState.phaseId,
       pending: window.__game.debugState.fields.pending_choices.map(c => c.entityId),
@@ -50,32 +58,43 @@ for (let i = 0; i < 900; i++) {
     fail(`no progress for 80 iterations: ${JSON.stringify(dump)}`);
   }
   if (st.busy) { await page.waitForTimeout(60); continue; }
-  await page.evaluate(() => {
+  // BATCHED driver (batch 6 headroom pass): run up to ~2s of intents IN-PAGE
+  // per playwright round trip. The old one-intent-per-evaluate loop made ~600
+  // round trips; under 4-way SwiftShader contention each cost ~0.5-0.8s and
+  // the script grazed its own 480s ceiling (449-481s measured). Same policy,
+  // same assertions — ~10× fewer round trips.
+  await page.evaluate(async () => {
     const g = window.__game;
-    const acts = g.debugActions;
-    const choice = g.debugState.fields.pending_choices[0];
-    if (choice) {
-      // enumerated offers first; compose-family templates fall back to the
-      // Totality-Law identity answers the soup provides
-      const offers = acts.filter(a => a.type === 'SUBMIT_CHOICE');
-      // prefer a keep/decline-shaped answer over aggressive arms (mulligan
-      // loops forever if you always take the first offer)
-      const offer = offers.find(a => a.payload.answer?.keep === true)
-        ?? offers.find(a => a.payload.answer?.cardId !== undefined)
-        ?? offers[0];
-      if (offer) { g.debugIntent(offer); return; }
-      return; // choice with no offers yet — progress watchdog catches real wedges
+    const sleep = ms => new Promise(r => setTimeout(r, ms));
+    const deadline = Date.now() + 2000;
+    while (Date.now() < deadline) {
+      if (g.busy) { await sleep(40); continue; }
+      if (g.debugState.counters.game_over === true) return;
+      const acts = g.debugActions;
+      const choice = g.debugState.fields.pending_choices[0];
+      let intent = null;
+      if (choice) {
+        // enumerated offers first; compose-family templates fall back to the
+        // Totality-Law identity answers the soup provides. Prefer a
+        // keep/decline-shaped answer over aggressive arms (mulligan loops
+        // forever if you always take the first offer).
+        const offers = acts.filter(a => a.type === 'SUBMIT_CHOICE');
+        intent = offers.find(a => a.payload.answer?.keep === true)
+          ?? offers.find(a => a.payload.answer?.cardId !== undefined)
+          ?? offers[0] ?? null;
+        if (!intent) return; // choice with no offers yet — outer watchdog catches real wedges
+      } else {
+        intent = acts.find(a => a.type === 'PLAY_LAND')
+          ?? ((g.debugState.turnState.activePlayerId === 'player_1')
+            ? (acts.find(a => a.type === 'CAST_SPELL' && (a.payload.targets ?? []).length === 0)
+              ?? acts.find(a => a.type === 'CAST_SPELL')) : null)
+          ?? acts.find(a => a.type === 'EXCHANGE_PRIORITY') ?? null;
+        if (!intent) return; // nothing offered — outer watchdog decides
+      }
+      g.debugIntent(intent);
+      await sleep(40);
     }
-    const land = acts.find(a => a.type === 'PLAY_LAND');
-    if (land) { g.debugIntent(land); return; }
-    // prefer an untargeted cast (safe), else any cast, else pass
-    const cast = acts.find(a => a.type === 'CAST_SPELL' && (a.payload.targets ?? []).length === 0)
-      ?? acts.find(a => a.type === 'CAST_SPELL');
-    if (cast && g.debugState.turnState.activePlayerId === 'player_1') { g.debugIntent(cast); return; }
-    const pass = acts.find(a => a.type === 'EXCHANGE_PRIORITY');
-    if (pass) { g.debugIntent(pass); return; }
   });
-  await page.waitForTimeout(60);
 }
 
 const end = await page.evaluate(() => ({

@@ -82,13 +82,18 @@ const BASE = process.argv[2] ?? 'http://localhost:4611/';
     const cast = window.__game.debugActions.find(a => a.type === 'CAST_SPELL');
     if (cast) window.__game.debugIntent(cast);
   });
-  await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
-  await page.evaluate(() => {
-    const pass = window.__game.debugActions.find(a => a.type === 'EXCHANGE_PRIORITY');
-    if (pass) window.__game.debugIntent(pass);
-  });
-  await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 15000 })
-    .catch(() => fail('tutor choice never posted'));
+  // Resolve the tutor by RETRYING the priority pass until the search choice
+  // posts — a one-shot pass raced the still-processing cast under tier
+  // contention (batch 6 checkpoint flake: standalone-green, tier-red).
+  await page.waitForFunction(() => {
+    const g = window.__game;
+    if ((g.debugState.fields.pending_choices?.length ?? 0) > 0) return true;
+    if (!g.busy) {
+      const pass = g.debugActions.find(a => a.type === 'EXCHANGE_PRIORITY');
+      if (pass) g.debugIntent(pass);
+    }
+    return false;
+  }, null, { timeout: 30000, polling: 250 }).catch(() => fail('tutor choice never posted'));
   await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
   await page.screenshot({ path: process.env.SCRATCH + '/biggrid.png' });
 

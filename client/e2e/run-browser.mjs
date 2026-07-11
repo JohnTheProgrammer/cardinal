@@ -56,7 +56,7 @@ const DEFAULT_TIMEOUT_MS = Number(process.env.E2E_TIMEOUT_MS ?? 300_000);
 // the ceiling is a runaway backstop, not a performance target.
 const TIMEOUT_MS = {
   'fullgame.mjs': 360_000,       // ~57s standalone; measured 295.8s green under 4-way contention (2026-07-10)
-  'mtg-cube-smoke.mjs': 480_000, // full cube game to game-over; ~60s standalone, measured 397.6s green under contention
+  'mtg-cube-smoke.mjs': 480_000, // TURN_LIMIT 10 since batch 6 (was grazing this ceiling at 14: 449-481s measured); expect ~320-350s under contention — the ceiling is again a backstop, not a target
 };
 const DEFAULT_STALL_MS = Number(process.env.E2E_STALL_MS ?? 180_000);
 const STALL_MS = {};                                   // per-script silence override

@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 // pure ESM TS with .js-suffixed relative imports, which Vite resolves to .ts).
 // The engine is the sibling workspace package @cardinal/engine.
 const engineSrc = fileURLToPath(new URL('../engine/src', import.meta.url));
+const botsSrc = fileURLToPath(new URL('../bots/src', import.meta.url));
 // The multiplayer wire protocol is its own workspace package (@cardinal/protocol);
 // the net layer imports its types through this alias (types only — no runtime weight).
 const protocolSrc = fileURLToPath(new URL('../protocol/src/index.ts', import.meta.url));
@@ -37,6 +38,7 @@ export default defineConfig(({ mode }) => {
       alias: {
         '@cardinal/engine': engineSrc,
         '@cardinal/protocol': protocolSrc,
+        '@cardinal/bots': botsSrc,
         '@assets': assetsDir,
       },
     },

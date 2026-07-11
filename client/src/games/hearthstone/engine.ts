@@ -7,7 +7,7 @@
 
 import { LocalMatchSession } from '@cardinal/engine/session/index.js';
 import type { SeatHandle, SeatUpdate } from '@cardinal/engine/session/index.js';
-import { greedyHearthstoneBot } from '@cardinal/engine/simulation/greedy.js';
+import { defaultHearthstoneBot as greedyHearthstoneBot } from '@cardinal/bots';
 import { getCardBehavior } from '@cardinal/engine/engine/index.js';
 import type { GameAction, GameState, PlayerViewOf } from '@cardinal/engine/engine/types.js';
 import {

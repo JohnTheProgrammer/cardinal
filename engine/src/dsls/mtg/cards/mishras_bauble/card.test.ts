@@ -11,12 +11,27 @@ const bauble = (id: string) => ({ ...mtgCard(id, 'mishras_bauble'), counters: { 
 const lib = (n: number, entityId = 'island', prefix = 'd') =>
     Array.from({ length: n }, (_, i) => mtgCard(`${prefix}${i}`, entityId));
 
-// Resolve the stack (the peek ability), bounded + error-checked, stopping at any pending choice.
+// Resolve the stack (the peek ability), then ACKNOWLEDGE the look choice
+// (batch 7 G: the peek now holds open behind a `mishras_bauble_look` choice —
+// reveal with the post, conceal in the continuation, like Opt). Asserts the
+// decision-information contract on the way through: the choice names the
+// peeked card and the reveal is retracted after the acknowledgement.
 function resolve(s: MState): MState {
     for (let i = 0; i < 20 && s.fields.stack.length > 0 && s.fields.pending_choices.length === 0; i++) {
         const r = act(s, 'EXCHANGE_PRIORITY', s.counters.priority!);
         if (r.error) throw new Error(r.error);
         s = r.state;
+    }
+    const look = s.fields.pending_choices.find(c => c.entityId === 'mishras_bauble_look');
+    if (look) {
+        const cardId = look.counters?.cardId as string | undefined;
+        expect(typeof cardId).toBe('string'); // params NAME the peeked card
+        expect((s.reveals ?? []).some(rv => rv.entityId === cardId)).toBe(true); // look held open
+        const r = act(s, 'SUBMIT_CHOICE', look.counters!.chooser as string,
+            { choiceId: look.id, answer: { done: true } });
+        if (r.error) throw new Error(r.error);
+        s = r.state;
+        expect((s.reveals ?? []).some(rv => rv.entityId === cardId)).toBe(false); // concealed after
     }
     return s;
 }

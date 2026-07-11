@@ -1553,6 +1553,13 @@ one card:
   loss-side peer of `life_gained_this_turn` (gainLife). One `MODIFY_COUNTER`
   synthesis per health loss, like BECAME_TAPPED; lands on golden life losses.
   Client: Kaito's 0 ("draw per opponent who lost life this turn").
+  **Journal shape warning**: every negative health add appears in the delta
+  TWICE — the intercepted original (no marker) and the applied re-emission
+  (`ll: true`). Only the marked twin changes health. A trigger/consumer that
+  watches RAW health `MODIFY_COUNTER`s must filter on `ll === true` or it
+  double-counts every point of damage; prefer triggering on semantic events or
+  the tracker counter instead (every existing consumer does). Guarded by the
+  LIFE-PROVENANCE conservation law (mtg-enumeration-soundness.test.ts).
 
 ### Rules exactness grab-bag (MTG, deviation pass)
 
@@ -2054,8 +2061,6 @@ current work; pick up opportunistically or when the trigger condition fires:
   `mtg-greedy.ts`) read card defs directly (taunt, per-template choice
   policies) — each new mechanic silently degrades bot play. Trigger: bots
   visibly misplaying a new mechanic.
-- **`run-simulation.ts` imports `hearthstone/decks.js` directly** instead of
-  the index barrel. Consistency-only.
 - **`cards/system/` regrouping**: 21 turn-structure choice templates and ~73
   tokens/emblems live alphabetically among real cards in `mtg/cards/`.
   Navigability-only; the registry model is sound. Trigger: next big card wave.

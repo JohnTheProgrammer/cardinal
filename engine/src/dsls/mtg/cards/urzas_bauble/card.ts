@@ -1,4 +1,4 @@
-import { addEffect, generateRandom } from '../../../../engine/index.js';
+import { addEffect, concealEntity, generateRandom, removeEffect } from '../../../../engine/index.js';
 import { mintFromSeq } from '../../../shared.js';
 import { MtgCardDef } from '../../types.js';
 
@@ -12,23 +12,70 @@ export const urzas_bauble = {
                     validateTargets: (state, targets) =>
                         targets.length === 1 && state.players.includes(targets[0]!)
                             ? true : 'Requires one target player.',
-                    resolveEffect: (state, instance, controllerId, targets) => {
+                    resolveEffect: (state, _instance, controllerId, targets) => {
                         const { base: seq, bump } = mintFromSeq(state);
                         const handN = (state.fields.hand[targets[0]!] || []).length;
                         return [
-                            // A random card in their hand: seeded pick, then a
-                            // continuation reveals that index to the peeker.
+                            // A random card in their hand: seeded pick, then the
+                            // continuation REVEALS it to the peeker and posts the
+                            // acknowledge choice that HOLDS the look open (batch
+                            // 7 G: reveal+conceal in one batch gave the client no
+                            // moment to show anything — the decision-information
+                            // convention wants reveal with the post, conceal in
+                            // the continuation, like Opt).
                             ...(handN > 0 ? [generateRandom({
                                 spec: { mode: 'int', min: 0, max: handN - 1 },
                                 then: { type: 'REVEAL_RANDOM_HAND_CARD', payload: { playerId: targets[0]!, toPlayer: controllerId } },
                             })] : []),
                             bump,
+                            // Delayed draw: OWN effect row + OWN trigger def below
+                            // (batch 7 G: this borrowed mishras_bauble's template
+                            // id — load-bearing for the firing, but the stack
+                            // pseudo-entity then wore the WRONG CARD's face; the
+                            // controller anchor in sourceInstanceId is by design).
                             addEffect({ effect: {
                                 instanceId: `bauble_draw_${controllerId}_${seq}`,
-                                sourceInstanceId: controllerId, sourceTemplateId: 'mishras_bauble',
+                                sourceInstanceId: controllerId, sourceTemplateId: 'urzas_bauble',
                                 kind: 'trigger', key: 'delayed_draw', order: 0,
                                 counters: { player: controllerId },
                             } }),
+                        ];
+                    },
+                },
+            },
+            choices: {
+                peek: {
+                    name: "Urza's Bauble — a random card from their hand",
+                    // Decision-information: the params NAME the card (`cardId`),
+                    // so the generic VISIBILITY invariant proves the chooser can
+                    // resolve it while the reveal is open, and the client's
+                    // contextCards resolver renders the face automatically.
+                    validateAnswer: (_state, _choice, answer) =>
+                        (typeof answer === 'object' && answer !== null && (answer as { done?: unknown }).done === true)
+                        || 'Answer must be { done: true }.',
+                    enumerateAnswers: () => [{ done: true }],
+                    resolveChoice: (_state, choice, _answer) => {
+                        const cardId = choice.counters?.cardId as string | undefined;
+                        // The look is over: retract the reveal in the continuation.
+                        return cardId ? [concealEntity({ entityIds: [cardId] })] : [];
+                    },
+                },
+            },
+            triggers: {
+                delayed_draw: {
+                    on: 'UPKEEP_BEGAN',
+                    dynamicOnly: true,
+                    handle: (state, self, _action, index) => {
+                        // Mirror of mishras_bauble's row consumption (see that
+                        // card for the simultaneity-law index rationale). The
+                        // template filter keeps the two baubles' rows apart even
+                        // though both anchor on the same controller.
+                        const rows = (state.effects ?? []).filter(e => e.key === 'delayed_draw' && e.sourceInstanceId === self.id && e.sourceTemplateId === 'urzas_bauble');
+                        const row = rows[index] ?? rows[0];
+                        if (!row) return [];
+                        return [
+                            removeEffect({ instanceId: row.instanceId }),
+                            { type: 'DRAW_CARD', payload: { playerId: row.counters!.player as string } },
                         ];
                     },
                 },
