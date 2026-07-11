@@ -37,6 +37,7 @@ export const saheeli_sublime_artificer = {
                 },
                 mirror_gift: {
                     name: 'Saheeli −2: an artifact becomes a copy until end of turn', loyaltyCost: -2,
+                    targetArity: { min: 2, max: 2 }, // copy source + destination composed client-side
                     validateTargets: (state, targets, casterId) => {
                         if (targets.length !== 2) return 'Two targets: your artifact, then your artifact or creature to copy.';
                         const a = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targets[0]!);

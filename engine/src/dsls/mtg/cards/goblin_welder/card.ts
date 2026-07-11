@@ -23,6 +23,7 @@ export const goblin_welder = {
             abilities: {
                 weld: {
                     tapCost: true,
+                    targetArity: { min: 2, max: 2 }, // 'target artifact ... and target artifact card' — both composed client-side
                     validateTargets: (state, targets) => {
                         if (targets.length !== 2) return "Choose target artifact on the battlefield and target artifact card in that player's graveyard.";
                         const bfLoc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targets[0]!);

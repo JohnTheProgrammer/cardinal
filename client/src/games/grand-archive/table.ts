@@ -265,6 +265,10 @@ export class GaTable extends Container {
     this.info.onUndo = () => {
       (window as unknown as { __game?: { debugUndo?: () => void } }).__game?.debugUndo?.();
     };
+    // Session meta-controls above ALL modal overlays (retrospective G4, MTG/HS
+    // parity): GA's choice/shape layers live INSIDE the table at Z.overlay, so
+    // the bar outranks them here (the table is sortableChildren).
+    this.info.zIndex = Z.overlay + 3;
     this.addChild(this.info);
     this.logPane = this.info.log;
 

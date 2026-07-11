@@ -41,6 +41,7 @@ export const oko_thief_of_crowns = {
                 },
                 swap: {
                     name: 'Oko −5: exchange an artifact/creature for their small creature', loyaltyCost: -5,
+                    targetArity: { min: 2, max: 2 }, // exchange = two targets composed client-side
                     validateTargets: (state, targets, casterId) => {
                         if (targets.length !== 2) return 'Requires two targets: yours, then theirs.';
                         const mine = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targets[0]!);

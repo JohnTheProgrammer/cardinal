@@ -36,21 +36,26 @@ lint recur the moment the next card is written bespoke.
   missed "any number of" (Pyrokinesis, Paradoxical Outcome; both now declared
   `targetArity {max:'any'}`, client resolves 'any' = all legal targets) and
   "one or two" (Fury/Fire Covenant — division-choice machinery, already fine).
-- **G2 (open, small)**: no mechanical guard that a multi-target validateTargets
-  card declares targetArity. Candidate lint: card source has `targets.length >`
-  or `targets.length <` bounds allowing >1 ⇒ must declare targetArity.
-- **G3 (open, needs semantic events)**: "one or more X" triggers audited (9
-  candidates): 6 fine (descriptor text / single-event / replacements),
-  coveted_jewel already hand-batch-safe. TWO oracle-accuracy findings:
-  **laelia_the_blade_reforged** (counter only on HER attack-exile; oracle =
-  any exile from library/graveyard) and **emperor_of_bones** (reanimate only
-  via his own counter placements; oracle = any +1/+1 counters put on him).
-  Correct fix = semantic event markers (COUNTERS_PLACED, CARD_EXILED — the
-  CARD_DRAWN pattern) + coalesceBatch triggers; sized as its own work item.
-- **G4 (open, cross-game)**: game-over-voids-choices and session-bar-above-
-  modals landed MTG-only. HS/GA have pending choices + overlays + the same
-  InfoColumn — verify/extend both there (promotion-pass candidate: the
-  session-layer mounting belongs in shared core/ui anyway).
+- **G2 (CLOSED 2026-07-11)**: arity lint added (masquerade-lint file) — a
+  multi-target bound near validateTargets without targetArity fails. The lint's
+  first run found the ABILITY AXIS: Goblin Welder / Oko −5 / Saheeli −2
+  (exactly-two-target abilities were UNDRIVABLE — ability offers are singles
+  too). Fixed: ability-level targetArity {min,max} + enumerate stamps +
+  client minTargets (CONFIRM gated until the full set); together_as_one
+  (cast, min 2) declared. 'any' added for "any number of targets"
+  (Pyrokinesis, Paradoxical Outcome).
+- **G3 (CLOSED 2026-07-11)**: semantic markers CARD_PUT_INTO_EXILE (`xe`) and
+  COUNTERS_PLACED (`cp`) added at the replaceAction chokepoint (the gt/li
+  pattern). Laelia's counter now rides the exile observer (ANY exile from her
+  controller's library/graveyard, coalesceBatch — her own attack-exile flows
+  through the same event, proving the chain); Emperor's reanimate rides
+  COUNTERS_PLACED (ANY +1/+1 placement, not just his adapt). Every future
+  "cards put into exile"/"counters placed" card observes one unified event.
+- **G4 (CLOSED 2026-07-11)**: game-over-voids-choices PROMOTED into shared
+  sweepGameOver (two-DSL rule — all three games; MTG's copy deleted).
+  Session-bar-above-modals extended: HS (controller re-mount, MTG pattern),
+  GA (info zIndex above its intra-table overlay layers). The three parallel
+  InfoColumn mountings are a named promotion-pass item (task #2).
 
 ## The adoption strategy (how new cards use foundations)
 1. **Chokepoints over conventions** wherever possible — the soup filter,

@@ -105,7 +105,10 @@ describe('Emperor of Bones', () => {
         });
         s = { ...s, fields: { ...s.fields, exile: { player_1: [
             { ...mtgCard('dead', 'llanowar_elves'), counters: { jailedBy: 'emp' } } as MtgCardInstance,
-        ], player_2: [] } } } as MState;
+        ], player_2: [] } },
+        // The reanimate rides the COUNTERS_PLACED observer now (oracle: ANY
+        // +1/+1 counters put on him, not just his own adapt — retrospective G3).
+        effects: [trigRow('march_emp', 'emp', 'emperor_of_bones', 'bone_march')] } as MState;
         const a = act(s, 'ACTIVATE_ABILITY', 'player_1', { sourceId: 'emp', abilityKey: 'adapt', payment: {} });
         expect(a.error).toBeUndefined();
         s = drive(a.state, (st, pc) => pc.entityId === 'emperor_of_bones_raise'
@@ -128,7 +131,10 @@ describe('Emperor of Bones', () => {
         });
         s = { ...s, fields: { ...s.fields, exile: { player_1: [
             { ...mtgCard('dead', 'llanowar_elves'), counters: { jailedBy: 'emp' } } as MtgCardInstance,
-        ], player_2: [] } } } as MState;
+        ], player_2: [] } },
+        // The reanimate rides the COUNTERS_PLACED observer now (oracle: ANY
+        // +1/+1 counters put on him, not just his own adapt — retrospective G3).
+        effects: [trigRow('march_emp', 'emp', 'emperor_of_bones', 'bone_march')] } as MState;
         const a = act(s, 'ACTIVATE_ABILITY', 'player_1', { sourceId: 'emp', abilityKey: 'adapt', payment: {} });
         expect(a.error).toBeUndefined();
         s = drive(a.state, () => { throw new Error('raise offered despite existing +1/+1 counter'); });

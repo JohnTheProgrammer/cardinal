@@ -430,16 +430,8 @@ export const mtgDsl: MtgDsl = {
             // missing rule.
             && (state.counters.poison[p] ?? 0) < 10)));
 
-        // Game over VOIDS pending choices: once a winner is latched, an
-        // unanswerable choice screen soft-locks the client (dogfood batch 3 —
-        // lethal mid-combat with the trigger-order choice still up; its CONFIRM
-        // toasted "the game is over" forever). Runs the settle AFTER the latch
-        // (settles cascade), so the client's next sync clears the overlay.
-        if (state.counters.game_over === true) {
-            for (const c of state.fields.pending_choices ?? []) {
-                actions.push({ type: 'REMOVE_ENTITY', payload: { entityId: c.id } });
-            }
-        }
+        // (Game-over-voids-pending-choices now lives INSIDE sweepGameOver —
+        // promoted to shared.ts so HS/GA get it too; retrospective G4.)
 
         return actions;
     },
@@ -539,6 +531,46 @@ export const mtgDsl: MtgDsl = {
                         } },
                     ] };
                 }
+            }
+        }
+        // Exile-arrival event ("one or more cards are put into exile from your
+        // library and/or graveyard" — Laelia): the exile twin of the graveyard/
+        // library markers, emitted once per exile-BOUND move (`xe` marker)
+        // whose PRE-move zone differs. fromPlayerId rides along so "YOUR
+        // library/graveyard" triggers can filter by the source zone's owner.
+        // (Retrospective G3 — Laelia previously countered only her own
+        // attack-exile, not the oracle's any-exile condition.)
+        if (action.type === 'MOVE_ENTITY' && action.payload?.xe !== true) {
+            const p = action.payload as { entityId?: string; toField?: string; toPlayerId?: string };
+            if (p?.entityId && p.toField === 'exile') {
+                const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, p.entityId);
+                if (loc && loc.fieldName !== 'exile') {
+                    return { actions: [
+                        { ...action, payload: { ...action.payload, xe: true } },
+                        { type: 'CARD_PUT_INTO_EXILE', payload: {
+                            entityId: p.entityId,
+                            toPlayerId: p.toPlayerId ?? loc.playerId,
+                            templateId: (loc.entity as MtgCardInstance | undefined)?.entityId,
+                            ...(loc.fieldName ? { fromField: loc.fieldName } : {}),
+                            ...(loc.playerId ? { fromPlayerId: loc.playerId } : {}),
+                        } },
+                    ] };
+                }
+            }
+        }
+        // Counter-placement event ("whenever one or more +1/+1 counters are put
+        // on this creature" — Emperor of Bones): every positive plus1 ADD trails
+        // a COUNTERS_PLACED marker (`cp`). Michelangelo's plus-one replacement
+        // rewrites the SAME action's value; whichever order the fixpoint takes,
+        // the marker's amount is the value actually applied. (Retrospective G3.)
+        if (action.type === 'MODIFY_ENTITY_COUNTER' && action.payload?.cp !== true) {
+            const p = action.payload as { entityId?: string; counterKey?: string; operation?: string; value?: unknown };
+            if (p?.entityId && p.counterKey === 'plus1' && p.operation === 'add'
+                && typeof p.value === 'number' && p.value > 0) {
+                return { actions: [
+                    { ...action, payload: { ...action.payload, cp: true } },
+                    { type: 'COUNTERS_PLACED', payload: { entityId: p.entityId, counterKey: 'plus1', amount: p.value } },
+                ] };
             }
         }
         // Graveyard-LEAVE tracking (Gau's "a card left your graveyard this

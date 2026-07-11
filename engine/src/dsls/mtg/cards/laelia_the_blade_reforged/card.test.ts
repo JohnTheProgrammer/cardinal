@@ -15,6 +15,9 @@ describe('Laelia, the Blade Reforged — haste; attacking exiles the top card (p
         // trigger row manually.
         s = { ...s, effects: [
             { instanceId: 'charge_lae', sourceInstanceId: 'lae', sourceTemplateId: 'laelia_the_blade_reforged', kind: 'trigger', key: 'charge', order: 0 },
+            // The counter rides the CARD_PUT_INTO_EXILE observer now (oracle:
+            // any exile from your library/graveyard — retrospective G3).
+            { instanceId: 'hoard_lae', sourceInstanceId: 'lae', sourceTemplateId: 'laelia_the_blade_reforged', kind: 'trigger', key: 'hoard', order: 0 },
         ] } as MState;
         const res = declareAttackers(s, 'player_1', ['lae']);
         expect(res.error).toBeUndefined();

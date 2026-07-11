@@ -468,7 +468,7 @@ export interface MtgCardDef {
      *  enforces the count. Without the stamp the client staged exactly ONE
      *  target for every spell (dogfood batch 3: Pest Infestation X=2 allowed
      *  1 artifact). Undeclared = single-target (the overwhelming default). */
-    targetArity?: { max: number | 'x' | 'any' };
+    targetArity?: { min?: number; max: number | 'x' | 'any' };
     /** "Artifacts and creatures your OPPONENTS control enter tapped"
      *  (Spider-Woman's Venom Blast). A static scanned by `enterBattlefield`
      *  across the OTHER players' battlefields — mirrors `manaProductionBonus`'s
@@ -1097,6 +1097,13 @@ export interface MtgAbilityDef {
      *  the stack by a trigger handle (a triggered ability, e.g. prowess). */
     activated?: boolean;
     validateTargets?: MtgCardDef['validateTargets'];
+    /** Ability-level multi-target arity (Goblin Welder's "target artifact AND
+     *  target artifact card" = {min:2, max:2}). Same contract as the card-level
+     *  field: enumerated ACTIVATE_ABILITY offers stay SINGLES, stamped with
+     *  min/maxTargets so the client composes the full declaration. Without it a
+     *  2-target ability is UNDRIVABLE (the client stages one; the guard rejects)
+     *  — the Pest Infestation disease on the ability axis (retrospective G2). */
+    targetArity?: { min?: number; max: number | 'x' | 'any' };
     resolveEffect?: MtgCardDef['resolveEffect'];
 }
 

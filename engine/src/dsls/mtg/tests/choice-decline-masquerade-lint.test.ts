@@ -69,6 +69,29 @@ describe('enumerated choice answers never masquerade as picks while resolving as
         expect(violations).toEqual([]);
     });
 
+    it('every multi-target validateTargets declares targetArity (class lock, G2)', () => {
+        // A validator that accepts/requires >1 target without a targetArity
+        // declaration is UNDRIVABLE from the client (offers are singles; the
+        // client stages what the arity stamp tells it — no stamp = one target,
+        // guard rejects the rest). Pest Infestation shipped this way; the
+        // ability axis (Goblin Welder) had it too. Source-shape lint: a
+        // multi-target bound near validateTargets ⇒ the file must declare
+        // targetArity (card- or ability-level — same file either way).
+        const cardsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'cards');
+        const MULTI_BOUND = /targets\.length\s*(!==\s*[2-9]|>\s*[1-9]|<\s*[3-9]|>=\s*2|<=\s*[2-9])/;
+        const problems: string[] = [];
+        for (const dir of readdirSync(cardsDir, { withFileTypes: true })) {
+            if (!dir.isDirectory()) continue;
+            let src = '';
+            try { src = readFileSync(join(cardsDir, dir.name, 'card.ts'), 'utf8'); } catch { continue; }
+            if (!src.includes('validateTargets')) continue;
+            if (!MULTI_BOUND.test(src)) continue;
+            if (src.includes('targetArity')) continue;
+            problems.push(dir.name);
+        }
+        expect(problems).toEqual([]);
+    });
+
     it('every enter-as-copy card carries the full as-enters machinery (class lock)', () => {
         // The Phantasmal Image fixes must hold for EVERY becomeCopyOf user
         // (user directive, dogfood batch 3 — Metamorph shipped with both bugs):

@@ -1627,11 +1627,14 @@ export class MtgTable extends Container {
     // enumerated offers stay SINGLES; `maxTargets` on them declares the spell's
     // arity ('x' resolves against the cast's chosen X riding the same payload).
     // TargetStage already models multi (min/max) — it was just never wired.
-    const anyOffer = [...offers.values()][0]?.payload as { maxTargets?: number | 'x' | 'any'; x?: number } | undefined;
+    const anyOffer = [...offers.values()][0]?.payload as { maxTargets?: number | 'x' | 'any'; minTargets?: number; x?: number } | undefined;
     const max = anyOffer?.maxTargets === 'x' ? Math.max(1, anyOffer?.x ?? 1)
         : anyOffer?.maxTargets === 'any' ? Math.max(1, offers.size) // "any number of targets" — every legal target may join
         : typeof anyOffer?.maxTargets === 'number' ? Math.max(1, anyOffer.maxTargets) : 1;
-    const stage = new TargetStage({ validTargets: [...offers.keys()], min: 1, max, onChange: () => this.dressTargetStage() });
+    // minTargets: exactly-two flows (Goblin Welder, "creature and planeswalker")
+    // keep CONFIRM disabled until the full set is staged.
+    const min = Math.min(Math.max(1, anyOffer?.minTargets ?? 1), max);
+    const stage = new TargetStage({ validTargets: [...offers.keys()], min, max, onChange: () => this.dressTargetStage() });
     this.mode = {
       kind: 'target', offers, stage, ...(untargeted ? { untargeted } : {}), fromX, fromY,
       ...(this.castingCardId ? { castCardId: this.castingCardId } : {}),

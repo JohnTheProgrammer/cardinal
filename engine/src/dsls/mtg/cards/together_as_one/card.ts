@@ -8,6 +8,7 @@ import { gainLife } from '../../utils.js';
          *  X life. X=0 is legal (a {6} paid with all generic). */
 export const together_as_one = {
             id: 'together_as_one', name: 'Together as One', types: ['sorcery'], manaCost: '6',
+            targetArity: { min: 2, max: 2 }, // 'target creature and target planeswalker' — client composes both
             text: 'Converge — Target player draws X cards, Together as One deals X damage to any target, and you gain X life, where X is the number of colors of mana spent to cast this spell.',
             tracksColorsSpent: true,
             validateTargets: (state, targets) => {

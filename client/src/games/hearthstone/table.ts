@@ -105,6 +105,11 @@ export class Table extends Container {
   private v2Rail: PhaseRail | null = null;
   private v2Panels: Record<string, PlayerPanel> = {};
   private v2Info: InfoColumn | null = null;
+  /** The session bar, for the CONTROLLER to re-mount ABOVE modal overlays so
+   *  LEAVE GAME stays reachable mid-choice (retrospective G4 — MTG parity). */
+  get sessionLayer(): Container | null {
+    return this.v2Info;
+  }
   private v2Browser: ZoneBrowser | null = null;
   logPane!: LogPane;
   private infoPanes: Record<string, Pane> = {};

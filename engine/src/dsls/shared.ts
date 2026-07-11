@@ -202,7 +202,16 @@ export function sweepGameOver(
     state: GameState<{ game_over: boolean; winner: string } & Record<string, any>, any, any, any>,
     survivors: string[]
 ): GameAction[] {
-    if (state.counters.game_over) return [];
+    if (state.counters.game_over) {
+        // Game over VOIDS pending choices (all three games — promoted from the
+        // MTG settle per the two-DSL rule, retrospective G4): once a winner is
+        // latched, an unanswerable choice screen soft-locks the client (its
+        // submit is frozen by the game-over guard). This branch runs on the
+        // settle AFTER the latch (settles cascade), so the client's next sync
+        // clears the overlay.
+        const pending = (state.fields as { pending_choices?: { id: string }[] }).pending_choices;
+        return (pending ?? []).map(c => ({ type: 'REMOVE_ENTITY', payload: { entityId: c.id } }));
+    }
     if (survivors.length > 1 || state.players.length === 0) return [];
     return [
         modifyCounter({ counterId: 'game_over', operation: 'set', value: true }),

@@ -28,6 +28,30 @@ export const emperor_of_bones = {
                             state.players.some(p => (state.fields.graveyard[p] || []).length > 0));
                     },
                 },
+                bone_march: {
+                    // "Whenever one or more +1/+1 counters are put on this
+                    // creature, put a creature card exiled with this creature
+                    // onto the battlefield…" — ANY counter placement (his own
+                    // adapt, pump spells, proliferate-likes), one firing per
+                    // BATCH. Previously the reanimate was hand-coupled to his
+                    // adapt only (retrospective G3); the COUNTERS_PLACED
+                    // semantic marker generalizes it.
+                    on: 'COUNTERS_PLACED',
+                    coalesceBatch: true,
+                    isExpired: expireSourceNotOnBattlefield,
+                    handle: (state, self, action, index) => {
+                        const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
+                        if (!controller) return [];
+                        const batch = (action.payload?.coalescedActions as GameAction[] | undefined) ?? [action];
+                        if (!batch.some(a => (a.payload as { entityId?: string })?.entityId === self.id)) return [];
+                        // Satisfiable only when a creature card exiled WITH HIM
+                        // (jailedBy stamp from the reap) exists.
+                        const hasJailed = state.players.some(p => (state.fields.exile[p] || [])
+                            .some(c => c.counters?.jailedBy === self.id
+                                && getCardBehavior(getMtgDsl(), c).types.includes('creature')));
+                        return postChoiceIfSatisfiable(state, choiceTemplateId('emperor_of_bones', 'raise'), controller, { source: self.id }, index, hasJailed);
+                    },
+                },
                 emperor_sac: {
                     on: 'END_STEP_BEGAN',
                     dynamicOnly: true,
@@ -108,10 +132,11 @@ export const emperor_of_bones = {
                         if (!loc || loc.fieldName !== 'battlefield') return [];
                         const perm = loc.entity as MtgCardInstance;
                         if (((perm.counters?.plus1 as number | undefined) ?? 0) > 0) return []; // Adapt: only if no +1/+1 counters
+                        // The reanimate is NOT posted here: the counter add
+                        // emits COUNTERS_PLACED and the `bone_march` trigger
+                        // observes it — adapt is just one source of counters.
                         return [
                             modifyEntityCounter({ entityId: src, counterKey: 'plus1', operation: 'add', value: 2 }),
-                            // Coupled counter-put trigger (see NOTE): offer the reanimate.
-                            ...postChoice(state, choiceTemplateId('emperor_of_bones', 'raise'), controllerId, { source: src }, instance.id),
                         ];
                     },
                 },

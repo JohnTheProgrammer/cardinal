@@ -299,7 +299,9 @@ function enumCastShapes(
     if (behavior.validateTargets) {
         // Multi-target casts (targetArity, types.ts): offers stay SINGLES but
         // carry the arity stamp so the client composes the full declaration.
-        const arity = behavior.targetArity ? { maxTargets: behavior.targetArity.max } : {};
+        const arity = behavior.targetArity
+            ? { maxTargets: behavior.targetArity.max, ...(behavior.targetArity.min ? { minTargets: behavior.targetArity.min } : {}) }
+            : {};
         for (const t of universe) shapes.push({ cardId: card.id, targets: [t], ...arity });
     }
     for (const [key, opt] of Object.entries(behavior.optionalCosts?.options ?? {})) {
@@ -2390,8 +2392,15 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                         // representative components under `payment` (omit when empty).
                         const payWrap = Object.keys(payPayload).length > 0 ? { payment: payPayload } : {};
                         if (template.validateTargets) {
+                            // Ability-level arity (types.ts): offers stay SINGLES,
+                            // stamped so the client composes multi-target
+                            // declarations (Goblin Welder's two targets — the Pest
+                            // disease on the ability axis, retrospective G2).
+                            const abArity = template.targetArity
+                                ? { maxTargets: template.targetArity.max, ...(template.targetArity.min ? { minTargets: template.targetArity.min } : {}) }
+                                : {};
                             for (const t of enumTargetUniverse(state)) {
-                                out.push({ type: 'ACTIVATE_ABILITY', playerId, payload: { sourceId: perm.id, abilityKey, targets: [t], ...xPayload, ...payWrap } });
+                                out.push({ type: 'ACTIVATE_ABILITY', playerId, payload: { sourceId: perm.id, abilityKey, targets: [t], ...xPayload, ...payWrap, ...abArity } });
                             }
                         } else {
                             out.push({ type: 'ACTIVATE_ABILITY', playerId, payload: { sourceId: perm.id, abilityKey, targets: [], ...xPayload, ...payWrap } });
@@ -2909,6 +2918,47 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
          */
         CARD_PUT_INTO_LIBRARY: {
             id: 'CARD_PUT_INTO_LIBRARY',
+            guard: internalOnly,
+            execute: () => [],
+        },
+
+        /**
+         * CARD_PUT_INTO_EXILE — semantic marker: a card entered exile from
+         * another zone (the exile twin of the graveyard/library markers),
+         * emitted per exile-bound MOVE_ENTITY by replaceAction's `xe`
+         * chokepoint. "Whenever one or more cards are put into exile from your
+         * library and/or graveyard" triggers (Laelia) observe it with
+         * `coalesceBatch`. Payload: {entityId, toPlayerId, templateId,
+         * fromField, fromPlayerId (the SOURCE zone's owner)}. No effect of its
+         * own.
+         */
+        CARD_PUT_INTO_EXILE: {
+            id: 'CARD_PUT_INTO_EXILE',
+            guard: internalOnly,
+            execute: () => [],
+            // Exile arrivals can be SECRET (foretell exiles face-down from the
+            // hidden hand): the FACT of an exile is public — the trigger layer
+            // needs it — but the identifying bits must not leak to a viewer who
+            // can't see the card (the leak-property test caught the unredacted
+            // first version of this marker within hours of it landing).
+            redactDelta: (action, canSee) => {
+                const entityId = action.payload?.entityId as string | undefined;
+                if (!entityId || canSee(entityId)) return action;
+                return { ...action, payload: { ...action.payload, entityId: '', templateId: undefined } };
+            },
+        },
+
+        /**
+         * COUNTERS_PLACED — semantic marker: one or more +1/+1 counters were
+         * put on an entity (a positive plus1 ADD; the amount is the value
+         * actually applied, post-replacements). Emitted by replaceAction's
+         * `cp` chokepoint so "whenever one or more +1/+1 counters are put on
+         * this creature" triggers (Emperor of Bones) observe one unified event
+         * with `coalesceBatch`. Payload: {entityId, counterKey, amount}. No
+         * effect of its own.
+         */
+        COUNTERS_PLACED: {
+            id: 'COUNTERS_PLACED',
             guard: internalOnly,
             execute: () => [],
         },

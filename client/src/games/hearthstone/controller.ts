@@ -45,6 +45,13 @@ export class Controller {
     this.shapes = new ShapeOverlay();
     this.shapes.zIndex = Z.overlay + 2;
     root.addChild(this.table, this.mulligan, this.shapes);
+    // Session meta-controls above ALL modal overlays (retrospective G4, MTG
+    // parity): the mulligan/shape overlays' full-stage dims must never block
+    // the LEAVE GAME button.
+    if (this.table.sessionLayer) {
+      this.table.sessionLayer.zIndex = Z.overlay + 3;
+      root.addChild(this.table.sessionLayer);
+    }
 
     this.table.onIntent = a => this.handleHumanIntent(a);
     this.table.onEndTurn = () => this.handleHumanIntent({ type: 'HEARTHSTONE_END_TURN', playerId: HUMAN });
