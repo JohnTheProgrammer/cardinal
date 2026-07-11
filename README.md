@@ -16,6 +16,8 @@ npm run dev   -w @cardinal/client    # → http://localhost:5173
 
 # Production build + preview:
 npm run build -w @cardinal/client    # typecheck + vite build → client/dist/
+# NOTE: card art (assets/, gitignored) is baked into the build — fetch it first
+# (node engine/scripts/fetch-mtg-art.mjs) or the app ships without images.
 npm run preview -w @cardinal/client  # serve the build → http://localhost:4611
 ```
 
@@ -24,12 +26,14 @@ Useful client URL params: `?seed=<any>` (deterministic match), `?hotseat=1`
 
 ## Play online (two players)
 
-The server hosts the lobby, the match, and — when the client is built — the app
-itself, all on one port:
+The server hosts the lobby and the match over a WebSocket; it does **not** serve
+the client (game traffic only). Serve the built app separately — Vite preview in
+dev, Caddy on a VPS (see below):
 
 ```bash
-npm run build -w @cardinal/client    # so the server can serve the app
-npm start     -w @cardinal/server    # → http://localhost:4620/  (app + ws)
+npm run build   -w @cardinal/client            # build the client
+npm start       -w @cardinal/server            # → ws://localhost:4620
+npm run preview -w @cardinal/client            # → http://localhost:4611 (app; ws auto-derives)
 ```
 
 Open the URL, click **Play online ▸**, then create/join a lobby (join-by-code

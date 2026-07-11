@@ -22,6 +22,7 @@ import { ZoneBrowser } from '../../ui/v2/zoneBrowser';
 import { bumpModalCardScale } from '../../ui/v2/uiPrefs';
 import { InfoColumn } from '../../ui/v2/infoColumn';
 import { FloatingWindow } from '../../ui/v2/floatWindow';
+import { leaveToMainMenu } from '../../net/connection';
 import { MtgCardSprite, PermanentSprite, MTG_CARD_H, MTG_CARD_W, PERM_H, PERM_W } from './cardSprite';
 import type { GameAction, MState, MtgCardInstance } from './engine';
 import {
@@ -600,7 +601,11 @@ export class MtgTable extends Container {
     this.addChild(this.v2Rail);
 
     this.v2Info = new InfoColumn();
-    this.v2Info.onLeave = () => { window.location.href = window.location.pathname; };
+    // LEAVE GAME must route through the single INTENTIONAL-exit chokepoint (HS/GA
+    // parity): it invalidates the resume ticket BEFORE navigating, so leaving a
+    // networked match can't auto-resume back into it on the next load. The old
+    // raw window.location nav skipped that and stranded the user in the match.
+    this.v2Info.onLeave = () => leaveToMainMenu();
     this.v2Info.onRestart = () => this.gameOverOverlay.onRestart?.();
     this.v2Info.onUndo = () => {
       (window as unknown as { __game?: { debugUndo?: () => void } }).__game?.debugUndo?.();

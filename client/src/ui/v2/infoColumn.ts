@@ -36,6 +36,13 @@ export class InfoColumn extends Container {
 
   private sessionBar = new Container();
   private takebackEnabled = false;
+  // LEAVE GAME is a two-tap confirm (leaving a networked match abandons the
+  // seat): first tap ARMS, second tap fires the real leave. A stray click can't
+  // strand you.
+  private static readonly LEAVE_LABEL = 'LEAVE GAME';
+  private leaveArmed = false;
+  private leaveTimer: ReturnType<typeof setTimeout> | null = null;
+  private leaveLabel: Text | null = null;
 
   private previewPane: Pane;
   private faceHolder = new Container();
@@ -108,10 +115,13 @@ export class InfoColumn extends Container {
    *  the shared flatButton style) instead of the locally-only UNDO. */
   private buildSessionBar(): void {
     this.sessionBar.removeChildren().forEach(c => c.destroy());
+    this.disarmLeave();
+    this.leaveLabel = null;
     const s = GRID.info.session;
     const bw = (s.w - 2 * 10) / 3;
+    // LEAVE GAME is the two-tap chokepoint (slot 0, handled specially below).
     const slots: { text: string; cb: () => void }[] = [
-      { text: 'LEAVE GAME', cb: () => this.onLeave?.() },
+      { text: InfoColumn.LEAVE_LABEL, cb: () => this.tapLeave() },
       { text: 'RESTART', cb: () => this.onRestart?.() },
       this.takebackEnabled
         ? { text: 'REQUEST TAKEBACK', cb: () => this.onRequestTakeback?.() }
@@ -121,8 +131,25 @@ export class InfoColumn extends Container {
       const b = flatButton(slot.text, bw, 32);
       b.button.position.set(i * (bw + 10) + bw / 2, s.h / 2);
       b.button.on('pointertap', slot.cb);
+      if (i === 0) this.leaveLabel = b.label;
       this.sessionBar.addChild(b.button);
     });
+  }
+
+  /** LEAVE GAME two-tap: first tap arms (label → CONFIRM LEAVE?), second tap
+   *  fires the real leave via onLeave (the leaveToMainMenu chokepoint). A 3s
+   *  idle disarms so an armed button never lingers. */
+  private tapLeave(): void {
+    if (this.leaveArmed) { this.disarmLeave(); this.onLeave?.(); return; }
+    this.leaveArmed = true;
+    if (this.leaveLabel) this.leaveLabel.text = 'CONFIRM LEAVE?';
+    this.leaveTimer = setTimeout(() => this.disarmLeave(), 3000);
+  }
+
+  private disarmLeave(): void {
+    this.leaveArmed = false;
+    if (this.leaveTimer) { clearTimeout(this.leaveTimer); this.leaveTimer = null; }
+    if (this.leaveLabel) this.leaveLabel.text = InfoColumn.LEAVE_LABEL;
   }
 
   /** Surface the REQUEST TAKEBACK control (networked match, takebacks on). */

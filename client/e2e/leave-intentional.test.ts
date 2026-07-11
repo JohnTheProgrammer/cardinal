@@ -9,9 +9,52 @@
 // and window.location are stubbed, then connection.ts is imported dynamically so
 // its module-load capture of `typeof sessionStorage` sees the stub.
 
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { dirname, resolve } from 'node:path';
+
+const HERE = dirname(fileURLToPath(import.meta.url));
 const RESUME_KEY = 'cgc-resume';
 let failures = 0;
 const ok = (c: boolean, l: string) => { console.log(`${c ? 'PASS' : 'FAIL'}  ${l}`); if (!c) failures++; };
+
+// ── Per-game affordance guard (class fix, 2026-07-10) ────────────────────────
+// The live bug: MTG shipped without routing its LEAVE GAME control through
+// leaveToMainMenu (it did a raw window.location nav), so leaving a networked
+// match left the resume ticket valid and the next load auto-resumed into it.
+// HS/GA routed correctly. This guard FAILS if ANY of the three game tables lacks
+// an intentional-leave affordance wired to the chokepoint — so the class can't
+// silently recur. Structural (source-level) check: instantiating a pixi Table
+// headless is far too heavy, and the wiring is a one-line static fact, so we
+// assert on the tables' source the way the codebase already reasons about them.
+const GAME_TABLES: { game: string; file: string }[] = [
+  { game: 'mtg', file: 'src/games/mtg/table.ts' },
+  { game: 'hearthstone', file: 'src/games/hearthstone/table.ts' },
+  { game: 'grand-archive', file: 'src/games/grand-archive/table.ts' },
+];
+
+function guardPerGameLeave(): void {
+  // The shared session bar must actually RENDER a leave affordance that calls
+  // the table-supplied onLeave — otherwise wiring onLeave routes nothing.
+  const info = readFileSync(resolve(HERE, '../src/ui/v2/infoColumn.ts'), 'utf8');
+  ok(/['"]LEAVE GAME['"]/.test(info) && /this\.onLeave\?\.\(\)/.test(info),
+    'shared session bar renders a LEAVE GAME affordance that fires onLeave');
+
+  for (const { game, file } of GAME_TABLES) {
+    const src = readFileSync(resolve(HERE, '..', file), 'utf8');
+    const idx = src.indexOf('.onLeave');
+    // 1) the table wires an onLeave handler at all (the affordance is live)
+    ok(idx !== -1, `${game}: table wires an intentional-leave handler (.onLeave)`);
+    // 2) that handler routes through the single chokepoint, not a bespoke nav —
+    //    scan the assignment statement (covers a one-line arrow or a short body)
+    const stmt = idx === -1 ? '' : src.slice(idx, idx + 160);
+    ok(/onLeave\s*=/.test(stmt) && stmt.includes('leaveToMainMenu'),
+      `${game}: LEAVE affordance routes through leaveToMainMenu (the resume-ticket chokepoint)`);
+    // 3) and the symbol is actually imported (not a stray token)
+    ok(/import\s+\{[^}]*\bleaveToMainMenu\b[^}]*\}\s+from/.test(src),
+      `${game}: table imports leaveToMainMenu`);
+  }
+}
 
 class MemStorage {
   private m = new Map<string, string>();
@@ -47,6 +90,10 @@ async function main() {
   // clearResumeTicket is idempotent / safe when nothing is stored.
   clearResumeTicket();
   ok(!loadResumeTicket(), 'clearing an already-empty ticket is a no-op, not a throw');
+
+  // Per-game structural guard: every game table has a leave affordance wired to
+  // the chokepoint (would have caught today's MTG bug — see guardPerGameLeave).
+  guardPerGameLeave();
 
   console.log(failures === 0 ? '\nALL PASS' : `\n${failures} FAILURE(S)`);
   process.exit(failures === 0 ? 0 : 1);

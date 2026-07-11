@@ -17,17 +17,23 @@ tunnel) is the part only you can set up for your network.
 # 1. one-time
 npm install                       # from the repo root (installs all workspaces)
 
-# 2. build the client (so the server can host it on one port)
+# 2. build the client
 npm run build -w @cardinal/client
 
-# 3. start the server (serves the app AND the WebSocket on one port)
-npm start -w @cardinal/server     # → http://localhost:4620/
+# 3. start the match server (WebSocket + /healthz ONLY — it never serves the app)
+npm start -w @cardinal/server     # → ws://localhost:4620
 
-# 4. expose port 4620 to your friend (pick ONE of the options below)
+# 4. serve the built client SEPARATELY and expose it to your friend:
+#    • locally:  npm run preview -w @cardinal/client   (→ http://localhost:4611)
+#    • on a VPS: Caddy file_server (see the VPS section) — one origin for app + ws
 ```
 
-Then both players open the exposed URL, click **Play online ▸**, connect, and
-either browse for the lobby or paste a **join code**.
+The match server is use-case agnostic: it speaks game traffic (WebSocket) and a
+`/healthz` probe, nothing else — it has no knowledge of any client build. Serving
+the static app is a separate job (Vite preview in dev, Caddy on a VPS). Both
+players open the **client** URL, click **Play online ▸**, connect (the **Server**
+field auto-fills the ws address), and browse for the lobby or paste a **join
+code**.
 
 ---
 
@@ -39,13 +45,13 @@ either browse for the lobby or paste a **join code**.
 | Server | WebSocket lobby + match host | `npm start -w @cardinal/server` |
 | Transport | How the two machines reach the server | router port-forward **or** a tunnel |
 
-The server speaks HTTP and WebSocket **on the same port** (default `4620`,
-override with `PORT`/`HOST`). If `client/dist/` exists it serves the built app
-there too — so a single exposed port gives your friend both the app and its
-socket, **same origin**. That single-origin property is what makes the tunnel
-story simple (see wss note below). If you skip the build, the server still runs;
-you'd then serve the client separately (e.g. `npm run preview -w @cardinal/client`
-on `:4611`) and each player points the in-app **Server** field at the ws server.
+The server speaks WebSocket + a `/healthz` probe **on one port** (default `4620`,
+override with `PORT`/`HOST`). It does **not** serve the client — that is a
+separate concern. Serve the built app yourself: `npm run preview -w @cardinal/client`
+(→ `:4611`) in dev, or Caddy's `file_server` on a VPS. The in-app **Server** field
+auto-derives the ws address from the page (see the wss note below); a Caddy front
+door that also reverse-proxies the ws gives app + socket a **single origin**,
+which is what makes the tunnel/VPS story simple.
 
 Env vars: `PORT` (default 4620), `HOST` (default `localhost`; `0.0.0.0` to accept
 LAN/tunnel traffic — `npm run start:lan` sets it), `RESUME_GRACE_MS` (how long a
@@ -55,31 +61,39 @@ dropped match is held open for reconnect, default 5 min).
 
 ## Same machine (fastest smoke test)
 
+Two processes: the ws server, and the client served by Vite.
+
 ```bash
-npm run build -w @cardinal/client
-npm start -w @cardinal/server        # http://localhost:4620/
+npm start        -w @cardinal/server     # ws://localhost:4620
+npm run dev      -w @cardinal/client     # http://localhost:5173  (or: npm run preview → :4611)
 ```
 
-Open `http://localhost:4620/` in two browser tabs (or two profiles). Play online ▸
-→ Connect (the default `ws://localhost:4620` is filled in) → one tab **Create
+Open `http://localhost:5173/` in two browser tabs (or two profiles). Play online ▸
+→ Connect (the **Server** field auto-fills `ws://localhost:4620` — the client
+maps a `:4611`/`:5173` page to the ws server on `:4620`) → one tab **Create
 lobby**, the other **Join** → both **Ready**.
 
 ## Same wifi / LAN (two devices in your home)
 
+Serve the built client on the LAN AND run the ws server on `0.0.0.0`:
+
 ```bash
-npm run build -w @cardinal/client
-HOST=0.0.0.0 npm start -w @cardinal/server     # (or: npm run start:lan)
+npm run build   -w @cardinal/client
+HOST=0.0.0.0 npm start -w @cardinal/server            # ws on 0.0.0.0:4620 (or: npm run start:lan)
+npm run preview -w @cardinal/client -- --host 0.0.0.0 # app on 0.0.0.0:4611
 ```
 
 Find the host machine's LAN IP (e.g. `192.168.1.50`). Both devices open
-`http://192.168.1.50:4620/`. The in-app **Server** field defaults to the page's
-host, so it just works.
+`http://192.168.1.50:4611/`; the **Server** field auto-fills
+`ws://192.168.1.50:4620` (the client points a `:4611` page at `:4620`), so it
+just works. (Prefer one origin? Put the LAN behind the `:80` Caddyfile from the
+VPS section instead — then both devices use a single `http://192.168.1.50/`.)
 
 **Firewall:** binding to `0.0.0.0` is not enough — the OS firewall must accept
-inbound TCP on the port. One-time, per port:
+inbound TCP on BOTH ports (the app and the ws). One-time:
 
 ```bash
-sudo ufw allow 4620/tcp     # Linux (ufw)
+sudo ufw allow 4611/tcp && sudo ufw allow 4620/tcp   # Linux (ufw)
 # macOS: System Settings → Network → Firewall → allow the node process
 # Windows: allow node.exe on Private networks in Windows Defender Firewall
 ```
@@ -92,37 +106,47 @@ Your friend cannot reach your `192.168.x.x` address. Pick one:
 
 ### Option A — Tunnel (recommended, no router changes)
 
-A tunnel gives you a public **https** URL that forwards to your local `:4620`.
-Because the server hosts the app and the socket on the same port, the whole thing
-comes down that one tunnel — the app loads over https and its socket upgrades to
-**wss on the same host**, no extra config.
+A tunnel gives you a public **https** URL that forwards to ONE local port. Since
+the app and the socket are now separate services, first put them behind a single
+local origin with the `:80` Caddyfile from the VPS section (Caddy serves
+`client/dist` and reverse-proxies the ws to `localhost:4620`), then tunnel that
+one port. The app loads over https and its socket upgrades to **wss on the same
+host**, no extra config.
 
 ```bash
+# 0. one local origin for app + ws: run the :80 Caddyfile (see VPS section) and
+#    the match server (npm start -w @cardinal/server). Then tunnel port 80:
+
 # cloudflared (Cloudflare Tunnel) — quick, no account for a trycloudflare URL:
-cloudflared tunnel --url http://localhost:4620
+cloudflared tunnel --url http://localhost:80
 # → https://random-words.trycloudflare.com
 
 # ngrok:
-ngrok http 4620
+ngrok http 80
 # → https://xxxx.ngrok-free.app
 ```
 
 Send your friend the https URL. Both open it → Play online ▸ → the **Server**
 field already defaults to the correct `wss://<that-host>` (the client mirrors the
-page scheme — see below). Connect, create/join, ready.
+page scheme — see below). Connect, create/join, ready. (No Caddy? Tunnel the Vite
+preview instead and type the ws server's own `wss://` host into the **Server**
+field — but the single-origin Caddy path is simpler.)
 
 ### Option B — Tailscale (private mesh, no public exposure)
 
-Install Tailscale on both machines (both join your tailnet). Start the server
-with `HOST=0.0.0.0`. Your friend opens `http://<your-tailscale-ip>:4620/`. No
-firewall/port-forward, but both must be on your tailnet.
+Install Tailscale on both machines (both join your tailnet). Serve the client on
+`0.0.0.0` (`npm run preview -w @cardinal/client -- --host 0.0.0.0`) and run the
+match server with `HOST=0.0.0.0`. Your friend opens
+`http://<your-tailscale-ip>:4611/`; the **Server** field auto-fills
+`ws://<your-tailscale-ip>:4620`. No firewall/port-forward, but both must be on
+your tailnet.
 
 ### Option C — Router port-forward (most manual)
 
-Forward external TCP `4620` → your host's LAN IP `:4620` in the router admin,
-then share `http://<your-public-ip>:4620/`. Downsides: exposes the port
-publicly, your ISP may block inbound or rotate your IP, and it's plain `ws://`
-(no TLS). Prefer a tunnel.
+Put the LAN behind the `:80` Caddyfile (app + ws on one origin), forward external
+TCP `80` → your host's LAN IP `:80`, then share `http://<your-public-ip>/`.
+Downsides: exposes the port publicly, your ISP may block inbound or rotate your
+IP, and it's plain `ws://` (no TLS). Prefer a tunnel.
 
 ### The wss requirement (read this if connecting fails on https)
 
@@ -131,8 +155,8 @@ Browsers **block a plain `ws://` socket from a page served over `https://`**
 **must** be `wss://`. The client handles this automatically: `defaultServerUrl()`
 mirrors the page scheme — `https:` → `wss:`, `http:` → `ws:` — and reuses the
 page's host/port. If you override the **Server** field manually on an https page,
-you must type a `wss://` URL. The single-origin hosting (Option A) makes this a
-non-issue: the default is already right.
+you must type a `wss://` URL. A single-origin Caddy front door (Option A, the VPS
+section) makes this a non-issue: the default is already right.
 
 ---
 
@@ -162,6 +186,9 @@ git clone <your-repo-url> ~/cardinal    # first time
 cd ~/cardinal && git pull               # updates
 
 npm install                             # installs all workspaces
+node engine/scripts/fetch-mtg-art.mjs   # or rsync assets/ from a machine that has it — art is
+                                        # BAKED INTO THE BUILD (assets/ is gitignored); an
+                                        # assets-less build ships with no card images
 npm run build -w @cardinal/client       # → client/dist/  (Caddy serves this)
 ```
 
@@ -182,18 +209,31 @@ After=network.target
 
 [Service]
 Type=simple
-User=youruser
-WorkingDirectory=/home/youruser/cardinal
+# ── User ──────────────────────────────────────────────────────────────────────
+# LEAVE THIS COMMENTED to run as root (the default when the unit names no User),
+# which is what a fresh IONOS/root VPS uses. Only uncomment with a REAL account
+# name — the literal placeholder below is NOT a user and makes systemd fail the
+# unit with status=217/USER. Do NOT paste `youruser` verbatim.
+# User=REPLACE_WITH_A_REAL_ACCOUNT_OR_DELETE_THIS_LINE
+WorkingDirectory=/root/cardinal
 Environment=HOST=localhost
 Environment=PORT=4620
+# nvm installs put node/npm under ~/.nvm and rely on PATH; systemd runs with a
+# BARE PATH (/usr/bin:/bin only). npm's `#!/usr/bin/env node` shebang then can't
+# find `node` and the unit dies with status=127. Put the nvm bin dir first so the
+# shebang resolves. Find vXX with `dirname $(which node)` (e.g. v20.11.1).
+Environment=PATH=/root/.nvm/versions/node/vXX/bin:/usr/bin:/bin
 # optional: hold dropped matches open longer (ms). Default 5 min.
 # Environment=RESUME_GRACE_MS=600000
-ExecStart=/usr/bin/npm start -w @cardinal/server
+# Use the ABSOLUTE npm path (same nvm bin dir) — systemd won't search PATH for it.
+ExecStart=/root/.nvm/versions/node/vXX/bin/npm start -w @cardinal/server
 Restart=on-failure
 
 [Install]
 WantedBy=multi-user.target
 ```
+
+> **Two gotchas hit live, both above:** (1) a nvm install needs `Environment=PATH=…/nvm/…/bin:…` or npm's `env node` shebang exits **127** under systemd's bare PATH; (2) leave `User=` commented (root) or set a REAL account — the literal `youruser` placeholder exits **217/USER**.
 
 ```bash
 sudo systemctl daemon-reload
@@ -210,64 +250,68 @@ HOST=localhost PORT=4620 npm start -w @cardinal/server
 # detach: Ctrl-b d   — reattach: tmux attach -t cardinal
 ```
 
-Note: in this split, the Node server hosts only the WebSocket (and `/healthz`);
-**Caddy** serves `client/dist/`, so the client build must be present for Caddy —
-the server doesn't need to serve it here.
+Note: the Node server hosts ONLY the WebSocket (and `/healthz`) — it never serves
+the client. **Caddy** owns `client/dist/`, so the client build must be present
+for Caddy to serve it.
 
 ### 3. The Caddyfile (serve dist/ + proxy the ws)
 
 Install Caddy (`sudo apt install caddy` from the official Caddy apt repo — it
-ships its own systemd service). Point your domain's DNS **A record** at the VPS
-IP, then write `/etc/caddy/Caddyfile`:
+ships its own systemd service). Write `/etc/caddy/Caddyfile`.
+
+The client opens its socket **same-origin at the root path** (no path prefix):
+`defaultServerUrl()` derives `wss://<page-host>/` from the page URL. So Caddy
+must reverse-proxy the WebSocket by matching the **upgrade header**, not a path —
+static files and the ws share the `/` path, and the header matcher is what
+separates them. The canonical config is a **`:80` catch-all site** that works for
+raw-IP hosting (no domain, no DNS) as well as a domain:
 
 ```caddy
-your.domain.com {
+:80 {
     encode gzip
 
-    # WebSocket upgrades (the match feed) → the Node server on localhost:4620.
-    # The client connects to wss://your.domain.com/ (root path), so match the
-    # upgrade by header, not by a path prefix.
+    # The match feed: WebSocket upgrades → the Node server on localhost:4620.
+    # The client connects to ws(s)://<host>/ at the ROOT path, so match the
+    # upgrade by HEADER, not by a path prefix (there is no /ws path to match).
     @ws {
         header Connection *Upgrade*
         header Upgrade    websocket
     }
     reverse_proxy @ws localhost:4620
 
-    # Everything else = the built client. SPA-fallback unknown routes to
-    # index.html so deep links (?game=…) resolve.
-    root * /home/youruser/cardinal/client/dist
+    # Everything else = the built client (Caddy owns the static files).
+    # SPA-fallback unknown routes to index.html so deep links (?game=…) resolve.
+    root * /root/cardinal/client/dist
     try_files {path} /index.html
     file_server
 }
 ```
 
+**Domain variant (auto-TLS):** replace the first line `:80 {` with
+`your.domain.com {` (point the domain's DNS **A record** at the VPS IP first) —
+Caddy then fetches a free Let's Encrypt cert and the app is `https://` + `wss://`
+with no other change.
+
 ```bash
 sudo systemctl reload caddy            # apply
 ```
 
-That's it. Open `https://your.domain.com/` → **Play online ▸**. The **Server**
-field auto-fills `wss://your.domain.com` (the client's `defaultServerUrl()`
-mirrors the page scheme `https→wss` and reuses the origin host with **no port** —
-verified against a same-origin wss proxy), so the socket upgrades right back
-through Caddy to the Node server. Nothing to type.
+That's it. Open the site → **Play online ▸**. On the `:80` raw-IP setup the page
+is `http://<vps-ip>/` and the **Server** field auto-fills `ws://<vps-ip>` (same
+origin, root path); on the domain variant it's `https://` → `wss://your.domain.com`.
+Either way `defaultServerUrl()` mirrors the page scheme (`https→wss`, `http→ws`)
+and reuses the origin host with **no port**, so the socket upgrades right back
+through Caddy to the Node server on localhost:4620. Nothing to type.
 
-### Raw-IP fallback (no domain)
+### Raw IP, no domain (the `:80` config already covers this)
 
 Let's Encrypt only issues certs for **domains**, not bare IPs, so auto-TLS needs
-a hostname. Without one, two options:
-
-- **Plain HTTP + ws (no TLS).** Skip Caddy and run the Node server's built-in
-  single-process hosting directly, exposed:
-
-  ```bash
-  npm run build -w @cardinal/client        # server serves dist/ when present
-  HOST=0.0.0.0 PORT=80 npm start -w @cardinal/server   # (80 needs root/cap;
-                                                        #  or keep 4620 + firewall)
-  ```
-
-  Players open `http://<vps-ip>/` (or `:4620`). The page is `http`, so the
-  client picks `ws://<vps-ip>` (same origin) — no mixed-content block, works
-  without a cert. Fine for friends; unencrypted, so not for anything sensitive.
+a hostname. But the **canonical `:80` catch-all Caddyfile above already serves a
+bare IP** — deploy it unchanged and players open `http://<vps-ip>/`. The page is
+`http`, so the client picks `ws://<vps-ip>` (same origin, root path) — no
+mixed-content block, no cert needed. Fine for friends; unencrypted, so not for
+anything sensitive. Prefer the domain variant (one-line change, real TLS) when
+you have a hostname.
 
 - **Caddy internal cert** (`tls internal`) gives HTTPS on an IP but with a
   self-signed CA browsers reject for `wss://` unless each client imports the CA —
@@ -275,8 +319,8 @@ a hostname. Without one, two options:
   above instead.
 
 Open the public port in the IONOS firewall (cloud panel) **and** the OS firewall
-(`sudo ufw allow 80,443/tcp` with Caddy, or `sudo ufw allow 4620/tcp` for the
-raw-IP HTTP path).
+(`sudo ufw allow 80,443/tcp`; Caddy fronts both the app and the ws, so `4620`
+stays localhost-only).
 
 ---
 
@@ -339,7 +383,8 @@ refresh), the match is **not** lost:
 | Join-by-code, private lobbies, deck preview | **code** (done) |
 | Reconnect / resume across drops & refresh | **code** (done) |
 | wss when https-hosted | **code** (default mirrors scheme) |
-| Single-port hosting of app + socket | **code** (done, when the client is built) |
+| Serving the static client | **infra** (Vite preview in dev; Caddy `file_server` on a VPS — the match server never serves it) |
+| One origin for app + socket | **infra** (a Caddy front door proxies the ws) |
 | Reaching your machine from another network | **infra** (tunnel / port-forward / tailscale) |
 | Firewall allowing the port | **infra** (your OS/router) |
-| TLS certificate for a public URL | **infra** (the tunnel provides it) |
+| TLS certificate for a public URL | **infra** (the tunnel/Caddy provides it) |

@@ -10,10 +10,6 @@
 //                        transport-neutral — the same server is the online host.
 
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
-import { existsSync } from 'node:fs';
-import { normalize, join, extname } from 'node:path';
-import { fileURLToPath } from 'node:url';
 import { WebSocketServer, WebSocket } from 'ws';
 import { getGameModule, listGames, type SeatSpec } from './games.js';
 import { MatchHost } from './match.js';
@@ -465,51 +461,26 @@ function handleMessage(conn: ClientConn, raw: string): void {
 
 // ─── boot ────────────────────────────────────────────────────────────────────
 
-// ─── HTTP: /healthz status + (optional) single-process static hosting ─────────
-// If the client has been built (`npm run build` in client/), serve its dist over
-// this same port. One origin for the app AND the WebSocket → the simplest tunnel
-// story: expose one https port (cloudflared/ngrok/tailscale) and the client is
-// served over https while its socket upgrades to wss on the same host. When dist
-// is absent (dev), only the health endpoint answers. WS upgrades never reach
-// this handler — the WebSocketServer intercepts them.
-const CLIENT_DIST = fileURLToPath(new URL('../../client/dist', import.meta.url));
-const serveClient = existsSync(join(CLIENT_DIST, 'index.html'));
-
-const MIME: Record<string, string> = {
-  '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
-  '.mjs': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
-  '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml',
-  '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
-  '.webp': 'image/webp', '.woff': 'font/woff', '.woff2': 'font/woff2', '.ico': 'image/x-icon',
-};
-
+// ─── HTTP: /healthz status only ───────────────────────────────────────────────
+// Separation of concerns: this is a use-case-agnostic MATCH server — game traffic
+// only. It speaks the WebSocket protocol and answers a `/healthz` liveness probe;
+// it has ZERO knowledge of any client build. Serving the static app is somebody
+// else's job (a front door like Caddy in production, or Vite dev/preview locally
+// — see docs/RUN-REMOTE.md). WS upgrades never reach this handler — the
+// WebSocketServer intercepts them; every plain HTTP request that isn't /healthz
+// gets a 404.
 function healthJson(res: import('node:http').ServerResponse): void {
   res.writeHead(200, { 'content-type': 'application/json' });
   res.end(JSON.stringify({
     ok: true, service: 'card-game-server', games: listGames(),
     openLobbies: openLobbies().length, connections: conns.size,
-    clientHosted: serveClient,
   }));
 }
 
-const httpServer = createServer(async (req, res) => {
+const httpServer = createServer((req, res) => {
   const url = (req.url ?? '/').split('?')[0]!;
-  if (url === '/healthz' || (!serveClient && url === '/')) return healthJson(res);
-  if (!serveClient) { res.writeHead(404); return void res.end('Not found'); }
-
-  // Map the request path to a file inside dist; block traversal; SPA-fallback
-  // unknown routes to index.html so deep links (?game=…) work.
-  const rel = normalize(decodeURIComponent(url)).replace(/^(\.\.[/\\])+/, '');
-  let file = join(CLIENT_DIST, rel === '/' || rel === '' ? 'index.html' : rel);
-  if (!file.startsWith(CLIENT_DIST)) { res.writeHead(403); return void res.end('Forbidden'); }
-  if (!existsSync(file) || extname(file) === '') file = join(CLIENT_DIST, 'index.html');
-  try {
-    const body = await readFile(file);
-    res.writeHead(200, { 'content-type': MIME[extname(file)] ?? 'application/octet-stream' });
-    res.end(body);
-  } catch {
-    res.writeHead(404); res.end('Not found');
-  }
+  if (url === '/healthz') return healthJson(res);
+  res.writeHead(404); res.end('Not found');
 });
 
 const wss = new WebSocketServer({ server: httpServer });
@@ -542,8 +513,6 @@ wss.on('connection', ws => {
 });
 
 httpServer.listen(PORT, HOST, () => {
-  console.log(`[card-game-server] listening on http://${HOST}:${PORT}  (ws + wss share this port; games: ${listGames().map(g => g.id).join(', ')})`);
-  if (serveClient) console.log(`[card-game-server] serving the built client from ${CLIENT_DIST} — open http://${HOST}:${PORT}/`);
-  else console.log('[card-game-server] client build not found — health endpoint only. Run `npm run build` in client/ to host the app here too.');
+  console.log(`[card-game-server] listening on http://${HOST}:${PORT}  (ws + /healthz only — serve the client separately; see docs/RUN-REMOTE.md; games: ${listGames().map(g => g.id).join(', ')})`);
   if (HOST === 'localhost') console.log('[card-game-server] localhost only — use `npm run start:lan` to expose on the wifi. See docs/RUN-REMOTE.md for cross-internet.');
 });
