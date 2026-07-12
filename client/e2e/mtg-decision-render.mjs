@@ -315,6 +315,33 @@ await page.waitForTimeout(300);
     'typecycling stage+CONFIRM takes the Plains to hand', JSON.stringify(end));
 }
 
+// ── H: STACK-TARGET visibility for the RECEIVER (batch 8 M) ──────────────────
+// A spell on the stack aiming at one of THE VIEWER'S permanents must paint the
+// orange-red TARGETED outline on exactly that permanent — the caster knew what
+// they aimed at; the receiver used to get nothing.
+await loadScenario('stacktarget', {
+  fields: {
+    battlefield: { player_1: [
+      { id: 'c1', entityId: 'hired_claw', counters: { tapped: false, summoningSickness: false, damage: 0 } },
+      { id: 'c2', entityId: 'heartfire_hero', counters: { tapped: false, summoningSickness: false, damage: 0 } },
+    ], player_2: [] },
+    stack: [{ id: 'sbolt', entityId: 'lightning_bolt', counters: { controller: 'player_2', targets: 'c1' } }],
+  },
+});
+{
+  const marks = await page.evaluate(() => {
+    const t = window.__game.table;
+    const read = (id) => {
+      const sp = t.permSprites.get(id);
+      return sp ? { outline: sp.outlineKind ?? null, z: sp.zIndex } : null;
+    };
+    return { c1: read('c1'), c2: read('c2') };
+  });
+  check(marks.c1?.outline === 'selected' && marks.c2?.outline !== 'selected',
+    "receiver sees the stack's target painted orange-red (and ONLY the target)",
+    JSON.stringify(marks));
+}
+
 // ── F: BUTTON HIT-TEST guard — every rendered button must WIN the hit-test at
 // its own center (the class bit 3× in two days: session bar over modals, fan
 // cards over the mulligan KEEP, sortableChildren flipping z0 buttons under the

@@ -1,4 +1,6 @@
-# Dogfooding batch 8 (2026-07-11)
+# Dogfooding batch 8 (2026-07-11) — COMPLETE
+Closing tier 26/26 in 632s · headless 14/14 (new simultaneous-choice proof) ·
+priority proofs green. No engine changes this batch (client + docs only).
 
 [ ] open [~] in progress [x] done [>] deferred.
 
@@ -91,6 +93,18 @@
     P2 renders its OWN mulligan while P1's is head. Generic beyond mulligans:
     ANY simultaneously-posted choices now render per-seat.
 
+## M. Stack-target visibility for the RECEIVER (added mid-batch)
+[x] The affordance language already meant ORANGE-RED = targeted; the receiver
+    just never got it painted. `stackTargetIds()` (top-of-stack's
+    counters.targets) now drives the dress pass for BOTH seats: targeted
+    permanents wear the orange-red outline + a z tier between selectable and
+    staged (staged 40 > targeted 30 > selectable 20); targeted PLAYERS light
+    their panel glow. Suppressed while a staging mode is active so it never
+    fights staging visuals. V1 scope: battlefield + players (a stack object
+    targeting another STACK object isn't painted yet — noted). GUARD:
+    decision-render scenario H — the receiver's view paints exactly the
+    targeted permanent.
+
 ## Suite-gap ledger
 - B+C+D: no guard asserts the slot law; scenario F (hit-test) covers
   clickability, not POSITION consistency. The class constants + verbSlotX are
@@ -105,6 +119,13 @@
 - L: no suite drove TWO CLIENTS simultaneously (the affordance suite is
   single-seat local); the headless helper test covers the selection logic,
   and the remote-affordance gap remains the named open suite gap (batch 7).
+- CHECKPOINT CLASS FIND (page-freeze waits): under 4-way SwiftShader
+  contention a page's MAIN THREAD can freeze 10s+ — no waitForFunction
+  polling mode survives that (interval polling included; measured with a
+  post-timeout dump showing the predicate already true). Post-action gates
+  need 30s windows; the runner's silence watchdog owns real hangs. RAF-based
+  default polling ALSO starves independently — `{ polling: 250 }` is now the
+  documented standing rule (client CLAUDE.md).
 - J (third lesson, checkpoint finding): the fix made `stack === 1` TRANSIENT
   (own cast auto-resolves in ~300ms) — three scripts' waits polled for that
   exact instant and went tier-red/standalone-green under slow contention

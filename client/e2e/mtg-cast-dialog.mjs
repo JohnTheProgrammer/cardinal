@@ -97,7 +97,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
     }));
   });
   await page.goto(BASE + '?game=mtg&scenario=xcast&seed=x1&testmode=1');
-  await page.waitForFunction(() => window.__game?.debugState?.turnState.phaseId === 'main1', null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__game?.debugState?.turnState.phaseId === 'main1', null, { timeout: 60000, polling: 250 });
   await page.waitForTimeout(500);
 
   // carry the zenith onto the battlefield → X picker (0/1/2). The retry helper
@@ -110,14 +110,31 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
   // flow — under 4-way contention it missed the panel, leaving the picker
   // CONFIRM disabled and the cast never firing; tier-red, standalone-green).
   await clickLabel(page, 'X = 1');
-  await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
+  await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000, polling: 250 }).catch(() => {});
   await clickLabel(page, 'CONFIRM');  // picker CONFIRM (real position, not dead-center)
   // Since batch 8 J your own cast AUTO-RESOLVES (stack===1 is TRANSIENT and a
   // contention-slow poll can miss it entirely — the tier-red mechanism):
   // accept the downstream evidence too (the zenith search choice).
+  // 30s: under 4-way SwiftShader contention the PAGE MAIN THREAD can freeze
+  // for 10s+ (measured — the post-timeout dump showed the predicate already
+  // true); no polling mode survives a blocked main thread, only patience.
+  // The runner's silence watchdog still catches real hangs.
   await page.waitForFunction(() => window.__game.debugState.fields.stack.length >= 1
-    || (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 10000 })
-    .catch(() => fail('zenith did not reach the stack'));
+    || (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 30000, polling: 250 })
+    .catch(async () => {
+      const dump = await page.evaluate(() => ({
+        stack: window.__game.debugState.fields.stack.length,
+        pending: window.__game.debugState.fields.pending_choices.map(c => c.entityId),
+        handIds: window.__game.debugState.fields.hand.player_1.map(c => c.entityId),
+        gy: window.__game.debugState.fields.graveyard.player_1.map(c => c.entityId),
+        pickerChildren: window.__game.table.pickerLayer?.children?.length ?? -1,
+        mode: window.__game.table.mode?.kind,
+        phase: window.__game.debugState.turnState.phaseId,
+        prio: window.__game.debugState.counters.priority,
+      }));
+      await page.screenshot({ path: process.env.SCRATCH + '/zenith-fail.png' });
+      fail('zenith did not reach the stack — ' + JSON.stringify(dump));
+    });
   // resolve
   await page.evaluate(async () => {
     const g = window.__game;
@@ -127,7 +144,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
       await sleep(150);
     }
   });
-  await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 10000 })
+  await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 30000, polling: 250 })
     .catch(() => fail('zenith search never posted'));
   await page.waitForTimeout(600);
   const offers = await page.evaluate(() =>
@@ -165,7 +182,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
     return true;
   });
   if (!confirmed) fail('search CONFIRM button not found after staging');
-  await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) === 0, null, { timeout: 10000 });
+  await page.waitForFunction(() => (window.__game.debugState.fields.pending_choices?.length ?? 0) === 0, null, { timeout: 10000, polling: 250 });
   const bf = await page.evaluate(() =>
     window.__game.debugState.fields.battlefield.player_1.map(c => c.entityId));
   if (!bf.includes('birds_of_paradise') && !bf.includes('basking_rootwalla')) fail('tutored creature not on battlefield');
@@ -186,7 +203,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
     }));
   });
   await page.goto(BASE + '?game=mtg&scenario=fow&seed=f1&testmode=1');
-  await page.waitForFunction(() => window.__game?.debugState?.turnState.phaseId === 'main1', null, { timeout: 60000 });
+  await page.waitForFunction(() => window.__game?.debugState?.turnState.phaseId === 'main1', null, { timeout: 60000, polling: 250 });
   await page.waitForTimeout(500);
   // FULL control from here (the 'f' hotkey): since batch 8 J your own fresh
   // cast auto-passes even at the marked main, so the bait bolt would RESOLVE
@@ -203,7 +220,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
       && g.debugState.fields.hand.player_1.find(c => c.id === a.payload.cardId)?.entityId === 'lightning_bolt');
     g.debugIntent(bolt);
   });
-  await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 1, null, { timeout: 10000 })
+  await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 1, null, { timeout: 10000, polling: 250 })
     .catch(() => fail('bolt did not reach the stack'));
   await page.waitForTimeout(500);
 
@@ -241,7 +258,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
     }
     if (!clicked) fail('pitch option (Exile Brainstorm) never rendered as button or card');
   }
-  await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
+  await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000, polling: 250 }).catch(() => {});
   // A CONFIRM may follow (button-row picker confirms; a card grid submits on tap)
   if (await findLabel(page, 'CONFIRM')) await clickLabel(page, 'CONFIRM');
 
@@ -251,7 +268,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
   // commits — clicking the staged sprite would TOGGLE it back off). Wait
   // briefly in case a direct path commits; else drive the staged CONFIRM.
   const direct = await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 2,
-    null, { timeout: 4000 }).then(() => true).catch(() => false);
+    null, { timeout: 4000, polling: 250 }).then(() => true).catch(() => false);
   if (!direct) {
     const sp = await page.evaluate(() => {
       const s = window.__game.table.stackSprites[0];
@@ -280,7 +297,7 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
     });
     if (!rail) fail('no staging CONFIRM on the rail');
     await page.mouse.click(rail.cx, rail.cy);
-    await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 2, null, { timeout: 10000 })
+    await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 2, null, { timeout: 10000, polling: 250 })
       .catch(() => fail('FoW did not reach the stack'));
   }
 

@@ -237,6 +237,13 @@ rate is limited by engine+render only. `Table.sync(view)` is authoritative, so
 skipping the in-between frames never changes the state a test asserts on. Browser
 scripts pass `?testmode=1` (not `?fast=N`, which only scales for humans).
 
+**waitForFunction MUST use interval polling** (batch 8 checkpoint find):
+the default RAF-based polling STARVES under 4-way SwiftShader contention —
+a TRUE predicate can sit unfired for 10+ seconds (measured: the state dump
+taken after the "timeout" showed the awaited condition satisfied). Always
+pass `{ polling: 250 }` (or similar) on state-gating waits; standalone runs
+have healthy RAF and will never show this class.
+
 **Await sync signals, not fixed sleeps.** `window.__game.busy` clears when the
 client is done animating/queuing; poll it (or a state predicate) instead of
 `waitForTimeout`. Locate UI by its real position (walk the pixi tree for the

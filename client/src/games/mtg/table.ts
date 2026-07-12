@@ -1151,6 +1151,18 @@ export class MtgTable extends Container {
 
   /** Outline affordances for one permanent (glows retired as too subtle):
    *  ORANGE-RED = staged/toggled; GREEN = actionable right now. */
+  /** The TOP stack object's target ids — what is ABOUT TO RESOLVE is aiming
+   *  at these (batch 8 M: the caster knew because they cast it; the RECEIVER
+   *  had no idea which of their permanents was targeted). Empty during an
+   *  active staging mode so the marker never fights the staging visuals. */
+  private stackTargetIds(): Set<string> {
+    if (this.mode.kind !== 'none' && this.mode.kind !== 'payMana') return new Set();
+    const stack = this.match.state.fields.stack ?? [];
+    const top = stack[stack.length - 1];
+    const raw = (top?.counters?.targets as string | undefined) ?? '';
+    return new Set(raw.split(',').filter(Boolean));
+  }
+
   private dressPermanent(sprite: PermanentSprite, actions: GameAction[], perspective: string): void {
     void perspective;
     const id = sprite.instanceId;
@@ -1183,7 +1195,11 @@ export class MtgTable extends Container {
           this.isFallbackSubject(id); // a battlefield permanent with unclaimed offers
       }
     }
-    sprite.setOutline(selected ? 'selected' : selectable ? 'select' : null);
+    // Stack-target marker (batch 8 M): the affordance language already means
+    // ORANGE-RED = targeted — paint the top-of-stack's targets for BOTH
+    // seats, so the receiver sees exactly what the resolving object aims at.
+    const stackTargeted = !selected && this.stackTargetIds().has(id);
+    sprite.setOutline(selected || stackTargeted ? 'selected' : selectable ? 'select' : null);
     sprite.setGlow(null);
     // Paint order = affordance priority (batch 7 F): battlefield rows overlap
     // slightly, so a later sibling's GREEN outline painted OVER a staged
@@ -1192,7 +1208,7 @@ export class MtgTable extends Container {
     // survives inside each tier).
     const dressed = sprite as PermanentSprite & { dressBaseZ?: number };
     dressed.dressBaseZ ??= sprite.zIndex;
-    sprite.zIndex = dressed.dressBaseZ + (selected ? 40 : selectable ? 20 : 0);
+    sprite.zIndex = dressed.dressBaseZ + (selected ? 40 : stackTargeted ? 30 : selectable ? 20 : 0);
 
     // Per-attacker target chip (item C redesign): a STAGED attacker shows a
     // small "→ <target>" pill, visibly a TOGGLE (matches the outline
@@ -2253,8 +2269,9 @@ export class MtgTable extends Container {
       this.dressPermanent(sprite, this.match.actions, this.match.perspective);
     }
     // player panels + stack thumbs as targets
+    const stackTargets = this.stackTargetIds();
     for (const [pid, glow] of this.panelGlows) {
-      glow.alpha = this.mode.kind === 'target' && this.mode.offers.has(pid) ? 0.6 : 0;
+      glow.alpha = (this.mode.kind === 'target' && this.mode.offers.has(pid)) || stackTargets.has(pid) ? 0.6 : 0;
     }
     for (const sprite of this.stackSprites) {
       if (this.mode.kind === 'target' && this.mode.offers.has(sprite.instanceId)) {
