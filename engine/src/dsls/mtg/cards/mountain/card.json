@@ -1,0 +1,14 @@
+{
+    "id": "mountain",
+    "name": "Mountain",
+    "types": [
+        "land"
+    ],
+    "producesMana": "R",
+    "supertypes": [
+        "Basic"
+    ],
+    "subtypes": [
+        "Mountain"
+    ]
+}

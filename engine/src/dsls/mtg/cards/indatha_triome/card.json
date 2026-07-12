@@ -1,0 +1,12 @@
+{
+    "$card": "triome",
+    "args": [
+        "indatha_triome",
+        "Indatha Triome",
+        [
+            "Plains",
+            "Swamp",
+            "Forest"
+        ]
+    ]
+}

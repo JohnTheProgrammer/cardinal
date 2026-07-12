@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "shadowy_backstreet",
+        "Shadowy Backstreet",
+        [
+            "Plains",
+            "Swamp"
+        ]
+    ]
+}

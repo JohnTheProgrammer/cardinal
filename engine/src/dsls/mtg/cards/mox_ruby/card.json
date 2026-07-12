@@ -1,0 +1,10 @@
+{
+    "id": "mox_ruby",
+    "name": "Mox Ruby",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "0",
+    "producesMana": "R",
+    "text": "{T}: Add {R}."
+}

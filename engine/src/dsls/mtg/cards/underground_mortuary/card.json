@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "underground_mortuary",
+        "Underground Mortuary",
+        [
+            "Swamp",
+            "Forest"
+        ]
+    ]
+}

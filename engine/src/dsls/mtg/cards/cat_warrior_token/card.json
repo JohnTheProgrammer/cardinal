@@ -1,0 +1,18 @@
+{
+    "id": "cat_warrior_token",
+    "name": "Cat Warrior",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "W"
+    ],
+    "subtypes": [
+        "Cat",
+        "Warrior"
+    ],
+    "power": 2,
+    "toughness": 1
+}

@@ -1,0 +1,14 @@
+{
+    "id": "swamp",
+    "name": "Swamp",
+    "types": [
+        "land"
+    ],
+    "producesMana": "B",
+    "supertypes": [
+        "Basic"
+    ],
+    "subtypes": [
+        "Swamp"
+    ]
+}

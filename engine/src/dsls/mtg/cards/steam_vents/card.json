@@ -1,0 +1,11 @@
+{
+    "$card": "shockland",
+    "args": [
+        "steam_vents",
+        "Steam Vents",
+        [
+            "Island",
+            "Mountain"
+        ]
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "commercial_district",
+        "Commercial District",
+        [
+            "Mountain",
+            "Forest"
+        ]
+    ]
+}

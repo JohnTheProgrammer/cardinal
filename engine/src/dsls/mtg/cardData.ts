@@ -33,8 +33,15 @@ import {
     expireSourceNotOnBattlefield,
     sorcerySpeed,
     targetCreature,
+    targetCreatureCardInGraveyard,
+    targetCreatureOrPlaneswalker,
     targetCreatureOrPlayer,
+    targetStackSpell,
 } from './utils.js';
+import {
+    dualLand, fastland, fetchland, horizonLand, shockland, surveilLand, triome, vergeLand,
+} from './cards/shared/lands.js';
+import { equipmentDef, talismanDef } from './cards/shared/builders.js';
 
 export type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue };
 
@@ -93,11 +100,34 @@ function resolveHelperRef(cardId: string, field: string, ref: HelperRef): unknow
     return (helper as (...args: JsonValue[]) => unknown)(...(ref.args ?? []));
 }
 
+/** Whole-card factory form: the entire def is one registered-factory call
+ *  (`{"$card": "fetchland", "args": ["arid_mesa", "Arid Mesa", {…}]}`) —
+ *  the land/equipment cycles. Factory cards take no hooks by definition
+ *  (bespoke behavior in a cycle card means it isn't the cycle anymore). */
+export interface MtgCardFactoryData { $card: string; args?: JsonValue[]; }
+export type MtgCardJson = MtgCardData | MtgCardFactoryData;
+
+function isCardFactoryData(data: MtgCardJson): data is MtgCardFactoryData {
+    return typeof (data as MtgCardFactoryData).$card === 'string';
+}
+
 /**
  * Assemble a runtime MtgCardDef from a card.json object and the card's
  * optional colocated hooks module (every export of which is a card field).
  */
-export function loadMtgCard(data: MtgCardData, hooks?: Record<string, unknown>): MtgCardDef {
+export function loadMtgCard(data: MtgCardJson, hooks?: Record<string, unknown>): MtgCardDef {
+    if (isCardFactoryData(data)) {
+        if (hooks) throw new Error(`Factory card '${data.$card}' cannot take a hooks module.`);
+        const factory = helperRegistry.get(data.$card);
+        if (typeof factory !== 'function') {
+            throw new Error(`Card factory '${data.$card}' is not a registered callable helper.`);
+        }
+        return (factory as (...a: JsonValue[]) => MtgCardDef)(...(data.args ?? []));
+    }
+    return loadMtgCardData(data, hooks);
+}
+
+function loadMtgCardData(data: MtgCardData, hooks?: Record<string, unknown>): MtgCardDef {
     const out: Record<string, unknown> = {};
     for (const [field, value] of Object.entries(data)) {
         if (value === undefined) continue;
@@ -131,5 +161,14 @@ registerMtgHelpers({
     expireSourceNotOnBattlefield,
     sorcerySpeed,
     targetCreature,
+    targetCreatureCardInGraveyard,
+    targetCreatureOrPlaneswalker,
     targetCreatureOrPlayer,
+    targetStackSpell,
+});
+
+// Whole-card factories (the proto-DSL land/equipment cycles) for the $card form.
+registerMtgHelpers({
+    dualLand, equipmentDef, fastland, fetchland, horizonLand,
+    shockland, surveilLand, talismanDef, triome, vergeLand,
 });

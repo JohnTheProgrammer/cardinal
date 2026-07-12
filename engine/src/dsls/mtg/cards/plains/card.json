@@ -1,0 +1,14 @@
+{
+    "id": "plains",
+    "name": "Plains",
+    "types": [
+        "land"
+    ],
+    "producesMana": "W",
+    "supertypes": [
+        "Basic"
+    ],
+    "subtypes": [
+        "Plains"
+    ]
+}

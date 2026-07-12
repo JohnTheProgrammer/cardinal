@@ -1,0 +1,20 @@
+{
+    "id": "faerie_token",
+    "name": "Faerie",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "art": "faebloom_trick",
+    "text": "Flying",
+    "subtypes": [
+        "Faerie"
+    ],
+    "colors": [
+        "U"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "flying": true,
+    "implNotes": "The 1/1 blue flying Faerie that Faebloom Trick creates. Never in a deck — exists only to be minted (and to make Spell Stutter's Faerie clause finally satisfiable when the cost system lands). tokens borrow their creator's art"
+}

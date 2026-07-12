@@ -1,0 +1,20 @@
+{
+    "id": "traveler_spirit",
+    "name": "Spirit",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "art": "doomed_traveler",
+    "text": "Flying",
+    "colors": [
+        "W"
+    ],
+    "subtypes": [
+        "Spirit"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "flying": true,
+    "implNotes": "Doomed Traveler's afterlife: a 1/1 white Spirit with flying."
+}

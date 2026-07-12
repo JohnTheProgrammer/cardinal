@@ -1,0 +1,13 @@
+{
+    "$card": "fetchland",
+    "args": [
+        "windswept_heath",
+        "Windswept Heath",
+        {
+            "subtypes": [
+                "Forest",
+                "Plains"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+{
+    "id": "phyrexian_token",
+    "name": "Phyrexian",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [],
+    "subtypes": [
+        "Phyrexian"
+    ],
+    "power": 0,
+    "toughness": 0
+}

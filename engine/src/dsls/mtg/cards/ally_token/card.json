@@ -1,0 +1,17 @@
+{
+    "id": "ally_token",
+    "name": "Ally",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "W"
+    ],
+    "subtypes": [
+        "Ally"
+    ],
+    "power": 1,
+    "toughness": 1
+}

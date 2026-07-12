@@ -1,0 +1,10 @@
+{
+    "id": "mox_pearl",
+    "name": "Mox Pearl",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "0",
+    "producesMana": "W",
+    "text": "{T}: Add {W}."
+}

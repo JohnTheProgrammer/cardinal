@@ -1,0 +1,13 @@
+{
+    "$card": "fetchland",
+    "args": [
+        "polluted_delta",
+        "Polluted Delta",
+        {
+            "subtypes": [
+                "Island",
+                "Swamp"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "$card": "shockland",
+    "args": [
+        "stomping_ground",
+        "Stomping Ground",
+        [
+            "Mountain",
+            "Forest"
+        ]
+    ]
+}

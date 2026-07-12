@@ -1,0 +1,13 @@
+{
+    "$card": "vergeLand",
+    "args": [
+        "bleachbone_verge",
+        "Bleachbone Verge",
+        "B",
+        "W",
+        [
+            "Plains",
+            "Swamp"
+        ]
+    ]
+}

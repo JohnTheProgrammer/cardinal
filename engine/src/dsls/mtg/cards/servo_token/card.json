@@ -1,0 +1,16 @@
+{
+    "id": "servo_token",
+    "name": "Servo",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [],
+    "subtypes": [
+        "Servo"
+    ],
+    "power": 1,
+    "toughness": 1
+}

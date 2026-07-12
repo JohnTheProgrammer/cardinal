@@ -1,0 +1,16 @@
+{
+    "id": "soldier_artifact_token",
+    "name": "Soldier",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [],
+    "subtypes": [
+        "Soldier"
+    ],
+    "power": 1,
+    "toughness": 1
+}

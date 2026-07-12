@@ -1,0 +1,17 @@
+{
+    "id": "rogue_token",
+    "name": "Rogue",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "B"
+    ],
+    "subtypes": [
+        "Rogue"
+    ],
+    "power": 2,
+    "toughness": 2
+}

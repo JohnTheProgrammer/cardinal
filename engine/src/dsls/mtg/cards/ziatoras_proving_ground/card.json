@@ -1,0 +1,12 @@
+{
+    "$card": "triome",
+    "args": [
+        "ziatoras_proving_ground",
+        "Ziatora's Proving Ground",
+        [
+            "Swamp",
+            "Mountain",
+            "Forest"
+        ]
+    ]
+}

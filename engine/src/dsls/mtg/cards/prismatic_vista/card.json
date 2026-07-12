@@ -1,0 +1,10 @@
+{
+    "$card": "fetchland",
+    "args": [
+        "prismatic_vista",
+        "Prismatic Vista",
+        {
+            "basicOnly": true
+        }
+    ]
+}

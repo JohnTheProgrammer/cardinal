@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "raucous_theater",
+        "Raucous Theater",
+        [
+            "Swamp",
+            "Mountain"
+        ]
+    ]
+}

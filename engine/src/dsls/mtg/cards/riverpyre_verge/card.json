@@ -1,0 +1,13 @@
+{
+    "$card": "vergeLand",
+    "args": [
+        "riverpyre_verge",
+        "Riverpyre Verge",
+        "R",
+        "U",
+        [
+            "Island",
+            "Mountain"
+        ]
+    ]
+}

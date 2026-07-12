@@ -1,0 +1,11 @@
+{
+    "$card": "horizonLand",
+    "args": [
+        "horizon_canopy",
+        "Horizon Canopy",
+        [
+            "G",
+            "W"
+        ]
+    ]
+}

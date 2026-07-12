@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "elegant_parlor",
+        "Elegant Parlor",
+        [
+            "Mountain",
+            "Plains"
+        ]
+    ]
+}

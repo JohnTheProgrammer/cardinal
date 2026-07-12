@@ -1,0 +1,17 @@
+{
+    "id": "red_elemental_token",
+    "name": "Elemental",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "R"
+    ],
+    "subtypes": [
+        "Elemental"
+    ],
+    "power": 1,
+    "toughness": 1
+}

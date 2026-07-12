@@ -1,0 +1,11 @@
+{
+    "$card": "shockland",
+    "args": [
+        "blood_crypt",
+        "Blood Crypt",
+        [
+            "Swamp",
+            "Mountain"
+        ]
+    ]
+}

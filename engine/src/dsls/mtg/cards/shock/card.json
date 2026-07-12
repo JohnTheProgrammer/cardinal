@@ -1,0 +1,16 @@
+{
+    "id": "shock",
+    "name": "Shock",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "R",
+    "text": "Shock deals 2 damage to any target.",
+    "validateTargets": "targetCreatureOrPlayer",
+    "resolveEffect": {
+        "$": "damageAnyTarget",
+        "args": [
+            2
+        ]
+    }
+}

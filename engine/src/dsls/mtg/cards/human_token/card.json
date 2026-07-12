@@ -1,0 +1,17 @@
+{
+    "id": "human_token",
+    "name": "Human",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "W"
+    ],
+    "subtypes": [
+        "Human"
+    ],
+    "power": 1,
+    "toughness": 1
+}

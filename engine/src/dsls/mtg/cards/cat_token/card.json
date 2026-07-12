@@ -1,0 +1,17 @@
+{
+    "id": "cat_token",
+    "name": "Cat",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Cat"
+    ],
+    "power": 2,
+    "toughness": 2
+}

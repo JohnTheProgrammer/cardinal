@@ -1,0 +1,11 @@
+{
+    "$card": "dualLand",
+    "args": [
+        "underground_sea",
+        "Underground Sea",
+        [
+            "Island",
+            "Swamp"
+        ]
+    ]
+}

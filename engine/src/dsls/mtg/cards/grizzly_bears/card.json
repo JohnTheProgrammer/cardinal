@@ -1,0 +1,15 @@
+{
+    "id": "grizzly_bears",
+    "name": "Grizzly Bears",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1G",
+    "text": "",
+    "subtypes": [
+        "Bear"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "implNotes": "Grizzly Bears — a vanilla green 2/2."
+}

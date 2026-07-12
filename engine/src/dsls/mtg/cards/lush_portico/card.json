@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "lush_portico",
+        "Lush Portico",
+        [
+            "Forest",
+            "Plains"
+        ]
+    ]
+}

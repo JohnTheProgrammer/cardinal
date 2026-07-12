@@ -1,0 +1,13 @@
+{
+    "$card": "fetchland",
+    "args": [
+        "bloodstained_mire",
+        "Bloodstained Mire",
+        {
+            "subtypes": [
+                "Swamp",
+                "Mountain"
+            ]
+        }
+    ]
+}

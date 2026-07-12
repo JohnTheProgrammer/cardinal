@@ -1,0 +1,33 @@
+{
+    "id": "birds_of_paradise",
+    "name": "Birds of Paradise",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "G",
+    "text": "Flying. {T}: Add one mana of any color.",
+    "subtypes": [
+        "Bird"
+    ],
+    "power": 0,
+    "toughness": 1,
+    "flying": true,
+    "manaAbilities": {
+        "w": {
+            "produces": "W"
+        },
+        "u": {
+            "produces": "U"
+        },
+        "b": {
+            "produces": "B"
+        },
+        "r": {
+            "produces": "R"
+        },
+        "g": {
+            "produces": "G"
+        }
+    },
+    "implNotes": "A CREATURE's {T} mana ability respects summoning sickness — ACTIVATE_MANA_ABILITY's guard checks it (unlike lands/artifacts)."
+}

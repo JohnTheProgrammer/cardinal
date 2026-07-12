@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "meticulous_archive",
+        "Meticulous Archive",
+        [
+            "Plains",
+            "Island"
+        ]
+    ]
+}

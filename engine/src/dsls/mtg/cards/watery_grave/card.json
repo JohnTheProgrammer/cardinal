@@ -1,0 +1,11 @@
+{
+    "$card": "shockland",
+    "args": [
+        "watery_grave",
+        "Watery Grave",
+        [
+            "Island",
+            "Swamp"
+        ]
+    ]
+}

@@ -1,0 +1,11 @@
+{
+    "$card": "surveilLand",
+    "args": [
+        "hedge_maze",
+        "Hedge Maze",
+        [
+            "Forest",
+            "Island"
+        ]
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": "cat_white_token",
+    "name": "Cat",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "",
+    "colors": [
+        "W"
+    ],
+    "subtypes": [
+        "Cat"
+    ],
+    "power": 1,
+    "toughness": 1
+}
