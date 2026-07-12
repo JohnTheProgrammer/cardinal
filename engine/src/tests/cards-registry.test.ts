@@ -24,6 +24,12 @@ describe('mtg per-card module registry coverage', () => {
     test.each(cardDirs)('cards/%s has a definition and is registered in mtgCards', (id) => {
         const hasTs = existsSync(join(cardsDir, id, 'card.ts'));
         const hasJson = existsSync(join(cardsDir, id, 'card.json'));
+        if (!hasTs && !hasJson && existsSync(join(cardsDir, id, 'card.draft.json'))) {
+            // Scryfall-ingested draft awaiting a human (see ingest-scryfall.mjs):
+            // deliberately unplayable — it must NOT be in the registry.
+            expect(mtgCards[id]).toBeUndefined();
+            return;
+        }
         expect(hasTs || hasJson).toBe(true);
         expect(hasTs && hasJson).toBe(false);
         expect(mtgCards[id]).toBeDefined();

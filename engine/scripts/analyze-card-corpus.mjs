@@ -287,6 +287,7 @@ for (const dir of cardDirs) {
         });
         continue;
     }
+    if (existsSync(join(CARDS_DIR, dir, 'card.draft.json'))) continue; // unfinished ingest draft
     const file = join(CARDS_DIR, dir, 'card.ts');
     if (!existsSync(file)) { failures.push({ dir, reason: 'no card.ts' }); continue; }
     try {
