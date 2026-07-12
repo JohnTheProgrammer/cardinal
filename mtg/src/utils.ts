@@ -1322,6 +1322,10 @@ export function gainLife(
     amount: number
 ): GameAction[] {
     if (amount <= 0 || state.counters.cant_gain_life[playerId]) return [];
+    // "Players can't gain life" statics (Sunspine Lynx): any battlefield,
+    // any controller, abilitiesLost-gated — gainLife is the one chokepoint.
+    if (state.players.some(p => (state.fields.battlefield[p] || []).some(c =>
+        c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).preventsLifeGain === true))) return [];
     return [
         modifyCounter({ counterId: 'health', playerId, operation: 'add', value: amount }),
         modifyCounter({ counterId: 'life_gained_this_turn', playerId, operation: 'add', value: amount }),
@@ -2126,6 +2130,23 @@ export function enterBattlefield(
     opts: { placed?: boolean } = {}
 ): GameAction[] {
     const behavior = getBehaviorByTemplateId(getMtgDsl(), instance.entityId);
+
+    // Weathered Runestone lockdown: "Nonland permanent cards in graveyards and
+    // libraries can't enter the battlefield." Consulted at THE entry
+    // chokepoint: when the entering instance currently sits in a graveyard or
+    // library and isn't a land card, a lockdown static on ANY battlefield
+    // voids the entry (the mover's remaining actions still apply). Flows that
+    // place directly without this helper (manifest) are out of scope — noted
+    // on the card.
+    {
+        const origin = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, instance.id)?.fieldName;
+        if ((origin === 'graveyard' || origin === 'deck') && !behavior.types.includes('land')
+            && state.players.some(p => (state.fields.battlefield[p] || []).some(c =>
+                c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).graveyardLibraryLockdown === true))) {
+            return [];
+        }
+    }
+
     const actions: GameAction[] = [];
 
     if (behavior.types.includes('creature')) {
@@ -3805,6 +3826,38 @@ export const MTG_REPLACEMENTS: Record<string, ReplacementBehavior<MtgCounters, M
             if ((state.fields.hand[drawer] || []).length > 1) return null; // "one or fewer cards in hand"
             const count = (action.payload?.count as number | undefined) ?? 1;
             return [{ ...action, payload: { ...action.payload, count: count + 1, continuation: true } }];
+        },
+    },
+    // Soul-Scar Mage: "if a source you control would deal NONCOMBAT damage to
+    // a creature an opponent controls, put that many -1/-1 counters on that
+    // creature instead" — a source-anchored (def `replacements`) rewrite of
+    // DAMAGE_TARGET into a negative-plus1 add (infect's counter idiom), marked
+    // `witherBranded` to break the loop. The damaging source's controller is
+    // read via findEntity (a resolved spell has already moved to its owner's
+    // graveyard, whose playerId is that owner — the caster, for every spell in
+    // the pool).
+    soul_scar_wither: {
+        replace: (state, action, effect) => {
+            if (action.type !== 'DAMAGE_TARGET') return null;
+            const p = action.payload as { targetId?: string; amount?: number; sourceId?: string; combat?: boolean; witherBranded?: boolean };
+            if (p.combat === true || p.witherBranded === true || typeof p.amount !== 'number' || p.amount <= 0) return null;
+            const mageLoc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, effect.sourceInstanceId);
+            if (!mageLoc || mageLoc.fieldName !== 'battlefield') return null;
+            const damager = p.sourceId ? findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, p.sourceId) : null;
+            if (!damager) return null;
+            // "A source YOU control": battlefield/graveyard sources carry their
+            // controller/owner as the zone's playerId; a spell still ON THE
+            // STACK carries it as the `controller` counter (CAST_SPELL stamps it).
+            const damagerController = damager.fieldName === 'stack'
+                ? (damager.entity.counters?.controller as string | undefined)
+                : damager.playerId;
+            if (damagerController !== mageLoc.playerId) return null;
+            const victim = p.targetId ? findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, p.targetId) : null;
+            if (!victim || victim.fieldName !== 'battlefield' || victim.playerId === mageLoc.playerId
+                || !isCreatureNow(state, victim.entity as MtgCardInstance)) return null;
+            return [{ type: 'MODIFY_ENTITY_COUNTER', payload: {
+                entityId: p.targetId, counterKey: 'plus1', operation: 'add', value: -p.amount, witherBranded: true,
+            } } as GameAction];
         },
     },
     // Michelangelo: "if one or more +1/+1 counters would be put on a creature

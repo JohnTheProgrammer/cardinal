@@ -546,15 +546,25 @@ function locateCastableCard(
             : `'${inExile.name}' may only be cast with method '${wanted}' right now.`;
     }
 
+    // Weathered Runestone lockdown gate — ONE static check ahead of BOTH
+    // hidden-zone cast routes (library-top casters and every graveyard
+    // method/permission below).
+    const gyLibLocked = state.players.some(pp => (state.fields.battlefield[pp] || []).some(c =>
+        c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).graveyardLibraryLockdown === true));
+
     // castFromLibraryTop (Bolas's Citadel): the TOP of your library is castable
     // (life for mana) while you control a permanent granting the named method.
     if (controlsLibraryTopCaster(state, pid, m)) {
         const top = (state.fields.deck[pid] || [])[0];
         if (!top || top.id !== cardId) return `'${cardId}' is not the top card of your library.`;
+        if (gyLibLocked) return `'${top.name}' cannot be cast from your library (a lockdown static is on the battlefield).`;
         return top;
     }
 
     const inGY = (state.fields.graveyard[pid] || []).find(c => c.id === cardId);
+    if (inGY && gyLibLocked) {
+        return `'${inGY.name}' cannot be cast from your graveyard (a lockdown static is on the battlefield).`;
+    }
     if (inGY) {
         const behavior = getCardBehavior(getMtgDsl(), inGY);
         if (behavior.graveyardCasting && m === behavior.graveyardCasting.method) return inGY;

@@ -1,0 +1,7 @@
+{
+    "id": "mutavault",
+    "name": "Mutavault",
+    "types": ["land"],
+    "text": "{T}: Add {C}. {1}: Mutavault becomes a 2/2 Shapeshifter creature until end of turn. It's still a land.",
+    "producesMana": "C"
+}

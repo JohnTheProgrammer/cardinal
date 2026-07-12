@@ -697,6 +697,8 @@ import mutagen_man_data from './mutagen_man/card.json' with { type: 'json' };
 import * as mutagen_man_hooks from './mutagen_man/hooks.js';
 import mutagen_token_data from './mutagen_token/card.json' with { type: 'json' };
 import * as mutagen_token_hooks from './mutagen_token/hooks.js';
+import mutavault_data from './mutavault/card.json' with { type: 'json' };
+import * as mutavault_hooks from './mutavault/hooks.js';
 import myr_battlesphere_data from './myr_battlesphere/card.json' with { type: 'json' };
 import * as myr_battlesphere_hooks from './myr_battlesphere/hooks.js';
 import myr_token_data from './myr_token/card.json' with { type: 'json' };
@@ -831,6 +833,8 @@ import rabbit_token_data from './rabbit_token/card.json' with { type: 'json' };
 import raffines_tower_data from './raffines_tower/card.json' with { type: 'json' };
 import ragavan_nimble_pilferer_data from './ragavan_nimble_pilferer/card.json' with { type: 'json' };
 import * as ragavan_nimble_pilferer_hooks from './ragavan_nimble_pilferer/hooks.js';
+import ramunap_ruins_data from './ramunap_ruins/card.json' with { type: 'json' };
+import * as ramunap_ruins_hooks from './ramunap_ruins/hooks.js';
 import raucous_theater_data from './raucous_theater/card.json' with { type: 'json' };
 import raugrin_triome_data from './raugrin_triome/card.json' with { type: 'json' };
 import razorverge_thicket_data from './razorverge_thicket/card.json' with { type: 'json' };
@@ -944,6 +948,8 @@ import sneak_attack_data from './sneak_attack/card.json' with { type: 'json' };
 import * as sneak_attack_hooks from './sneak_attack/hooks.js';
 import snuff_out_data from './snuff_out/card.json' with { type: 'json' };
 import * as snuff_out_hooks from './snuff_out/hooks.js';
+import sokenzan_crucible_of_defiance_data from './sokenzan_crucible_of_defiance/card.json' with { type: 'json' };
+import * as sokenzan_crucible_of_defiance_hooks from './sokenzan_crucible_of_defiance/hooks.js';
 import sol_ring_data from './sol_ring/card.json' with { type: 'json' };
 import soldier_artifact_token_data from './soldier_artifact_token/card.json' with { type: 'json' };
 import soldier_token_data from './soldier_token/card.json' with { type: 'json' };
@@ -953,6 +959,8 @@ import soporific_springs_data from './soporific_springs/card.json' with { type: 
 import * as soporific_springs_hooks from './soporific_springs/hooks.js';
 import soul_guide_lantern_data from './soul_guide_lantern/card.json' with { type: 'json' };
 import * as soul_guide_lantern_hooks from './soul_guide_lantern/hooks.js';
+import soul_scar_mage_data from './soul_scar_mage/card.json' with { type: 'json' };
+import * as soul_scar_mage_hooks from './soul_scar_mage/hooks.js';
 import sparas_headquarters_data from './sparas_headquarters/card.json' with { type: 'json' };
 import spectral_sailor_data from './spectral_sailor/card.json' with { type: 'json' };
 import * as spectral_sailor_hooks from './spectral_sailor/hooks.js';
@@ -992,6 +1000,8 @@ import * as subtlety_hooks from './subtlety/hooks.js';
 import sunbaked_canyon_data from './sunbaked_canyon/card.json' with { type: 'json' };
 import sunfall_data from './sunfall/card.json' with { type: 'json' };
 import * as sunfall_hooks from './sunfall/hooks.js';
+import sunspine_lynx_data from './sunspine_lynx/card.json' with { type: 'json' };
+import * as sunspine_lynx_hooks from './sunspine_lynx/hooks.js';
 import super_shredder_data from './super_shredder/card.json' with { type: 'json' };
 import * as super_shredder_hooks from './super_shredder/hooks.js';
 import superior_spider_man_data from './superior_spider_man/card.json' with { type: 'json' };
@@ -1182,6 +1192,7 @@ import * as wasteland_hooks from './wasteland/hooks.js';
 import wastewood_verge_data from './wastewood_verge/card.json' with { type: 'json' };
 import waterlogged_grove_data from './waterlogged_grove/card.json' with { type: 'json' };
 import watery_grave_data from './watery_grave/card.json' with { type: 'json' };
+import weathered_runestone_data from './weathered_runestone/card.json' with { type: 'json' };
 import wheel_of_fortune_data from './wheel_of_fortune/card.json' with { type: 'json' };
 import * as wheel_of_fortune_hooks from './wheel_of_fortune/hooks.js';
 import winds_of_abandon_data from './winds_of_abandon/card.json' with { type: 'json' };
@@ -1597,6 +1608,7 @@ const mulligan = loadMtgCard(mulligan_data, mulligan_hooks);
 const multiversal_passage = loadMtgCard(multiversal_passage_data, multiversal_passage_hooks);
 const mutagen_man = loadMtgCard(mutagen_man_data, mutagen_man_hooks);
 const mutagen_token = loadMtgCard(mutagen_token_data, mutagen_token_hooks);
+const mutavault = loadMtgCard(mutavault_data, mutavault_hooks);
 const myr_battlesphere = loadMtgCard(myr_battlesphere_data, myr_battlesphere_hooks);
 const myr_token = loadMtgCard(myr_token_data);
 const mystic_confluence = loadMtgCard(mystic_confluence_data, mystic_confluence_hooks);
@@ -1670,6 +1682,7 @@ const questing_beast = loadMtgCard(questing_beast_data, questing_beast_hooks);
 const rabbit_token = loadMtgCard(rabbit_token_data);
 const raffines_tower = loadMtgCard(raffines_tower_data);
 const ragavan_nimble_pilferer = loadMtgCard(ragavan_nimble_pilferer_data, ragavan_nimble_pilferer_hooks);
+const ramunap_ruins = loadMtgCard(ramunap_ruins_data, ramunap_ruins_hooks);
 const raucous_theater = loadMtgCard(raucous_theater_data);
 const raugrin_triome = loadMtgCard(raugrin_triome_data);
 const razorverge_thicket = loadMtgCard(razorverge_thicket_data);
@@ -1738,12 +1751,14 @@ const smugglers_copter = loadMtgCard(smugglers_copter_data, smugglers_copter_hoo
 const snapcaster_mage = loadMtgCard(snapcaster_mage_data, snapcaster_mage_hooks);
 const sneak_attack = loadMtgCard(sneak_attack_data, sneak_attack_hooks);
 const snuff_out = loadMtgCard(snuff_out_data, snuff_out_hooks);
+const sokenzan_crucible_of_defiance = loadMtgCard(sokenzan_crucible_of_defiance_data, sokenzan_crucible_of_defiance_hooks);
 const sol_ring = loadMtgCard(sol_ring_data);
 const soldier_artifact_token = loadMtgCard(soldier_artifact_token_data);
 const soldier_token = loadMtgCard(soldier_token_data);
 const solitude = loadMtgCard(solitude_data, solitude_hooks);
 const soporific_springs = loadMtgCard(soporific_springs_data, soporific_springs_hooks);
 const soul_guide_lantern = loadMtgCard(soul_guide_lantern_data, soul_guide_lantern_hooks);
+const soul_scar_mage = loadMtgCard(soul_scar_mage_data, soul_scar_mage_hooks);
 const sparas_headquarters = loadMtgCard(sparas_headquarters_data);
 const spectral_sailor = loadMtgCard(spectral_sailor_data, spectral_sailor_hooks);
 const spell_pierce = loadMtgCard(spell_pierce_data, spell_pierce_hooks);
@@ -1768,6 +1783,7 @@ const strip_mine = loadMtgCard(strip_mine_data, strip_mine_hooks);
 const subtlety = loadMtgCard(subtlety_data, subtlety_hooks);
 const sunbaked_canyon = loadMtgCard(sunbaked_canyon_data);
 const sunfall = loadMtgCard(sunfall_data, sunfall_hooks);
+const sunspine_lynx = loadMtgCard(sunspine_lynx_data, sunspine_lynx_hooks);
 const super_shredder = loadMtgCard(super_shredder_data, super_shredder_hooks);
 const superior_spider_man = loadMtgCard(superior_spider_man_data, superior_spider_man_hooks);
 const suplex = loadMtgCard(suplex_data, suplex_hooks);
@@ -1877,6 +1893,7 @@ const wasteland = loadMtgCard(wasteland_data, wasteland_hooks);
 const wastewood_verge = loadMtgCard(wastewood_verge_data);
 const waterlogged_grove = loadMtgCard(waterlogged_grove_data);
 const watery_grave = loadMtgCard(watery_grave_data);
+const weathered_runestone = loadMtgCard(weathered_runestone_data);
 const wheel_of_fortune = loadMtgCard(wheel_of_fortune_data, wheel_of_fortune_hooks);
 const winds_of_abandon = loadMtgCard(winds_of_abandon_data, winds_of_abandon_hooks);
 const windswept_heath = loadMtgCard(windswept_heath_data);
@@ -2285,6 +2302,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     multiversal_passage,
     mutagen_man,
     mutagen_token,
+    mutavault,
     myr_battlesphere,
     myr_token,
     mystic_confluence,
@@ -2362,6 +2380,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     rabbit_token,
     raffines_tower,
     ragavan_nimble_pilferer,
+    ramunap_ruins,
     raucous_theater,
     raugrin_triome,
     razorverge_thicket,
@@ -2432,12 +2451,14 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     snapcaster_mage,
     sneak_attack,
     snuff_out,
+    sokenzan_crucible_of_defiance,
     sol_ring,
     soldier_artifact_token,
     soldier_token,
     solitude,
     soporific_springs,
     soul_guide_lantern,
+    soul_scar_mage,
     sparas_headquarters,
     spectral_sailor,
     spell_pierce,
@@ -2462,6 +2483,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     subtlety,
     sunbaked_canyon,
     sunfall,
+    sunspine_lynx,
     super_shredder,
     superior_spider_man,
     suplex,
@@ -2575,6 +2597,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     wastewood_verge,
     waterlogged_grove,
     watery_grave,
+    weathered_runestone,
     wheel_of_fortune,
     winds_of_abandon,
     windswept_heath,

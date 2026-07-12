@@ -1,0 +1,11 @@
+{
+    "id": "sunspine_lynx",
+    "name": "Sunspine Lynx",
+    "types": ["creature"],
+    "manaCost": "2RR",
+    "text": "Players can't gain life. When this creature enters, it deals damage to each player equal to the number of nonbasic lands that player controls.",
+    "subtypes": ["Elemental", "Cat"],
+    "power": 5,
+    "toughness": 4,
+    "preventsLifeGain": true
+}

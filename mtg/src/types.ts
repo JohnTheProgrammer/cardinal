@@ -345,6 +345,16 @@ export interface MtgCardDef {
      *  them). CAST_SPELL stamps `castAtInstantSpeed` when sorcery timing was
      *  illegal at cast; the card's own delayed trigger reads it. */
     sacIfInstantSpeed?: boolean;
+    /** "Players can't gain life" (Sunspine Lynx) — a battlefield static
+     *  consulted by gainLife across ALL battlefields (abilitiesLost-gated),
+     *  beside the permanent cant_gain_life player brand (Screaming Nemesis). */
+    preventsLifeGain?: boolean;
+    /** Weathered Runestone's paired statics: "Nonland permanent cards in
+     *  graveyards and libraries can't enter the battlefield" AND "Players
+     *  can't cast spells from graveyards or libraries." Consulted at the two
+     *  chokepoints: enterBattlefield (origin scan) and the CAST_SPELL
+     *  zone-route resolver (graveyard methods + castFromLibraryTop). */
+    graveyardLibraryLockdown?: boolean;
     /** "If you would draw a card while your library has no cards in it,
      *  you win the game instead" (Jace WoM, Thassa-adjacent statics) —
      *  consulted by DRAW_CARD's empty-library branch on the drawer's own
