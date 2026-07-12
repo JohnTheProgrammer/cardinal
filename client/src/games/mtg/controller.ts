@@ -627,6 +627,12 @@ export class MtgController {
       // doubled SwiftShader work and blew the browser tier's budget (long
       // games render thousands of extra frames the ticker would coalesce).
       commitFrame(this.app);
+    } else if (choice && choice.entityId === 'mulligan' && chooserOf(choice) !== perspective
+        && (state.fields.pending_choices ?? []).some(c => c.entityId === 'mulligan' && chooserOf(c) === perspective)) {
+      // Sequential mulligans (batch 11 G): our opening decision is queued
+      // behind the starting player's — SAY so instead of a dead table.
+      this.choices.showMulliganWait(state, choice, perspective);
+      commitFrame(this.app);
     } else {
       this.choices.hideChoice();
     }

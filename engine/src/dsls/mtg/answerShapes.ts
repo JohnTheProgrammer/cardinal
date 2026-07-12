@@ -111,6 +111,9 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   myr_battlesphere_charge: pickN(['tap']),
   nissa_who_shakes_the_world_fetch_forests: pickN(['cards']),
   ugin_eye_of_the_storms_tutor: pickN(['cardIds']),
+  // Annihilator's forced sacrifice: exactly min(n, controlled) of the
+  // defender's own permanents (batch 11 J).
+  emrakul_the_aeons_torn_annihilate: pickN(['sacrifice'], { max: 'dynamic' }),
   liliana_of_the_veil_split: pickN(['pile']),
   balance_keep: pickN(['keep'], { max: 'dynamic' }),
 

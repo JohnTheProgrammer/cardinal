@@ -113,6 +113,27 @@ export class MtgChoiceOverlay extends Container {
    *  re-renders when the offers grow/change (a first frame with no offers
    *  followed by the real enumerated answers, or a reveal-then-pick pool that
    *  fills step by step) so the UI can never lock to a stale empty fallback. */
+  /** Sequential mulligans (batch 11 G — CR 103.4 turn order): the seat whose
+   *  opening decision is QUEUED behind the starting player's sees an explicit
+   *  waiting prompt with their own hand fanned for reading — not a dead table.
+   *  Same dedup contract as showChoice (keyed on the waited-on choice id). */
+  showMulliganWait(state: MState, waitingOn: MtgCardInstance, perspective: string): void {
+    const sig = `wait|${waitingOn.id}`;
+    if (this.shownChoiceId === waitingOn.id && this.shownSig === sig) return;
+    this.hideChoice();
+    this.shownChoiceId = waitingOn.id;
+    this.shownSig = sig;
+    this.visible = true;
+    const dim = new Graphics();
+    dim.rect(0, 0, STAGE_W, STAGE_H).fill({ color: 0x030608, alpha: 0.62 });
+    this.addChild(dim);
+    this.title('Opponent is choosing their opening hand');
+    this.hintText('Mulligans go in turn order — you decide second. Your opening hand:');
+    // Inert fan of the waiting seat's own hand (hover-to-front reading works;
+    // nothing is tappable — there is no decision yet).
+    this.cardRow(state.fields.hand[perspective] ?? [], STAGE_H / 2 + 30);
+  }
+
   showChoice(state: MState, choice: MtgCardInstance, offers: Answer[] = []): void {
     const sig = `${choice.id}|${offers.map(o => JSON.stringify(o)).join(',')}`;
     if (this.shownChoiceId === choice.id && this.shownSig === sig) return;

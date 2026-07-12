@@ -354,6 +354,17 @@ export function manaOptionsFor(
         if (printed.has(st) && Object.values(behavior.manaAbilities ?? {}).some(m => m.produces === color)) continue;
         options[`basic_${color.toLowerCase()}`] = { produces: color };
     }
+    // CR 302.6 (batch 11 H): a summoning-sick CREATURE's {T} mana abilities
+    // are illegal. Filtered HERE — the ONE chokepoint the guard, the
+    // enumerator, the auto-payment planner, and the client's tap affordances
+    // all read — because the guard alone already rejected a direct tap while
+    // planManaPayment happily tapped a fresh Sylvan Caryatid to pay a cycling
+    // cost. Untap-cost (noTap) abilities stay legal; haste lifts it.
+    if (isCreatureNow(state, perm) && perm.counters?.summoningSickness === true && !hasKeyword(state, perm, 'haste')) {
+        for (const [k, mode] of Object.entries(options)) {
+            if (!mode.noTap) delete options[k];
+        }
+    }
     return options;
 }
 

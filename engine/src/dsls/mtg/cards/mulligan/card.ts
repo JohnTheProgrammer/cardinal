@@ -21,13 +21,15 @@ import { modifyCounter, moveEntity } from '../../writes.js';
          */
 export const mulligan = {
             id: 'mulligan', name: 'Keep your opening hand or take a London mulligan', types: ['choice'],
-            // Opening mulligans are SIMULTANEOUS (CR 103.5 — each player decides
-            // without waiting on the other), like Hearthstone's: both players'
-            // choices are seeded together by onSetup, and this flag lets either
-            // answer their own from anywhere in the queue instead of strict FIFO.
-            // A player's re-posted mulligan round is likewise answerable
-            // independently; the setup→play gate still waits for ALL to resolve.
-            concurrent: true,
+            // Opening mulligans are SEQUENTIAL in turn order (CR 103.4: the
+            // starting player declares first, then each other player — batch 11
+            // reverting batch 8's simultaneous reading; the `concurrent`
+            // machinery this exercised STAYS for games that are simultaneous,
+            // e.g. Hearthstone). onSetup seeds both choices FIFO in APNAP
+            // order and a re-posted mulligan round re-queues at the tail, so
+            // strict head-of-queue answering IS the paper announcement order:
+            // P1 declares, P2 declares, next round. The waiting seat's client
+            // shows a "you mulligan second" prompt instead of a dead screen.
             validateAnswer: (state, _choice, answer, chooserId) => {
                 const a = answer as { mulligan?: unknown; keep?: unknown; bottom?: unknown } | undefined;
                 if (a?.mulligan === true) return true;

@@ -270,8 +270,13 @@ export class PermanentSprite extends Container {
     this.targetChip.visible = false;
     this.targetChip.eventMode = 'static';
     this.targetChip.cursor = 'pointer';
-    this.targetChip.on('pointertap', (e) => {
-      e.stopPropagation(); // this is a per-attacker TOGGLE, distinct from the card-tap stage/unstage
+    // The WHOLE table acts on pointerDOWN (bindPermanent/hand). The chip must
+    // act — and stop propagation — on the SAME phase: its old pointertap
+    // (pointer-UP) let the parent card's pointerdown fire first, which
+    // UNSTAGED the attacker and destroyed the chip before the tap resolved
+    // (batch 11 I: "the pips aren't clickable").
+    this.targetChip.on('pointerdown', (e) => {
+      e.stopPropagation(); // per-attacker TOGGLE, distinct from the card-tap stage/unstage
       this.targetChipOnTap?.();
     });
     this.addChild(this.targetChip); // outside `body`: stays upright under tap rotation

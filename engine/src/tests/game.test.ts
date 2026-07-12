@@ -27,7 +27,7 @@ function keepAllHands<S extends GameState<any, any, any, any>>(
     return s;
 }
 
-describe('MTG opening mulligans are simultaneous (concurrent template)', () => {
+describe('MTG opening mulligans are SEQUENTIAL in turn order (CR 103.4 — batch 11 G)', () => {
     const pregame = (): GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef> => {
         const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'mull-seed', 2, {
             player_1: { decks: { main: Array(12).fill('island') } },
@@ -38,29 +38,42 @@ describe('MTG opening mulligans are simultaneous (concurrent template)', () => {
     const byChooser = (st: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>, pid: string) =>
         st.fields.pending_choices.find(c => c.counters?.chooser === pid)!;
 
-    it('either player may answer their own choice first, but never the other player’s', () => {
+    it('the starting player declares first; the second seat is rejected until then', () => {
         const s0 = pregame();
-        // both opening decisions pending at once (seeded together by onSetup)
+        // both opening decisions pend at once (seeded FIFO in APNAP order by
+        // onSetup); only the HEAD (the starting player's) is answerable —
+        // batch 11 G reverted batch 8's concurrent reading FOR MTG (the
+        // concurrent machinery stays; Hearthstone still exercises it).
         expect(s0.fields.pending_choices.filter(c => c.entityId === 'mulligan')).toHaveLength(2);
 
-        // player_2 keeps FIRST, naming their own (non-head) concurrent choice
+        // player_2 answering FIRST is rejected — P1's decision is the head
         const p2c = byChooser(s0, 'player_2');
-        const r = dispatch(mtgDsl, s0, {
+        const early = dispatch(mtgDsl, s0, {
             type: 'SUBMIT_CHOICE', playerId: 'player_2',
             payload: { choiceId: p2c.id, answer: { keep: true, bottom: [] } },
         });
-        expect(r.error).toBeUndefined();
-        // only player_1's decision remains → the setup→play gate still holds
-        expect(r.state.fields.pending_choices).toHaveLength(1);
-        expect(byChooser(r.state, 'player_1')).toBeDefined();
+        expect(early.error).toMatch(/resolves first/);
 
-        // …but player_2 cannot answer player_1's choice (chooser guard)
-        const p1c = byChooser(r.state, 'player_1');
-        const bad = dispatch(mtgDsl, r.state, {
-            type: 'SUBMIT_CHOICE', playerId: 'player_2',
+        // player_1 keeps → player_2's decision becomes the head and resolves
+        const p1c = byChooser(s0, 'player_1');
+        const r1 = dispatch(mtgDsl, s0, {
+            type: 'SUBMIT_CHOICE', playerId: 'player_1',
             payload: { choiceId: p1c.id, answer: { keep: true, bottom: [] } },
         });
-        expect(bad.error).toMatch(/decision, not/);
+        expect(r1.error).toBeUndefined();
+        const r2 = dispatch(mtgDsl, r1.state, {
+            type: 'SUBMIT_CHOICE', playerId: 'player_2',
+            payload: { choiceId: byChooser(r1.state, 'player_2').id, answer: { keep: true, bottom: [] } },
+        });
+        expect(r2.error).toBeUndefined();
+        expect(r2.state.fields.pending_choices).toHaveLength(0);
+
+        // …and one player can never answer the OTHER's choice (chooser guard)
+        const bad = dispatch(mtgDsl, r1.state, {
+            type: 'SUBMIT_CHOICE', playerId: 'player_1',
+            payload: { choiceId: byChooser(r1.state, 'player_2').id, answer: { keep: true, bottom: [] } },
+        });
+        expect(bad.error).toBeTruthy();
     });
 });
 

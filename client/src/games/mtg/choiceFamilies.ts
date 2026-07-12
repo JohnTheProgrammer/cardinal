@@ -248,6 +248,14 @@ export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
     family: 'orderedPick', pool: (s, c) => creaturesOf(s, c), pick: c => ({ exactly: num(c.n) }),
     build: picked => ({ sacrifice: picked }), hint: 'Click the creatures to sacrifice.',
   },
+  // Annihilator (batch 11 J): pick-exactly-N over YOUR battlefield — the
+  // generic branch rendered the server's single representative combination as
+  // one comma-joined button. normalizePick clamps 6 to the pool size.
+  emrakul_the_aeons_torn_annihilate: {
+    family: 'orderedPick', pool: (s, c) => battlefield(s, c), pick: c => ({ exactly: num(c.n) }),
+    build: picked => ({ sacrifice: picked }),
+    hint: 'Annihilator 6 — click the permanents you sacrifice.',
+  },
   teferi_hero_of_dominaria_untap: {
     family: 'orderedPick', pool: (s, c) => landsOf(s, c), pick: { upTo: 2 },
     build: picked => ({ lands: picked }), hint: 'Click up to 2 lands to untap (or confirm none).',

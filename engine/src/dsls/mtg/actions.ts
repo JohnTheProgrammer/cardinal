@@ -1689,6 +1689,12 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                     ?? (abilityOptions['tap'] ? 'tap' : (Object.keys(abilityOptions).length === 1 ? Object.keys(abilityOptions)[0]! : undefined));
                 const ability = wantedKey !== undefined ? abilityOptions[wantedKey] : undefined;
                 if (!ability) {
+                    // manaOptionsFor filters a sick creature's {T} options at the
+                    // source (CR 302.6, batch 11 H) — say WHY instead of the
+                    // generic no-such-ability message.
+                    if (isCreatureNow(state, card) && card.counters?.summoningSickness === true && !hasKeyword(state, card, 'haste')) {
+                        return `'${card.name}' has summoning sickness — its {T} abilities are unavailable this turn.`;
+                    }
                     return `'${card.name}' has no matching mana ability. (Multi-ability lands need payload.abilityKey.)`;
                 }
                 if (!ability.noTap && card.counters?.tapped) return `'${card.name}' is already tapped.`;

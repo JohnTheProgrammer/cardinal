@@ -30,7 +30,7 @@ describe('answer-key distinctness: cardId ⇔ the find shape', () => {
         battlefield: { player_1: [readyCreature('c1', 'llanowar_elves')], player_2: [] },
     });
 
-    const enumerated = (def: (typeof mtgDsl.cards)[string]): Record<string, unknown>[] => {
+    const enumerated = (def: NonNullable<typeof mtgDsl.cards>[string]): Record<string, unknown>[] => {
         const choice = { id: 'lint_choice', entityId: def!.id, counters: { chooser: 'player_1' } } as unknown as MtgCardInstance;
         try {
             return (def!.enumerateAnswers!(state, choice, 'player_1') as Record<string, unknown>[])
