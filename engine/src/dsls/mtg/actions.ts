@@ -1291,10 +1291,18 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 const terminalZone = (top.counters?.stackDestination as (keyof MtgFields & string) | undefined) ?? 'graveyard';
                 if (targetsIllegal) {
                     // Fizzle: no effect. Spells go to the graveyard (or their
-                    // destination override); abilities (resolveFizzle) cease to exist.
-                    return behavior.resolveFizzle
-                        ? behavior.resolveFizzle(state, top, controller, targets)
-                        : [moveEntity({ entityId: top.id, toField: terminalZone, toPlayerId: controller })];
+                    // destination override); abilities (resolveFizzle) cease to
+                    // exist. STACK_FIZZLED is the semantic marker (client logs
+                    // render it — a silent fizzle reads as "nothing happened":
+                    // dogfood batch 10, Bristly Bill + own Lightning Greaves).
+                    const reason = (targets.length > 0 && targetingRestrictionError(state, targets, controller))
+                        || 'its targets are no longer legal';
+                    return [
+                        { type: 'STACK_FIZZLED', payload: { entityId: top.id, templateId: top.entityId, name: behavior.name ?? top.entityId, controllerId: controller, targets, reason } } as GameAction,
+                        ...(behavior.resolveFizzle
+                            ? behavior.resolveFizzle(state, top, controller, targets)
+                            : [moveEntity({ entityId: top.id, toField: terminalZone, toPlayerId: controller })]),
+                    ];
                 }
 
                 // Effect, then the terminal step: a permanent spell becomes a
@@ -2859,6 +2867,20 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
          */
         BECAME_TAPPED: {
             id: 'BECAME_TAPPED',
+            guard: internalOnly,
+            execute: () => [],
+        },
+
+        /**
+         * STACK_FIZZLED — semantic marker: the top of the stack was removed by
+         * the CR 608.2b resolution-time legality re-check WITHOUT resolving
+         * (all its targets illegal — shroud/hexproof/protection/left the
+         * battlefield). Payload names the object, its controller, the stamped
+         * targets, and a human-readable reason; the client's log renders it so
+         * a fizzle is never silent. No effect of its own.
+         */
+        STACK_FIZZLED: {
+            id: 'STACK_FIZZLED',
             guard: internalOnly,
             execute: () => [],
         },

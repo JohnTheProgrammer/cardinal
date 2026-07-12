@@ -65,6 +65,7 @@ export const ajani_nacatl_avenger = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Ajani: damage equal to the number of creatures you control, to any target',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

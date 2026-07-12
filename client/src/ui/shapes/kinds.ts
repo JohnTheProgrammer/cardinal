@@ -9,7 +9,7 @@ import type { InteractionShapeKind } from '@cardinal/protocol';
  *  the widget registry's mapped-type exhaustiveness in shapeOverlay.ts. */
 const SHAPE_KIND_SET: Record<InteractionShapeKind, true> = {
   immediate: true, enumerable: true, 'confirm-decline': true, targeted: true,
-  'mode-select': true, scalar: true, 'pick-n': true, order: true,
+  find: true, 'mode-select': true, scalar: true, 'pick-n': true, order: true,
   partition: true, division: true, 'compose-declaration': true, name: true, palette: true,
 };
 

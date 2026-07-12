@@ -53,7 +53,7 @@ export const ugin_eye_of_the_storms = {
                 ultimate: {
                     name: 'Ugin −11: tutor colorless nonland cards → exile → free cast this turn', loyaltyCost: -11,
                     resolveEffect: (state, instance, controllerId, _targets) =>
-                        postLibrarySearch(state, choiceTemplateId('ugin_eye_of_the_storms', 'tutor'), controllerId, {}, instance.id),
+                        postLibrarySearch(state, choiceTemplateId('ugin_eye_of_the_storms', 'tutor'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 },
                 // The stacked exile ability, shared by both cast triggers. Reads
                 // its target back from counters (stamped by the aim choice) and
@@ -74,6 +74,7 @@ export const ugin_eye_of_the_storms = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: "Ugin: exile up to one target permanent that's one or more colors? (or decline)",
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

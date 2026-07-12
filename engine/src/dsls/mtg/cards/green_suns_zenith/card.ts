@@ -9,6 +9,7 @@ export const green_suns_zenith = {
             resolveEffect: (state, instance, controllerId, _targets) =>
                 postLibrarySearch(state, choiceTemplateId('green_suns_zenith', 'search'), controllerId, {
                     x: (instance.counters?.x as number | undefined) ?? 0,
+                    source: (instance.counters?.source as string | undefined) ?? instance.id,
                 }, instance.id),
             // The zenith shuffles ITSELF back instead of visiting the graveyard.
             resolveSpell: (_state, instance, controllerId, _targets) => [

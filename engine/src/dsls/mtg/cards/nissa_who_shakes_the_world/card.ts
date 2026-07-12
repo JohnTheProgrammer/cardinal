@@ -52,7 +52,7 @@ export const nissa_who_shakes_the_world = {
                     loyaltyCost: -8,
                     resolveEffect: (state, instance, controllerId, _targets) => [
                         ...mintEmblem(state, controllerId, 'nissa_emblem'),
-                        ...postLibrarySearch(state, choiceTemplateId('nissa_who_shakes_the_world', 'fetch_forests'), controllerId, {}, instance.id),
+                        ...postLibrarySearch(state, choiceTemplateId('nissa_who_shakes_the_world', 'fetch_forests'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                     ],
                 },
             },

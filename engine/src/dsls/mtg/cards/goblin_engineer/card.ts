@@ -18,7 +18,7 @@ export const goblin_engineer = {
                         if ((action.payload?.entityId as string | undefined) !== self.id) return [];
                         const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
                         if (!controller) return [];
-                        return postLibrarySearch(state, choiceTemplateId('goblin_engineer', 'search'), controller, {}, index);
+                        return postLibrarySearch(state, choiceTemplateId('goblin_engineer', 'search'), controller, { source: self.id }, index);
                     },
                 },
             },

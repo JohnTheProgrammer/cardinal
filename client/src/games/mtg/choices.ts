@@ -205,7 +205,7 @@ export class MtgChoiceOverlay extends Container {
       // shockland pay-2-life) that render no pool of their own.
       const offersRenderCards = offers.some(o => this.answerCard(state, o) !== null);
       if (!offersRenderCards) this.renderContextCards(state, choice, chooser);
-      this.renderGeneric(state, offers);
+      this.renderGeneric(state, offers, chooser, cardDefOf(template)?.answerShape?.kind === 'find');
     }
 
     // PEEK (dogfood #13): a hold-to-peek control on any board-hiding choice, so
@@ -1376,7 +1376,7 @@ export class MtgChoiceOverlay extends Container {
   // card in a grid; everything else becomes a labeled button. No template-id
   // knowledge — the engine's enumerateAnswers IS the UI contract.
 
-  private renderGeneric(state: MState, offers: Answer[]): void {
+  private renderGeneric(state: MState, offers: Answer[], chooser?: string, declaredFind = false): void {
     if (offers.length === 0) {
       // unenumerated template: try the empty answer; the toast reports rejections
       this.renderButtons([{ label: 'Confirm (default answer)', answer: {} }]);
@@ -1427,8 +1427,17 @@ export class MtgChoiceOverlay extends Container {
       const keys = Object.keys(p.answer);
       return keys.length === 1 && keys[0] === pickKey && typeof p.answer[pickKey] === 'string';
     });
-    if (searchPick) {
-      this.renderSearchPick(state, dedupPicks, buttons, pickKey === 'cardId');
+    // SEARCH detection is DECLARATION-FIRST (batch 10 F): a template stamped
+    // with the protocol's 'find' shape always gets the search-pool view — the
+    // zero-find case included (batch 10 B: mountaincycling with no Mountains
+    // rendered only a decline button, unverifiable). The raw-key duck-typing
+    // below survives ONLY as a fallback for undeclared single-id pickers; the
+    // engine's answer-key distinctness lint reserves `cardId` for 'find', so
+    // the two paths can never disagree.
+    const searchDecline = declaredFind || (dedupPicks.length === 0
+      && uniqueOffers.some(o => 'cardId' in o && (o as { cardId?: unknown }).cardId === null));
+    if (searchPick || searchDecline) {
+      this.renderSearchPick(state, dedupPicks, buttons, declaredFind || searchDecline || pickKey === 'cardId', chooser);
       return;
     }
     if (dedupPicks.length > 0) this.renderCardGrid(dedupPicks);
@@ -1460,14 +1469,20 @@ export class MtgChoiceOverlay extends Container {
     state: MState,
     picks: { card: MtgCardInstance; answer: Answer }[],
     buttons: { label: string; answer: Answer }[],
-    withDeckPool = true
+    withDeckPool = true,
+    chooser?: string
   ): void {
     const legal = new Map(picks.map(p => [p.card.id, p.answer] as const));
     // Library searches show the WHOLE revealed deck (dulled illegals); other
     // pick-one-card choices (hand/graveyard subjects) stage over their legal
-    // picks only — the zone context is already visible on the table.
-    const ownerId = withDeckPool ? state.players.find(pid =>
-      (state.fields.deck[pid] ?? []).some(c => c.id === picks[0]!.card.id)) : undefined;
+    // picks only — the zone context is already visible on the table. With NO
+    // legal picks (a zero-find search) the pool owner falls back to the
+    // chooser — the deck must still render so the player can VERIFY the miss.
+    const ownerId = withDeckPool
+      ? (picks.length > 0
+        ? state.players.find(pid => (state.fields.deck[pid] ?? []).some(c => c.id === picks[0]!.card.id))
+        : chooser)
+      : undefined;
     const deck = (ownerId ? state.fields.deck[ownerId] ?? [] : []).filter(c => c.entityId !== '');
     const pool: { card: MtgCardInstance; answer: Answer | null }[] = [
       ...deck.filter(c => legal.has(c.id)).map(c => ({ card: c, answer: legal.get(c.id)! })),
@@ -1475,6 +1490,10 @@ export class MtgChoiceOverlay extends Container {
     ];
     // an offer referencing a card outside the deck field still renders (defensive)
     for (const p of picks) if (!pool.some(e => e.card.id === p.card.id)) pool.unshift(p);
+
+    if (legal.size === 0 && pool.length > 0) {
+      this.hintText('No matching cards in your library — this is everything; DECLINE shuffles it back.');
+    }
 
     let stagedId: string | null = null;
     let stagedAnswer: Answer | null = null;

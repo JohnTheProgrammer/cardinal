@@ -30,6 +30,7 @@ export const displacer_kitten = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Displacer Kitten: flicker up to one nonland permanent you control',
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

@@ -88,6 +88,7 @@ export const agathas_soul_cauldron = {
             },
             choices: {
                 grant_target: {
+                    targeted: true,
                     name: "Agatha's Soul Cauldron: put a +1/+1 counter on target creature you control",
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const tgt = (answer as { target?: unknown })?.target;

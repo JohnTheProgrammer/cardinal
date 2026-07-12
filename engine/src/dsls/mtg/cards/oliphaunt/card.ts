@@ -37,6 +37,7 @@ export const oliphaunt = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Oliphaunt: +2/+0 and trample to which OTHER creature you control?',
                     validateAnswer: (state, choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

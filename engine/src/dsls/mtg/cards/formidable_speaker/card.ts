@@ -36,7 +36,7 @@ export const formidable_speaker = {
                         const source = (choice.counters?.source as string | undefined) ?? `${chooserId}_speaker`;
                         return [
                             { type: 'DISCARD_CARD', payload: { playerId: chooserId, cardId: t } },
-                            ...postLibrarySearch(state, choiceTemplateId('formidable_speaker', 'search'), chooserId, {}, source),
+                            ...postLibrarySearch(state, choiceTemplateId('formidable_speaker', 'search'), chooserId, { source }, source),
                         ];
                     },
                 },

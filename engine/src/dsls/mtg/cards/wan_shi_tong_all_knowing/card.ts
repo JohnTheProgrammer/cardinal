@@ -59,6 +59,7 @@ export const wan_shi_tong_all_knowing = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: "Wan Shi Tong: choose a target nonland permanent to put into its owner's library",
                     // Authored enumeration (batch-5 pool sweep, task #6): the
                     // answer key is not soup-brewable — the choice was latent-

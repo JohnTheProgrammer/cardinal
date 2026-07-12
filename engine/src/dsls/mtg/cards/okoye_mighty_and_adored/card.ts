@@ -51,6 +51,7 @@ export const okoye_mighty_and_adored = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Okoye: +1/+1 counter on which creature?',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

@@ -47,6 +47,7 @@ export const profts_eidetic_memory = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: "Proft's Eidetic Memory: +1/+1 counters on which creature you control?",
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

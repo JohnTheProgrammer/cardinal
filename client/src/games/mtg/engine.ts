@@ -113,7 +113,14 @@ const humanizeTriggerKey = (k: unknown): string | undefined => {
 export function pseudoPresentation(state: MState, obj: MtgCardInstance): PseudoPresentation {
   const def = cardDefOf(obj.entityId);
   const counters = (obj.counters ?? {}) as Record<string, unknown>;
-  const isAbilityPseudo = obj.entityId === 'deferred_trigger' || artKeyFor(obj.entityId) !== obj.entityId;
+  // A pseudo is: the generic deferred wrap, a lifted `<cardId>_<key>` ability
+  // (artKeyFor collapses those), OR a SYSTEM ability template (cycling_search,
+  // fetch_land_search…) whose def is typed 'ability' but has no base card to
+  // collapse to — batch 10 B: those rendered fallback art on the stack even
+  // though their counters.source named the cycled/sacrificed card.
+  const isAbilityPseudo = obj.entityId === 'deferred_trigger'
+    || artKeyFor(obj.entityId) !== obj.entityId
+    || def?.types.includes('ability') === true;
   const srcId = counters.source;
   const srcInst = typeof srcId === 'string' ? findVisibleInstance(state, srcId) : null;
   const srcTemplate = srcInst?.entityId;

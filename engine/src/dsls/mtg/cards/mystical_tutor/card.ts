@@ -5,7 +5,7 @@ export const mystical_tutor = {
             id: 'mystical_tutor', name: 'Mystical Tutor', types: ['instant'], manaCost: 'U',
             text: 'Search your library for an instant or sorcery card, reveal it, then shuffle and put the card on top of your library.',
             resolveEffect: (state, instance, controllerId, _targets) =>
-                postLibrarySearch(state, choiceTemplateId('mystical_tutor', 'search'), controllerId, {}, instance.id),
+                postLibrarySearch(state, choiceTemplateId('mystical_tutor', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
             choices: {
                 search: {
                     name: 'Mystical Tutor: search for an instant or sorcery',

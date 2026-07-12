@@ -21,7 +21,7 @@ export const brightglass_gearhulk = {
                         if ((action.payload?.entityId as string | undefined) !== self.id) return [];
                         const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
                         if (!controller || (state.fields.deck[controller] || []).length === 0) return [];
-                        return postLibrarySearch(state, choiceTemplateId('brightglass_gearhulk', 'fetch'), controller, {}, index);
+                        return postLibrarySearch(state, choiceTemplateId('brightglass_gearhulk', 'fetch'), controller, { source: self.id }, index);
                     },
                 },
             },

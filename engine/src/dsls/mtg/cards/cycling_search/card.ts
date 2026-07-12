@@ -13,7 +13,10 @@ export const cycling_search = {
                 if (n === 0) return [];
                 return [
                     revealEntity({ field: 'deck', fieldPlayerId: controllerId, index: 0, amount: n, toPlayers: [controllerId] }),
-                    ...postChoice(state, choiceTemplateId('cycling_search', 'pick'), controllerId, { subtypes: instance.counters!.subtypes as string }, instance.id),
+                    // `source` = the CYCLED CARD (the ability's own source counter) so
+                    // the picker header wears its art (batch 10 B: landcycling
+                    // searches rendered fallback art).
+                    ...postChoice(state, choiceTemplateId('cycling_search', 'pick'), controllerId, { subtypes: instance.counters!.subtypes as string, source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 ];
             },
             choices: {

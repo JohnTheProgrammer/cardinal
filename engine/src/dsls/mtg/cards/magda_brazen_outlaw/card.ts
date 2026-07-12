@@ -20,7 +20,7 @@ export const magda_brazen_outlaw = {
                     name: 'Magda: sacrifice five Treasures to fetch',
                     costComponents: { sacrifice: { subtype: 'Treasure', count: 5 } },
                     resolveEffect: (state, instance, controllerId) =>
-                        postLibrarySearch(state, choiceTemplateId('magda_brazen_outlaw', 'search'), controllerId, {}, instance.id),
+                        postLibrarySearch(state, choiceTemplateId('magda_brazen_outlaw', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 },
             },
             triggers: {

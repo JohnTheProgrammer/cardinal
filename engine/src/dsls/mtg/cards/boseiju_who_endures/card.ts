@@ -24,7 +24,7 @@ export const boseiju_who_endures = {
                         || (b.types.includes('land') && !(b.supertypes ?? []).includes('Basic'));
                     return ok ? true : `'${(loc.entity as MtgCardInstance).name}' is not a legal Boseiju target.`;
                 },
-                resolveEffect: (state, _instance, _controllerId, targets) => {
+                resolveEffect: (state, instance, _controllerId, targets) => {
                     const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targets[0]!)!;
                     const victim = loc.playerId!;
                     return [
@@ -33,6 +33,7 @@ export const boseiju_who_endures = {
                         // (decline arm built in — "may").
                         ...postLibrarySearch(state, 'fetch_land_search', victim, {
                             subtypes: JSON.stringify(['Plains', 'Island', 'Swamp', 'Mountain', 'Forest']),
+                            source: (instance.counters?.source as string | undefined) ?? instance.id,
                         }, targets[0]!),
                     ];
                 },

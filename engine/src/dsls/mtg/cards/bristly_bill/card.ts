@@ -39,6 +39,7 @@ export const bristly_bill = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Bristly Bill: +1/+1 counter on which creature?',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

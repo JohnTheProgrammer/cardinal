@@ -57,6 +57,7 @@ export const alpha_deathclaw = {
             },
             choices: {
                 maul_target: {
+                    targeted: true,
                     name: 'Alpha Deathclaw: destroy target permanent',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

@@ -851,12 +851,31 @@ function liftInlineChoices(dsl: GameDefinition<MtgCounters, MtgFields, MtgCardDe
             if (cards[id]) {
                 throw new Error(`Choice template '${id}' collides with an existing template (abilities share the namespace).`);
             }
+            // `targeted: true` (the stamp-family aim pattern) layers the
+            // universal CR 115 restrictions over the card's own validateAnswer
+            // at THIS one chokepoint — shroud/hexproof/protection reject the
+            // answer up front (clients probe validateAnswer to grey targets)
+            // instead of the ability fizzling silently at resolution.
+            const validateAnswer = choice.targeted
+                ? ((state, choiceEnt, answer, chooserId) => {
+                    const base = choice.validateAnswer?.(state, choiceEnt, answer, chooserId) ?? true;
+                    if (base !== true) return base;
+                    const a = answer as { target?: unknown; targets?: unknown } | null;
+                    const ids = [
+                        ...(typeof a?.target === 'string' ? [a.target] : []),
+                        ...(Array.isArray(a?.targets) ? (a.targets as unknown[]).filter((t): t is string => typeof t === 'string') : []),
+                    ];
+                    if (ids.length === 0) return true;
+                    const controller = (choiceEnt.counters?.chooser as string | undefined) ?? chooserId;
+                    return targetingRestrictionError(state, ids, controller) ?? true;
+                }) satisfies MtgCardDef['validateAnswer']
+                : choice.validateAnswer;
             cards[id] = {
                 id,
                 name: choice.name ?? `${card.name}: ${key}`,
                 types: ['choice'],
                 ...(choice.text !== undefined ? { text: choice.text } : {}),
-                ...(choice.validateAnswer !== undefined ? { validateAnswer: choice.validateAnswer } : {}),
+                ...(validateAnswer !== undefined ? { validateAnswer } : {}),
                 ...(choice.enumerateAnswers !== undefined ? { enumerateAnswers: choice.enumerateAnswers } : {}),
                 ...(choice.answerShape !== undefined ? { answerShape: choice.answerShape } : {}),
                 resolveChoice: choice.resolveChoice,

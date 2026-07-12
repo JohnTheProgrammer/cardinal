@@ -62,6 +62,7 @@ export const sensational_she_hulk = {
             },
             choices: {
                 smash: {
+                    targeted: true,
                     name: 'She-Hulk: return that much damage to any target? (or decline)',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

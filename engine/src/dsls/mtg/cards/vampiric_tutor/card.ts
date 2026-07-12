@@ -6,7 +6,7 @@ export const vampiric_tutor = {
             id: 'vampiric_tutor', name: 'Vampiric Tutor', types: ['instant'], manaCost: 'B',
             text: 'Search your library for a card, then shuffle and put that card on top of it. You lose 2 life.',
             resolveEffect: (state, instance, controllerId, _targets) => [
-                ...postLibrarySearch(state, choiceTemplateId('vampiric_tutor', 'search'), controllerId, {}, instance.id),
+                ...postLibrarySearch(state, choiceTemplateId('vampiric_tutor', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
             ],
             choices: {
                 search: {

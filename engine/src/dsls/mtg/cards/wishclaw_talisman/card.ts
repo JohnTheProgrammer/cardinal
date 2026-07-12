@@ -16,7 +16,7 @@ export const wishclaw_talisman = {
                         const source = instance.counters!.source as string;
                         const opp = state.players.find(p => p !== controllerId);
                         return [
-                            ...postLibrarySearch(state, choiceTemplateId('wishclaw_talisman', 'search'), controllerId, {}, source),
+                            ...postLibrarySearch(state, choiceTemplateId('wishclaw_talisman', 'search'), controllerId, { source }, source),
                             ...(opp ? gainControl(state, source, opp) : []),
                         ];
                     },

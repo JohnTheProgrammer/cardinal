@@ -1117,6 +1117,14 @@ export interface MtgChoiceDef {
     validateAnswer?: MtgCardDef['validateAnswer'];
     enumerateAnswers?: MtgCardDef['enumerateAnswers'];
     resolveChoice: NonNullable<MtgCardDef['resolveChoice']>;
+    /** This choice picks MTG *targets* (the stamp-family aim pattern —
+     *  resolveChoice calls stampTriggerTargets). liftInlineChoices layers the
+     *  universal CR 115 restrictions (shroud/hexproof/protection —
+     *  targetingRestrictionError) over validateAnswer's `target`/`targets`
+     *  ids, so a shrouded creature is rejected AT CHOICE TIME instead of
+     *  fizzling silently at resolution (dogfood batch 10: Bristly Bill wearing
+     *  his own Lightning Greaves). Enforced by the stamp-family targeting lint. */
+    targeted?: boolean;
     /** Optional inline interaction-shape declaration — usually left to the
      *  central `MTG_ANSWER_SHAPES` table, but a card may author it here. */
     answerShape?: MtgCardDef['answerShape'];

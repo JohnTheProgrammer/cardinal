@@ -94,7 +94,7 @@ export const vibrance = {
                     name: 'Vibrance: search your library for a land card, gain 2 life',
                     activated: false,
                     resolveEffect: (state, instance, controllerId, _t) => [
-                        ...postLibrarySearch(state, choiceTemplateId('vibrance', 'fetch'), controllerId, {}, instance.id),
+                        ...postLibrarySearch(state, choiceTemplateId('vibrance', 'fetch'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                         ...gainLife(state, controllerId, 2),
                     ],
                 },

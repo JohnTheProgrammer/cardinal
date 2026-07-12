@@ -50,7 +50,7 @@ export const tezzeret_cruel_captain = {
                 salvage: {
                     name: 'Tezzeret −3: tutor an artifact with mana value 1 or less', loyaltyCost: -3,
                     resolveEffect: (state, instance, controllerId, _targets) =>
-                        postLibrarySearch(state, choiceTemplateId('tezzeret_cruel_captain', 'search'), controllerId, {}, instance.id),
+                        postLibrarySearch(state, choiceTemplateId('tezzeret_cruel_captain', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 },
                 dominion: {
                     name: 'Tezzeret −7: the Robot emblem', loyaltyCost: -7,

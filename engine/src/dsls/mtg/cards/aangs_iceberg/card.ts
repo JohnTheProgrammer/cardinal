@@ -37,6 +37,7 @@ export const aangs_iceberg = {
             choices: {
                 scry: scryChoiceDef(2),
                 freeze_pick: {
+                    targeted: true,
                     name: "Aang's Iceberg: freeze which other nonland permanent? (or decline)",
                     validateAnswer: (state, choice, answer, _chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

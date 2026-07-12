@@ -26,7 +26,7 @@ export const urzas_saga = {
                     2: () => [],
                     3: (state, self, index) => {
                         const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)!.playerId!;
-                        return postLibrarySearch(state, choiceTemplateId('urzas_saga', 'relic'), controller, {}, index);
+                        return postLibrarySearch(state, choiceTemplateId('urzas_saga', 'relic'), controller, { source: self.id }, index);
                     },
                 },
             }),

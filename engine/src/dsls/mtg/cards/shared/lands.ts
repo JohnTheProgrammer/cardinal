@@ -27,6 +27,7 @@ export function fetchland(id: string, name: string, spec: { subtypes?: [string, 
                     postLibrarySearch(state, 'fetch_land_search', controllerId, {
                         ...(spec.subtypes ? { subtypes: JSON.stringify(spec.subtypes) } : {}),
                         ...(spec.basicOnly ? { basicOnly: true } : {}),
+                        source: (instance.counters?.source as string | undefined) ?? instance.id,
                     }, instance.id),
             },
         },

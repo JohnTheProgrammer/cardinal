@@ -39,6 +39,7 @@ export const faebloom_trick = {
             },
             choices: {
                 snare: {
+                    targeted: true,
                     name: 'Faebloom Trick: tap target creature an opponent controls',
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

@@ -166,6 +166,15 @@ export function formatMtgStep(step: MtgStepLike): LogEntry[] {
       case 'START_TURN':
         out.push({ text: `— Turn ${(ap.turnNumber as number ?? 0) + 1}: ${a.playerId} —`, bold: true, color: C.turn });
         break;
+      case 'STACK_FIZZLED': {
+        // A stack object fizzled (CR 608.2b — all targets illegal). Without
+        // this line "the ability just vanished" (batch 10 E: Bristly Bill
+        // aimed at his own shrouded self). Payload carries the human reason.
+        const what = (ap.name as string | undefined) ?? nameFrom(view, ap, ['templateId', 'entityId'], 'A spell or ability');
+        const reason = typeof ap.reason === 'string' ? ` — ${ap.reason}` : '';
+        out.push({ text: `${what} fizzles${reason}`, bold: true, color: C.counter });
+        break;
+      }
       case 'SPELL_COUNTERED':
         out.push({
           text: `${nameFrom(view, ap, ['cardId', 'spellId', 'entityId', 'targetId'], 'A spell')} is countered`,

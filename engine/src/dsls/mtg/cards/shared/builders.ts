@@ -146,6 +146,7 @@ export function jailPickChoice(
 ): MtgChoiceDef {
     return {
         name: `Exile ${what} until this leaves the battlefield`,
+        targeted: true,
         validateAnswer: (state, choice, answer, chooserId) => {
             const t = (answer as { target?: unknown })?.target;
             if (typeof t !== 'string') return 'Answer must be { target }.';

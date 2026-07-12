@@ -102,6 +102,7 @@ export const fear_of_missing_out = {
                     ],
                 },
                 pick: {
+                    targeted: true,
                     name: 'Fear of Missing Out: untap target creature',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

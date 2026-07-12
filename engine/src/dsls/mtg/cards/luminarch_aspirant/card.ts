@@ -32,6 +32,7 @@ export const luminarch_aspirant = {
             },
             choices: {
                 bless: {
+                    targeted: true,
                     name: 'Luminarch Aspirant: +1/+1 counter on which creature you control?',
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

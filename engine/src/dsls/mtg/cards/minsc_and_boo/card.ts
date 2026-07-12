@@ -96,6 +96,7 @@ export const minsc_and_boo = {
                     },
                 },
                 aim_hurl: {
+                    targeted: true,
                     name: 'Minsc: the thrown creature deals its power to any target',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

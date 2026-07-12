@@ -6,7 +6,7 @@ export const tinker = {
             text: 'As an additional cost to cast this spell, sacrifice an artifact. Search your library for an artifact card, put that card onto the battlefield, then shuffle.',
             additionalCost: { sacrifice: { type: 'artifact', count: 1 } },
             resolveEffect: (state, instance, controllerId, _targets) =>
-                postLibrarySearch(state, choiceTemplateId('tinker', 'search'), controllerId, {}, instance.id),
+                postLibrarySearch(state, choiceTemplateId('tinker', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
             choices: {
                 search: {
                     name: 'Tinker: search your library for an artifact',

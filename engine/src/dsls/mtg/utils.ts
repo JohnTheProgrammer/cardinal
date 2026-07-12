@@ -2730,6 +2730,10 @@ export function manaValue(behavior: MtgCardDef): number {
 /** Reveal `playerId`'s whole library to THEM and post a search choice —
  *  the searcher must see what they're picking from (Sleight of Hand's
  *  reveal-to-self, zone-sized). */
+/** Search convention (batch 10 B): callers put `source: <searching card id>`
+ *  in `params` — the client's picker header resolves it to the card face
+ *  (fetchland / tutor / cycled card). An ability caller passes its own
+ *  `counters.source` (the pseudo id is removed before the choice renders). */
 export function postLibrarySearch(
     state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
     choiceTemplate: string,
@@ -2901,12 +2905,18 @@ export function searchAnswerHooks(
 ): {
     validateAnswer: NonNullable<MtgChoiceDef['validateAnswer']>;
     enumerateAnswers: NonNullable<MtgChoiceDef['enumerateAnswers']>;
+    answerShape: NonNullable<MtgChoiceDef['answerShape']>;
 } {
     return {
         validateAnswer: (state, choice, answer, chooserId) =>
             validateSearchAnswer(state, chooserId, answer, filterOf(state, choice, chooserId)),
         enumerateAnswers: (state, choice, chooserId) =>
             enumerateSearchAnswers(state, chooserId, filterOf(state, choice, chooserId)),
+        // The declared 'find' shape (protocol v2): searches are a first-class
+        // UI pattern (whole revealed pool, one pick or fail). The client keys
+        // its search widget on THIS, not on the raw `cardId` answer key; the
+        // answer-key distinctness lint reserves `cardId` for this kind.
+        answerShape: { kind: 'find', key: 'cardId', pool: 'deck', enumerable: true },
     };
 }
 

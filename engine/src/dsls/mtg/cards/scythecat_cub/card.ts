@@ -50,6 +50,7 @@ export const scythecat_cub = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Scythecat Cub: +1/+1 counter on which creature you control?',
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

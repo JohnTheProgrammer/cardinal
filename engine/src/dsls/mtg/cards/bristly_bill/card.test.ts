@@ -112,4 +112,56 @@ describe('Bristly Bill, Spine Sower', () => {
         s = drainStack(r.state);
         expect(s.fields.battlefield.player_1!.find(c => c.id === 'inc')!.counters!.plus1).toBe(3);
     });
+
+    // ─── Dogfood batch 10 regression: Bill wearing his own Lightning Greaves ──
+    // (shroud). The aim choice must reject him AT SUBMIT time (CR 115 via the
+    // `targeted: true` lift wrap), and a resolution-time fizzle must emit the
+    // STACK_FIZZLED semantic event instead of vanishing silently.
+    const greavesRow = { instanceId: 'equipped_boost_gr', sourceInstanceId: 'gr', sourceTemplateId: 'lightning_greaves', kind: 'modifier' as const, key: 'equipped_boost', order: 0 };
+
+    it('aim choice REJECTS a shrouded target (Bill equipped with his own Greaves)', () => {
+        let s = makeState({
+            hand: { player_1: [mtgCard('ld', 'forest')], player_2: [] },
+            battlefield: { player_1: [
+                onField('bill', 'bristly_bill'),
+                onField('gr', 'lightning_greaves', { tapped: false, summoningSickness: false, attachedTo: 'bill', attachedSeq: 1 }),
+                onField('other', 'griselbrand'),
+            ], player_2: [] },
+        });
+        s = { ...s, effects: [...(s.effects ?? []), landfallRow('lf', 'bill'), greavesRow] } as MState;
+        const play = act(s, 'PLAY_LAND', 'player_1', { cardId: 'ld' });
+        expect(play.error).toBeUndefined();
+        s = play.state;
+        const pc = s.fields.pending_choices.find(c => c.entityId === 'bristly_bill_aim')!;
+        expect(pc).toBeDefined();
+        // Bill has shroud from his own equipment — an ILLEGAL target, rejected up front.
+        const bad = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: { target: 'bill' } });
+        expect(bad.error).toMatch(/shroud/i);
+        // The unshrouded creature is fine and gets the counter.
+        s = drainStack(s, aimAt('other'));
+        expect(s.fields.battlefield.player_1!.find(c => c.id === 'other')!.counters!.plus1).toBe(1);
+    });
+
+    it('a resolution-time shroud fizzle emits STACK_FIZZLED (never silent)', () => {
+        // A grow ability already stamped at a target that has since become
+        // shrouded (keyword counter): CR 608.2b fizzles it at resolution — and
+        // the delta must SAY so.
+        const grow = { id: 'g1', entityId: 'bristly_bill_grow', name: 'Bristly Bill, Spine Sower: grow', types: ['ability'],
+            counters: { controller: 'player_1', targets: 'v', source: 'bill' } } as MtgCardInstance;
+        const s = makeState({
+            battlefield: { player_1: [onField('bill', 'bristly_bill'), onField('v', 'griselbrand', { tapped: false, summoningSickness: false, damage: 0, shroudCounter: true })], player_2: [] },
+            stack: [grow],
+        });
+        const p1 = act(s, 'EXCHANGE_PRIORITY', 'player_1');
+        expect(p1.error).toBeUndefined();
+        const p2 = act(p1.state, 'EXCHANGE_PRIORITY', 'player_2');
+        expect(p2.error).toBeUndefined();
+        const fizzle = (p2.delta ?? []).find(a => a.type === 'STACK_FIZZLED');
+        expect(fizzle).toBeDefined();
+        expect((fizzle!.payload as { reason: string }).reason).toMatch(/shroud/i);
+        // No counter was placed and the ability left the stack.
+        expect(p2.state.fields.battlefield.player_1!.find(c => c.id === 'v')!.counters!.plus1).toBeUndefined();
+        expect(p2.state.fields.stack).toHaveLength(0);
+    });
+
 });

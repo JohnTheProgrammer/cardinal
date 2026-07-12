@@ -135,6 +135,10 @@ export class ShapeOverlay extends Container {
   private readonly widgets: WidgetTable = {
     immediate: (_s, h) => this.renderImmediate(h),
     enumerable: (_s, h) => this.renderGeneric(h),
+    // find's generic FLOOR: the server-enumerated legal picks + decline. The
+    // rich search-pool view (whole revealed zone, inert illegals) is the MTG
+    // overlay's renderSearchPick — this keeps the shape coverable everywhere.
+    find: (_s, h) => this.renderGeneric(h),
     'confirm-decline': (s, h) => this.renderConfirmDecline(s, h),
     targeted: (s, h) => this.renderTargeted(s, h),
     'mode-select': (s, h) => this.renderModeSelect(s, h),

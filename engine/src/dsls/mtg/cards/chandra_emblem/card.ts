@@ -29,6 +29,7 @@ export const chandra_emblem = {
             },
             choices: {
                 aim: {
+                    targeted: true,
                     name: 'Chandra emblem: 5 damage to any target',
                     validateAnswer: (state, _choice, answer) => {
                         const t = (answer as { target?: unknown })?.target;

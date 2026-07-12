@@ -30,7 +30,10 @@
 
 /** Bump when a shape's semantics change in a way a client must react to (a new
  *  kind, a renamed/retyped field). Additive JSDoc/exemplar edits don't bump. */
-export const INTERACTION_SHAPES_VERSION = 1;
+// v2: added the 'find' kind (search a revealed zone or fail to find) — the
+// search UI pattern was previously folded into 'enumerable', which forced
+// clients to duck-type search pickers on the raw `cardId` answer key.
+export const INTERACTION_SHAPES_VERSION = 2;
 
 /** Fields common to every shape. */
 interface ShapeBase {
@@ -63,8 +66,8 @@ export interface ImmediateShape extends ShapeBase {
  * whose answers are a handful of `{target: id}` / `{pay: bool}` / `{mode: k}`
  * options the server can list cheaply.
  *
- * Exemplars: `demonic_tutor_search` (pick one library card), `sheoldreds_edict_pick`
- * (pick a creature to sacrifice), `banish_for_draw` (GA yes/no).
+ * Exemplars: `sheoldreds_edict_pick` (pick a creature to sacrifice),
+ * `banish_for_draw` (GA yes/no).
  */
 export interface EnumerableShape extends ShapeBase {
   kind: 'enumerable';
@@ -101,6 +104,27 @@ export interface TargetedShape extends ShapeBase {
   min?: number;
   /** Maximum targets. Default 1. */
   max?: number;
+}
+
+/**
+ * Search a REVEALED zone for one card matching a template-defined filter, or
+ * fail to find (CR 701.19). Distinct from `enumerable` — the UI pattern is a
+ * POOL view: the chooser sees the WHOLE revealed zone (non-matching cards
+ * visible but inert, so a zero-find is VERIFIABLE) and stages one legal card
+ * or declines. Answer: `{ [key]: <cardId> }`, or `{ [key]: null }` to fail.
+ * By convention `key` is 'cardId', and the engine's answer-key distinctness
+ * lint RESERVES that key for this kind — a client may therefore key its
+ * search widget on the declared shape, never on the raw answer key.
+ *
+ * Exemplars: `demonic_tutor_search`, `fetch_land_search`,
+ * `cycling_search_pick` — every `searchAnswerHooks` template.
+ */
+export interface FindShape extends ShapeBase {
+  kind: 'find';
+  /** The answer key holding the found card id (null = fail to find). */
+  key: string;
+  /** The searched zone, advisory (the pool the client renders). */
+  pool?: string;
 }
 
 /**
@@ -263,6 +287,7 @@ export type InteractionShape =
   | EnumerableShape
   | ConfirmDeclineShape
   | TargetedShape
+  | FindShape
   | ModeSelectShape
   | ScalarShape
   | PickNShape
@@ -279,6 +304,7 @@ export const INTERACTION_SHAPE_KINDS = [
   'enumerable',
   'confirm-decline',
   'targeted',
+  'find',
   'mode-select',
   'scalar',
   'pick-n',

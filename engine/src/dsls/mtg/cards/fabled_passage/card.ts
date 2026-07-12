@@ -13,7 +13,7 @@ export const fabled_passage = {
                 fetch: {
                     name: 'Fabled Passage: fetch', tapCost: true, sacrificeSourceCost: true,
                     resolveEffect: (state, instance, controllerId, _targets) =>
-                        postLibrarySearch(state, choiceTemplateId('fabled_passage', 'search'), controllerId, {}, instance.id),
+                        postLibrarySearch(state, choiceTemplateId('fabled_passage', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 },
             },
             choices: {

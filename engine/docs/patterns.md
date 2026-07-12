@@ -782,7 +782,18 @@ one card:
   ACTIVATE_ABILITY payload targets. The choice freeze guarantees the ability
   can neither resolve nor be responded to before its targets exist. An
   optional ("may") targeted trigger declines by REMOVING the pending mint
-  from the stack (She-Hulk).
+  from the stack (She-Hulk). THE AIM CHOICE MUST DECLARE `targeted: true`
+  (MtgChoiceDef) — liftInlineChoices layers the universal CR 115 restrictions
+  (`targetingRestrictionError`: shroud/hexproof/protection) over its
+  validateAnswer at that one chokepoint, so illegal targets are rejected AT
+  SUBMIT time instead of fizzling at resolution (batch 10: Bristly Bill
+  wearing his own Lightning Greaves was offered as his own aim target and the
+  counter silently vanished). Enforced pool-wide by
+  `stamp-family-targeting-lint.test.ts` (membership detected mechanically via
+  stampTriggerTargets' loud no-pending throw). When a fizzle DOES happen,
+  RESOLVE_TOP_OF_STACK now emits the semantic **STACK_FIZZLED** event
+  ({entityId, templateId, name, controllerId, targets, reason}) — the client
+  log renders it, so a fizzle is never silent.
 - **"Creatures you control have [became-targeted trigger]"** (Nadu): a GLOBAL
   trigger on the granter over the `becameTargeted` detector (above) is
   functionally faithful — the granted ability only exists while the granter is
@@ -1766,7 +1777,12 @@ client work. Reference: `protocol/src/interaction-shapes.ts` (the union +
   via `enumerateAnswers` + the `validateAnswer` guard — the client renders the
   offered options generically; the default for the majority of choices) vs. the
   COMPOSABLE kinds the client builds: `confirm-decline` (yes/no), `targeted`
-  (pick an entity/player), `mode-select` (one of N labeled modes), `scalar` (an
+  (pick an entity/player), `find` (v2 — search a REVEALED zone for one card or
+  fail to find; the answer key is 'cardId' BY RESERVATION, enforced by
+  `answer-key-distinctness-lint.test.ts`, and `searchAnswerHooks` stamps the
+  shape on every search template so clients key their search-pool widget on the
+  DECLARATION, never on the raw answer key), `mode-select` (one of N labeled
+  modes), `scalar` (an
   integer in a range), `pick-n` (a subset, `ordered` when click-order matters),
   `order` (arrange a whole list), `partition` (each item → one of named bins),
   `division` (divide a total among targets), `compose-declaration` (a bespoke

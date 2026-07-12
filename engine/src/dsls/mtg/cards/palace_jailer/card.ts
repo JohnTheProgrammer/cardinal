@@ -93,6 +93,7 @@ export const palace_jailer = {
             },
             choices: {
                 pick_prisoner: {
+                    targeted: true,
                     name: "Palace Jailer: exile target creature an opponent controls",
                     validateAnswer: (state, _choice, answer, chooserId) => {
                         const t = (answer as { target?: unknown })?.target;

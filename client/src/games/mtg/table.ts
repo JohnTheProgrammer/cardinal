@@ -65,6 +65,21 @@ const PHASES = ['untap', 'upkeep', 'draw', 'main1', 'combat_start', 'combat_atta
 // apart; the bands are now the single source and the rows follow them.
 const ROW_V2 = BF_ROWS;
 
+// ─── Hand + row pitch: DERIVED from card geometry (batch 10 A) ───────────────
+// Hand cards are 150×210 sprites; the scale that fits the hand band with an
+// 8px inset top and bottom is (band − 16) / 210, and the resting row sits at
+// the band's exact center — the old hardcoded y (960) predated the batch 9
+// band resize and left card tops poking into the battlefield.
+const HAND_SCALE = (GRID.play.hand.h - 16) / MTG_CARD_H;      // ≈ 0.743
+const HAND_Y = GRID.play.hand.y + GRID.play.hand.h / 2;        // band center
+// A TAPPED permanent rotates 90°: its bounding box is PERM_H (118) wide. The
+// default row pitch fits every card in the row FULLY TAPPED with 6px of air —
+// zero overlap up to ⌊rowWidth/PERM_UNIT⌋ cards; beyond that placeLine's fan
+// compression takes over deliberately (a crowded row reads as a fan).
+const PERM_UNIT = PERM_H + 6;
+/** Horizontal inset battlefield rows keep from the band edge. */
+const ROW_INSET = 40;
+
 // Canonical click-stage-confirm (docs/interactions.md): target clicks STAGE;
 // the ConfirmBar is the only commit for casts/abilities. Combat composition
 // keeps its dedicated confirm button (same pattern, multi-select).
@@ -103,7 +118,7 @@ export class MtgTable extends Container {
   private fallbackPanel = new Container();
   private channelButton!: Container;
   private channelLabel!: Text;
-  private L = { row: ROW_V2, rowCenterX: GRID.playCenterX, handY: 960, panelX: 268, panelMineY: 850, panelTheirsY: 120 };
+  private L = { row: ROW_V2, rowCenterX: GRID.playCenterX, handY: HAND_Y, panelX: 268, panelMineY: 850, panelTheirsY: 120 };
   private carry = new CarryMachine<MtgCardInstance, MtgCardSprite>({
     onPickup: sprite => {
       this.hideInspector();
@@ -1023,8 +1038,8 @@ export class MtgTable extends Container {
     // Fixed pitch, but COMPRESS to keep a crowded row on one line (each row is a
     // semantic band now — creatures/perms/lands — so there's no spare line to
     // wrap onto). Cards tuck closer together, like a hand fan, when a row is full.
-    const baseUnit = PERM_W + 18;
-    const avail = GRID.play.w - 40; // wider battlefield rows (batch 4 D)
+    const baseUnit = PERM_UNIT; // fits a fully TAPPED card per slot — see derivation above
+    const avail = GRID.play.w - 2 * ROW_INSET;
     const unit = total * baseUnit > avail && total > 0 ? avail / total : baseUnit;
     let cum = 0;
     cards.forEach((card, i) => {
@@ -1046,6 +1061,7 @@ export class MtgTable extends Container {
         animateProps(sprite, { x, y }, { duration: 240, ease: easings.quadOut });
       }
       sprite.update(state, card);
+      (sprite as PermanentSprite & { dressBaseZ?: number }).dressBaseZ = 0;
       this.dressPermanent(sprite, actions, perspective);
     });
   }
@@ -1064,9 +1080,9 @@ export class MtgTable extends Container {
       // FIXED pitch, uniform grid slots (user: rows should snap like GA's) —
       // overflow WRAPS onto the band's spare line instead of compressing.
       // A card with attachments is a PILE: it reserves two slots.
-      const unit = PERM_W + 18;
+      const unit = PERM_UNIT;
       const weights = cards.map(c => (wide?.has(c.id) ? 2 : 1));
-      const maxSlots = Math.floor((GRID.play.w - 80) / unit);
+      const maxSlots = Math.floor((GRID.play.w - 2 * ROW_INSET) / unit);
       // split into (at most) two lines by slot budget
       const lines: { cards: MtgCardInstance[]; weights: number[] }[] = [{ cards: [], weights: [] }];
       let used = 0;
@@ -1136,8 +1152,17 @@ export class MtgTable extends Container {
       if (hostSprite) {
         const k = (pileDepth.get(hostId) ?? 0) + 1;
         pileDepth.set(hostId, k);
-        hostSprite.zIndex = 10;
-        sprite.zIndex = 10 - k;
+        // PILE z contract (batch 10 C): the host must stay on top of its pile
+        // through EVERY re-dress. dressPermanent adds affordance tiers (+20
+        // selectable / +30 stack-targeted / +40 staged) to a per-sprite BASE —
+        // the old raw zIndex writes (host 10, attachment 10−k) lost to those
+        // tiers whenever the attachment itself was actionable (Greaves' equip
+        // is green ⇒ 9+20 > 10), so a row reflow flipped the equipment on top
+        // of its creature. Bases now space WIDER than the largest tier (50 per
+        // pile step > 40) and the host is re-dressed after its base changes.
+        (hostSprite as PermanentSprite & { dressBaseZ?: number }).dressBaseZ = 100;
+        (sprite as PermanentSprite & { dressBaseZ?: number }).dressBaseZ = 100 - k * 50;
+        this.dressPermanent(hostSprite, actions, perspective);
         // Flatter peek (batch 8 F): mostly HORIZONTAL so tall piles stop
         // spilling across rows; -16 still exposes the name strip's line.
         const off = { x: k * 22, y: k * -16 };
@@ -1259,10 +1284,12 @@ export class MtgTable extends Container {
     this.handSprites = [];
     const hand = state.fields.hand[perspective] || [];
     const n = hand.length;
-    const gap = Math.min(112, n > 1 ? 1020 / (n - 1) : 0); // slimmer hand padding (batch 4 D)
+    // Fan pitch: cap at 112, else divide the band width MINUS one rendered
+    // card (the end cards' halves) so the fan can never overflow the band.
+    const gap = Math.min(112, n > 1 ? (GRID.play.hand.w - MTG_CARD_W * HAND_SCALE) / (n - 1) : 0);
     hand.forEach((card, i) => {
       const sprite = new MtgCardSprite(card, cardDefOf(card.entityId));
-      sprite.scale.set(0.74);
+      sprite.scale.set(HAND_SCALE);
       const staging = this.mode.kind === 'target' && this.mode.castCardId === card.id;
       const paying = this.mode.kind === 'payMana' && this.mode.cardId === card.id;
       if (staging) {
@@ -1826,7 +1853,7 @@ export class MtgTable extends Container {
   private commitPayMana(): void {
     if (this.mode.kind !== 'payMana') return;
     const action = this.mode.action;
-    this.cancelMode();
+    this.cancelMode(true); // committing — teardown only, no "cancelled" toast (batch 10 D)
     this.onIntent?.(action); // engine spends the floated mana first (CR 601.2g-h)
   }
 
@@ -2244,7 +2271,7 @@ export class MtgTable extends Container {
     // picker dismissal lives on the dim's own pointerdown (same-click hazard)
   }
 
-  private cancelMode(): void {
+  private cancelMode(committing = false): void {
     if (this.mode.kind === 'choicePick') {
       const cb = this.mode.onCancel;
       this.mode = { kind: 'none' };
@@ -2261,8 +2288,11 @@ export class MtgTable extends Container {
     const wasPaying = this.mode.kind === 'payMana';
     // Cancelling a manual cast keeps any floated mana IN THE POOL (real MTG —
     // the taps were real mana abilities); the cast alone is retracted. SAY so
-    // (batch 8 I-4: silent kept-floats read as "my lands are stuck tapped").
-    if (wasPaying && (this.match.state.counters.floating_mana[this.match.perspective] ?? '') !== '') {
+    // (batch 8 I-4: silent kept-floats read as "my lands are stuck tapped") —
+    // but NOT when the mode is being torn down by a successful CAST commit,
+    // which is about to SPEND that mana (batch 10 D: the cancel toast fired
+    // after every manual-pay cast).
+    if (!committing && wasPaying && (this.match.state.counters.floating_mana[this.match.perspective] ?? '') !== '') {
       this.toast.show('Cast cancelled — floated mana stays in your pool');
     }
     this.carry.cancel(); // delegate syncs the hand fan back

@@ -5,7 +5,7 @@ export const entomb = {
             id: 'entomb', name: 'Entomb', types: ['instant'], manaCost: 'B',
             text: 'Search your library for a card, put that card into your graveyard, then shuffle.',
             resolveEffect: (state, instance, controllerId, _targets) =>
-                postLibrarySearch(state, choiceTemplateId('entomb', 'search'), controllerId, {}, instance.id),
+                postLibrarySearch(state, choiceTemplateId('entomb', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
             choices: {
                 search: {
                     name: 'Entomb: search your library for a card',

@@ -8,7 +8,7 @@ export const expedition_map = {
                 chart: {
                     name: 'Expedition Map: tutor a land', manaCost: '2', tapCost: true, sacrificeSourceCost: true,
                     resolveEffect: (state, instance, controllerId, _targets) =>
-                        postLibrarySearch(state, choiceTemplateId('expedition_map', 'search'), controllerId, {}, instance.id),
+                        postLibrarySearch(state, choiceTemplateId('expedition_map', 'search'), controllerId, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 },
             },
             choices: {

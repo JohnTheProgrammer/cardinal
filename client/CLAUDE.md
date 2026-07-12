@@ -308,7 +308,7 @@ controller installs on `window`:
 - `__affordances()` → the current render's `AffordanceModel` (`affordances.ts`):
   every offer bucketed to the gesture that CLAIMS it (`claims.ts` registry) with
   its rendered affordance `kind` (`button` · `hand-card` · `permanent-menu` ·
-  `mana-source` · `choice-widget` (the 13 shape kinds) · `combat-stage` ·
+  `mana-source` · `choice-widget` (the 14 shape kinds) · `combat-stage` ·
   `fallback`), a `reachable` flag + `reason`, a composed `driveAction`, and
   `violations` (entries that are NOT reachable — a claimed offer whose subject is
   in no rendered zone, e.g. the `CAST_PREPARED_SPELL` class). It NEVER re-derives

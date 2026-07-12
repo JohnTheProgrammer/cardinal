@@ -10,7 +10,7 @@ export const survival_of_the_fittest = {
                     manaCost: 'G', costComponents: { discard: { count: 1, type: 'creature' } },
                     resolveEffect: (state, instance, _controller, _targets) =>
                         postLibrarySearch(state, choiceTemplateId('survival_of_the_fittest', 'search'),
-                            instance.counters!.controller as string, {}, instance.id),
+                            instance.counters!.controller as string, { source: (instance.counters?.source as string | undefined) ?? instance.id }, instance.id),
                 },
             },
             choices: {
