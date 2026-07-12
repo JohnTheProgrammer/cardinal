@@ -1,0 +1,8 @@
+{
+    "id": "teferi_emblem",
+    "name": "Emblem — Teferi",
+    "types": [
+        "emblem"
+    ],
+    "text": "Whenever you draw a card, exile target permanent an opponent controls."
+}

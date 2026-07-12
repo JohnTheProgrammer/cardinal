@@ -1,0 +1,13 @@
+{
+    "id": "mana_drain",
+    "name": "Mana Drain",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "UU",
+    "text": "Counter target spell. At the beginning of your next main phase, add an amount of {C} equal to that spell's mana value.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": []
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "id": "mystical_tutor",
+    "name": "Mystical Tutor",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Search your library for an instant or sorcery card, reveal it, then shuffle and put the card on top of your library."
+}

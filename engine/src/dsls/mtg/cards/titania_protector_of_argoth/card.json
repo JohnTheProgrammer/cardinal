@@ -1,0 +1,17 @@
+{
+    "id": "titania_protector_of_argoth",
+    "name": "Titania, Protector of Argoth",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3GG",
+    "text": "When Titania enters, return target land card from your graveyard to the battlefield. Whenever a land you control is put into a graveyard from the battlefield, create a 5/3 green Elemental creature token.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Elemental"
+    ],
+    "power": 5,
+    "toughness": 3
+}

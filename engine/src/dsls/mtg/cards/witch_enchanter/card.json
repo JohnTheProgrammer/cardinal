@@ -1,0 +1,16 @@
+{
+    "id": "witch_enchanter",
+    "name": "Witch Enchanter",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3W",
+    "text": "When this creature enters, destroy target artifact or enchantment an opponent controls. // Witch-Blessed Meadow (land back face).",
+    "subtypes": [
+        "Human",
+        "Warlock"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "backFace": "witch_blessed_meadow"
+}

@@ -1,0 +1,9 @@
+{
+    "id": "parallax_wave",
+    "name": "Parallax Wave",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "2WW",
+    "text": "Fading 5. Remove a fade counter from this enchantment: Exile target creature. When this enchantment leaves the battlefield, each player returns to the battlefield all cards they own exiled with it."
+}

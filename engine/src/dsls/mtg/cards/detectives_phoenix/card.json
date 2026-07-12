@@ -1,0 +1,41 @@
+{
+    "id": "detectives_phoenix",
+    "name": "Detective's Phoenix",
+    "types": [
+        "enchantment",
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "Bestow—{R}, Collect evidence 6. (To pay this bestow cost, pay {R} and exile cards with total mana value 6 or greater from your graveyard.)\nFlying, haste\nEnchanted creature gets +2/+2 and has flying and haste.\nYou may cast this card from your graveyard using its bestow ability.",
+    "subtypes": [
+        "Phoenix"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "flying": true,
+    "haste": true,
+    "bestow": {
+        "mana": "R",
+        "collectEvidence": {
+            "value": 6
+        }
+    },
+    "alternateCosts": {
+        "bestow": {
+            "name": "Bestow — {R}, Collect evidence 6",
+            "cost": {
+                "mana": "R",
+                "collectEvidence": {
+                    "value": 6
+                }
+            }
+        }
+    },
+    "graveyardCasting": {
+        "method": "bestow"
+    },
+    "staticAbilities": [
+        "bestow_strip",
+        "bestow_boost"
+    ]
+}

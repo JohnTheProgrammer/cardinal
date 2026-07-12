@@ -1,0 +1,17 @@
+{
+    "id": "anjes_ravager",
+    "name": "Anje's Ravager",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "This creature attacks each combat if able. Whenever this creature attacks, discard your hand, then draw three cards. Madness {1}{R}",
+    "subtypes": [
+        "Vampire",
+        "Berserker"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "madness": true,
+    "mustAttack": true
+}

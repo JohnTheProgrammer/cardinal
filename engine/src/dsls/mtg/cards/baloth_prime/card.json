@@ -1,0 +1,21 @@
+{
+    "id": "baloth_prime",
+    "name": "Baloth Prime",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3G",
+    "text": "This creature enters tapped with six stun counters on it. (If a permanent with a stun counter would become untapped, remove one from it instead.)\nWhenever you sacrifice a land, create a tapped 4/4 green Beast creature token and untap this creature.\n{4}, Sacrifice a land: You gain 2 life.",
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Beast"
+    ],
+    "power": 10,
+    "toughness": 10,
+    "entersTapped": true,
+    "entersWithCounters": {
+        "stun": 6
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "id": "brainstorm",
+    "name": "Brainstorm",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Draw three cards, then put two cards from your hand on top of your library in any order."
+}

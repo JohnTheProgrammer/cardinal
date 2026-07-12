@@ -1,0 +1,10 @@
+{
+    "id": "treasure_cruise",
+    "name": "Treasure Cruise",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "7U",
+    "text": "Delve. Draw three cards.",
+    "delve": true
+}

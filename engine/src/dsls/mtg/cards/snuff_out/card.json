@@ -1,0 +1,9 @@
+{
+    "id": "snuff_out",
+    "name": "Snuff Out",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "3B",
+    "text": "If you control a Swamp, you may pay 4 life rather than pay this spell's mana cost. Destroy target nonblack creature. It can't be regenerated."
+}

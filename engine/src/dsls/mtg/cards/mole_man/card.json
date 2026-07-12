@@ -1,0 +1,19 @@
+{
+    "id": "mole_man",
+    "name": "Mole Man, Moloid Master",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "You may play lands from your graveyard.\nLandfall — Whenever a land you control enters, create a 1/1 green Minion creature token named Moloid with \"Whenever this token attacks, you may mill a card.\"",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Villain"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "playLandsFromGraveyard": true
+}

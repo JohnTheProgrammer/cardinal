@@ -1,0 +1,9 @@
+{
+    "id": "mind_twist",
+    "name": "Mind Twist",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "XB",
+    "text": "Target player discards X cards at random."
+}

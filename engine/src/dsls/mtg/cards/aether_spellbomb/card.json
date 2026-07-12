@@ -1,0 +1,9 @@
+{
+    "id": "aether_spellbomb",
+    "name": "Aether Spellbomb",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "{U}, Sacrifice this artifact: Return target creature to its owner's hand. {1}, Sacrifice this artifact: Draw a card."
+}

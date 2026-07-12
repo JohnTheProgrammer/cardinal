@@ -1,0 +1,15 @@
+{
+    "id": "eternal_witness",
+    "name": "Eternal Witness",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1GG",
+    "text": "When this creature enters, you may return target card from your graveyard to your hand.",
+    "subtypes": [
+        "Human",
+        "Shaman"
+    ],
+    "power": 2,
+    "toughness": 1
+}

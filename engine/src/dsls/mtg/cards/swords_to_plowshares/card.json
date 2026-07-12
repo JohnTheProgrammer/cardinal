@@ -1,0 +1,15 @@
+{
+    "id": "swords_to_plowshares",
+    "name": "Swords to Plowshares",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "W",
+    "text": "Exile target creature. Its controller gains life equal to its power.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

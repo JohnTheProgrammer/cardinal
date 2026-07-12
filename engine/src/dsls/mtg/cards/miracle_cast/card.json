@@ -1,0 +1,8 @@
+{
+    "id": "miracle_cast",
+    "name": "Cast via Miracle",
+    "types": [
+        "choice"
+    ],
+    "text": "Cast this card for its miracle cost?"
+}

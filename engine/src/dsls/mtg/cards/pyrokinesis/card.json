@@ -1,0 +1,30 @@
+{
+    "id": "pyrokinesis",
+    "name": "Pyrokinesis",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "4RR",
+    "targetArity": {
+        "max": "any"
+    },
+    "text": "You may exile a red card from your hand rather than pay this spell's mana cost. Pyrokinesis deals 4 damage divided as you choose among any number of target creatures.",
+    "damageDivision": {
+        "total": 4,
+        "among": "creatures"
+    },
+    "independentTargets": true,
+    "alternateCosts": {
+        "pitch": {
+            "name": "Exile a red card from your hand",
+            "cost": {
+                "exileFromHand": {
+                    "colors": [
+                        "R"
+                    ],
+                    "count": 1
+                }
+            }
+        }
+    }
+}

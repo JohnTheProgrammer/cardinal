@@ -1,0 +1,25 @@
+{
+    "id": "michelangelo_weirdness_to_11",
+    "name": "Michelangelo, Weirdness to 11",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1G",
+    "text": "When Michelangelo enters, create a Mutagen token. (It's an artifact with \"{1}, {T}, Sacrifice this token: Put a +1/+1 counter on target creature. Activate only as a sorcery.\")\nIf one or more +1/+1 counters would be put on a creature you control, that many plus one +1/+1 counters are put on it instead.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Mutant",
+        "Ninja",
+        "Turtle"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "replacements": [
+        "mutant_might"
+    ]
+}

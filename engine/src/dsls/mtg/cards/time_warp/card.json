@@ -1,0 +1,9 @@
+{
+    "id": "time_warp",
+    "name": "Time Warp",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "3UU",
+    "text": "Target player takes an extra turn after this one."
+}

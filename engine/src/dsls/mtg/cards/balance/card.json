@@ -1,0 +1,9 @@
+{
+    "id": "balance",
+    "name": "Balance",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1W",
+    "text": "Each player chooses a number of lands they control equal to the number of lands controlled by the player who controls the fewest, then sacrifices the rest. Players discard cards and sacrifice creatures the same way."
+}

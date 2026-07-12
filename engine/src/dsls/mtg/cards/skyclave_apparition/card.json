@@ -1,0 +1,15 @@
+{
+    "id": "skyclave_apparition",
+    "name": "Skyclave Apparition",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1WW",
+    "text": "When this creature enters, exile up to one target nonland, nontoken permanent you don't control with mana value 4 or less. When this creature leaves the battlefield, the exiled card's owner creates an X/X blue Illusion creature token, where X is the mana value of the exiled card.",
+    "subtypes": [
+        "Kor",
+        "Spirit"
+    ],
+    "power": 2,
+    "toughness": 2
+}

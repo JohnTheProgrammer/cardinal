@@ -1,0 +1,15 @@
+{
+    "id": "voice_of_victory",
+    "name": "Voice of Victory",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Mobilize 2. Your opponents can't cast spells during your turn.",
+    "subtypes": [
+        "Human",
+        "Bard"
+    ],
+    "power": 1,
+    "toughness": 3
+}

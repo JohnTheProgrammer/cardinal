@@ -1,0 +1,15 @@
+{
+    "id": "jace_telepath_unbound",
+    "name": "Jace, Telepath Unbound",
+    "types": [
+        "planeswalker"
+    ],
+    "text": "+1: Up to one target creature gets -2/-0 until your next turn. −3: You may cast target instant or sorcery card from your graveyard this turn (exiled instead of regraved). −9: Emblem — whenever you cast a spell, target opponent mills five.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Jace"
+    ],
+    "loyalty": 5
+}

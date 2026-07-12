@@ -1,0 +1,9 @@
+{
+    "id": "hymn_to_tourach",
+    "name": "Hymn to Tourach",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "BB",
+    "text": "Target player discards two cards at random."
+}

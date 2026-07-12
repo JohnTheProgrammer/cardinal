@@ -1,0 +1,7 @@
+{
+    "id": "mulligan",
+    "name": "Keep your opening hand or take a London mulligan",
+    "types": [
+        "choice"
+    ]
+}

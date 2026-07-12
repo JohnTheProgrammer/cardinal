@@ -1,0 +1,8 @@
+{
+    "id": "jace_emblem",
+    "name": "Emblem — Jace",
+    "types": [
+        "emblem"
+    ],
+    "text": "Whenever you cast a spell, target opponent mills five cards."
+}

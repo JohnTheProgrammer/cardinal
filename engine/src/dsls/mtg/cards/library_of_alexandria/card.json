@@ -1,0 +1,13 @@
+{
+    "id": "library_of_alexandria",
+    "name": "Library of Alexandria",
+    "types": [
+        "land"
+    ],
+    "text": "{T}: Add {C}. {T}: Draw a card. Activate only if you have exactly seven cards in hand.",
+    "manaAbilities": {
+        "c": {
+            "produces": "C"
+        }
+    }
+}

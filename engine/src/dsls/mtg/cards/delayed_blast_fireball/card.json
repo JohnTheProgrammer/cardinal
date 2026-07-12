@@ -1,0 +1,13 @@
+{
+    "id": "delayed_blast_fireball",
+    "name": "Delayed Blast Fireball",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1RR",
+    "text": "Delayed Blast Fireball deals 2 damage to each opponent and each creature they control. If this spell was cast from exile, it deals 5 damage to each opponent and each creature they control instead.\nForetell {4}{R}{R}",
+    "foretell": {
+        "exileCost": "2",
+        "castCost": "4RR"
+    }
+}

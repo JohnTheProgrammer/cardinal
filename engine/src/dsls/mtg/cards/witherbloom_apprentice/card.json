@@ -1,0 +1,19 @@
+{
+    "id": "witherbloom_apprentice",
+    "name": "Witherbloom Apprentice",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "BG",
+    "text": "Magecraft — Whenever you cast or copy an instant or sorcery spell, each opponent loses 1 life and you gain 1 life.",
+    "subtypes": [
+        "Human",
+        "Druid"
+    ],
+    "colors": [
+        "B",
+        "G"
+    ],
+    "power": 2,
+    "toughness": 2
+}

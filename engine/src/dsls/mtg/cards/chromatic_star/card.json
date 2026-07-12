@@ -1,0 +1,36 @@
+{
+    "id": "chromatic_star",
+    "name": "Chromatic Star",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "{1}, {T}, Sacrifice this artifact: Add one mana of any color. When this artifact is put into a graveyard from the battlefield, draw a card.",
+    "manaAbilities": {
+        "w": {
+            "produces": "W",
+            "sacrificeSource": true,
+            "manaCost": "1"
+        },
+        "u": {
+            "produces": "U",
+            "sacrificeSource": true,
+            "manaCost": "1"
+        },
+        "b": {
+            "produces": "B",
+            "sacrificeSource": true,
+            "manaCost": "1"
+        },
+        "r": {
+            "produces": "R",
+            "sacrificeSource": true,
+            "manaCost": "1"
+        },
+        "g": {
+            "produces": "G",
+            "sacrificeSource": true,
+            "manaCost": "1"
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "doomed_traveler",
+    "name": "Doomed Traveler",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "W",
+    "text": "When Doomed Traveler dies, create a 1/1 white Spirit creature token with flying.",
+    "subtypes": [
+        "Human",
+        "Soldier"
+    ],
+    "power": 1,
+    "toughness": 1
+}

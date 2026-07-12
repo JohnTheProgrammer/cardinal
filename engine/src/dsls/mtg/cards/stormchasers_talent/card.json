@@ -1,0 +1,12 @@
+{
+    "id": "stormchasers_talent",
+    "name": "Stormchaser's Talent",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "U",
+    "text": "Class. When this Class enters, create a 1/1 Otter with prowess. {3}{U}: Level 2 — return target instant or sorcery from your graveyard to your hand. {5}{U}: Level 3 — whenever you cast an instant or sorcery, create an Otter.",
+    "subtypes": [
+        "Class"
+    ]
+}

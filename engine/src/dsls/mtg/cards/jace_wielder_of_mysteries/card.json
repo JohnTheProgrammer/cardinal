@@ -1,0 +1,17 @@
+{
+    "id": "jace_wielder_of_mysteries",
+    "name": "Jace, Wielder of Mysteries",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "1UUU",
+    "text": "If you would draw a card while your library has no cards in it, you win the game instead. +1: Target player mills two cards. Draw a card. −8: Draw seven cards. Then if your library has no cards in it, you win the game.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Jace"
+    ],
+    "loyalty": 4,
+    "winOnEmptyDraw": true
+}

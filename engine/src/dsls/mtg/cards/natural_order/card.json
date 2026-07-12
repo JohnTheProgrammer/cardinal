@@ -1,0 +1,18 @@
+{
+    "id": "natural_order",
+    "name": "Natural Order",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2GG",
+    "text": "As an additional cost to cast this spell, sacrifice a green creature. Search your library for a green creature card, put it onto the battlefield, then shuffle.",
+    "additionalCost": {
+        "sacrifice": {
+            "count": 1,
+            "type": "creature",
+            "colors": [
+                "G"
+            ]
+        }
+    }
+}

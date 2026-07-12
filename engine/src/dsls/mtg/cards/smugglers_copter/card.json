@@ -1,0 +1,15 @@
+{
+    "id": "smugglers_copter",
+    "name": "Smuggler's Copter",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2",
+    "text": "Flying. Whenever this Vehicle attacks or blocks, you may draw a card. If you do, discard a card. Crew 1",
+    "subtypes": [
+        "Vehicle"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "flying": true
+}

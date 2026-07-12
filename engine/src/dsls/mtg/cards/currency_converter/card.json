@@ -1,0 +1,9 @@
+{
+    "id": "currency_converter",
+    "name": "Currency Converter",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "Whenever you discard a card, you may exile that card from your graveyard.\n{2}, {T}: Draw a card, then discard a card.\n{T}: Put a card exiled with this artifact into its owner's graveyard. If it's a land card, create a Treasure token. If it's a nonland card, create a 2/2 black Rogue creature token."
+}

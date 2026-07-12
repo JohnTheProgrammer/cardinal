@@ -1,0 +1,9 @@
+{
+    "id": "goblin_bombardment",
+    "name": "Goblin Bombardment",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "1R",
+    "text": "Sacrifice a creature: This enchantment deals 1 damage to any target."
+}

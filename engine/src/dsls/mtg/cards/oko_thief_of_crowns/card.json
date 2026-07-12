@@ -1,0 +1,16 @@
+{
+    "id": "oko_thief_of_crowns",
+    "name": "Oko, Thief of Crowns",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "1GU",
+    "text": "+2: Create a Food token. +1: Target artifact or creature loses all abilities and becomes a green Elk creature with base power and toughness 3/3. −5: Exchange control of target artifact or creature you control and target creature an opponent controls with power 3 or less.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Oko"
+    ],
+    "loyalty": 4
+}

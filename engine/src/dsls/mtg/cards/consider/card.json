@@ -1,0 +1,9 @@
+{
+    "id": "consider",
+    "name": "Consider",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Surveil 1. Draw a card."
+}

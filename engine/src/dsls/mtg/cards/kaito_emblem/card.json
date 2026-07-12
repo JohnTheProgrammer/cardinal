@@ -1,0 +1,11 @@
+{
+    "id": "kaito_emblem",
+    "name": "Emblem — Kaito, Bane of Nightmares",
+    "types": [
+        "emblem"
+    ],
+    "text": "Ninjas you control get +1/+1.",
+    "staticAbilities": [
+        "ninja_anthem"
+    ]
+}

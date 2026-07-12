@@ -1,0 +1,24 @@
+{
+    "id": "aang_swift_savior",
+    "name": "Aang, Swift Savior",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1WU",
+    "text": "Flash\nFlying\nWhen Aang enters, airbend up to one other target creature or spell. (Exile it. While it's exiled, its owner may cast it for {2} rather than its mana cost.)\nWaterbend {8}: Transform Aang.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Avatar",
+        "Ally"
+    ],
+    "colors": [
+        "W",
+        "U"
+    ],
+    "power": 2,
+    "toughness": 3,
+    "flying": true
+}

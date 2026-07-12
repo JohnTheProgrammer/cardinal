@@ -1,0 +1,9 @@
+{
+    "id": "shifting_woodland",
+    "name": "Shifting Woodland",
+    "types": [
+        "land"
+    ],
+    "text": "This land enters tapped unless you control a Forest. {T}: Add {G}. Delirium — {2}{G}{G}: This land becomes a copy of target permanent card in your graveyard until end of turn. Activate only if there are four or more card types among cards in your graveyard.",
+    "producesMana": "G"
+}

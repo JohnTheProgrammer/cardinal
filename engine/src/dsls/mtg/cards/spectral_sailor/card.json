@@ -1,0 +1,16 @@
+{
+    "id": "spectral_sailor",
+    "name": "Spectral Sailor",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "U",
+    "text": "Flash. Flying. {3}{U}: Draw a card.",
+    "subtypes": [
+        "Spirit",
+        "Pirate"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "flying": true
+}

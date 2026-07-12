@@ -1,0 +1,15 @@
+{
+    "id": "fear_of_missing_out",
+    "name": "Fear of Missing Out",
+    "types": [
+        "enchantment",
+        "creature"
+    ],
+    "manaCost": "1R",
+    "text": "When Fear of Missing Out enters, discard a card, then draw a card.\nDelirium — Whenever Fear of Missing Out attacks for the first time each turn, if there are four or more card types among cards in your graveyard, untap target creature. After this phase, there is an additional combat phase.",
+    "subtypes": [
+        "Nightmare"
+    ],
+    "power": 2,
+    "toughness": 3
+}

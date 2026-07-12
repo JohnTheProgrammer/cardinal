@@ -1,0 +1,18 @@
+{
+    "id": "otter_token",
+    "name": "Otter",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "Prowess",
+    "colors": [
+        "U",
+        "R"
+    ],
+    "subtypes": [
+        "Otter"
+    ],
+    "power": 1,
+    "toughness": 1
+}

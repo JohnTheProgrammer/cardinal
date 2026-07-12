@@ -1,0 +1,15 @@
+{
+    "id": "mana_crypt",
+    "name": "Mana Crypt",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "0",
+    "text": "At the beginning of your upkeep, flip a coin. If you lose the flip, this artifact deals 3 damage to you. {T}: Add {C}{C}.",
+    "producesMana": "CC",
+    "manaAbilities": {
+        "cc": {
+            "produces": "CC"
+        }
+    }
+}

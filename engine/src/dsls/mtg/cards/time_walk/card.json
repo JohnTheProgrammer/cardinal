@@ -1,0 +1,9 @@
+{
+    "id": "time_walk",
+    "name": "Time Walk",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1U",
+    "text": "Take an extra turn after this one."
+}

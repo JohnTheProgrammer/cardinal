@@ -1,0 +1,17 @@
+{
+    "id": "esikas_chariot",
+    "name": "Esika's Chariot",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "3G",
+    "text": "When Esika's Chariot enters, create two 2/2 green Cat creature tokens. Whenever Esika's Chariot attacks, create a token that's a copy of target token you control. Crew 4",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Vehicle"
+    ],
+    "power": 4,
+    "toughness": 4
+}

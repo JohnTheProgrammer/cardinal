@@ -1,0 +1,16 @@
+{
+    "id": "boseiju_who_endures",
+    "name": "Boseiju, Who Endures",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "{T}: Add {G}. Channel — {1}{G}, Discard Boseiju, Who Endures: Destroy target artifact, enchantment, or nonbasic land an opponent controls. That player may search their library for a land card with a basic land type, put it onto the battlefield, then shuffle. This ability costs {1} less to activate for each legendary creature you control.",
+    "manaAbilities": {
+        "g": {
+            "produces": "G"
+        }
+    }
+}

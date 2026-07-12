@@ -1,0 +1,12 @@
+{
+    "id": "map_token",
+    "name": "Map",
+    "types": [
+        "artifact"
+    ],
+    "isToken": true,
+    "text": "{1}, {T}, Sacrifice this token: Target creature you control explores. Activate only as a sorcery.",
+    "subtypes": [
+        "Map"
+    ]
+}

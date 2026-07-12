@@ -1,0 +1,29 @@
+{
+    "id": "solitude",
+    "name": "Solitude",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3WW",
+    "text": "Flash. Lifelink. When this creature enters, exile up to one other target creature. That creature's controller gains life equal to its power. Evoke—Exile a white card from your hand.",
+    "subtypes": [
+        "Elemental",
+        "Incarnation"
+    ],
+    "power": 3,
+    "toughness": 2,
+    "lifelink": true,
+    "alternateCosts": {
+        "evoke": {
+            "name": "Evoke — exile a white card from your hand",
+            "cost": {
+                "exileFromHand": {
+                    "colors": [
+                        "W"
+                    ],
+                    "count": 1
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,12 @@
+{
+    "id": "pillage_the_bog",
+    "name": "Pillage the Bog",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "BG",
+    "text": "Look at the top X cards of your library, where X is twice the number of lands you control. Put one of them into your hand and the rest on the bottom of your library in a random order.\nPlot {1}{B}{G}",
+    "plot": {
+        "cost": "1BG"
+    }
+}

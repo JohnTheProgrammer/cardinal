@@ -1,0 +1,17 @@
+{
+    "id": "lorien_revealed",
+    "name": "Lórien Revealed",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "3UU",
+    "text": "Draw three cards. Islandcycling {1}.",
+    "cycling": {
+        "cost": "1",
+        "search": {
+            "subtypes": [
+                "Island"
+            ]
+        }
+    }
+}

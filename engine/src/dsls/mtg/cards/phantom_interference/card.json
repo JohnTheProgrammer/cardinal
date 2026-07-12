@@ -1,0 +1,26 @@
+{
+    "id": "phantom_interference",
+    "name": "Phantom Interference",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Spree. + {3}: Create a 2/2 white Spirit creature token with flying. + {1}: Counter target spell unless its controller pays {2}.",
+    "optionalCosts": {
+        "min": 1,
+        "options": {
+            "spirit": {
+                "cost": "3",
+                "name": "Create a 2/2 Spirit token"
+            },
+            "counter": {
+                "cost": "1",
+                "name": "Counter target spell unless its controller pays {2}",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        }
+    }
+}

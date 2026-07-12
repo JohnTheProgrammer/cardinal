@@ -1,0 +1,15 @@
+{
+    "id": "urborg_tomb_of_yawgmoth",
+    "name": "Urborg, Tomb of Yawgmoth",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "Each land is a Swamp in addition to its other land types.",
+    "staticAbilities": [
+        "swampify"
+    ],
+    "manaAbilities": {}
+}

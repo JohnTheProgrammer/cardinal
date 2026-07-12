@@ -1,0 +1,9 @@
+{
+    "id": "preordain",
+    "name": "Preordain",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "U",
+    "text": "Scry 2, then draw a card."
+}

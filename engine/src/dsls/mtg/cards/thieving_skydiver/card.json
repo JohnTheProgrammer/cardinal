@@ -1,0 +1,17 @@
+{
+    "id": "thieving_skydiver",
+    "name": "Thieving Skydiver",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "Kicker {X}. X can't be 0.\nFlying\nWhen this creature enters, if it was kicked, gain control of target artifact with mana value X or less. If that artifact is an Equipment, attach it to this creature.",
+    "subtypes": [
+        "Merfolk",
+        "Rogue"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "flying": true,
+    "multikicker": "1"
+}

@@ -1,0 +1,21 @@
+{
+    "id": "alpha_deathclaw",
+    "name": "Alpha Deathclaw",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "4BG",
+    "text": "Menace, trample\nWhen this creature enters or becomes monstrous, destroy target permanent.\n{5}{B}{G}: Monstrosity 4. (If this creature isn't monstrous, put four +1/+1 counters on it and it becomes monstrous.)",
+    "colors": [
+        "B",
+        "G"
+    ],
+    "subtypes": [
+        "Lizard",
+        "Mutant"
+    ],
+    "power": 6,
+    "toughness": 6,
+    "menace": true,
+    "trample": true
+}

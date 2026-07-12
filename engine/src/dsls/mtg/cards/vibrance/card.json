@@ -1,0 +1,24 @@
+{
+    "id": "vibrance",
+    "name": "Vibrance",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3(RG)(RG)",
+    "text": "Evoke {R/G}{R/G}\nWhen this creature enters, if {R}{R} was spent to cast it, this creature deals 3 damage to any target.\nWhen this creature enters, if {G}{G} was spent to cast it, search your library for a land card, reveal it, put it into your hand, then shuffle. You gain 2 life.",
+    "subtypes": [
+        "Elemental",
+        "Incarnation"
+    ],
+    "power": 4,
+    "toughness": 4,
+    "tracksColorsSpent": true,
+    "alternateCosts": {
+        "evoke": {
+            "name": "Evoke {R/G}{R/G}",
+            "cost": {
+                "mana": "(RG)(RG)"
+            }
+        }
+    }
+}

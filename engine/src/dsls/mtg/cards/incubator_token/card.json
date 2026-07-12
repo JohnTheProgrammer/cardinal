@@ -1,0 +1,13 @@
+{
+    "id": "incubator_token",
+    "name": "Incubator",
+    "types": [
+        "artifact"
+    ],
+    "isToken": true,
+    "text": "{2}: Transform this token.",
+    "subtypes": [
+        "Incubator"
+    ],
+    "backFace": "phyrexian_token"
+}

@@ -1,0 +1,7 @@
+{
+    "id": "shockland_entry",
+    "name": "Pay life? (Otherwise it enters tapped)",
+    "types": [
+        "choice"
+    ]
+}

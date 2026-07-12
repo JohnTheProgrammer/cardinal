@@ -1,0 +1,15 @@
+{
+    "id": "jacked_rabbit",
+    "name": "Jacked Rabbit",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "X1W",
+    "text": "Ravenous. Whenever this creature attacks, create a number of 1/1 white Rabbit creature tokens equal to this creature's power.",
+    "subtypes": [
+        "Rabbit",
+        "Warrior"
+    ],
+    "power": 1,
+    "toughness": 2
+}

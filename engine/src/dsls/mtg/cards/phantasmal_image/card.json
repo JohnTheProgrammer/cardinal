@@ -1,0 +1,15 @@
+{
+    "id": "phantasmal_image",
+    "name": "Phantasmal Image",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "You may have this creature enter as a copy of any creature on the battlefield, except it's an Illusion in addition to its other types and it has \"When this creature becomes the target of a spell or ability, sacrifice it.\"",
+    "subtypes": [
+        "Illusion"
+    ],
+    "power": 0,
+    "toughness": 0,
+    "asEntersDecision": true
+}

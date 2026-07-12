@@ -1,0 +1,7 @@
+{
+    "id": "pay_or_counter",
+    "name": "Pay the ransom, or your spell is countered",
+    "types": [
+        "choice"
+    ]
+}

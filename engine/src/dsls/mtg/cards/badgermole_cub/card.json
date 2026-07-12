@@ -1,0 +1,22 @@
+{
+    "id": "badgermole_cub",
+    "name": "Badgermole Cub",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1G",
+    "text": "When this creature enters, earthbend 1. (Target land you control becomes a 0/0 creature with haste that's still a land. Put a +1/+1 counter on it. When it dies or is exiled, return it to the battlefield tapped.)\nWhenever you tap a creature for mana, add an additional {G}.",
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Badger",
+        "Mole"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "manaProductionBonus": {
+        "whenCreature": true,
+        "add": "G"
+    }
+}

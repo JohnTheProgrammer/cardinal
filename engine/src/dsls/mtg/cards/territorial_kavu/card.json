@@ -1,0 +1,21 @@
+{
+    "id": "territorial_kavu",
+    "name": "Territorial Kavu",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "RG",
+    "text": "Domain — Territorial Kavu's power and toughness are each equal to the number of basic land types among lands you control. Whenever this creature attacks, choose one — • Discard a card. If you do, draw a card. • Exile up to one target card from a graveyard.",
+    "subtypes": [
+        "Kavu"
+    ],
+    "colors": [
+        "R",
+        "G"
+    ],
+    "power": 0,
+    "toughness": 0,
+    "staticAbilities": [
+        "kavu_domain"
+    ]
+}

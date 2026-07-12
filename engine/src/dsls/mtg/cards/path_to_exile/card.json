@@ -1,0 +1,15 @@
+{
+    "id": "path_to_exile",
+    "name": "Path to Exile",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "W",
+    "text": "Exile target creature. Its controller may search their library for a basic land card, put that card onto the battlefield tapped, then shuffle.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "id": "barrowgoyf",
+    "name": "Barrowgoyf",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2B",
+    "text": "Deathtouch, lifelink. Barrowgoyf's power is equal to the number of card types among cards in all graveyards and its toughness is equal to that number plus 1. Whenever this creature deals combat damage to a player, you may mill that many cards. If you do, you may put a creature card from among them into your hand.",
+    "subtypes": [
+        "Lhurgoyf"
+    ],
+    "power": 0,
+    "toughness": 1,
+    "deathtouch": true,
+    "lifelink": true,
+    "staticAbilities": [
+        "goyf_cda"
+    ]
+}

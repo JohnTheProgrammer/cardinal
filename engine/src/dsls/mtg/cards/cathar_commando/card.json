@@ -1,0 +1,15 @@
+{
+    "id": "cathar_commando",
+    "name": "Cathar Commando",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Flash. {1}, Sacrifice this creature: Destroy target artifact or enchantment.",
+    "subtypes": [
+        "Human",
+        "Soldier"
+    ],
+    "power": 3,
+    "toughness": 1
+}

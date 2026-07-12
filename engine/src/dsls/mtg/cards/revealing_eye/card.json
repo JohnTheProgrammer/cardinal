@@ -1,0 +1,15 @@
+{
+    "id": "revealing_eye",
+    "name": "Revealing Eye",
+    "types": [
+        "creature"
+    ],
+    "text": "Menace. When this creature transforms into Revealing Eye, target opponent reveals their hand. You may choose a nonland card from it. If you do, that player discards that card, then draws a card.",
+    "subtypes": [
+        "Eye",
+        "Horror"
+    ],
+    "power": 3,
+    "toughness": 4,
+    "menace": true
+}

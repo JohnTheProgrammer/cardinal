@@ -1,0 +1,19 @@
+{
+    "id": "dauthi_voidwalker",
+    "name": "Dauthi Voidwalker",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "BB",
+    "text": "Shadow. If a card would be put into an opponent's graveyard from anywhere, instead exile it with a void counter on it. {T}, Sacrifice this creature: Choose an exiled card an opponent owns with a void counter on it. You may play it this turn without paying its mana cost.",
+    "subtypes": [
+        "Dauthi",
+        "Rogue"
+    ],
+    "power": 3,
+    "toughness": 2,
+    "shadow": true,
+    "replacements": [
+        "dauthi_void"
+    ]
+}

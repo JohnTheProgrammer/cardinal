@@ -1,0 +1,8 @@
+{
+    "id": "jaya_emblem",
+    "name": "Emblem — Jaya, Fiery Negotiator",
+    "types": [
+        "emblem"
+    ],
+    "text": "Whenever you cast a red instant or sorcery spell, copy it twice. You may choose new targets for the copies."
+}

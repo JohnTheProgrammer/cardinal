@@ -1,0 +1,20 @@
+{
+    "id": "night_nurse_healer_of_heroes",
+    "name": "Night Nurse, Healer of Heroes",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Flash. Lifelink. When Night Nurse enters, choose target permanent card in your graveyard that was put there from anywhere this turn. Return it to your hand.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Doctor",
+        "Hero"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "lifelink": true
+}

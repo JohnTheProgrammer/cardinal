@@ -1,0 +1,33 @@
+{
+    "id": "ragavan_nimble_pilferer",
+    "name": "Ragavan, Nimble Pilferer",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "R",
+    "text": "Whenever Ragavan deals combat damage to a player, create a Treasure token and exile the top card of that player's library. Until end of turn, you may cast that card.\nDash {1}{R}",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Monkey",
+        "Pirate"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "alternateCosts": {
+        "dash": {
+            "name": "Dash {1}{R}",
+            "cost": {
+                "mana": "1R"
+            }
+        }
+    },
+    "modifiers": {
+        "dashing": {
+            "grantKeywords": [
+                "haste"
+            ]
+        }
+    }
+}

@@ -1,0 +1,21 @@
+{
+    "id": "brightglass_gearhulk",
+    "name": "Brightglass Gearhulk",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "GGWW",
+    "text": "First strike, trample. When this creature enters, you may search your library for up to two artifact, creature, and/or enchantment cards with mana value 1 or less, reveal them, put them into your hand, then shuffle.",
+    "subtypes": [
+        "Construct"
+    ],
+    "colors": [
+        "G",
+        "W"
+    ],
+    "power": 4,
+    "toughness": 4,
+    "firstStrike": true,
+    "trample": true
+}

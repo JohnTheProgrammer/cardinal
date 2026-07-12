@@ -1,0 +1,13 @@
+{
+    "id": "soporific_springs",
+    "name": "Soporific Springs",
+    "types": [
+        "land"
+    ],
+    "text": "As this land enters, you may pay 3 life. If you don't, it enters tapped. {T}: Add {U}.",
+    "manaAbilities": {
+        "u": {
+            "produces": "U"
+        }
+    }
+}

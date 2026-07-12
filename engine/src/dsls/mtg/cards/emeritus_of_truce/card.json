@@ -1,0 +1,15 @@
+{
+    "id": "emeritus_of_truce",
+    "name": "Emeritus of Truce",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1WW",
+    "text": "When this creature enters, target player creates a 1/1 white and black Inkling creature token with flying. Then if an opponent controls more creatures than you, this creature becomes prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+    "subtypes": [
+        "Cat",
+        "Cleric"
+    ],
+    "power": 3,
+    "toughness": 3
+}

@@ -1,0 +1,8 @@
+{
+    "id": "miracle_trigger",
+    "name": "Miracle",
+    "types": [
+        "ability"
+    ],
+    "text": "You may cast this card for its miracle cost."
+}

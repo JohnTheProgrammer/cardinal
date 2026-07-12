@@ -1,0 +1,15 @@
+{
+    "id": "twilight_diviner",
+    "name": "Twilight Diviner",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2B",
+    "text": "When this creature enters, surveil 2.\nWhenever one or more other creatures you control enter, if they entered or were cast from a graveyard, create a token that's a copy of one of them. This ability triggers only once each turn.",
+    "subtypes": [
+        "Elf",
+        "Cleric"
+    ],
+    "power": 3,
+    "toughness": 3
+}

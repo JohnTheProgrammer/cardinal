@@ -1,0 +1,18 @@
+{
+    "id": "construct_token",
+    "name": "Construct",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "isToken": true,
+    "text": "This token gets +1/+1 for each artifact you control.",
+    "subtypes": [
+        "Construct"
+    ],
+    "power": 0,
+    "toughness": 0,
+    "staticAbilities": [
+        "assembly"
+    ]
+}

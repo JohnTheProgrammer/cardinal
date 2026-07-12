@@ -1,0 +1,9 @@
+{
+    "id": "retrofitter_foundry",
+    "name": "Retrofitter Foundry",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "{3}: Untap this artifact.\n{2}, {T}: Create a 1/1 colorless Servo artifact creature token.\n{1}, {T}, Sacrifice a Servo: Create a 1/1 colorless Thopter artifact creature token with flying.\n{T}, Sacrifice a Thopter: Create a 4/4 colorless Construct artifact creature token."
+}

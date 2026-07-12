@@ -1,0 +1,37 @@
+{
+    "id": "death_greeters_champion",
+    "name": "Death-Greeter's Champion",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "Dash {3}{R}\nBackup 1 (When this creature enters, put a +1/+1 counter on target creature. If that's another creature, it also gains double strike until end of turn.)\nDouble strike",
+    "subtypes": [
+        "Human",
+        "Warrior"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "doubleStrike": true,
+    "alternateCosts": {
+        "dash": {
+            "name": "Dash {3}{R}",
+            "cost": {
+                "mana": "3R"
+            }
+        }
+    },
+    "modifiers": {
+        "dashing": {
+            "grantKeywords": [
+                "haste"
+            ]
+        },
+        "backup_ds": {
+            "grantKeywords": [
+                "doubleStrike"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

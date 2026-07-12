@@ -1,0 +1,19 @@
+{
+    "id": "haughty_djinn",
+    "name": "Haughty Djinn",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1UU",
+    "text": "Flying. Haughty Djinn's power is equal to the number of instant and sorcery cards in your graveyard. Instant and sorcery spells you cast cost {1} less to cast.",
+    "subtypes": [
+        "Djinn"
+    ],
+    "power": 0,
+    "toughness": 4,
+    "flying": true,
+    "staticAbilities": [
+        "power_cda",
+        "spell_discount"
+    ]
+}

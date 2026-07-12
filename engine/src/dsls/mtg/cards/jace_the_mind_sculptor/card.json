@@ -1,0 +1,16 @@
+{
+    "id": "jace_the_mind_sculptor",
+    "name": "Jace, the Mind Sculptor",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "2UU",
+    "text": "+2: Fateseal 1 a player. 0: Brainstorm. −1: Unsummon. −12: Exile target player's library; they shuffle their hand into it.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Jace"
+    ],
+    "loyalty": 3
+}

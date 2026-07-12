@@ -1,0 +1,7 @@
+{
+    "id": "legend_rule",
+    "name": "Legend rule: choose which copy to keep",
+    "types": [
+        "choice"
+    ]
+}

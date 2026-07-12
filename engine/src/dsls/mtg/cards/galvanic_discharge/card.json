@@ -1,0 +1,10 @@
+{
+    "id": "galvanic_discharge",
+    "name": "Galvanic Discharge",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "R",
+    "text": "Choose target creature or planeswalker. You get {E}{E}{E}, then you may pay any amount of {E}. Galvanic Discharge deals that much damage to that permanent.",
+    "validateTargets": "targetCreatureOrPlaneswalker"
+}

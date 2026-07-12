@@ -1,0 +1,20 @@
+{
+    "id": "hexdrinker",
+    "name": "Hexdrinker",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "G",
+    "text": "Level up {1} ({1}: Put a level counter on this. Level up only as a sorcery.)\nLEVEL 3-7: 4/4, protection from instants.\nLEVEL 8+: 6/6, protection from everything.",
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Snake"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "staticAbilities": [
+        "hex_pt"
+    ]
+}

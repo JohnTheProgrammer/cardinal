@@ -1,0 +1,9 @@
+{
+    "id": "unexpectedly_absent",
+    "name": "Unexpectedly Absent",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "XWW",
+    "text": "Put target nonland permanent into its owner's library just beneath the top X cards of that library."
+}

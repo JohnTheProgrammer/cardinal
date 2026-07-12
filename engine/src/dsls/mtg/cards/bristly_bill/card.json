@@ -1,0 +1,18 @@
+{
+    "id": "bristly_bill",
+    "name": "Bristly Bill, Spine Sower",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1G",
+    "text": "Landfall — Whenever a land you control enters, put a +1/+1 counter on target creature. {3}{G}{G}: Double the number of +1/+1 counters on each creature you control.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Plant",
+        "Druid"
+    ],
+    "power": 2,
+    "toughness": 2
+}

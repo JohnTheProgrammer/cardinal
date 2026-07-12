@@ -1,0 +1,14 @@
+{
+    "id": "together_as_one",
+    "name": "Together as One",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "6",
+    "targetArity": {
+        "min": 2,
+        "max": 2
+    },
+    "text": "Converge — Target player draws X cards, Together as One deals X damage to any target, and you gain X life, where X is the number of colors of mana spent to cast this spell.",
+    "tracksColorsSpent": true
+}

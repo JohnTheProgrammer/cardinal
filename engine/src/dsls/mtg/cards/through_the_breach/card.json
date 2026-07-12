@@ -1,0 +1,20 @@
+{
+    "id": "through_the_breach",
+    "name": "Through the Breach",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "4R",
+    "subtypes": [
+        "Arcane"
+    ],
+    "text": "You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice that creature at the beginning of the next end step. (Splice onto Arcane is vacuous in this pool — no other Arcane spells exist.)",
+    "modifiers": {
+        "rush_haste": {
+            "grantKeywords": [
+                "haste"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

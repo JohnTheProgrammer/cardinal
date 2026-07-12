@@ -1,0 +1,9 @@
+{
+    "id": "cut_down",
+    "name": "Cut Down",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "B",
+    "text": "Destroy target creature with total power and toughness 5 or less."
+}

@@ -1,0 +1,17 @@
+{
+    "id": "securitron_squadron",
+    "name": "Securitron Squadron",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Squad {3}. Vigilance. Whenever a creature token you control enters, put a +1/+1 counter on it.",
+    "subtypes": [
+        "Robot"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "vigilance": true,
+    "multikicker": "3"
+}

@@ -1,0 +1,9 @@
+{
+    "id": "chrome_mox",
+    "name": "Chrome Mox",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "0",
+    "text": "Imprint — When this artifact enters, you may exile a nonartifact, nonland card from your hand.\n{T}: Add one mana of any of the exiled card's colors."
+}

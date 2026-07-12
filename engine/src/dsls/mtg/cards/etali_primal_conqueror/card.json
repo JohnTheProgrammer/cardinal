@@ -1,0 +1,22 @@
+{
+    "id": "etali_primal_conqueror",
+    "name": "Etali, Primal Conqueror",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "5RR",
+    "text": "Trample\nWhen Etali enters, each player exiles cards from the top of their library until they exile a nonland card. You may cast any number of spells from among the nonland cards exiled this way without paying their mana costs.\n{9}{G/P}: Transform Etali. Activate only as a sorcery.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Elder",
+        "Dinosaur"
+    ],
+    "colors": [
+        "R"
+    ],
+    "power": 7,
+    "toughness": 7,
+    "trample": true
+}

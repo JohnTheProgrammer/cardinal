@@ -1,0 +1,13 @@
+{
+    "id": "sevinnes_reclamation",
+    "name": "Sevinne's Reclamation",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2W",
+    "text": "Return target permanent card with mana value 3 or less from your graveyard to the battlefield. If this spell was cast from a graveyard, you may copy this spell and may choose a new target for the copy. Flashback {4}{W}",
+    "graveyardCasting": {
+        "method": "flashback",
+        "destination": "exile"
+    }
+}

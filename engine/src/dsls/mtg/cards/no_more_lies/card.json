@@ -1,0 +1,17 @@
+{
+    "id": "no_more_lies",
+    "name": "No More Lies",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "WU",
+    "text": "Counter target spell unless its controller pays {3}. If that spell is countered this way, exile it instead of putting it into its owner's graveyard.",
+    "colors": [
+        "W",
+        "U"
+    ],
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": []
+    }
+}

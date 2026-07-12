@@ -1,0 +1,9 @@
+{
+    "id": "nights_whisper",
+    "name": "Night's Whisper",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1B",
+    "text": "You draw two cards and lose 2 life."
+}

@@ -1,0 +1,26 @@
+{
+    "id": "mox_diamond",
+    "name": "Mox Diamond",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "0",
+    "text": "If this artifact would enter, you may discard a land card instead. If you do, put this artifact onto the battlefield. If you don't, put it into its owner's graveyard.\n{T}: Add one mana of any color.",
+    "manaAbilities": {
+        "w": {
+            "produces": "W"
+        },
+        "u": {
+            "produces": "U"
+        },
+        "b": {
+            "produces": "B"
+        },
+        "r": {
+            "produces": "R"
+        },
+        "g": {
+            "produces": "G"
+        }
+    }
+}

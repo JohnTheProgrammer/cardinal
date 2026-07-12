@@ -1,0 +1,25 @@
+{
+    "id": "mystic_confluence",
+    "name": "Mystic Confluence",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "3UU",
+    "text": "Choose three. You may choose the same mode more than once.\n• Counter target spell unless its controller pays {3}.\n• Return target creature to its owner's hand.\n• Draw a card.",
+    "modal": {
+        "count": 3,
+        "options": {
+            "counter": {
+                "name": "Counter target spell unless its controller pays {3}",
+                "targeted": true
+            },
+            "bounce": {
+                "name": "Return target creature to its owner's hand",
+                "targeted": true
+            },
+            "draw": {
+                "name": "Draw a card"
+            }
+        }
+    }
+}

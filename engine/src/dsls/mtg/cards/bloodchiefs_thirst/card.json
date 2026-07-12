@@ -1,0 +1,18 @@
+{
+    "id": "bloodchiefs_thirst",
+    "name": "Bloodchief's Thirst",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "B",
+    "text": "Kicker {2}{B}. Destroy target creature or planeswalker with mana value 2 or less. If this spell was kicked, instead destroy target creature or planeswalker.",
+    "optionalCosts": {
+        "options": {
+            "kicked": {
+                "cost": "2B",
+                "name": "Kicker {2}{B}"
+            }
+        }
+    },
+    "validateTargets": "targetCreatureOrPlaneswalker"
+}

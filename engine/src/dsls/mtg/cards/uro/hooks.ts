@@ -1,0 +1,84 @@
+/** Bespoke hooks for uro — split from card.ts by migrate-cards-to-json.mjs
+ *  (tier D; data half in card.json). Recurring shapes here are the queue for
+ *  registry-helper promotion (3+ cards with the same hook → new primitive). */
+import { findEntity, getCardBehavior } from '../../../../engine/index.js';
+import { getMtgDsl } from '../../dsl-ref.js';
+import { MtgCardDef, MtgCounters, MtgEntityDef, MtgFields, abilityTemplateId, choiceTemplateId } from '../../types.js';
+import { chosenMethod, enterBattlefield, expireSourceNotOnBattlefield, gainLife, mintAbilityOnStack, postChoice } from '../../utils.js';
+
+export const alternateCosts: NonNullable<MtgCardDef['alternateCosts']> = {
+                escape: {
+                    name: 'Escape — {G}{G}{U}{U}, exile five other cards from your graveyard',
+                    cost: { mana: 'GGUU', exileFromGraveyard: { count: 5 } },
+                    available: (state, card) => {
+                        const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, card.id);
+                        return loc?.fieldName === 'graveyard' ? true : 'Escape casts from the graveyard.';
+                    },
+                },
+            };
+
+export const triggers: NonNullable<MtgCardDef['triggers']> = {
+                titan_gift: {
+                    on: ['PERMANENT_ENTERED', 'DECLARE_ATTACKERS'],
+                    label: 'gain 3 life, draw a card, then play a land',
+                    isExpired: expireSourceNotOnBattlefield,
+                    handle: (state, self, action, index) => {
+                        const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
+                        if (!controller) return [];
+                        if (action.type === 'PERMANENT_ENTERED' && (action.payload?.entityId as string | undefined) !== self.id) return [];
+                        if (action.type === 'DECLARE_ATTACKERS'
+                            && !((action.payload?.attackerIds as string[] | undefined) ?? []).includes(self.id)) return [];
+                        return [
+                            ...gainLife(state, controller, 3),
+                            { type: 'DRAW_CARD', payload: { playerId: controller } },
+                            ...postChoice(state, choiceTemplateId('uro', 'landfall'), controller, {}, index),
+                        ];
+                    },
+                },
+                escape_or_die: {
+                    on: 'PERMANENT_ENTERED',
+                    isExpired: expireSourceNotOnBattlefield,
+                    handle: (state, self, action, index) => {
+                        if ((action.payload?.entityId as string | undefined) !== self.id) return [];
+                        if (chosenMethod(self) === 'escape') return [];
+                        const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
+                        if (!controller) return [];
+                        return mintAbilityOnStack(state, abilityTemplateId('uro', 'sacrifice'), self.id, controller, [], index);
+                    },
+                },
+            };
+
+export const choices: NonNullable<MtgCardDef['choices']> = {
+                landfall: {
+                    name: 'Uro: put a land from your hand onto the battlefield? (or decline)',
+                    validateAnswer: (state, _choice, answer, chooserId) => {
+                        const t = (answer as { land?: unknown })?.land;
+                        if (t === null || t === undefined) return true;
+                        if (typeof t !== 'string') return 'Answer must be { land: <hand card id> } or { land: null }.';
+                        const card = (state.fields.hand[chooserId] || []).find(c => c.id === t);
+                        if (!card || !getCardBehavior(getMtgDsl(), card).types.includes('land')) {
+                            return `'${t}' is not a land card in your hand.`;
+                        }
+                        return true;
+                    },
+                    resolveChoice: (state, _choice, answer, chooserId) => {
+                        const t = (answer as { land?: string | null }).land;
+                        if (!t) return [];
+                        const card = (state.fields.hand[chooserId] || []).find(c => c.id === t);
+                        return card ? enterBattlefield(state, card, chooserId) : [];
+                    },
+                },
+            };
+
+export const abilities: NonNullable<MtgCardDef['abilities']> = {
+                sacrifice: {
+                    activated: false,
+                    name: 'Evoke: sacrifice this creature',
+                    resolveEffect: (state, instance, _c, _targets) => {
+                        const source = instance.counters?.source as string;
+                        const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, source);
+                        if (!loc || loc.fieldName !== 'battlefield') return [];
+                        return [{ type: 'CREATURE_DIED', payload: { entityId: source, toZone: 'graveyard', controllerId: loc.playerId!, permanentType: 'creature' } }];
+                    },
+                },
+            };

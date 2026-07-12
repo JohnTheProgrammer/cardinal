@@ -1,0 +1,24 @@
+{
+    "id": "eagles_of_the_north",
+    "name": "Eagles of the North",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "5W",
+    "text": "Flying. When this creature enters, creatures you control get +1/+0 and gain first strike until end of turn. Plainscycling {1}",
+    "subtypes": [
+        "Bird",
+        "Soldier"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "flying": true,
+    "cycling": {
+        "cost": "1",
+        "search": {
+            "subtypes": [
+                "Plains"
+            ]
+        }
+    }
+}

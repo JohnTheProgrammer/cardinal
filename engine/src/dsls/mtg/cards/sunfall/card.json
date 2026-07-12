@@ -1,0 +1,9 @@
+{
+    "id": "sunfall",
+    "name": "Sunfall",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "3WW",
+    "text": "Exile all creatures. Incubate X, where X is the number of creatures exiled this way."
+}

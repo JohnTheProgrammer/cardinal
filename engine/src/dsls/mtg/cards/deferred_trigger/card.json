@@ -1,0 +1,8 @@
+{
+    "id": "deferred_trigger",
+    "name": "Triggered ability",
+    "types": [
+        "ability"
+    ],
+    "text": ""
+}

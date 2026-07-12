@@ -1,0 +1,9 @@
+{
+    "id": "entomb",
+    "name": "Entomb",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "B",
+    "text": "Search your library for a card, put that card into your graveyard, then shuffle."
+}

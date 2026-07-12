@@ -1,0 +1,15 @@
+{
+    "id": "luminarch_aspirant",
+    "name": "Luminarch Aspirant",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "At the beginning of combat on your turn, put a +1/+1 counter on target creature you control.",
+    "subtypes": [
+        "Human",
+        "Cleric"
+    ],
+    "power": 1,
+    "toughness": 1
+}

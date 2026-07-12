@@ -1,0 +1,15 @@
+{
+    "id": "tishanas_tidebinder",
+    "name": "Tishana's Tidebinder",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2U",
+    "text": "Flash\nWhen this creature enters, counter up to one target activated or triggered ability. If an ability of an artifact, creature, or planeswalker is countered this way, that permanent loses all abilities for as long as this creature remains on the battlefield.",
+    "subtypes": [
+        "Merfolk",
+        "Wizard"
+    ],
+    "power": 3,
+    "toughness": 2
+}

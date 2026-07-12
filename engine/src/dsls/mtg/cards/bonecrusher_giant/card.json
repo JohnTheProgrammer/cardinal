@@ -1,0 +1,23 @@
+{
+    "id": "bonecrusher_giant",
+    "name": "Bonecrusher Giant",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "Whenever this creature becomes the target of a spell, this creature deals 2 damage to that spell's controller. // Stomp {1}{R}: Damage can't be prevented this turn. Stomp deals 2 damage to any target.",
+    "subtypes": [
+        "Giant"
+    ],
+    "power": 4,
+    "toughness": 3,
+    "adventure": true,
+    "alternateCosts": {
+        "adventure": {
+            "name": "Stomp {1}{R} — 2 damage to any target",
+            "cost": {
+                "mana": "1R"
+            }
+        }
+    }
+}

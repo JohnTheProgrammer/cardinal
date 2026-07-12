@@ -1,0 +1,8 @@
+{
+    "id": "miracle_reveal",
+    "name": "Reveal for Miracle",
+    "types": [
+        "choice"
+    ],
+    "text": "Reveal this card to trigger Miracle?"
+}

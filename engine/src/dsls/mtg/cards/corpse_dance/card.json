@@ -1,0 +1,26 @@
+{
+    "id": "corpse_dance",
+    "name": "Corpse Dance",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "2B",
+    "text": "Buyback {2}. Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.",
+    "optionalCosts": {
+        "max": 1,
+        "options": {
+            "buyback": {
+                "cost": "2",
+                "name": "Buyback {2}"
+            }
+        }
+    },
+    "modifiers": {
+        "rush_haste": {
+            "grantKeywords": [
+                "haste"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "id": "opt",
+    "name": "Opt",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Scry 1. Draw a card."
+}

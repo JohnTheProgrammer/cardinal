@@ -1,0 +1,17 @@
+{
+    "id": "spell_pierce",
+    "name": "Spell Pierce",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Counter target noncreature spell unless its controller pays {2}.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": [
+            {
+                "noncreature": true
+            }
+        ]
+    }
+}

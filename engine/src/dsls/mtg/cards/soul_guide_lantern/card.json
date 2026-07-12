@@ -1,0 +1,9 @@
+{
+    "id": "soul_guide_lantern",
+    "name": "Soul-Guide Lantern",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "When this artifact enters, exile target card from a graveyard. {T}, Sacrifice this artifact: Exile each opponent's graveyard. {1}, {T}, Sacrifice this artifact: Draw a card."
+}

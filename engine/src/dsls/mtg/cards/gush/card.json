@@ -1,0 +1,20 @@
+{
+    "id": "gush",
+    "name": "Gush",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "4U",
+    "text": "You may return two Islands you control to their owner's hand rather than pay this spell's mana cost. Draw two cards.",
+    "alternateCosts": {
+        "pitch": {
+            "name": "Return two Islands you control to their owner's hand",
+            "cost": {
+                "returnToHand": {
+                    "subtype": "Island",
+                    "count": 2
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "id": "exhume",
+    "name": "Exhume",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1B",
+    "text": "Each player puts a creature card from their graveyard onto the battlefield."
+}

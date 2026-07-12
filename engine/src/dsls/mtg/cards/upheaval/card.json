@@ -1,0 +1,9 @@
+{
+    "id": "upheaval",
+    "name": "Upheaval",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "4UU",
+    "text": "Return all permanents to their owners' hands."
+}

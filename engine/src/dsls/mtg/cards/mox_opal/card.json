@@ -1,0 +1,12 @@
+{
+    "id": "mox_opal",
+    "name": "Mox Opal",
+    "types": [
+        "artifact"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "manaCost": "0",
+    "text": "Metalcraft — {T}: Add one mana of any color. Activate only if you control three or more artifacts."
+}

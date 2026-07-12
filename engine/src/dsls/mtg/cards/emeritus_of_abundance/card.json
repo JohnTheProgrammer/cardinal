@@ -1,0 +1,17 @@
+{
+    "id": "emeritus_of_abundance",
+    "name": "Emeritus of Abundance",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "Vigilance\nThis creature enters prepared.\nWhenever this creature attacks, if you control eight or more lands, this creature becomes prepared.",
+    "subtypes": [
+        "Elf",
+        "Druid"
+    ],
+    "power": 3,
+    "toughness": 4,
+    "vigilance": true,
+    "entersPrepared": true
+}

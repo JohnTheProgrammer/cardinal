@@ -1,0 +1,18 @@
+{
+    "id": "shore_up",
+    "name": "Shore Up",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature you control",
+            {
+                "controller": "self"
+            }
+        ]
+    }
+}

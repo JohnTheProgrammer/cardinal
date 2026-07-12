@@ -1,0 +1,17 @@
+{
+    "id": "tear_asunder",
+    "name": "Tear Asunder",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1G",
+    "text": "Kicker {1}{B}. Exile target artifact or enchantment. If this spell was kicked, exile target nonland permanent instead.",
+    "optionalCosts": {
+        "options": {
+            "kicked": {
+                "cost": "1B",
+                "name": "Kicker {1}{B}"
+            }
+        }
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "id": "sentinel_of_the_nameless_city",
+    "name": "Sentinel of the Nameless City",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "Vigilance. Whenever this creature enters or attacks, create a Map token.",
+    "subtypes": [
+        "Merfolk",
+        "Warrior",
+        "Scout"
+    ],
+    "power": 3,
+    "toughness": 4,
+    "vigilance": true
+}

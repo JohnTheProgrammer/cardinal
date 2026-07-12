@@ -12,6 +12,11 @@
  *   C  like A, but REF_FIELDS may hold an imported utils helper (identifier →
  *      "name" ref) or a helper call with literal args (→ {"$": name, args}).
  *      Requires those helpers to be registered in cardData.ts.
+ *   D  the hooks SPLIT: literal/ref fields → card.json, every remaining
+ *      (function-bearing) field → a generated hooks.ts export typed
+ *      `NonNullable<MtgCardDef['<field>']>`, with the card.ts imports filtered
+ *      to identifiers the extracted code actually uses. Unregistered helpers
+ *      fall back to hooks extraction instead of failing.
  *
  * Ineligible always (left as card.ts for later tiers / hooks split):
  *   - any other top-level statement or extra export,
@@ -121,18 +126,24 @@ function tryMigrate(id) {
 
     if (externallyImported.has(id)) throw new Ineligible('module imported outside cards/index.ts');
 
-    // imports → name → module specifier (for ref/factory attribution)
+    // imports → local name → { spec, source name } (for ref/factory attribution
+    // and alias-preserving reconstruction: `import { orig as local }`)
     const imported = new Map();
     const body = [];
     for (const stmt of sf.statements) {
         if (ts.isImportDeclaration(stmt)) {
             const spec = stmt.moduleSpecifier.text;
             const nb = stmt.importClause?.namedBindings;
-            if (nb && ts.isNamedImports(nb)) for (const el of nb.elements) imported.set(el.name.text, spec);
+            if (nb && ts.isNamedImports(nb)) {
+                for (const el of nb.elements) {
+                    imported.set(el.name.text, { spec, source: el.propertyName?.text ?? el.name.text });
+                }
+            }
             continue;
         }
         body.push(stmt);
     }
+    const importSpec = name => imported.get(name)?.spec;
     if (body.length !== 1 || !ts.isVariableStatement(body[0])) throw new Ineligible('extra top-level statements');
     const stmtNode = body[0];
     if (!stmtNode.modifiers?.some(m => m.kind === ts.SyntaxKind.ExportKeyword)) throw new Ineligible('def not exported');
@@ -147,8 +158,9 @@ function tryMigrate(id) {
     if (ts.isCallExpression(init)) {
         if (TIER !== 'B') throw new Ineligible('factory call (tier B)');
         if (!ts.isIdentifier(init.expression)) throw new Ineligible('non-identifier callee');
-        const fname = init.expression.text;
-        if (!imported.has(fname)) throw new Ineligible(`callee '${fname}' not an import`);
+        const local = init.expression.text;
+        if (!imported.has(local)) throw new Ineligible(`callee '${local}' not an import`);
+        const fname = imported.get(local).source; // registry uses the real export name
         if (!registered.has(fname)) throw new Ineligible(`NEEDS-REGISTRATION: ${fname}`);
         const jsonArgs = init.arguments.map(a => literalToJson(a, sf));
         const data = { $card: fname, args: jsonArgs };
@@ -159,35 +171,86 @@ function tryMigrate(id) {
 
     if (!ts.isObjectLiteralExpression(init)) throw new Ineligible('def is not an object literal');
 
-    // ---- tiers A / C: object literal, per-field ----
+    // ---- tiers A / C / D: object literal, per-field ----
     const data = {};
+    const hookProps = []; // tier D: { key, code (leading trivia + initializer text) }
     for (const prop of init.properties) {
         if (!ts.isPropertyAssignment(prop)) throw new Ineligible(`non-plain property '${prop.getText(sf).slice(0, 40)}'`);
         const key = ts.isIdentifier(prop.name) || ts.isStringLiteral(prop.name) ? prop.name.text : null;
         if (key === null) throw new Ineligible('computed key');
         const value = prop.initializer;
 
-        if (REF_FIELDS.has(key) && TIER === 'C') {
-            if (ts.isIdentifier(value) && imported.get(value.text)?.endsWith('/utils.js')) {
-                if (!registered.has(value.text)) throw new Ineligible(`NEEDS-REGISTRATION: ${value.text}`);
-                data[key] = value.text;
-                usedHelpers.add(value.text);
+        if (REF_FIELDS.has(key) && (TIER === 'C' || TIER === 'D')) {
+            if (ts.isIdentifier(value) && importSpec(value.text)?.endsWith('/utils.js')
+                && registered.has(imported.get(value.text).source)) {
+                data[key] = imported.get(value.text).source;
+                usedHelpers.add(imported.get(value.text).source);
                 continue;
             }
             if (ts.isCallExpression(value) && ts.isIdentifier(value.expression)
-                && imported.get(value.expression.text)?.endsWith('/utils.js')) {
-                const fname = value.expression.text;
-                if (!registered.has(fname)) throw new Ineligible(`NEEDS-REGISTRATION: ${fname}`);
-                data[key] = { $: fname, args: value.arguments.map(a => literalToJson(a, sf)) };
-                usedHelpers.add(fname);
-                continue;
+                && importSpec(value.expression.text)?.endsWith('/utils.js')
+                && registered.has(imported.get(value.expression.text).source)) {
+                try {
+                    const jsonArgs = value.arguments.map(a => literalToJson(a, sf));
+                    data[key] = { $: imported.get(value.expression.text).source, args: jsonArgs };
+                    usedHelpers.add(imported.get(value.expression.text).source);
+                    continue;
+                } catch { /* non-literal args → fall through (hooks in tier D) */ }
+            }
+            if (TIER === 'C') {
+                const name = ts.isIdentifier(value) ? value.text
+                    : ts.isCallExpression(value) && ts.isIdentifier(value.expression) ? value.expression.text : null;
+                if (name && importSpec(name)?.endsWith('/utils.js') && !registered.has(imported.get(name).source)) {
+                    throw new Ineligible(`NEEDS-REGISTRATION: ${imported.get(name).source}`);
+                }
             }
         }
-        data[key] = literalToJson(value, sf); // throws Ineligible on anything non-literal
+
+        // A JSON card's id is DATA, full stop — a computed id keeps the card TS.
+        if (key === 'id' && !ts.isStringLiteral(value)) {
+            throw new Ineligible('non-literal id (system shell) — stays TS');
+        }
+
+        try {
+            data[key] = literalToJson(value, sf); // throws Ineligible on anything non-literal
+        } catch (e) {
+            if (TIER !== 'D') throw e;
+            // tier D: extract the field into hooks.ts, leading comments included.
+            const fullText = prop.getFullText(sf);
+            const leading = fullText.slice(0, prop.getStart(sf) - prop.getFullStart()).replace(/^\s*\n/, '');
+            hookProps.push({ key, node: value, code: `${leading.trimEnd() ? leading.trimEnd() + '\n' : ''}export const ${key}: NonNullable<MtgCardDef['${key}']> = ${value.getText(sf)};` });
+        }
     }
+
+    let hooksSource = null;
+    if (hookProps.length) {
+        // Which imported names does the extracted code reference?
+        const usedIds = new Set(['MtgCardDef']);
+        const collect = n => { if (ts.isIdentifier(n)) usedIds.add(n.text); n.forEachChild(collect); };
+        for (const p of hookProps) collect(p.node);
+        const importLines = [];
+        const bySpec = new Map();
+        for (const [local, { spec, source }] of imported) {
+            if (!usedIds.has(local)) continue;
+            if (!bySpec.has(spec)) bySpec.set(spec, []);
+            bySpec.get(spec).push(source === local ? local : `${source} as ${local}`);
+        }
+        if (!bySpec.get('../../types.js')?.includes('MtgCardDef')) {
+            bySpec.set('../../types.js', [...(bySpec.get('../../types.js') ?? []), 'MtgCardDef']);
+        }
+        for (const [spec, names] of [...bySpec].sort()) {
+            importLines.push(`import { ${names.sort().join(', ')} } from '${spec}';`);
+        }
+        hooksSource = `/** Bespoke hooks for ${id} — split from card.ts by migrate-cards-to-json.mjs\n`
+            + ` *  (tier D; data half in card.json). Recurring shapes here are the queue for\n`
+            + ` *  registry-helper promotion (3+ cards with the same hook → new primitive). */\n`
+            + importLines.join('\n') + '\n\n'
+            + hookProps.map(p => p.code).join('\n\n') + '\n';
+    }
+
     const notes = commentNotes(source);
-    if (notes) data.implNotes = notes;
-    return { data, helpers: [...usedHelpers] };
+    if (notes && !hookProps.length) data.implNotes = notes;
+    return { data, helpers: [...usedHelpers], hooksSource };
 }
 
 // ---------------------------------------------------------------- run
@@ -199,10 +262,11 @@ const dirs = readdirSync(CARDS_DIR, { withFileTypes: true })
 const migrated = [], skipped = [], needsRegistration = new Map();
 for (const id of dirs) {
     try {
-        const { data } = tryMigrate(id);
+        const { data, hooksSource } = tryMigrate(id);
         migrated.push(id);
         if (!DRY) {
             writeFileSync(join(CARDS_DIR, id, 'card.json'), JSON.stringify(data, null, 4) + '\n');
+            if (hooksSource) writeFileSync(join(CARDS_DIR, id, 'hooks.ts'), hooksSource);
             rmSync(join(CARDS_DIR, id, 'card.ts'));
         }
     } catch (e) {

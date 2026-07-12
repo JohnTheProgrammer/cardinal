@@ -1,0 +1,22 @@
+{
+    "id": "adeline",
+    "name": "Adeline, Resplendent Cathar",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1WW",
+    "text": "Vigilance. Adeline's power is equal to the number of creatures you control. Whenever you attack, for each opponent, create a 1/1 white Human creature token that's tapped and attacking that player or a planeswalker they control.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Knight"
+    ],
+    "power": 0,
+    "toughness": 4,
+    "vigilance": true,
+    "staticAbilities": [
+        "cathar_count"
+    ]
+}

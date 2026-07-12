@@ -1,0 +1,22 @@
+{
+    "id": "emperor_of_bones",
+    "name": "Emperor of Bones",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1B",
+    "text": "At the beginning of combat on your turn, exile up to one target card from a graveyard.\n{1}{B}: Adapt 2.\nWhenever one or more +1/+1 counters are put on this creature, put a creature card exiled with this creature onto the battlefield under your control with a finality counter on it. It gains haste. Sacrifice it at the beginning of the next end step.",
+    "subtypes": [
+        "Skeleton",
+        "Noble"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "modifiers": {
+        "bones_haste": {
+            "grantKeywords": [
+                "haste"
+            ]
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "id": "reprieve",
+    "name": "Reprieve",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1W",
+    "text": "Return target spell to its owner's hand. Draw a card."
+}

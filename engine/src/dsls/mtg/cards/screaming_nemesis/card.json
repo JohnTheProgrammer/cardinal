@@ -1,0 +1,15 @@
+{
+    "id": "screaming_nemesis",
+    "name": "Screaming Nemesis",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "Haste. Whenever Screaming Nemesis is dealt damage, it deals that much damage to any other target. If a player is dealt damage this way, they can't gain life for the rest of the game.",
+    "subtypes": [
+        "Spirit"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "haste": true
+}

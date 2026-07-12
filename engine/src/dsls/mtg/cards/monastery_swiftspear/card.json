@@ -1,0 +1,16 @@
+{
+    "id": "monastery_swiftspear",
+    "name": "Monastery Swiftspear",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "R",
+    "text": "Haste. Prowess (Whenever you cast a noncreature spell, this creature gets +1/+1 until end of turn.)",
+    "subtypes": [
+        "Human",
+        "Monk"
+    ],
+    "power": 1,
+    "toughness": 2,
+    "haste": true
+}

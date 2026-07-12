@@ -1,0 +1,10 @@
+{
+    "id": "sink_into_stupor",
+    "name": "Sink into Stupor",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1UU",
+    "text": "Return target spell or nonland permanent an opponent controls to its owner's hand. // Soporific Springs (land back face).",
+    "backFace": "soporific_springs"
+}

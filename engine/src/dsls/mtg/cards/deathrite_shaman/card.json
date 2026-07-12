@@ -1,0 +1,19 @@
+{
+    "id": "deathrite_shaman",
+    "name": "Deathrite Shaman",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "(BG)",
+    "text": "{T}: Exile target land card from a graveyard. Add one mana of any color.\n{B}, {T}: Exile target instant or sorcery card from a graveyard. Each opponent loses 2 life.\n{G}, {T}: Exile target creature card from a graveyard. You gain 2 life.",
+    "colors": [
+        "B",
+        "G"
+    ],
+    "subtypes": [
+        "Elf",
+        "Shaman"
+    ],
+    "power": 1,
+    "toughness": 2
+}

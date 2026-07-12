@@ -1,0 +1,8 @@
+{
+    "id": "bazaar_of_baghdad",
+    "name": "Bazaar of Baghdad",
+    "types": [
+        "land"
+    ],
+    "text": "{T}: Draw two cards, then discard three cards."
+}

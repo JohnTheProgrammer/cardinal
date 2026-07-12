@@ -1,0 +1,19 @@
+{
+    "id": "tamiyo_inquisitive_student",
+    "name": "Tamiyo, Inquisitive Student",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "U",
+    "text": "Flying. Whenever Tamiyo attacks, investigate. When you draw your third card in a turn, exile Tamiyo, then return her transformed. // Tamiyo, Seasoned Scholar.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Moonfolk",
+        "Wizard"
+    ],
+    "power": 0,
+    "toughness": 3,
+    "flying": true
+}

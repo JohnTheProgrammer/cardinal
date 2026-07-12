@@ -1,0 +1,11 @@
+{
+    "id": "nissa_emblem",
+    "name": "Emblem — Nissa, Who Shakes the World",
+    "types": [
+        "emblem"
+    ],
+    "text": "Lands you control have indestructible.",
+    "staticAbilities": [
+        "bedrock"
+    ]
+}

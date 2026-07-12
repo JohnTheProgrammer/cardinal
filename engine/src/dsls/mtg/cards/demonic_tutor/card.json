@@ -1,0 +1,9 @@
+{
+    "id": "demonic_tutor",
+    "name": "Demonic Tutor",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1B",
+    "text": "Search your library for a card, put that card into your hand, then shuffle."
+}

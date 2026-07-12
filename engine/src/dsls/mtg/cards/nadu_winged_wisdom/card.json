@@ -1,0 +1,23 @@
+{
+    "id": "nadu_winged_wisdom",
+    "name": "Nadu, Winged Wisdom",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1GU",
+    "text": "Flying\nCreatures you control have \"Whenever this creature becomes the target of a spell or ability, reveal the top card of your library. If it's a land card, put it onto the battlefield. Otherwise, put it into your hand. This ability triggers only twice each turn.\"",
+    "supertypes": [
+        "Legendary"
+    ],
+    "colors": [
+        "G",
+        "U"
+    ],
+    "subtypes": [
+        "Bird",
+        "Wizard"
+    ],
+    "power": 3,
+    "toughness": 4,
+    "flying": true
+}

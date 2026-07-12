@@ -1,0 +1,16 @@
+{
+    "id": "minsc_and_boo",
+    "name": "Minsc & Boo, Timeless Heroes",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "2RG",
+    "text": "On entry and at your upkeep: you may create Boo (legendary 1/1 trample haste). +1: three +1/+1 counters on a trampler/hasty creature. −2: sacrifice a creature — X damage where X is its power; Hamster: draw X.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Minsc"
+    ],
+    "loyalty": 3
+}

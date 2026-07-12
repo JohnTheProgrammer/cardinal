@@ -1,0 +1,17 @@
+{
+    "id": "shallow_grave",
+    "name": "Shallow Grave",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1B",
+    "text": "Return the top creature card of your graveyard to the battlefield. That creature gains haste until end of turn. Exile it at the beginning of the next end step.",
+    "modifiers": {
+        "rush_haste": {
+            "grantKeywords": [
+                "haste"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

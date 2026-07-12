@@ -1,0 +1,7 @@
+{
+    "id": "declare_blockers",
+    "name": "Declare blockers",
+    "types": [
+        "choice"
+    ]
+}

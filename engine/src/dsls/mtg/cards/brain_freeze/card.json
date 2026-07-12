@@ -1,0 +1,10 @@
+{
+    "id": "brain_freeze",
+    "name": "Brain Freeze",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1U",
+    "text": "Target player mills three cards. Storm (When you cast this spell, copy it for each spell cast before it this turn. You may choose new targets for the copies.)",
+    "storm": true
+}

@@ -1,0 +1,24 @@
+{
+    "id": "phyrexian_dragon_engine",
+    "name": "Phyrexian Dragon Engine",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "3",
+    "text": "Double strike\nWhen this creature enters from your graveyard, you may discard your hand. If you do, draw three cards.\nUnearth {3}{R}{R}",
+    "subtypes": [
+        "Phyrexian",
+        "Dragon"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "doubleStrike": true,
+    "modifiers": {
+        "unearth_haste": {
+            "grantKeywords": [
+                "haste"
+            ]
+        }
+    }
+}

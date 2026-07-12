@@ -1,0 +1,36 @@
+{
+    "id": "starting_town",
+    "name": "Starting Town",
+    "types": [
+        "land"
+    ],
+    "subtypes": [
+        "Town"
+    ],
+    "text": "This land enters tapped unless it's your first, second, or third turn of the game. {T}: Add {C}. {T}, Pay 1 life: Add one mana of any color.",
+    "manaAbilities": {
+        "c": {
+            "produces": "C"
+        },
+        "w": {
+            "produces": "W",
+            "lifeCost": 1
+        },
+        "u": {
+            "produces": "U",
+            "lifeCost": 1
+        },
+        "b": {
+            "produces": "B",
+            "lifeCost": 1
+        },
+        "r": {
+            "produces": "R",
+            "lifeCost": 1
+        },
+        "g": {
+            "produces": "G",
+            "lifeCost": 1
+        }
+    }
+}

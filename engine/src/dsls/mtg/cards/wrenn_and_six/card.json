@@ -1,0 +1,16 @@
+{
+    "id": "wrenn_and_six",
+    "name": "Wrenn and Six",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "RG",
+    "text": "+1: Return up to one target land card from your graveyard to your hand. −1: 1 damage to any target. −7: retrace emblem.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Wrenn"
+    ],
+    "loyalty": 3
+}

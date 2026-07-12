@@ -1,0 +1,8 @@
+{
+    "id": "chandra_emblem",
+    "name": "Emblem — Chandra",
+    "types": [
+        "emblem"
+    ],
+    "text": "Whenever you cast a spell, this emblem deals 5 damage to any target."
+}

@@ -1,0 +1,19 @@
+{
+    "id": "sheoldred",
+    "name": "Sheoldred, the Apocalypse",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2BB",
+    "text": "Deathtouch. Whenever you draw a card, you gain 2 life. Whenever an opponent draws a card, they lose 2 life.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Phyrexian",
+        "Praetor"
+    ],
+    "power": 4,
+    "toughness": 5,
+    "deathtouch": true
+}

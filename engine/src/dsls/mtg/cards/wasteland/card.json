@@ -1,0 +1,13 @@
+{
+    "id": "wasteland",
+    "name": "Wasteland",
+    "types": [
+        "land"
+    ],
+    "text": "{T}: Add {C}. {T}, Sacrifice this land: Destroy target nonbasic land.",
+    "manaAbilities": {
+        "c": {
+            "produces": "C"
+        }
+    }
+}

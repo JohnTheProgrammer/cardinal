@@ -1,0 +1,9 @@
+{
+    "id": "manamorphose",
+    "name": "Manamorphose",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1(RG)",
+    "text": "Add two mana in any combination of colors. Draw a card."
+}

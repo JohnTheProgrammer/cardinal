@@ -1,0 +1,12 @@
+{
+    "id": "clue_token",
+    "name": "Clue",
+    "types": [
+        "artifact"
+    ],
+    "isToken": true,
+    "text": "{2}, Sacrifice this token: Draw a card.",
+    "subtypes": [
+        "Clue"
+    ]
+}

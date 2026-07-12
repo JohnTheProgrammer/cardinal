@@ -1,0 +1,52 @@
+{
+    "id": "pentad_prism",
+    "name": "Pentad Prism",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2",
+    "text": "Sunburst (This artifact enters with a charge counter on it for each color of mana spent to cast it.)\nRemove a charge counter from Pentad Prism: Add one mana of any color.",
+    "tracksColorsSpent": true,
+    "manaAbilities": {
+        "w": {
+            "produces": "W",
+            "noTap": true,
+            "removeCounter": {
+                "counterKey": "charge",
+                "count": 1
+            }
+        },
+        "u": {
+            "produces": "U",
+            "noTap": true,
+            "removeCounter": {
+                "counterKey": "charge",
+                "count": 1
+            }
+        },
+        "b": {
+            "produces": "B",
+            "noTap": true,
+            "removeCounter": {
+                "counterKey": "charge",
+                "count": 1
+            }
+        },
+        "r": {
+            "produces": "R",
+            "noTap": true,
+            "removeCounter": {
+                "counterKey": "charge",
+                "count": 1
+            }
+        },
+        "g": {
+            "produces": "G",
+            "noTap": true,
+            "removeCounter": {
+                "counterKey": "charge",
+                "count": 1
+            }
+        }
+    }
+}

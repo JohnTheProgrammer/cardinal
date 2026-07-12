@@ -1,0 +1,20 @@
+{
+    "id": "lion_sash",
+    "name": "Lion Sash",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "{W}: Exile target card from a graveyard. If it was a permanent card, put a +1/+1 counter on this permanent. Equipped creature gets +1/+1 for each +1/+1 counter on this Equipment. Reconfigure {2}",
+    "subtypes": [
+        "Equipment",
+        "Cat"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "staticAbilities": [
+        "sash_boost",
+        "reconfigured"
+    ]
+}

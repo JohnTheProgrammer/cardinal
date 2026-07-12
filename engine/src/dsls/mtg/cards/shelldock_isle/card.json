@@ -1,0 +1,14 @@
+{
+    "id": "shelldock_isle",
+    "name": "Shelldock Isle",
+    "types": [
+        "land"
+    ],
+    "entersTapped": true,
+    "text": "Hideaway 4\nThis land enters tapped.\n{T}: Add {U}.\n{U}, {T}: You may play the exiled card without paying its mana cost if a library has twenty or fewer cards in it.",
+    "manaAbilities": {
+        "u": {
+            "produces": "U"
+        }
+    }
+}

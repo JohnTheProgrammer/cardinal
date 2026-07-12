@@ -1,0 +1,18 @@
+{
+    "id": "bloodtithe_harvester",
+    "name": "Bloodtithe Harvester",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "BR",
+    "text": "When this creature enters, create a Blood token. {T}, Sacrifice this creature: Target creature gets -X/-X until end of turn, where X is twice the number of Blood tokens you control. Activate only as a sorcery.",
+    "subtypes": [
+        "Vampire"
+    ],
+    "colors": [
+        "B",
+        "R"
+    ],
+    "power": 3,
+    "toughness": 2
+}

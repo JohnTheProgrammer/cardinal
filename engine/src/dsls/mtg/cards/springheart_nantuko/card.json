@@ -1,0 +1,31 @@
+{
+    "id": "springheart_nantuko",
+    "name": "Springheart Nantuko",
+    "types": [
+        "enchantment",
+        "creature"
+    ],
+    "manaCost": "1G",
+    "text": "Bestow {1}{G} (If you cast this card for its bestow cost, it's an Aura spell that's an enchantment. It becomes a creature if it's not attached to a creature.)\nEnchanted creature gets +1/+1.\nLandfall — Whenever a land you control enters, you may pay {1}{G} if this permanent is attached to a creature you control. If you do, create a token that's a copy of that creature. If you didn't create a token this way, create a 1/1 green Insect creature token.",
+    "subtypes": [
+        "Insect",
+        "Monk"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "bestow": {
+        "mana": "1G"
+    },
+    "alternateCosts": {
+        "bestow": {
+            "name": "Bestow {1}{G}",
+            "cost": {
+                "mana": "1G"
+            }
+        }
+    },
+    "staticAbilities": [
+        "bestow_strip",
+        "bestow_boost"
+    ]
+}

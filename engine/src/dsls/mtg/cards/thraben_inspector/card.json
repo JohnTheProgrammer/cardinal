@@ -1,0 +1,15 @@
+{
+    "id": "thraben_inspector",
+    "name": "Thraben Inspector",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "W",
+    "text": "When this creature enters, investigate.",
+    "subtypes": [
+        "Human",
+        "Soldier"
+    ],
+    "power": 1,
+    "toughness": 2
+}

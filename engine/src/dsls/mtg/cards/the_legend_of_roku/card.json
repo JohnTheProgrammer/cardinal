@@ -1,0 +1,12 @@
+{
+    "id": "the_legend_of_roku",
+    "name": "The Legend of Roku",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "2RR",
+    "text": "I — Exile the top three cards of your library; you may play them until the end of your next turn. II — Add one mana of any color. III — Exile this Saga, then return it transformed. // Avatar Roku.",
+    "subtypes": [
+        "Saga"
+    ]
+}

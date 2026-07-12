@@ -1,0 +1,29 @@
+{
+    "id": "relic_of_sauron",
+    "name": "Relic of Sauron",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "4",
+    "text": "{T}: Add two mana in any combination of {U}, {B}, and/or {R}.\n{3}, {T}: Draw two cards, then discard a card.",
+    "manaAbilities": {
+        "uu": {
+            "produces": "UU"
+        },
+        "ub": {
+            "produces": "UB"
+        },
+        "ur": {
+            "produces": "UR"
+        },
+        "bb": {
+            "produces": "BB"
+        },
+        "br": {
+            "produces": "BR"
+        },
+        "rr": {
+            "produces": "RR"
+        }
+    }
+}

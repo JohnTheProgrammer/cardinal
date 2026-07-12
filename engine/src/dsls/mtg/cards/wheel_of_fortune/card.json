@@ -1,0 +1,9 @@
+{
+    "id": "wheel_of_fortune",
+    "name": "Wheel of Fortune",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2R",
+    "text": "Each player discards their hand, then draws seven cards."
+}

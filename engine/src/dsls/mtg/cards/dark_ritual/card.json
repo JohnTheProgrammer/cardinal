@@ -1,0 +1,9 @@
+{
+    "id": "dark_ritual",
+    "name": "Dark Ritual",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "B",
+    "text": "Add {B}{B}{B}."
+}

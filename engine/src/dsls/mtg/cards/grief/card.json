@@ -1,0 +1,29 @@
+{
+    "id": "grief",
+    "name": "Grief",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2BB",
+    "text": "Menace. When this creature enters, target opponent reveals their hand. You choose a nonland card from it. That player discards that card. Evoke—Exile a black card from your hand.",
+    "subtypes": [
+        "Elemental",
+        "Incarnation"
+    ],
+    "power": 3,
+    "toughness": 2,
+    "menace": true,
+    "alternateCosts": {
+        "evoke": {
+            "name": "Evoke — exile a black card from your hand",
+            "cost": {
+                "exileFromHand": {
+                    "colors": [
+                        "B"
+                    ],
+                    "count": 1
+                }
+            }
+        }
+    }
+}

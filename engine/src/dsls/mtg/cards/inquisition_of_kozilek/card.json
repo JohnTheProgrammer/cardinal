@@ -1,0 +1,9 @@
+{
+    "id": "inquisition_of_kozilek",
+    "name": "Inquisition of Kozilek",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "B",
+    "text": "Target player reveals their hand. You choose a nonland card from it with mana value 3 or less. That player discards that card."
+}

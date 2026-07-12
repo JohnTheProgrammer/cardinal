@@ -1,0 +1,12 @@
+{
+    "id": "wishclaw_talisman",
+    "name": "Wishclaw Talisman",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1B",
+    "text": "This artifact enters with three wish counters on it. {1}, {T}, Remove a wish counter from this artifact: Search your library for a card, put it into your hand, then shuffle. An opponent gains control of this artifact. Activate only during your turn.",
+    "counters": {
+        "wish": 3
+    }
+}

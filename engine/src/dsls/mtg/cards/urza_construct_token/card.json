@@ -1,0 +1,19 @@
+{
+    "id": "urza_construct_token",
+    "name": "Construct",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "isToken": true,
+    "text": "This token gets +1/+1 for each artifact you control.",
+    "colors": [],
+    "subtypes": [
+        "Construct"
+    ],
+    "power": 0,
+    "toughness": 0,
+    "staticAbilities": [
+        "artifact_cda"
+    ]
+}

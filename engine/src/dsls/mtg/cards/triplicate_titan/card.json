@@ -1,0 +1,19 @@
+{
+    "id": "triplicate_titan",
+    "name": "Triplicate Titan",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "9",
+    "text": "Flying, vigilance, trample. When this creature dies, create a 3/3 Golem with flying, a 3/3 Golem with vigilance, and a 3/3 Golem with trample.",
+    "colors": [],
+    "subtypes": [
+        "Golem"
+    ],
+    "power": 9,
+    "toughness": 9,
+    "flying": true,
+    "vigilance": true,
+    "trample": true
+}

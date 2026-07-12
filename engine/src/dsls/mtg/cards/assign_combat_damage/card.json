@@ -1,0 +1,7 @@
+{
+    "id": "assign_combat_damage",
+    "name": "Assign combat damage",
+    "types": [
+        "choice"
+    ]
+}

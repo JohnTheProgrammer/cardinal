@@ -1,0 +1,26 @@
+{
+    "id": "coalition_relic",
+    "name": "Coalition Relic",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "3",
+    "text": "{T}: Add one mana of any color.\n{T}: Put a charge counter on this artifact.\nAt the beginning of your first main phase, remove all charge counters from this artifact. Add one mana of any color for each charge counter removed this way.",
+    "manaAbilities": {
+        "w": {
+            "produces": "W"
+        },
+        "u": {
+            "produces": "U"
+        },
+        "b": {
+            "produces": "B"
+        },
+        "r": {
+            "produces": "R"
+        },
+        "g": {
+            "produces": "G"
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "haywire_mite",
+    "name": "Haywire Mite",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "1",
+    "text": "When this creature dies, you gain 2 life. {G}, Sacrifice this creature: Exile target noncreature artifact or noncreature enchantment.",
+    "subtypes": [
+        "Insect"
+    ],
+    "power": 1,
+    "toughness": 1
+}

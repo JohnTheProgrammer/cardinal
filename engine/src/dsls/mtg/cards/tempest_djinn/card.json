@@ -1,0 +1,18 @@
+{
+    "id": "tempest_djinn",
+    "name": "Tempest Djinn",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "UUU",
+    "text": "Flying. Tempest Djinn gets +1/+0 for each basic Island you control.",
+    "subtypes": [
+        "Djinn"
+    ],
+    "power": 0,
+    "toughness": 4,
+    "flying": true,
+    "staticAbilities": [
+        "island_boost"
+    ]
+}

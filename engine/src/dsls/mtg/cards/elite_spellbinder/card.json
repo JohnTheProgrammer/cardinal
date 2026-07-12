@@ -1,0 +1,16 @@
+{
+    "id": "elite_spellbinder",
+    "name": "Elite Spellbinder",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2W",
+    "text": "Flying. When this creature enters, look at target opponent's hand. You may exile a nonland card from it. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to cast.",
+    "subtypes": [
+        "Human",
+        "Cleric"
+    ],
+    "power": 3,
+    "toughness": 1,
+    "flying": true
+}

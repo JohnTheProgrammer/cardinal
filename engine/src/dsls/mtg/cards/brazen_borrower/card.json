@@ -1,0 +1,26 @@
+{
+    "id": "brazen_borrower",
+    "name": "Brazen Borrower",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1UU",
+    "text": "Flash. Flying. This creature can block only creatures with flying. // Petty Theft {1}{U}: Return target nonland permanent an opponent controls to its owner's hand.",
+    "subtypes": [
+        "Faerie",
+        "Rogue"
+    ],
+    "power": 3,
+    "toughness": 1,
+    "flying": true,
+    "adventure": true,
+    "canBlockOnlyKeyword": "flying",
+    "alternateCosts": {
+        "adventure": {
+            "name": "Petty Theft {1}{U} — bounce an opponent's nonland permanent",
+            "cost": {
+                "mana": "1U"
+            }
+        }
+    }
+}

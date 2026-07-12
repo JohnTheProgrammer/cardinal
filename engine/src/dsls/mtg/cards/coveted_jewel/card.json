@@ -1,0 +1,26 @@
+{
+    "id": "coveted_jewel",
+    "name": "Coveted Jewel",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "6",
+    "text": "When Coveted Jewel enters, draw three cards.\n{T}: Add three mana of any one color.\nWhenever one or more creatures an opponent controls attack you and aren't blocked, that player draws three cards and gains control of Coveted Jewel. Untap it.",
+    "manaAbilities": {
+        "w": {
+            "produces": "WWW"
+        },
+        "u": {
+            "produces": "UUU"
+        },
+        "b": {
+            "produces": "BBB"
+        },
+        "r": {
+            "produces": "RRR"
+        },
+        "g": {
+            "produces": "GGG"
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "giver_of_runes",
+    "name": "Giver of Runes",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "W",
+    "text": "{T}: Another target creature you control gains protection from colorless or from the color of your choice until end of turn.",
+    "subtypes": [
+        "Kor",
+        "Cleric"
+    ],
+    "power": 1,
+    "toughness": 2
+}

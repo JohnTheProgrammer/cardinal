@@ -1,0 +1,21 @@
+{
+    "id": "vivi_ornitier",
+    "name": "Vivi Ornitier",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1UR",
+    "text": "{0}: Add X mana in any combination of {U} and/or {R}, where X is Vivi Ornitier's power. Activate only during your turn and only once each turn.\nWhenever you cast a noncreature spell, put a +1/+1 counter on Vivi Ornitier and it deals 1 damage to each opponent.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "colors": [
+        "U",
+        "R"
+    ],
+    "subtypes": [
+        "Wizard"
+    ],
+    "power": 0,
+    "toughness": 3
+}

@@ -1,0 +1,16 @@
+{
+    "id": "dack_fayden",
+    "name": "Dack Fayden",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "1UR",
+    "text": "+1: Target player draws two cards, then discards two cards. −2: Gain control of target artifact. −6: You get an emblem with \"Whenever you cast a spell that targets one or more permanents, gain control of those permanents.\"",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Dack"
+    ],
+    "loyalty": 3
+}

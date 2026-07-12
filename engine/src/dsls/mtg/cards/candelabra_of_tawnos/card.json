@@ -1,0 +1,9 @@
+{
+    "id": "candelabra_of_tawnos",
+    "name": "Candelabra of Tawnos",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "{X}, {T}: Untap X target lands."
+}

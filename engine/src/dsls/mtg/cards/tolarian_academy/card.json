@@ -1,0 +1,11 @@
+{
+    "id": "tolarian_academy",
+    "name": "Tolarian Academy",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "{T}: Add {U} for each artifact you control."
+}

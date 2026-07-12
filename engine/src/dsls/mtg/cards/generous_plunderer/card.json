@@ -1,0 +1,16 @@
+{
+    "id": "generous_plunderer",
+    "name": "Generous Plunderer",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1R",
+    "text": "Menace\nAt the beginning of your upkeep, you may create a Treasure token. When you do, target opponent creates a tapped Treasure token.\nWhenever this creature attacks, it deals damage to defending player equal to the number of artifacts they control.",
+    "subtypes": [
+        "Human",
+        "Rogue"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "menace": true
+}

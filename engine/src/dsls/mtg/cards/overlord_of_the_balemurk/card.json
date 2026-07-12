@@ -1,0 +1,27 @@
+{
+    "id": "overlord_of_the_balemurk",
+    "name": "Overlord of the Balemurk",
+    "types": [
+        "enchantment",
+        "creature"
+    ],
+    "manaCost": "3BB",
+    "text": "Impending 5 — {1}{B}. Whenever this permanent enters or attacks, mill four cards, then you may return a non-Avatar creature card or a planeswalker card from your graveyard to your hand.",
+    "subtypes": [
+        "Avatar",
+        "Horror"
+    ],
+    "power": 5,
+    "toughness": 5,
+    "staticAbilities": [
+        "impending_shell"
+    ],
+    "alternateCosts": {
+        "impending": {
+            "name": "Impending 5 — {1}{B}",
+            "cost": {
+                "mana": "1B"
+            }
+        }
+    }
+}

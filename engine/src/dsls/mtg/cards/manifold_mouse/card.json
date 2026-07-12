@@ -1,0 +1,38 @@
+{
+    "id": "manifold_mouse",
+    "name": "Manifold Mouse",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1R",
+    "text": "Offspring {2}. At the beginning of combat on your turn, target Mouse you control gains your choice of double strike or trample until end of turn.",
+    "subtypes": [
+        "Mouse",
+        "Soldier"
+    ],
+    "power": 1,
+    "toughness": 2,
+    "optionalCosts": {
+        "max": 1,
+        "options": {
+            "offspring": {
+                "cost": "2",
+                "name": "Offspring {2}"
+            }
+        }
+    },
+    "modifiers": {
+        "grant_trample": {
+            "grantKeywords": [
+                "trample"
+            ],
+            "untilEndOfTurn": true
+        },
+        "grant_double_strike": {
+            "grantKeywords": [
+                "doubleStrike"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

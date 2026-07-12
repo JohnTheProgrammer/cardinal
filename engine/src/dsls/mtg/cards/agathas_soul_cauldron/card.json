@@ -1,0 +1,26 @@
+{
+    "id": "agathas_soul_cauldron",
+    "name": "Agatha's Soul Cauldron",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2",
+    "text": "You may spend mana as though it were mana of any color to activate abilities of creatures you control.\nCreatures you control with +1/+1 counters on them have all activated abilities of all creature cards exiled with Agatha's Soul Cauldron.\n{T}: Exile target card from a graveyard. When a creature card is exiled this way, put a +1/+1 counter on target creature you control.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "anyColorForAbilities": {
+        "sourceTypes": [
+            "creature"
+        ]
+    },
+    "graftsExiledAbilities": {
+        "donorTypes": [
+            "creature"
+        ],
+        "recipientTypes": [
+            "creature"
+        ],
+        "recipientCounter": "plus1"
+    }
+}

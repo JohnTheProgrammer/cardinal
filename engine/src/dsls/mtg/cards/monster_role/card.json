@@ -1,0 +1,17 @@
+{
+    "id": "monster_role",
+    "name": "Monster Role",
+    "types": [
+        "enchantment"
+    ],
+    "isToken": true,
+    "art": "monstrous_rage",
+    "text": "Enchanted creature gets +1/+1 and has trample.",
+    "subtypes": [
+        "Aura",
+        "Role"
+    ],
+    "staticAbilities": [
+        "role_buff"
+    ]
+}

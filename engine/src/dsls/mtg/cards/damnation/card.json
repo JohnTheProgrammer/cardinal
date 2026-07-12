@@ -1,0 +1,9 @@
+{
+    "id": "damnation",
+    "name": "Damnation",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2BB",
+    "text": "Destroy all creatures. They can't be regenerated."
+}

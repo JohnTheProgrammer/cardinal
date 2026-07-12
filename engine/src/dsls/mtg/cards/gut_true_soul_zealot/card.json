@@ -1,0 +1,18 @@
+{
+    "id": "gut_true_soul_zealot",
+    "name": "Gut, True Soul Zealot",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "Whenever you attack, you may sacrifice another creature or an artifact. If you do, create a 4/1 black Skeleton creature token with menace that's tapped and attacking.\nChoose a Background",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Goblin",
+        "Shaman"
+    ],
+    "power": 2,
+    "toughness": 2
+}

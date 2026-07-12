@@ -1,0 +1,9 @@
+{
+    "id": "imperial_seal",
+    "name": "Imperial Seal",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "B",
+    "text": "Search your library for a card, then shuffle and put that card on top of it. You lose 2 life."
+}

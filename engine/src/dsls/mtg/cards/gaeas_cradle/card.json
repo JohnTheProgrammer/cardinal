@@ -1,0 +1,11 @@
+{
+    "id": "gaeas_cradle",
+    "name": "Gaea's Cradle",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "{T}: Add {G} for each creature you control."
+}

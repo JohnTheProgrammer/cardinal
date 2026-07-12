@@ -1,0 +1,23 @@
+{
+    "id": "sylvan_safekeeper",
+    "name": "Sylvan Safekeeper",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "G",
+    "text": "Sacrifice a land: Target creature you control gains shroud until end of turn.",
+    "subtypes": [
+        "Human",
+        "Wizard"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "modifiers": {
+        "safekeep": {
+            "grantKeywords": [
+                "shroud"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

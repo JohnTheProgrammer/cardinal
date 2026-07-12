@@ -1,0 +1,14 @@
+{
+    "id": "tarfire",
+    "name": "Tarfire",
+    "types": [
+        "kindred",
+        "instant"
+    ],
+    "manaCost": "R",
+    "text": "Tarfire deals 2 damage to any target.",
+    "subtypes": [
+        "Goblin"
+    ],
+    "validateTargets": "targetCreatureOrPlayer"
+}

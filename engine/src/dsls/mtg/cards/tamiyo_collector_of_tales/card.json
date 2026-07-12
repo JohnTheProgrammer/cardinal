@@ -1,0 +1,23 @@
+{
+    "id": "tamiyo_collector_of_tales",
+    "name": "Tamiyo, Collector of Tales",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "2GU",
+    "text": "Spells and abilities your opponents control can't cause you to discard cards or sacrifice permanents.\n+1: Choose a nonland card name, then reveal the top four cards of your library. Put all cards with the chosen name from among them into your hand and the rest into your graveyard.\n−3: Return target card from your graveyard to your hand.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Tamiyo"
+    ],
+    "colors": [
+        "G",
+        "U"
+    ],
+    "loyalty": 5,
+    "replacements": [
+        "no_forced_discard_sac"
+    ]
+}

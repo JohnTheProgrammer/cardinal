@@ -1,0 +1,18 @@
+{
+    "id": "stern_scolding",
+    "name": "Stern Scolding",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Counter target creature spell with power or toughness 2 or less.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": [
+            {
+                "creatureOnly": true,
+                "maxPowerOrToughness": 2
+            }
+        ]
+    }
+}

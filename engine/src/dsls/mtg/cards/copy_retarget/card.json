@@ -1,0 +1,7 @@
+{
+    "id": "copy_retarget",
+    "name": "Copy: choose new targets? (or keep the originals)",
+    "types": [
+        "choice"
+    ]
+}

@@ -1,0 +1,23 @@
+{
+    "id": "sandstorm_salvager",
+    "name": "Sandstorm Salvager",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "When this creature enters, create a 3/3 colorless Golem artifact creature token. {2}, {T}: Put a +1/+1 counter on each creature token you control. They gain trample until end of turn.",
+    "subtypes": [
+        "Human",
+        "Artificer"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "modifiers": {
+        "salvage_trample": {
+            "grantKeywords": [
+                "trample"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

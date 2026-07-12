@@ -1,0 +1,24 @@
+{
+    "id": "superior_spider_man",
+    "name": "Superior Spider-Man",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2UB",
+    "text": "Mind Swap — You may have Superior Spider-Man enter as a copy of any creature card in a graveyard, except his name is Superior Spider-Man and he's a 4/4 Spider Human Hero in addition to his other types. When you do, exile that card.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "colors": [
+        "U",
+        "B"
+    ],
+    "subtypes": [
+        "Spider",
+        "Human",
+        "Hero"
+    ],
+    "power": 4,
+    "toughness": 4,
+    "asEntersDecision": true
+}

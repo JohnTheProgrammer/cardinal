@@ -1,0 +1,15 @@
+{
+    "id": "formidable_speaker",
+    "name": "Formidable Speaker",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "When this creature enters, you may discard a card. If you do, search your library for a creature card, reveal it, put it into your hand, then shuffle.\n{1}, {T}: Untap another target permanent.",
+    "subtypes": [
+        "Elf",
+        "Druid"
+    ],
+    "power": 2,
+    "toughness": 4
+}

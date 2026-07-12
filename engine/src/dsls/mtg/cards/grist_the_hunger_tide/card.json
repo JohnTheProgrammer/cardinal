@@ -1,0 +1,22 @@
+{
+    "id": "grist_the_hunger_tide",
+    "name": "Grist, the Hunger Tide",
+    "types": [
+        "creature",
+        "planeswalker"
+    ],
+    "manaCost": "1BG",
+    "text": "As long as Grist isn't on the battlefield, it's a 1/1 Insect creature in addition to its other types. +1: Insect token, then mill; repeat while Insects milled. −2: you may sacrifice a creature. When you do, destroy target creature or planeswalker. −5: each opponent loses life equal to creature cards in your graveyard.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Insect"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "loyalty": 3,
+    "staticAbilities": [
+        "pw_only"
+    ]
+}

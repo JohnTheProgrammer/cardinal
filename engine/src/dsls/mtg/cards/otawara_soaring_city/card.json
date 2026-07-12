@@ -1,0 +1,16 @@
+{
+    "id": "otawara_soaring_city",
+    "name": "Otawara, Soaring City",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "{T}: Add {U}. Channel — {3}{U}, Discard Otawara, Soaring City: Return target artifact, creature, enchantment, or planeswalker to its owner's hand. This ability costs {1} less to activate for each legendary creature you control.",
+    "manaAbilities": {
+        "u": {
+            "produces": "U"
+        }
+    }
+}

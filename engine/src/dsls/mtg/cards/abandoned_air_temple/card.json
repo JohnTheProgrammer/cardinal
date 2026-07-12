@@ -1,0 +1,13 @@
+{
+    "id": "abandoned_air_temple",
+    "name": "Abandoned Air Temple",
+    "types": [
+        "land"
+    ],
+    "text": "This land enters tapped unless you control a basic land. {T}: Add {W}. {3}{W}, {T}: Put a +1/+1 counter on each creature you control.",
+    "manaAbilities": {
+        "w": {
+            "produces": "W"
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "concealing_curtains",
+    "name": "Concealing Curtains",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "B",
+    "text": "Defender. {2}{B}: Transform this creature. Activate only as a sorcery. // Revealing Eye.",
+    "subtypes": [
+        "Wall"
+    ],
+    "power": 0,
+    "toughness": 4,
+    "defender": true
+}

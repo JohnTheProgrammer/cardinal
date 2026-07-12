@@ -1,0 +1,14 @@
+{
+    "id": "satyr_wayfinder",
+    "name": "Satyr Wayfinder",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1G",
+    "text": "When this creature enters, reveal the top four cards of your library. You may put a land card from among them into your hand. Put the rest into your graveyard.",
+    "subtypes": [
+        "Satyr"
+    ],
+    "power": 1,
+    "toughness": 1
+}

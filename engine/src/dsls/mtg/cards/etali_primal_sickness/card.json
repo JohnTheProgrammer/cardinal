@@ -1,0 +1,25 @@
+{
+    "id": "etali_primal_sickness",
+    "name": "Etali, Primal Sickness",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "",
+    "text": "Trample, indestructible\nWhenever Etali deals combat damage to a player, they get that many poison counters.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Phyrexian",
+        "Elder",
+        "Dinosaur"
+    ],
+    "colors": [
+        "G",
+        "R"
+    ],
+    "power": 11,
+    "toughness": 11,
+    "trample": true,
+    "indestructible": true
+}

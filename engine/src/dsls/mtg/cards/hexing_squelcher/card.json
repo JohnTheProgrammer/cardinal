@@ -1,0 +1,21 @@
+{
+    "id": "hexing_squelcher",
+    "name": "Hexing Squelcher",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1R",
+    "text": "This spell can't be countered.\nWard—Pay 2 life.\nSpells you control can't be countered.\nOther creatures you control have \"Ward—Pay 2 life.\"",
+    "subtypes": [
+        "Goblin",
+        "Sorcerer"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "uncounterable": true,
+    "wardLife": 2,
+    "grantsUncounterable": true,
+    "staticAbilities": [
+        "team_ward"
+    ]
+}

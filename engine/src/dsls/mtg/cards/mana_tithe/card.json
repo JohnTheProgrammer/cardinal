@@ -1,0 +1,13 @@
+{
+    "id": "mana_tithe",
+    "name": "Mana Tithe",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "W",
+    "text": "Counter target spell unless its controller pays {1}.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": []
+    }
+}

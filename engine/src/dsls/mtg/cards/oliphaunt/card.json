@@ -1,0 +1,23 @@
+{
+    "id": "oliphaunt",
+    "name": "Oliphaunt",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "5R",
+    "text": "Trample. Whenever this creature attacks, another target creature you control gets +2/+0 and gains trample until end of turn. Mountaincycling {1}.",
+    "subtypes": [
+        "Elephant"
+    ],
+    "power": 6,
+    "toughness": 4,
+    "trample": true,
+    "cycling": {
+        "cost": "1",
+        "search": {
+            "subtypes": [
+                "Mountain"
+            ]
+        }
+    }
+}

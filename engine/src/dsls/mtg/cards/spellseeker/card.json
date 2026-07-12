@@ -1,0 +1,15 @@
+{
+    "id": "spellseeker",
+    "name": "Spellseeker",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2U",
+    "text": "When this creature enters, search your library for an instant or sorcery card with mana value 2 or less, reveal it, put it into your hand, then shuffle.",
+    "subtypes": [
+        "Human",
+        "Wizard"
+    ],
+    "power": 1,
+    "toughness": 1
+}

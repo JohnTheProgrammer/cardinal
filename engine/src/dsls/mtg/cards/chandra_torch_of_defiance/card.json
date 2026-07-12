@@ -1,0 +1,16 @@
+{
+    "id": "chandra_torch_of_defiance",
+    "name": "Chandra, Torch of Defiance",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "2RR",
+    "text": "+1: Exile the top card of your library. You may cast that card. If you don't, Chandra deals 2 damage to each opponent. +1: Add {R}{R}. −3: Chandra deals 4 damage to target creature. −7: You get an emblem with \"Whenever you cast a spell, this emblem deals 5 damage to any target.\"",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Chandra"
+    ],
+    "loyalty": 4
+}

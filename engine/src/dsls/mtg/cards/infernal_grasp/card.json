@@ -1,0 +1,15 @@
+{
+    "id": "infernal_grasp",
+    "name": "Infernal Grasp",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1B",
+    "text": "Destroy target creature. You lose 2 life.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

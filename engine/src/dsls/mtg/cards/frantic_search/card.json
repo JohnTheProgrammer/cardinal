@@ -1,0 +1,9 @@
+{
+    "id": "frantic_search",
+    "name": "Frantic Search",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "2U",
+    "text": "Draw two cards, then discard two cards. Untap up to three lands."
+}

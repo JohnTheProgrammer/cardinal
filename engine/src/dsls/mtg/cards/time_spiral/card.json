@@ -1,0 +1,9 @@
+{
+    "id": "time_spiral",
+    "name": "Time Spiral",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "4UU",
+    "text": "Exile Time Spiral. Each player shuffles their hand and graveyard into their library, then draws seven cards. You untap up to six lands."
+}

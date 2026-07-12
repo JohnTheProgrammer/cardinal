@@ -1,0 +1,21 @@
+{
+    "id": "leovold_emissary_of_trest",
+    "name": "Leovold, Emissary of Trest",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "BGU",
+    "text": "Each opponent can't draw more than one card each turn. Whenever you or a permanent you control becomes the target of a spell or ability an opponent controls, you may draw a card.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Elf",
+        "Advisor"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "replacements": [
+        "draw_limit"
+    ]
+}

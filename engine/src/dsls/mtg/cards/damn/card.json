@@ -1,0 +1,17 @@
+{
+    "id": "damn",
+    "name": "Damn",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "BB",
+    "text": "Destroy target creature. It can't be regenerated. Overload {2}{W}{W} (destroy EACH creature instead).",
+    "alternateCosts": {
+        "overload": {
+            "name": "Overload {2}{W}{W} — destroy each creature",
+            "cost": {
+                "mana": "2WW"
+            }
+        }
+    }
+}

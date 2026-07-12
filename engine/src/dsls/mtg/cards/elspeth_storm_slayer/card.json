@@ -1,0 +1,24 @@
+{
+    "id": "elspeth_storm_slayer",
+    "name": "Elspeth, Storm Slayer",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "3WW",
+    "text": "Token doubling. +1: a 1/1 Soldier. 0: +1/+1 counter on each of your creatures; they gain flying until your next turn. −3: destroy a creature an opponent controls with mana value 3+.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Elspeth"
+    ],
+    "loyalty": 5,
+    "doublesTokens": true,
+    "modifiers": {
+        "skyward": {
+            "grantKeywords": [
+                "flying"
+            ]
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "id": "loran_of_the_third_path",
+    "name": "Loran of the Third Path",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2W",
+    "text": "Vigilance. When Loran enters, destroy up to one target artifact or enchantment. {T}: You and target opponent each draw a card.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Artificer"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "vigilance": true
+}

@@ -1,0 +1,16 @@
+{
+    "id": "ursine_monstrosity",
+    "name": "Ursine Monstrosity",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "Trample\nAt the beginning of combat on your turn, mill a card and choose an opponent at random. This creature attacks that player this combat if able. Until end of turn, this creature gains indestructible and gets +1/+1 for each card type among cards in your graveyard.",
+    "subtypes": [
+        "Bear",
+        "Mutant"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "trample": true
+}

@@ -1,0 +1,13 @@
+{
+    "id": "strip_mine",
+    "name": "Strip Mine",
+    "types": [
+        "land"
+    ],
+    "text": "{T}: Add {C}. {T}, Sacrifice this land: Destroy target land.",
+    "manaAbilities": {
+        "c": {
+            "produces": "C"
+        }
+    }
+}

@@ -1,0 +1,23 @@
+{
+    "id": "iron_shield_elf",
+    "name": "Iron-Shield Elf",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1B",
+    "text": "Discard a card: This creature gains indestructible until end of turn. Tap it.",
+    "subtypes": [
+        "Elf",
+        "Warrior"
+    ],
+    "power": 3,
+    "toughness": 1,
+    "modifiers": {
+        "brace_shield": {
+            "grantKeywords": [
+                "indestructible"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

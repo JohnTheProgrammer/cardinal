@@ -1,0 +1,24 @@
+{
+    "id": "suplex",
+    "name": "Suplex",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1R",
+    "text": "Choose one — Suplex deals 3 damage to target creature. If that creature would die this turn, exile it instead. • Exile target artifact.",
+    "requiresMethod": true,
+    "alternateCosts": {
+        "slam": {
+            "name": "3 damage (exile if it would die)",
+            "cost": {
+                "mana": "1R"
+            }
+        },
+        "toss": {
+            "name": "Exile target artifact",
+            "cost": {
+                "mana": "1R"
+            }
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+    "id": "the_wondrous_wasp",
+    "name": "The Wondrous Wasp",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "Flash\nFlying\nWasp's Sting — When The Wondrous Wasp enters, tap up to one target creature. It loses all abilities for as long as The Wondrous Wasp remains on the battlefield.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Hero"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "flying": true
+}

@@ -1,0 +1,18 @@
+{
+    "id": "monk_token",
+    "name": "Monk",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "art": "jaya_fiery_negotiator",
+    "text": "Prowess",
+    "colors": [
+        "R"
+    ],
+    "subtypes": [
+        "Monk"
+    ],
+    "power": 1,
+    "toughness": 1
+}

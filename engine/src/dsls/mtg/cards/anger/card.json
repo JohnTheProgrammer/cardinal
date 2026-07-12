@@ -1,0 +1,21 @@
+{
+    "id": "anger",
+    "name": "Anger",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3R",
+    "text": "Haste\nAs long as this card is in your graveyard and you control a Mountain, creatures you control have haste.",
+    "colors": [
+        "R"
+    ],
+    "subtypes": [
+        "Incarnation"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "haste": true,
+    "graveyardStatic": [
+        "anger_grant"
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "id": "timetwister",
+    "name": "Timetwister",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2U",
+    "text": "Each player shuffles their hand and graveyard into their library, then draws seven cards."
+}

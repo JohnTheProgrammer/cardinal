@@ -1,0 +1,10 @@
+{
+    "id": "sear",
+    "name": "Sear",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1R",
+    "text": "Sear deals 4 damage to target creature or planeswalker.",
+    "validateTargets": "targetCreatureOrPlaneswalker"
+}

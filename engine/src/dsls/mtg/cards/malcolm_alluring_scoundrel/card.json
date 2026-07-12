@@ -1,0 +1,19 @@
+{
+    "id": "malcolm_alluring_scoundrel",
+    "name": "Malcolm, Alluring Scoundrel",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "Flash\nFlying\nWhenever Malcolm deals combat damage to a player, put a chorus counter on it. Draw a card, then discard a card. If there are four or more chorus counters on Malcolm, you may cast the discarded card without paying its mana cost.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Siren",
+        "Pirate"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "flying": true
+}

@@ -1,0 +1,9 @@
+{
+    "id": "spell_stutter",
+    "name": "Spell Stutter",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1U",
+    "text": "This spell costs {1} less to cast if you control a Faerie. Counter target spell unless its controller pays {2}."
+}

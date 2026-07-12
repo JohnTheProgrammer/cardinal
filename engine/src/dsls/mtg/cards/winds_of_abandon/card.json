@@ -1,0 +1,17 @@
+{
+    "id": "winds_of_abandon",
+    "name": "Winds of Abandon",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1W",
+    "text": "Exile target creature you don't control. For each creature exiled this way, its controller searches their library for a basic land card. Those players put those cards onto the battlefield tapped, then shuffle. Overload {4}{W}{W}",
+    "alternateCosts": {
+        "overload": {
+            "name": "Overload {4}{W}{W}",
+            "cost": {
+                "mana": "4WW"
+            }
+        }
+    }
+}

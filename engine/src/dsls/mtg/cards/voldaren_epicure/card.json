@@ -1,0 +1,14 @@
+{
+    "id": "voldaren_epicure",
+    "name": "Voldaren Epicure",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "R",
+    "text": "When this creature enters, it deals 1 damage to each opponent. Create a Blood token.",
+    "subtypes": [
+        "Vampire"
+    ],
+    "power": 1,
+    "toughness": 1
+}

@@ -1,0 +1,15 @@
+{
+    "id": "ouroboroid",
+    "name": "Ouroboroid",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2GG",
+    "text": "At the beginning of combat on your turn, put X +1/+1 counters on each creature you control, where X is this creature's power.",
+    "subtypes": [
+        "Plant",
+        "Wurm"
+    ],
+    "power": 1,
+    "toughness": 3
+}

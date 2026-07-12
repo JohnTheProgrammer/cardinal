@@ -1,0 +1,7 @@
+{
+    "id": "cleanup_discard",
+    "name": "Discard down to your maximum hand size",
+    "types": [
+        "choice"
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "id": "shorikai_genesis_engine",
+    "name": "Shorikai, Genesis Engine",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2WU",
+    "text": "{1}, {T}: Draw two cards, then discard a card. Create a 1/1 colorless Pilot creature token with \"This token crews Vehicles as though its power were 2 greater.\" Crew 8",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Vehicle"
+    ],
+    "power": 8,
+    "toughness": 8
+}

@@ -1,0 +1,19 @@
+{
+    "id": "worldspine_wurm",
+    "name": "Worldspine Wurm",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "8GGG",
+    "text": "Trample. When this creature dies, create three 5/5 green Wurm creature tokens with trample. When Worldspine Wurm is put into a graveyard from anywhere, shuffle it into its owner's library.",
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Wurm"
+    ],
+    "power": 15,
+    "toughness": 15,
+    "trample": true,
+    "shuffleBackToLibrary": true
+}

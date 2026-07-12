@@ -1,0 +1,17 @@
+{
+    "id": "monk_prowess_token",
+    "name": "Monk",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "Prowess",
+    "colors": [
+        "W"
+    ],
+    "subtypes": [
+        "Monk"
+    ],
+    "power": 1,
+    "toughness": 1
+}

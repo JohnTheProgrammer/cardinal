@@ -1,0 +1,16 @@
+{
+    "id": "liliana_of_the_veil",
+    "name": "Liliana of the Veil",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "1BB",
+    "text": "+1: Each player discards a card. −2: Target player sacrifices a creature. −6: Two piles; they sacrifice one.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Liliana"
+    ],
+    "loyalty": 3
+}

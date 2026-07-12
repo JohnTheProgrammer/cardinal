@@ -1,0 +1,9 @@
+{
+    "id": "duress",
+    "name": "Duress",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "B",
+    "text": "Target opponent reveals their hand. You choose a noncreature, nonland card from it. That player discards that card."
+}

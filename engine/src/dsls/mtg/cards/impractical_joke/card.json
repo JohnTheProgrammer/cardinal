@@ -1,0 +1,9 @@
+{
+    "id": "impractical_joke",
+    "name": "Impractical Joke",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "R",
+    "text": "Damage can't be prevented this turn. Impractical Joke deals 3 damage to up to one target creature or planeswalker."
+}

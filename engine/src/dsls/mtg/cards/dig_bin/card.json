@@ -1,0 +1,7 @@
+{
+    "id": "dig_bin",
+    "name": "Dig: take one to hand, bin the rest",
+    "types": [
+        "choice"
+    ]
+}

@@ -1,0 +1,9 @@
+{
+    "id": "chain_of_smog",
+    "name": "Chain of Smog",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1B",
+    "text": "Target player discards two cards. That player may copy this spell and may choose a new target for that copy."
+}

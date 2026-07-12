@@ -1,0 +1,18 @@
+{
+    "id": "carnage_interpreter",
+    "name": "Carnage Interpreter",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1(BR)(BR)",
+    "text": "When this creature enters, discard your hand, then investigate four times. (To investigate, create a Clue token. It's an artifact with \"{2}, Sacrifice this token: Draw a card.\")\nAs long as you have one or fewer cards in hand, this creature gets +2/+2 and has menace.",
+    "subtypes": [
+        "Devil",
+        "Detective"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "staticAbilities": [
+        "low_hand_menace"
+    ]
+}

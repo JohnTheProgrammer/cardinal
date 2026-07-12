@@ -1,0 +1,15 @@
+{
+    "id": "witchstalker_frenzy",
+    "name": "Witchstalker Frenzy",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "3R",
+    "text": "This spell costs {1} less to cast for each creature that attacked this turn. Witchstalker Frenzy deals 5 damage to target creature.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

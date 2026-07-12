@@ -1,0 +1,13 @@
+{
+    "id": "mana_leak",
+    "name": "Mana Leak",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1U",
+    "text": "Counter target spell unless its controller pays {3}.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": []
+    }
+}

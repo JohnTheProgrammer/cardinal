@@ -1,0 +1,9 @@
+{
+    "id": "ponder",
+    "name": "Ponder",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "U",
+    "text": "Look at the top three cards of your library, then put them back in any order. You may shuffle. Draw a card."
+}

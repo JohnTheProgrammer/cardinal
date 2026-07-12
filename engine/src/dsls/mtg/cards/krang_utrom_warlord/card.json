@@ -1,0 +1,26 @@
+{
+    "id": "krang_utrom_warlord",
+    "name": "Krang, Utrom Warlord",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "manaCost": "9",
+    "text": "Flying, trample, indestructible, haste. Other artifact creatures you control have flying, trample, indestructible, and haste.",
+    "subtypes": [
+        "Utrom",
+        "Robot"
+    ],
+    "power": 9,
+    "toughness": 9,
+    "flying": true,
+    "trample": true,
+    "indestructible": true,
+    "haste": true,
+    "staticAbilities": [
+        "warlord"
+    ]
+}

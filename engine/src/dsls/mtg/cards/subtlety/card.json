@@ -1,0 +1,29 @@
+{
+    "id": "subtlety",
+    "name": "Subtlety",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2UU",
+    "text": "Flash\nFlying\nWhen this creature enters, choose up to one target creature spell or planeswalker spell. Its owner puts it on their choice of the top or bottom of their library.\nEvoke—Exile a blue card from your hand.",
+    "subtypes": [
+        "Elemental",
+        "Incarnation"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "flying": true,
+    "alternateCosts": {
+        "evoke": {
+            "name": "Evoke — exile a blue card from your hand",
+            "cost": {
+                "exileFromHand": {
+                    "colors": [
+                        "U"
+                    ],
+                    "count": 1
+                }
+            }
+        }
+    }
+}

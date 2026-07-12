@@ -1,0 +1,16 @@
+{
+    "id": "vicious_rivalry",
+    "name": "Vicious Rivalry",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2BG",
+    "text": "As an additional cost to cast this spell, pay X life. Destroy all artifacts and creatures with mana value X or less.",
+    "colors": [
+        "B",
+        "G"
+    ],
+    "additionalCost": {
+        "life": "X"
+    }
+}

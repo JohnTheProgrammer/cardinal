@@ -1,0 +1,17 @@
+{
+    "id": "manifold_key",
+    "name": "Manifold Key",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "{1}, {T}: Untap another target artifact. {3}, {T}: Target creature can't be blocked this turn.",
+    "modifiers": {
+        "slip_through": {
+            "grantKeywords": [
+                "cantBeBlocked"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

@@ -1,0 +1,9 @@
+{
+    "id": "day_of_judgment",
+    "name": "Day of Judgment",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2WW",
+    "text": "Destroy all creatures."
+}

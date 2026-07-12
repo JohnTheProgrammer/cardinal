@@ -1,0 +1,17 @@
+{
+    "id": "moloid_token",
+    "name": "Moloid",
+    "types": [
+        "creature"
+    ],
+    "isToken": true,
+    "text": "Whenever this token attacks, you may mill a card.",
+    "colors": [
+        "G"
+    ],
+    "subtypes": [
+        "Minion"
+    ],
+    "power": 1,
+    "toughness": 1
+}

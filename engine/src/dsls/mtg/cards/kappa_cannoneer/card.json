@@ -1,0 +1,26 @@
+{
+    "id": "kappa_cannoneer",
+    "name": "Kappa Cannoneer",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "5U",
+    "text": "Improvise. Ward {4}. Whenever this creature or another artifact you control enters, put a +1/+1 counter on this creature. It can't be blocked this turn.",
+    "subtypes": [
+        "Turtle",
+        "Warrior"
+    ],
+    "power": 4,
+    "toughness": 4,
+    "improvise": true,
+    "ward": 4,
+    "modifiers": {
+        "slip": {
+            "grantKeywords": [
+                "cantBeBlocked"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

@@ -1,0 +1,8 @@
+{
+    "id": "cycling_draw",
+    "name": "Cycling — draw a card",
+    "types": [
+        "ability"
+    ],
+    "text": "Draw a card."
+}

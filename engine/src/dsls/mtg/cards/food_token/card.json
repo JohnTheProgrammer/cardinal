@@ -1,0 +1,12 @@
+{
+    "id": "food_token",
+    "name": "Food",
+    "types": [
+        "artifact"
+    ],
+    "isToken": true,
+    "text": "{2}, {T}, Sacrifice this token: You gain 3 life.",
+    "subtypes": [
+        "Food"
+    ]
+}

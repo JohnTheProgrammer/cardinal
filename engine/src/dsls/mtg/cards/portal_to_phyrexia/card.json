@@ -1,0 +1,9 @@
+{
+    "id": "portal_to_phyrexia",
+    "name": "Portal to Phyrexia",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "9",
+    "text": "When this artifact enters, each opponent sacrifices three creatures of their choice.\nAt the beginning of your upkeep, put target creature card from a graveyard onto the battlefield under your control. It's a Phyrexian in addition to its other types."
+}

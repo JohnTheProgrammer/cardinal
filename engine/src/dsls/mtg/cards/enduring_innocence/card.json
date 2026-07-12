@@ -1,0 +1,20 @@
+{
+    "id": "enduring_innocence",
+    "name": "Enduring Innocence",
+    "types": [
+        "enchantment",
+        "creature"
+    ],
+    "manaCost": "1WW",
+    "text": "Lifelink. Whenever one or more other creatures you control with power 2 or less enter, draw a card. This ability triggers only once each turn. When Enduring Innocence dies, if it was a creature, return it to the battlefield under its owner's control. It's an enchantment. (It's not a creature.)",
+    "subtypes": [
+        "Sheep",
+        "Glimmer"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "lifelink": true,
+    "staticAbilities": [
+        "spent_form"
+    ]
+}

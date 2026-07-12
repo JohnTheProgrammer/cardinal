@@ -1,0 +1,43 @@
+{
+    "id": "flame_of_anor",
+    "name": "Flame of Anor",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1UR",
+    "text": "Choose one. If you control a Wizard as you cast this spell, you may choose two instead. • Target player draws two cards. • Destroy target artifact. • Flame of Anor deals 5 damage to target creature.",
+    "colors": [
+        "U",
+        "R"
+    ],
+    "optionalCosts": {
+        "min": 1,
+        "max": 2,
+        "options": {
+            "draw": {
+                "cost": "0",
+                "name": "Target player draws two cards",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            },
+            "smash": {
+                "cost": "0",
+                "name": "Destroy target artifact",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            },
+            "burn": {
+                "cost": "0",
+                "name": "Deal 5 damage to target creature",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        }
+    }
+}

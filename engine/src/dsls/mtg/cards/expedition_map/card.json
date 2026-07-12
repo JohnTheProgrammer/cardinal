@@ -1,0 +1,9 @@
+{
+    "id": "expedition_map",
+    "name": "Expedition Map",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1",
+    "text": "{2}, {T}, Sacrifice Expedition Map: Search your library for a land card, reveal it, put it into your hand, then shuffle."
+}

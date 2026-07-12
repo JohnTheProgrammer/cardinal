@@ -1,0 +1,15 @@
+{
+    "id": "lose_focus",
+    "name": "Lose Focus",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1U",
+    "text": "Replicate {U}. Counter target spell unless its controller pays {2}.",
+    "multikicker": "U",
+    "replicate": true,
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": []
+    }
+}

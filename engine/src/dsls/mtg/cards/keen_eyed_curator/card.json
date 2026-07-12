@@ -1,0 +1,18 @@
+{
+    "id": "keen_eyed_curator",
+    "name": "Keen-Eyed Curator",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "GG",
+    "text": "As long as there are four or more card types among cards exiled with this creature, it gets +4/+4 and has trample.\n{1}: Exile target card from a graveyard.",
+    "subtypes": [
+        "Raccoon",
+        "Scout"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "staticAbilities": [
+        "enrich"
+    ]
+}

@@ -1,0 +1,15 @@
+{
+    "id": "snapcaster_mage",
+    "name": "Snapcaster Mage",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "Flash. When this creature enters, target instant or sorcery card in your graveyard gains flashback until end of turn. The flashback cost is equal to its mana cost.",
+    "subtypes": [
+        "Human",
+        "Wizard"
+    ],
+    "power": 2,
+    "toughness": 1
+}

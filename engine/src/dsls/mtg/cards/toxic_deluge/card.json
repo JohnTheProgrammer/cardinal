@@ -1,0 +1,12 @@
+{
+    "id": "toxic_deluge",
+    "name": "Toxic Deluge",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2B",
+    "text": "As an additional cost to cast this spell, pay X life. All creatures get -X/-X until end of turn.",
+    "additionalCost": {
+        "life": "X"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "id": "phelia_exuberant_shepherd",
+    "name": "Phelia, Exuberant Shepherd",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Flash. Whenever Phelia attacks, exile up to one other target nonland permanent. At the beginning of the next end step, return that card to the battlefield under its owner's control. If it entered under your control, put a +1/+1 counter on Phelia.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Dog"
+    ],
+    "power": 2,
+    "toughness": 2
+}

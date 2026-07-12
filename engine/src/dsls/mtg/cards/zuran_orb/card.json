@@ -1,0 +1,9 @@
+{
+    "id": "zuran_orb",
+    "name": "Zuran Orb",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "0",
+    "text": "Sacrifice a land: You gain 2 life."
+}

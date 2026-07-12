@@ -1,0 +1,15 @@
+{
+    "id": "oust",
+    "name": "Oust",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "W",
+    "text": "Put target creature into its owner's library second from the top. Its controller gains 3 life.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

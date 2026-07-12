@@ -1,0 +1,9 @@
+{
+    "id": "aangs_iceberg",
+    "name": "Aang's Iceberg",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "2W",
+    "text": "Flash. When this enchantment enters, exile up to one other target nonland permanent until this enchantment leaves the battlefield. Waterbend {3}: Sacrifice this enchantment. If you do, scry 2."
+}

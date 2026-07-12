@@ -1,0 +1,15 @@
+{
+    "id": "stoneforge_mystic",
+    "name": "Stoneforge Mystic",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "When this creature enters, you may search your library for an Equipment card, reveal it, put it into your hand, then shuffle. {1}{W}, {T}: You may put an Equipment card from your hand onto the battlefield.",
+    "subtypes": [
+        "Kor",
+        "Artificer"
+    ],
+    "power": 1,
+    "toughness": 2
+}

@@ -1,0 +1,17 @@
+{
+    "id": "sneak_attack",
+    "name": "Sneak Attack",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "3R",
+    "text": "{R}: You may put a creature card from your hand onto the battlefield. That creature gains haste. Sacrifice the creature at the beginning of the next end step.",
+    "modifiers": {
+        "rush_haste": {
+            "grantKeywords": [
+                "haste"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

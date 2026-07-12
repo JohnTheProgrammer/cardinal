@@ -1,0 +1,24 @@
+{
+    "id": "life_death",
+    "name": "Life // Death",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "G",
+    "text": "Life {G}: All lands you control become 1/1 creatures until end of turn (still lands). // Death {1}{B}: Return target creature card from your graveyard to the battlefield. You lose life equal to its mana value.",
+    "requiresMethod": true,
+    "alternateCosts": {
+        "life": {
+            "name": "Life {G}",
+            "cost": {
+                "mana": "G"
+            }
+        },
+        "death": {
+            "name": "Death {1}{B}",
+            "cost": {
+                "mana": "1B"
+            }
+        }
+    }
+}

@@ -1,0 +1,18 @@
+{
+    "id": "skycoach_conductor",
+    "name": "Skycoach Conductor",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2U",
+    "text": "Flash\nFlying, vigilance\nThis creature enters prepared. (While it's prepared, you may cast a copy of its spell. Doing so unprepares it.)",
+    "subtypes": [
+        "Bird",
+        "Pilot"
+    ],
+    "power": 2,
+    "toughness": 3,
+    "flying": true,
+    "vigilance": true,
+    "entersPrepared": true
+}

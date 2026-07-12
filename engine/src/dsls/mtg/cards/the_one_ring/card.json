@@ -1,0 +1,13 @@
+{
+    "id": "the_one_ring",
+    "name": "The One Ring",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "4",
+    "text": "Indestructible. When The One Ring enters, if you cast it, you gain protection from everything until your next turn. At the beginning of your upkeep, you lose 1 life for each burden counter on The One Ring. {T}: Put a burden counter on The One Ring, then draw a card for each burden counter on The One Ring.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "indestructible": true
+}

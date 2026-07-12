@@ -1,0 +1,32 @@
+{
+    "id": "okoye_mighty_and_adored",
+    "name": "Okoye, Mighty and Adored",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2GW",
+    "text": "When Okoye enters, you become the monarch.\nAt the beginning of combat on your turn, put a +1/+1 counter on target creature. Whenever that creature attacks the monarch this turn, it gains double strike and trample until end of turn.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Warrior",
+        "Hero"
+    ],
+    "colors": [
+        "G",
+        "W"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "modifiers": {
+        "valorous": {
+            "grantKeywords": [
+                "doubleStrike",
+                "trample"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

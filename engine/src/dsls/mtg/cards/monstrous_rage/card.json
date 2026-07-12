@@ -1,0 +1,15 @@
+{
+    "id": "monstrous_rage",
+    "name": "Monstrous Rage",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "R",
+    "text": "Target creature gets +2/+0 until end of turn. Create a Monster Role token attached to it.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

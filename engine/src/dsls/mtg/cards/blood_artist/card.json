@@ -1,0 +1,14 @@
+{
+    "id": "blood_artist",
+    "name": "Blood Artist",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1B",
+    "text": "Whenever Blood Artist or another creature dies, target player loses 1 life and you gain 1 life.",
+    "subtypes": [
+        "Vampire"
+    ],
+    "power": 0,
+    "toughness": 1
+}

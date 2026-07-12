@@ -1,0 +1,10 @@
+{
+    "id": "mind_stone",
+    "name": "Mind Stone",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2",
+    "text": "{T}: Add {C}. {1}, {T}, Sacrifice this artifact: Draw a card.",
+    "producesMana": "C"
+}

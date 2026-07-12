@@ -1,0 +1,12 @@
+{
+    "id": "glimmer_lens",
+    "name": "Glimmer Lens",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "1W",
+    "text": "For Mirrodin! Whenever equipped creature and at least one other creature attack, draw a card. Equip {1}{W}",
+    "subtypes": [
+        "Equipment"
+    ]
+}

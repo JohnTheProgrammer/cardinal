@@ -1,0 +1,13 @@
+{
+    "id": "counterspell",
+    "name": "Counterspell",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "UU",
+    "text": "Counter target spell.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": []
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "orcish_bowmasters",
+    "name": "Orcish Bowmasters",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1B",
+    "text": "Flash. When this creature enters and whenever an opponent draws a card except the first one they draw in each of their draw steps, this creature deals 1 damage to any target. Then amass Orcs 1.",
+    "subtypes": [
+        "Orc",
+        "Archer"
+    ],
+    "power": 1,
+    "toughness": 1
+}

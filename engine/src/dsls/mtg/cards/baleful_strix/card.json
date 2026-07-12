@@ -1,0 +1,17 @@
+{
+    "id": "baleful_strix",
+    "name": "Baleful Strix",
+    "types": [
+        "artifact",
+        "creature"
+    ],
+    "manaCost": "UB",
+    "text": "Flying, deathtouch. When this creature enters, draw a card.",
+    "subtypes": [
+        "Bird"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "flying": true,
+    "deathtouch": true
+}

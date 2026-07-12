@@ -1,0 +1,10 @@
+{
+    "id": "prismatic_ending",
+    "name": "Prismatic Ending",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "XW",
+    "text": "Converge — Exile target nonland permanent if its mana value is less than or equal to the number of colors of mana spent to cast this spell.",
+    "tracksColorsSpent": true
+}

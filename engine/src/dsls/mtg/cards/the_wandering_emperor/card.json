@@ -1,0 +1,22 @@
+{
+    "id": "the_wandering_emperor",
+    "name": "The Wandering Emperor",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "2WW",
+    "text": "Flash. While she entered this turn, activate loyalty at instant speed. +1: +1/+1 counter on up to one creature; it gains first strike. −1: 2/2 Samurai with vigilance. −2: Exile target tapped creature; gain 2 life.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "loyalty": 3,
+    "loyaltyAtInstantSpeed": true,
+    "modifiers": {
+        "imperial_edge": {
+            "grantKeywords": [
+                "firstStrike"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

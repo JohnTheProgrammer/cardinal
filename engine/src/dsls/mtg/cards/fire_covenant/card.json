@@ -1,0 +1,16 @@
+{
+    "id": "fire_covenant",
+    "name": "Fire Covenant",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1BR",
+    "text": "As an additional cost to cast this spell, pay X life.\nFire Covenant deals X damage divided as you choose among any number of target creatures.",
+    "colors": [
+        "B",
+        "R"
+    ],
+    "additionalCost": {
+        "life": "X"
+    }
+}

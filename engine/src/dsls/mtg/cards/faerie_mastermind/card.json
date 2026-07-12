@@ -1,0 +1,16 @@
+{
+    "id": "faerie_mastermind",
+    "name": "Faerie Mastermind",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "Flash. Flying. Whenever an opponent draws their second card each turn, you draw a card. {3}{U}: Each player draws a card.",
+    "subtypes": [
+        "Faerie",
+        "Rogue"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "flying": true
+}

@@ -1,0 +1,9 @@
+{
+    "id": "survival_of_the_fittest",
+    "name": "Survival of the Fittest",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "1G",
+    "text": "{G}, Discard a creature card: Search your library for a creature card, put it into your hand, then shuffle."
+}

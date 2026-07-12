@@ -1,0 +1,18 @@
+{
+    "id": "jace_vryns_prodigy",
+    "name": "Jace, Vryn's Prodigy",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "{T}: Draw a card, then discard a card. If there are five or more cards in your graveyard, exile Jace, then return him transformed. // Jace, Telepath Unbound.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Wizard"
+    ],
+    "power": 0,
+    "toughness": 2
+}

@@ -1,0 +1,18 @@
+{
+    "id": "ajani_nacatl_pariah",
+    "name": "Ajani, Nacatl Pariah",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "When Ajani enters, create a 2/1 white Cat Warrior. Whenever one or more other Cats you control die, you may exile Ajani, then return him transformed. // Ajani, Nacatl Avenger.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Cat",
+        "Warrior"
+    ],
+    "power": 1,
+    "toughness": 2
+}

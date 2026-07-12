@@ -1,0 +1,12 @@
+{
+    "id": "unearth_card",
+    "name": "Unearth",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "B",
+    "text": "Return target creature card with mana value 3 or less from your graveyard to the battlefield. Cycling {2}",
+    "cycling": {
+        "cost": "2"
+    }
+}

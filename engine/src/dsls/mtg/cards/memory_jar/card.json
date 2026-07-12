@@ -1,0 +1,9 @@
+{
+    "id": "memory_jar",
+    "name": "Memory Jar",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "5",
+    "text": "{T}, Sacrifice this artifact: Each player exiles all cards from their hand face down and draws seven cards. At the beginning of the next end step, each player discards their hand and returns to their hand each card they exiled this way."
+}

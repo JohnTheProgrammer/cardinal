@@ -1,0 +1,22 @@
+{
+    "id": "guardian_scalelord",
+    "name": "Guardian Scalelord",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "4W",
+    "text": "Backup 1. Flying. Whenever this creature attacks, return target nonland permanent card with mana value X or less from your graveyard to the battlefield, where X is this creature's power.",
+    "subtypes": [
+        "Dragon"
+    ],
+    "power": 3,
+    "toughness": 4,
+    "flying": true,
+    "modifiers": {
+        "backup_fly": {
+            "grantKeywords": [
+                "flying"
+            ]
+        }
+    }
+}

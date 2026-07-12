@@ -1,0 +1,15 @@
+{
+    "id": "harvester_of_misery",
+    "name": "Harvester of Misery",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3BB",
+    "text": "Menace. When this creature enters, other creatures get -2/-2 until end of turn. {1}{B}, Discard this card: Target creature gets -2/-2 until end of turn.",
+    "subtypes": [
+        "Spirit"
+    ],
+    "power": 5,
+    "toughness": 4,
+    "menace": true
+}

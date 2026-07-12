@@ -1,0 +1,15 @@
+{
+    "id": "fatal_push",
+    "name": "Fatal Push",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "B",
+    "text": "Destroy target creature if it has mana value 2 or less. Revolt — Destroy that creature if it has mana value 4 or less instead if a permanent left the battlefield under your control this turn.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

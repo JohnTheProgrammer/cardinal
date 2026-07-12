@@ -1,0 +1,15 @@
+{
+    "id": "tamiyo_seasoned_scholar",
+    "name": "Tamiyo, Seasoned Scholar",
+    "types": [
+        "planeswalker"
+    ],
+    "text": "+2: Until your next turn, attackers against you get -1/-0. −3: Return target instant or sorcery card from your graveyard to your hand. If it's a green card, add one mana of any color. −7: Draw cards equal to half your library, rounded up. You get an emblem with \"You have no maximum hand size.\"",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Tamiyo"
+    ],
+    "loyalty": 2
+}

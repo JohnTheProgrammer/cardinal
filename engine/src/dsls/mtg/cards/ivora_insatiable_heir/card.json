@@ -1,0 +1,19 @@
+{
+    "id": "ivora_insatiable_heir",
+    "name": "Ivora, Insatiable Heir",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1R",
+    "text": "Trample\nWhen Ivora enters and whenever it deals combat damage to a player, create a Blood token.\nWhenever you discard a card, put a +1/+1 counter on Ivora.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Vampire",
+        "Warrior"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "trample": true
+}

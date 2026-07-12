@@ -1,0 +1,27 @@
+{
+    "id": "headliner_scarlett",
+    "name": "Headliner Scarlett",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "3R",
+    "text": "Haste\nWhen Headliner Scarlett enters, creatures target player controls can't block this turn.\nAt the beginning of your upkeep, exile the top card of your library face down. You may look at and play that card this turn.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Warlock"
+    ],
+    "power": 3,
+    "toughness": 3,
+    "haste": true,
+    "modifiers": {
+        "no_block": {
+            "grantKeywords": [
+                "cantBlock"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

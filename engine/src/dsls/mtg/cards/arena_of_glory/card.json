@@ -1,0 +1,25 @@
+{
+    "id": "arena_of_glory",
+    "name": "Arena of Glory",
+    "types": [
+        "land"
+    ],
+    "text": "Arena of Glory enters tapped unless you control a Mountain.\n{T}: Add {R}.\n{R}, {T}, Exert Arena of Glory: Add {R}{R}. If that mana is spent on a creature spell, it gains haste until end of turn. (An exerted permanent won't untap during your next untap step.)",
+    "producesMana": "R",
+    "manaAbilities": {
+        "exert": {
+            "produces": "RR",
+            "manaCost": "R",
+            "exertSource": true,
+            "hasteRider": true
+        }
+    },
+    "modifiers": {
+        "arena_haste": {
+            "grantKeywords": [
+                "haste"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

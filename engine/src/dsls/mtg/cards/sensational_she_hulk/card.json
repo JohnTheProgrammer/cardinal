@@ -1,0 +1,23 @@
+{
+    "id": "sensational_she_hulk",
+    "name": "The Sensational She-Hulk",
+    "types": [
+        "creature"
+    ],
+    "text": "Reach, trample. Your opponents can't cast spells during your turn. Whenever a creature you control is dealt damage, you may have She-Hulk deal that much damage to any target. Only once each turn.",
+    "colors": [
+        "G",
+        "W"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Gamma",
+        "Hero"
+    ],
+    "power": 6,
+    "toughness": 6,
+    "reach": true,
+    "trample": true
+}

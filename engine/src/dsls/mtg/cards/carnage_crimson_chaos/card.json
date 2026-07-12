@@ -1,0 +1,26 @@
+{
+    "id": "carnage_crimson_chaos",
+    "name": "Carnage, Crimson Chaos",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2BR",
+    "text": "Trample\nWhen Carnage enters, return target creature card with mana value 3 or less from your graveyard to the battlefield. It gains \"This creature attacks each combat if able\" and \"When this creature deals combat damage to a player, sacrifice it.\"\nMayhem {B}{R} (You may cast this card from your graveyard for its mayhem cost if you discarded it this turn. Timing rules still apply.)",
+    "supertypes": [
+        "Legendary"
+    ],
+    "colors": [
+        "B",
+        "R"
+    ],
+    "subtypes": [
+        "Symbiote",
+        "Villain"
+    ],
+    "power": 4,
+    "toughness": 3,
+    "trample": true,
+    "graveyardCasting": {
+        "method": "mayhem"
+    }
+}

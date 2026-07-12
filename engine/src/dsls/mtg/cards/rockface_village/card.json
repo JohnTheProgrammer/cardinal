@@ -1,0 +1,17 @@
+{
+    "id": "rockface_village",
+    "name": "Rockface Village",
+    "types": [
+        "land"
+    ],
+    "text": "{T}: Add {C}. {T}: Add {R}. Spend this mana only to cast creature spells. {R}, {T}: Target Lizard, Mouse, Otter, or Raccoon you control gets +1/+0 and gains haste until end of turn. Activate only as a sorcery.",
+    "manaAbilities": {
+        "colorless": {
+            "produces": "C"
+        },
+        "creature_red": {
+            "produces": "R",
+            "restriction": "creature"
+        }
+    }
+}

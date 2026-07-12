@@ -1,0 +1,15 @@
+{
+    "id": "seasoned_pyromancer",
+    "name": "Seasoned Pyromancer",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1RR",
+    "text": "When this creature enters, discard two cards, then draw two cards. For each nonland card discarded this way, create a 1/1 red Elemental creature token.\n{3}{R}{R}, Exile this card from your graveyard: Create two 1/1 red Elemental creature tokens.",
+    "subtypes": [
+        "Human",
+        "Shaman"
+    ],
+    "power": 2,
+    "toughness": 2
+}

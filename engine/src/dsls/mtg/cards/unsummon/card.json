@@ -1,0 +1,15 @@
+{
+    "id": "unsummon",
+    "name": "Unsummon",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Return target creature to its owner's hand.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

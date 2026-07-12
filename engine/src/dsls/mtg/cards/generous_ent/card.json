@@ -1,0 +1,23 @@
+{
+    "id": "generous_ent",
+    "name": "Generous Ent",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "5G",
+    "text": "Reach. When this creature enters, create a Food token. Forestcycling {1}.",
+    "subtypes": [
+        "Treefolk"
+    ],
+    "power": 5,
+    "toughness": 7,
+    "reach": true,
+    "cycling": {
+        "cost": "1",
+        "search": {
+            "subtypes": [
+                "Forest"
+            ]
+        }
+    }
+}

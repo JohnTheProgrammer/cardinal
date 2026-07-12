@@ -1,0 +1,15 @@
+{
+    "id": "tinker",
+    "name": "Tinker",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2U",
+    "text": "As an additional cost to cast this spell, sacrifice an artifact. Search your library for an artifact card, put that card onto the battlefield, then shuffle.",
+    "additionalCost": {
+        "sacrifice": {
+            "type": "artifact",
+            "count": 1
+        }
+    }
+}

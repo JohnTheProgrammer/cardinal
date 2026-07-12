@@ -1,0 +1,21 @@
+{
+    "id": "magda_brazen_outlaw",
+    "name": "Magda, Brazen Outlaw",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1R",
+    "text": "Other Dwarves you control get +1/+0.\nWhenever a Dwarf you control becomes tapped, create a Treasure token.\nSacrifice five Treasures: Search your library for an artifact or Dragon card, put that card onto the battlefield, then shuffle.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Dwarf",
+        "Berserker"
+    ],
+    "power": 2,
+    "toughness": 1,
+    "staticAbilities": [
+        "dwarf_anthem"
+    ]
+}

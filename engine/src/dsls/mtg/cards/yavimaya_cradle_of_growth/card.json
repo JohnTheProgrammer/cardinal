@@ -1,0 +1,15 @@
+{
+    "id": "yavimaya_cradle_of_growth",
+    "name": "Yavimaya, Cradle of Growth",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "Each land is a Forest in addition to its other land types.",
+    "staticAbilities": [
+        "forestify"
+    ],
+    "manaAbilities": {}
+}

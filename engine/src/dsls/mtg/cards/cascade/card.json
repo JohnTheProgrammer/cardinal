@@ -1,0 +1,7 @@
+{
+    "id": "cascade",
+    "name": "Cascade: cast the exiled card without paying its mana cost?",
+    "types": [
+        "choice"
+    ]
+}

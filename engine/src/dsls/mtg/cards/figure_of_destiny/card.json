@@ -1,0 +1,21 @@
+{
+    "id": "figure_of_destiny",
+    "name": "Figure of Destiny",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "(RW)",
+    "text": "{R/W}: This creature becomes a Kithkin Spirit with base power and toughness 2/2.\n{R/W}{R/W}{R/W}: If this creature is a Spirit, it becomes a Kithkin Spirit Warrior with base power and toughness 4/4.\n{R/W}{R/W}{R/W}{R/W}{R/W}{R/W}: If this creature is a Warrior, it becomes a Kithkin Spirit Warrior Avatar with base power and toughness 8/8, flying, and first strike.",
+    "subtypes": [
+        "Kithkin"
+    ],
+    "colors": [
+        "R",
+        "W"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "staticAbilities": [
+        "figure_stage"
+    ]
+}

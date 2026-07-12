@@ -1,0 +1,17 @@
+{
+    "id": "broadside_bombardiers",
+    "name": "Broadside Bombardiers",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "Menace, haste\nBoast — Sacrifice another creature or artifact: This creature deals damage equal to 2 plus the sacrificed permanent's mana value to any target. (Activate only if this creature attacked this turn and only once each turn.)",
+    "subtypes": [
+        "Goblin",
+        "Pirate"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "menace": true,
+    "haste": true
+}

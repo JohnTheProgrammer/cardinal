@@ -1,0 +1,9 @@
+{
+    "id": "vindicate",
+    "name": "Vindicate",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1WB",
+    "text": "Destroy target permanent."
+}

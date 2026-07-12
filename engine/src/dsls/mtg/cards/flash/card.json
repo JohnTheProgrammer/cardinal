@@ -1,0 +1,9 @@
+{
+    "id": "flash",
+    "name": "Flash",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1U",
+    "text": "You may put a creature card from your hand onto the battlefield. If you do, sacrifice it unless you pay its mana cost reduced by {2}."
+}

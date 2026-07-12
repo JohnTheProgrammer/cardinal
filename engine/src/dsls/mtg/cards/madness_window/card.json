@@ -1,0 +1,7 @@
+{
+    "id": "madness_window",
+    "name": "Madness: cast it now, or put it into your graveyard?",
+    "types": [
+        "choice"
+    ]
+}

@@ -1,0 +1,13 @@
+{
+    "id": "pest_infestation",
+    "name": "Pest Infestation",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "XXG",
+    "text": "Destroy up to X target artifacts and/or enchantments. Create twice X 1/1 black and green Pest creature tokens with \"When this token dies, you gain 1 life.\"",
+    "independentTargets": true,
+    "targetArity": {
+        "max": "x"
+    }
+}

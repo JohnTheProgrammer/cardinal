@@ -1,0 +1,19 @@
+{
+    "id": "jennifer_walters",
+    "name": "Jennifer Walters",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Your opponents can't cast spells during your turn. {3}{G}{W}{W}: Transform Jennifer Walters. Activate only as a sorcery. // The Sensational She-Hulk.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Advisor",
+        "Hero"
+    ],
+    "power": 2,
+    "toughness": 3
+}

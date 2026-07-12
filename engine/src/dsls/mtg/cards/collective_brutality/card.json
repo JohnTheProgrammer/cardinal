@@ -1,0 +1,47 @@
+{
+    "id": "collective_brutality",
+    "name": "Collective Brutality",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1B",
+    "text": "Escalate—Discard a card. (Pay this cost for each mode chosen beyond the first.)\nChoose one or more —\n• Target opponent reveals their hand. You choose an instant or sorcery card from it. That player discards that card.\n• Target creature gets -2/-2 until end of turn.\n• Target opponent loses 2 life and you gain 2 life.",
+    "colors": [
+        "B"
+    ],
+    "escalate": {
+        "discard": {
+            "count": 1
+        }
+    },
+    "optionalCosts": {
+        "min": 1,
+        "max": 3,
+        "options": {
+            "expose": {
+                "cost": "0",
+                "name": "Target opponent reveals their hand; you choose an instant or sorcery card; they discard it",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            },
+            "wither": {
+                "cost": "0",
+                "name": "Target creature gets -2/-2 until end of turn",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            },
+            "drain": {
+                "cost": "0",
+                "name": "Target opponent loses 2 life and you gain 2 life",
+                "targets": {
+                    "min": 1,
+                    "max": 1
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "sanguine_evangelist",
+    "name": "Sanguine Evangelist",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2W",
+    "text": "Battle cry. When this creature enters or dies, create a 1/1 black Bat creature token with flying.",
+    "subtypes": [
+        "Vampire",
+        "Cleric"
+    ],
+    "power": 2,
+    "toughness": 1
+}

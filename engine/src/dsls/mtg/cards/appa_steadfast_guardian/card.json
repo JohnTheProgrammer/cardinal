@@ -1,0 +1,19 @@
+{
+    "id": "appa_steadfast_guardian",
+    "name": "Appa, Steadfast Guardian",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2WW",
+    "text": "Flash. Flying. When Appa enters, airbend any number of other target nonland permanents you control. Whenever you cast a spell from exile, create a 1/1 white Ally creature token.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Bison",
+        "Ally"
+    ],
+    "power": 3,
+    "toughness": 4,
+    "flying": true
+}

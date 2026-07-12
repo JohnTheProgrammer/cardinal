@@ -1,0 +1,18 @@
+{
+    "id": "moonshadow",
+    "name": "Moonshadow",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "B",
+    "text": "Menace. This creature enters with six -1/-1 counters on it. Whenever one or more permanent cards are put into your graveyard from anywhere while this creature has a -1/-1 counter on it, remove a -1/-1 counter from this creature.",
+    "colors": [
+        "B"
+    ],
+    "subtypes": [
+        "Elemental"
+    ],
+    "power": 7,
+    "toughness": 7,
+    "menace": true
+}

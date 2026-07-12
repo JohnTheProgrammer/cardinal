@@ -1,0 +1,20 @@
+{
+    "id": "wan_shi_tong_librarian",
+    "name": "Wan Shi Tong, Librarian",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "XUU",
+    "text": "Flash\nFlying, vigilance\nWhen Wan Shi Tong enters, put X +1/+1 counters on him. Then draw half X cards, rounded down.\nWhenever an opponent searches their library, put a +1/+1 counter on Wan Shi Tong and draw a card.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Bird",
+        "Spirit"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "flying": true,
+    "vigilance": true
+}

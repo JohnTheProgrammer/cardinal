@@ -1,0 +1,11 @@
+{
+    "id": "basalt_monolith",
+    "name": "Basalt Monolith",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "3",
+    "producesMana": "CCC",
+    "skipsUntap": true,
+    "text": "Basalt Monolith doesn't untap during your untap step. {T}: Add {C}{C}{C}. {3}: Untap Basalt Monolith."
+}

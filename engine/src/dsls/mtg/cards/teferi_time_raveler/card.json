@@ -1,0 +1,16 @@
+{
+    "id": "teferi_time_raveler",
+    "name": "Teferi, Time Raveler",
+    "types": [
+        "planeswalker"
+    ],
+    "manaCost": "1WU",
+    "text": "Each opponent can cast spells only any time they could cast a sorcery. +1: Until your next turn, you may cast sorcery spells as though they had flash. −3: Return up to one target artifact, creature, or enchantment to its owner's hand. Draw a card.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Teferi"
+    ],
+    "loyalty": 4
+}

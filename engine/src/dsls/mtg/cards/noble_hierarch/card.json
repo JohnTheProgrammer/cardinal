@@ -1,0 +1,26 @@
+{
+    "id": "noble_hierarch",
+    "name": "Noble Hierarch",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "G",
+    "text": "Exalted. {T}: Add {G}, {W}, or {U}.",
+    "subtypes": [
+        "Human",
+        "Druid"
+    ],
+    "power": 0,
+    "toughness": 1,
+    "manaAbilities": {
+        "g": {
+            "produces": "G"
+        },
+        "w": {
+            "produces": "W"
+        },
+        "u": {
+            "produces": "U"
+        }
+    }
+}

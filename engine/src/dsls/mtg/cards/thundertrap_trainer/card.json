@@ -1,0 +1,25 @@
+{
+    "id": "thundertrap_trainer",
+    "name": "Thundertrap Trainer",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1U",
+    "text": "Offspring {4}\nWhen this creature enters, look at the top four cards of your library. You may reveal a noncreature, nonland card from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+    "subtypes": [
+        "Otter",
+        "Wizard"
+    ],
+    "power": 1,
+    "toughness": 2,
+    "optionalCosts": {
+        "min": 0,
+        "max": 1,
+        "options": {
+            "offspring": {
+                "cost": "4",
+                "name": "Offspring {4} — a 1/1 copy on entry"
+            }
+        }
+    }
+}

@@ -1,0 +1,16 @@
+{
+    "id": "karakas",
+    "name": "Karakas",
+    "types": [
+        "land"
+    ],
+    "supertypes": [
+        "Legendary"
+    ],
+    "text": "{T}: Add {W}. {T}: Return target legendary creature to its owner's hand.",
+    "manaAbilities": {
+        "w": {
+            "produces": "W"
+        }
+    }
+}

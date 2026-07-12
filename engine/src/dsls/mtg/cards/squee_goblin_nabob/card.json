@@ -1,0 +1,17 @@
+{
+    "id": "squee_goblin_nabob",
+    "name": "Squee, Goblin Nabob",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2R",
+    "text": "At the beginning of your upkeep, you may return this card from your graveyard to your hand.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Goblin"
+    ],
+    "power": 1,
+    "toughness": 1
+}

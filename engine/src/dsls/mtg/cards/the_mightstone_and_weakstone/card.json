@@ -1,0 +1,21 @@
+{
+    "id": "the_mightstone_and_weakstone",
+    "name": "The Mightstone and Weakstone",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "5",
+    "text": "When The Mightstone and Weakstone enters, choose one —\n• Draw two cards.\n• Target creature gets -5/-5 until end of turn.\n{T}: Add {C}{C}. This mana can't be spent to cast nonartifact spells.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Powerstone"
+    ],
+    "manaAbilities": {
+        "stones": {
+            "produces": "CC",
+            "restriction": "artifact"
+        }
+    }
+}

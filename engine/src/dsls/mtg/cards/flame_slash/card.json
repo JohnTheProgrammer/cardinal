@@ -1,0 +1,15 @@
+{
+    "id": "flame_slash",
+    "name": "Flame Slash",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "R",
+    "text": "Flame Slash deals 4 damage to target creature.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

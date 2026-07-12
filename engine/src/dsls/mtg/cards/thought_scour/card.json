@@ -1,0 +1,9 @@
+{
+    "id": "thought_scour",
+    "name": "Thought Scour",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "U",
+    "text": "Target player mills two cards. Draw a card."
+}

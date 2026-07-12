@@ -1,0 +1,24 @@
+{
+    "id": "cloak_and_dagger_entwined",
+    "name": "Cloak and Dagger, Entwined",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1WB",
+    "text": "Deathtouch, lifelink\nWhen Cloak and Dagger enter, choose target opponent and up to one target creature they control. They reveal their hand. You may exile a nonland card from their hand or the chosen creature until Cloak and Dagger leave the battlefield.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Human",
+        "Hero"
+    ],
+    "colors": [
+        "W",
+        "B"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "deathtouch": true,
+    "lifelink": true
+}

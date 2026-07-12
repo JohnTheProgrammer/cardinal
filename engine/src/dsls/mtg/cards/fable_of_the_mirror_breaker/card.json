@@ -1,0 +1,12 @@
+{
+    "id": "fable_of_the_mirror_breaker",
+    "name": "Fable of the Mirror-Breaker",
+    "types": [
+        "enchantment"
+    ],
+    "manaCost": "2R",
+    "text": "I — Create a 2/2 red Goblin Shaman token with \"Whenever this token attacks, create a Treasure token.\" II — You may discard up to two cards. If you do, draw that many. III — Exile this Saga, then return it transformed. // Reflection of Kiki-Jiki.",
+    "subtypes": [
+        "Saga"
+    ]
+}

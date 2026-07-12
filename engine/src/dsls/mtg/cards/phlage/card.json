@@ -1,0 +1,21 @@
+{
+    "id": "phlage",
+    "name": "Phlage, Titan of Fire's Fury",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1RW",
+    "text": "When Phlage enters, sacrifice it unless it escaped. Whenever Phlage enters or attacks, it deals 3 damage to any target and you gain 3 life. Escape—{R}{R}{W}{W}, Exile five other cards from your graveyard.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Elder",
+        "Giant"
+    ],
+    "power": 6,
+    "toughness": 6,
+    "graveyardCasting": {
+        "method": "escape"
+    }
+}

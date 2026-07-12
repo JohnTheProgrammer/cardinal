@@ -1,0 +1,19 @@
+{
+    "id": "ephemerate",
+    "name": "Ephemerate",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "W",
+    "text": "Exile target creature you control, then return it to the battlefield under its owner's control. Rebound (If you cast this spell from your hand, exile it as it resolves. At the beginning of your next upkeep, you may cast this card from exile without paying its mana cost.)",
+    "rebound": true,
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature you control",
+            {
+                "controller": "self"
+            }
+        ]
+    }
+}

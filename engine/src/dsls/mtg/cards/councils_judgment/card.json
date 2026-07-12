@@ -1,0 +1,9 @@
+{
+    "id": "councils_judgment",
+    "name": "Council's Judgment",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "1WW",
+    "text": "Will of the council — Starting with you, each player votes for a nonland permanent you don't control. Exile each permanent with the most votes or tied for most votes."
+}

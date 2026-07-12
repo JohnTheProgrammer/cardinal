@@ -1,0 +1,26 @@
+{
+    "id": "psychic_frog",
+    "name": "Psychic Frog",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "UB",
+    "text": "Whenever this creature deals combat damage to a player or planeswalker, draw a card. Discard a card: Put a +1/+1 counter on this creature. Exile three cards from your graveyard: This creature gains flying until end of turn.",
+    "subtypes": [
+        "Frog"
+    ],
+    "colors": [
+        "U",
+        "B"
+    ],
+    "power": 1,
+    "toughness": 2,
+    "modifiers": {
+        "frog_flight": {
+            "grantKeywords": [
+                "flying"
+            ],
+            "untilEndOfTurn": true
+        }
+    }
+}

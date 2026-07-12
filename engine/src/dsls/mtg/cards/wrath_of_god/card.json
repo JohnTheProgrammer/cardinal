@@ -1,0 +1,9 @@
+{
+    "id": "wrath_of_god",
+    "name": "Wrath of God",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2WW",
+    "text": "Destroy all creatures. They can't be regenerated."
+}

@@ -1,0 +1,18 @@
+{
+    "id": "marauding_mako",
+    "name": "Marauding Mako",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "R",
+    "text": "Whenever you discard one or more cards, put that many +1/+1 counters on this creature.\nCycling {2}",
+    "subtypes": [
+        "Shark",
+        "Pirate"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "cycling": {
+        "cost": "2"
+    }
+}

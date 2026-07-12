@@ -1,0 +1,15 @@
+{
+    "id": "vaultborn_tyrant",
+    "name": "Vaultborn Tyrant",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "5GG",
+    "text": "Trample. Whenever this creature or another creature you control with power 4 or greater enters, you gain 3 life and draw a card. When this creature dies, if it's not a token, create a token that's a copy of it, except it's an artifact in addition to its other types.",
+    "subtypes": [
+        "Dinosaur"
+    ],
+    "power": 6,
+    "toughness": 6,
+    "trample": true
+}

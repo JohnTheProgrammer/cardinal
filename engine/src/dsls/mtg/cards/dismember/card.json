@@ -1,0 +1,15 @@
+{
+    "id": "dismember",
+    "name": "Dismember",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1bb",
+    "text": "({B/P} can be paid with either {B} or 2 life.) Target creature gets -5/-5 until end of turn.",
+    "validateTargets": {
+        "$": "targetCreature",
+        "args": [
+            "a creature on the battlefield"
+        ]
+    }
+}

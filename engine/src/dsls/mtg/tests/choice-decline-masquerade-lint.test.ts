@@ -16,12 +16,24 @@
 // asserts the law over EVERY choice template's enumeration (authored ones
 // included) in a synthetic state, so a future soup edit or a masquerading
 // authored enumerator goes red here.
-import { readdirSync, readFileSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mtgDsl } from '../index.js';
 import { makeState, mtgCard, readyCreature } from './harness.js';
 import type { MtgCardInstance } from '../types.js';
+
+/** ALL of a card dir's definition sources, concatenated — card.ts, or the
+ *  JSON card-data layer's card.json + hooks.ts (see cardData.ts). Source-shape
+ *  lints MUST read through this so JSON-migrated cards stay under lint
+ *  coverage (a bare card.ts read would silently skip them). */
+function readCardSources(cardsDir: string, id: string): string {
+    return ['card.ts', 'card.json', 'hooks.ts']
+        .map((f) => join(cardsDir, id, f))
+        .filter((p) => existsSync(p))
+        .map((p) => readFileSync(p, 'utf8'))
+        .join('\n');
+}
 
 describe('enumerated choice answers never masquerade as picks while resolving as declines', () => {
     it('pool-wide: no id-bearing enumerated answer resolves identically to the {} baseline', () => {
@@ -91,8 +103,7 @@ describe('enumerated choice answers never masquerade as picks while resolving as
         const problems: string[] = [];
         for (const dir of readdirSync(cardsDir, { withFileTypes: true })) {
             if (!dir.isDirectory()) continue;
-            let src = '';
-            try { src = readFileSync(join(cardsDir, dir.name, 'card.ts'), 'utf8'); } catch { continue; }
+            const src = readCardSources(cardsDir, dir.name);
             if (!src.includes('validateTargets')) continue;
             if (!MULTI_BOUND.test(src)) continue;
             if (src.includes('targetArity')) continue;
@@ -177,8 +188,7 @@ describe('enumerated choice answers never masquerade as picks while resolving as
         const problems: string[] = [];
         for (const dir of readdirSync(cardsDir, { withFileTypes: true })) {
             if (!dir.isDirectory()) continue;
-            let src = '';
-            try { src = readFileSync(join(cardsDir, dir.name, 'card.ts'), 'utf8'); } catch { continue; }
+            const src = readCardSources(cardsDir, dir.name);
             if (!src.includes('becomeCopyOf')) continue;
             const def = mtgDsl.cards![dir.name];
             if (!def?.asEntersDecision) problems.push(`${dir.name}: becomeCopyOf without asEntersDecision`);
@@ -209,5 +219,22 @@ describe('free-activation lint (batch 9 G)', () => {
             }
         }
         expect(offenders).toEqual([]);
+    });
+});
+
+// ─── Scanner-coverage guard ──────────────────────────────────────────────────
+// Source-shape lints in this repo must read cards through readCardSources so
+// the JSON card-data migration can't silently drop cards from lint coverage.
+// This guard proves the reader sees EVERY card dir — TS-defined and
+// JSON-defined alike — so a `continue`-on-missing-card.ts bug can't return.
+describe('card-source scanner coverage', () => {
+    it('readCardSources yields definition text for every card dir', () => {
+        const cardsDir = join(dirname(fileURLToPath(import.meta.url)), '..', 'cards');
+        const empty: string[] = [];
+        for (const dir of readdirSync(cardsDir, { withFileTypes: true })) {
+            if (!dir.isDirectory() || dir.name === 'shared') continue;
+            if (readCardSources(cardsDir, dir.name).trim().length === 0) empty.push(dir.name);
+        }
+        expect(empty).toEqual([]);
     });
 });

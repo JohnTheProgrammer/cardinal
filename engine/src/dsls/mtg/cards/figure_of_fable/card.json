@@ -1,0 +1,21 @@
+{
+    "id": "figure_of_fable",
+    "name": "Figure of Fable",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "(GW)",
+    "text": "{G/W}: This creature becomes a Kithkin Scout with base power and toughness 2/3.\n{1}{G/W}{G/W}: If this creature is a Scout, it becomes a Kithkin Soldier with base power and toughness 4/5.\n{3}{G/W}{G/W}{G/W}: If this creature is a Soldier, it becomes a Kithkin Avatar with base power and toughness 7/8 and protection from each of your opponents.",
+    "subtypes": [
+        "Kithkin"
+    ],
+    "colors": [
+        "G",
+        "W"
+    ],
+    "power": 1,
+    "toughness": 1,
+    "staticAbilities": [
+        "figure_stage"
+    ]
+}

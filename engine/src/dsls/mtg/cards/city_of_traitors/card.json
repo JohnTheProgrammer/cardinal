@@ -1,0 +1,13 @@
+{
+    "id": "city_of_traitors",
+    "name": "City of Traitors",
+    "types": [
+        "land"
+    ],
+    "text": "When you play another land, sacrifice this land. {T}: Add {C}{C}.",
+    "manaAbilities": {
+        "cc": {
+            "produces": "CC"
+        }
+    }
+}

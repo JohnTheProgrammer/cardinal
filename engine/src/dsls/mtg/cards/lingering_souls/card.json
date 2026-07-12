@@ -1,0 +1,13 @@
+{
+    "id": "lingering_souls",
+    "name": "Lingering Souls",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "2W",
+    "text": "Create two 1/1 white Spirit creature tokens with flying. Flashback {1}{B}",
+    "graveyardCasting": {
+        "method": "flashback",
+        "destination": "exile"
+    }
+}

@@ -1,0 +1,15 @@
+{
+    "id": "tireless_tracker",
+    "name": "Tireless Tracker",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "2G",
+    "text": "Landfall — Whenever a land you control enters, investigate.\nWhenever you sacrifice a Clue, put a +1/+1 counter on this creature.",
+    "subtypes": [
+        "Human",
+        "Scout"
+    ],
+    "power": 3,
+    "toughness": 2
+}

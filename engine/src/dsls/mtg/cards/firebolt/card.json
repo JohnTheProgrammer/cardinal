@@ -1,0 +1,14 @@
+{
+    "id": "firebolt",
+    "name": "Firebolt",
+    "types": [
+        "sorcery"
+    ],
+    "manaCost": "R",
+    "text": "Firebolt deals 2 damage to any target. Flashback {4}{R}",
+    "graveyardCasting": {
+        "method": "flashback",
+        "destination": "exile"
+    },
+    "validateTargets": "targetCreatureOrPlayer"
+}

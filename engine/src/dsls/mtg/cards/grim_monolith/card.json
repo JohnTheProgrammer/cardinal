@@ -1,0 +1,11 @@
+{
+    "id": "grim_monolith",
+    "name": "Grim Monolith",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2",
+    "producesMana": "CCC",
+    "skipsUntap": true,
+    "text": "Grim Monolith doesn't untap during your untap step. {T}: Add {C}{C}{C}. {4}: Untap Grim Monolith."
+}

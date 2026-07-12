@@ -1,0 +1,7 @@
+{
+    "id": "declare_attackers",
+    "name": "Declare attackers",
+    "types": [
+        "choice"
+    ]
+}

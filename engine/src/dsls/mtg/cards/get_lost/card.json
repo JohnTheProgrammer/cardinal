@@ -1,0 +1,9 @@
+{
+    "id": "get_lost",
+    "name": "Get Lost",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "1W",
+    "text": "Destroy target creature, enchantment, or planeswalker. Its controller creates two Map tokens."
+}
