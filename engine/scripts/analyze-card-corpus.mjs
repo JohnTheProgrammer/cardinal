@@ -229,6 +229,27 @@ function analyzeCard(cardId, filePath) {
     };
 }
 
+/** Statement/hook mass of a hooks.ts file (bare function exports, no card def). */
+function countHooksLogic(filePath) {
+    const sf = ts.createSourceFile(filePath, readFileSync(filePath, 'utf8'), ts.ScriptTarget.ES2022, true);
+    let hookCount = 0, statementCount = 0;
+    const walk = node => {
+        if (ts.isArrowFunction(node) || ts.isFunctionExpression(node) || ts.isFunctionDeclaration(node)) {
+            hookCount++;
+            if (node.body && ts.isBlock(node.body)) {
+                const countStmts = n => {
+                    if (ts.isStatement(n) && !ts.isBlock(n)) statementCount++;
+                    n.forEachChild(countStmts);
+                };
+                countStmts(node.body);
+            } else if (node.body) statementCount++;
+        }
+        node.forEachChild(walk);
+    };
+    walk(sf);
+    return { hookCount, statementCount };
+}
+
 // ---------------------------------------------------------------- run
 const cardDirs = readdirSync(CARDS_DIR, { withFileTypes: true })
     .filter(d => d.isDirectory() && d.name !== 'shared') // shared/ = factory modules, not a card
@@ -237,6 +258,35 @@ const cardDirs = readdirSync(CARDS_DIR, { withFileTypes: true })
 const dataset = [];
 const failures = [];
 for (const dir of cardDirs) {
+    // JSON card-data layer (card.json [+ hooks.ts]) — already-migrated cards.
+    const jsonFile = join(CARDS_DIR, dir, 'card.json');
+    if (existsSync(jsonFile)) {
+        const data = JSON.parse(readFileSync(jsonFile, 'utf8'));
+        const hooksFile = join(CARDS_DIR, dir, 'hooks.ts');
+        const hooks = existsSync(hooksFile)
+            ? { ...countHooksLogic(hooksFile), helpers: analyzeCard(dir, hooksFile).helpers }
+            : null;
+        const refFields = Object.entries(data)
+            .filter(([, v]) => typeof v === 'object' && v !== null && !Array.isArray(v) && '$' in v);
+        dataset.push({
+            cardId: dir,
+            file: `src/dsls/mtg/cards/${dir}/card.json`,
+            loc: readFileSync(jsonFile, 'utf8').split('\n').length,
+            defCount: 1,
+            helpers: hooks?.helpers ?? {},
+            hasCoLocatedTest: existsSync(join(CARDS_DIR, dir, 'card.test.ts')),
+            migratedToJson: true,
+            defs: [{
+                fields: Object.fromEntries(Object.entries(data).map(([k, v]) =>
+                    [k, typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' ? 'flag' : 'structure'])),
+                signature: hooks ? 'json+hooks' : (refFields.length ? 'json+refs' : 'json'),
+                triggerEvents: [], choiceCount: 0, choiceHooks: [], actionTypes: [],
+                hookCount: hooks?.hookCount ?? 0,
+                statementCount: hooks?.statementCount ?? 0,
+            }],
+        });
+        continue;
+    }
     const file = join(CARDS_DIR, dir, 'card.ts');
     if (!existsSync(file)) { failures.push({ dir, reason: 'no card.ts' }); continue; }
     try {

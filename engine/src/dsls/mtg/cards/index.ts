@@ -5,6 +5,7 @@
 
 import { MtgDsl } from '../dsl-ref.js';
 import { mtgCardTypes } from '../cards.js';
+import { loadMtgCard } from '../cardData.js';
 
 import { aang_and_la } from './aang_and_la/card.js';
 import { aang_swift_savior } from './aang_swift_savior/card.js';
@@ -19,7 +20,8 @@ import { ajani_nacatl_avenger } from './ajani_nacatl_avenger/card.js';
 import { ajani_nacatl_pariah } from './ajani_nacatl_pariah/card.js';
 import { ally_token } from './ally_token/card.js';
 import { alpha_deathclaw } from './alpha_deathclaw/card.js';
-import { ancestral_recall } from './ancestral_recall/card.js';
+import ancestral_recall_data from './ancestral_recall/card.json' with { type: 'json' };
+import * as ancestral_recall_hooks from './ancestral_recall/hooks.js';
 import { ancient_tomb } from './ancient_tomb/card.js';
 import { anger } from './anger/card.js';
 import { animate_dead } from './animate_dead/card.js';
@@ -311,14 +313,14 @@ import { leovold_emissary_of_trest } from './leovold_emissary_of_trest/card.js';
 import { leyline_binding } from './leyline_binding/card.js';
 import { library_of_alexandria } from './library_of_alexandria/card.js';
 import { life_death } from './life_death/card.js';
-import { lightning_bolt } from './lightning_bolt/card.js';
+import lightning_bolt_data from './lightning_bolt/card.json' with { type: 'json' };
 import { lightning_greaves } from './lightning_greaves/card.js';
 import { lightning_strike } from './lightning_strike/card.js';
 import { liliana_of_the_veil } from './liliana_of_the_veil/card.js';
 import { lingering_souls } from './lingering_souls/card.js';
 import { lion_sash } from './lion_sash/card.js';
 import { lions_eye_diamond } from './lions_eye_diamond/card.js';
-import { llanowar_elves } from './llanowar_elves/card.js';
+import llanowar_elves_data from './llanowar_elves/card.json' with { type: 'json' };
 import { loot_the_pathfinder } from './loot_the_pathfinder/card.js';
 import { loran_of_the_third_path } from './loran_of_the_third_path/card.js';
 import { lorien_revealed } from './lorien_revealed/card.js';
@@ -691,6 +693,13 @@ import { zirda_the_dawnwaker } from './zirda_the_dawnwaker/card.js';
 import { zuran_orb } from './zuran_orb/card.js';
 
 export { mtgCardTypes };
+
+// JSON-defined cards (card.json [+ hooks.ts]) assembled via the card-data
+// loader — see cardData.ts for the laws of that layer. TS and JSON defs
+// coexist in mtgCards during the incremental migration.
+const ancestral_recall = loadMtgCard(ancestral_recall_data, ancestral_recall_hooks);
+const lightning_bolt = loadMtgCard(lightning_bolt_data);
+const llanowar_elves = loadMtgCard(llanowar_elves_data);
 
 export const mtgCards: NonNullable<MtgDsl['cards']> = {
     aang_and_la,

@@ -1920,8 +1920,23 @@ size/copy checker. See CLAUDE.md "Match sessions" for the full contract.
   two-sources-one-event or one-source-two-events test.
 - **Decision log**: `memory/mtg-stack-plan.md`, newest entries near "Still
   open". Major pattern changes get an entry there *and* here.
-
-## 8. Retrofit ledger
+- **JSON card-data layer (MTG, 2026-07-12; reference: `mtg/cardData.ts`,
+  pilots `llanowar_elves` / `lightning_bolt` / `ancestral_recall`)**: a card
+  may be defined as `cards/<id>/card.json` (+ optional colocated `hooks.ts`)
+  instead of `card.ts`; `cards/index.ts` assembles it via
+  `loadMtgCard(json, hooks?)` (JSON imported with `with { type: 'json' }` —
+  proven under jest ESM, tsc nodenext, and Vite 6). THE LAWS: (1) no code in
+  the JSON, ever — no inline-expression escape hatch may be added; function
+  fields are satisfied by name-refs into the helper registry
+  (`"validateTargets": "targetCreatureOrPlayer"`, or factory form
+  `{"$": "damageAnyTarget", "args": [3]}`), and genuinely bespoke logic is a
+  `hooks.ts` export; (2) single ownership — a field comes from card.json OR
+  hooks.ts, the loader throws on collision; (3) refs resolve at load time or
+  throw naming card+field. TS and JSON defs coexist in the registry during
+  the incremental migration (`cards-registry.test.ts` enforces exactly one of
+  card.ts/card.json per dir). Vocabulary is PER-GAME; only the loader
+  mechanics (ref resolution, registry, single-ownership) are candidates for
+  `dsls/shared.ts` promotion when a second game grows a data layer.
 
 When new work generalizes a mechanism that an older DSL implements in a more
 ad-hoc way, record it here (don't retrofit opportunistically — Grand Archive

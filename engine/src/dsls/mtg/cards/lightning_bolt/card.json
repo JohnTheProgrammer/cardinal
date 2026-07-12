@@ -1,0 +1,9 @@
+{
+    "id": "lightning_bolt",
+    "name": "Lightning Bolt",
+    "types": ["instant"],
+    "manaCost": "R",
+    "text": "Lightning Bolt deals 3 damage to any target.",
+    "validateTargets": "targetCreatureOrPlayer",
+    "resolveEffect": { "$": "damageAnyTarget", "args": [3] }
+}

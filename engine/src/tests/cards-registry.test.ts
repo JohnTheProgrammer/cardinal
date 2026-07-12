@@ -1,7 +1,9 @@
 // Coverage guard for the per-card-module split: every cards/<id>/ directory
-// must have a card.ts AND be registered in the assembled mtgCards. A card moved
+// must have a definition (card.ts, or card.json for the JSON card-data layer —
+// see cardData.ts) AND be registered in the assembled mtgCards. A card moved
 // to its own module but not wired into cards/index.ts (a forgotten import line)
-// fails here instead of silently vanishing from the registry.
+// fails here instead of silently vanishing from the registry. A JSON card
+// additionally must NOT still carry a card.ts (single source of truth).
 
 import { readdirSync, existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -19,8 +21,11 @@ describe('mtg per-card module registry coverage', () => {
         expect(cardDirs.length).toBeGreaterThan(0);
     });
 
-    test.each(cardDirs)('cards/%s has a card.ts and is registered in mtgCards', (id) => {
-        expect(existsSync(join(cardsDir, id, 'card.ts'))).toBe(true);
+    test.each(cardDirs)('cards/%s has a definition and is registered in mtgCards', (id) => {
+        const hasTs = existsSync(join(cardsDir, id, 'card.ts'));
+        const hasJson = existsSync(join(cardsDir, id, 'card.json'));
+        expect(hasTs || hasJson).toBe(true);
+        expect(hasTs && hasJson).toBe(false);
         expect(mtgCards[id]).toBeDefined();
         expect(mtgCards[id]!.id).toBe(id);
     });
