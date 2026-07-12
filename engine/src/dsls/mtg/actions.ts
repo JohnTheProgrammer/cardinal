@@ -928,8 +928,11 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 if (state.counters.priority !== playerId) return [];
                 const castables = [
                     ...(state.fields.hand[playerId] || []),
-                    // impulse permissions: exiled cards this player may play now
-                    ...(state.fields.exile[playerId] || []).filter(c => impulsePlayableCard(state, playerId, c.id)),
+                    // impulse permissions: exiled cards this player may play now —
+                    // scanned across EVERY exile pile (batch 9 J: Ragavan's loot
+                    // sits in the VICTIM'S pile, playable by the controller).
+                    ...state.players.flatMap(p => (state.fields.exile[p] || [])
+                        .filter(c => impulsePlayableCard(state, playerId, c.id) !== undefined)),
                 ];
                 const out: GameAction[] = [];
                 for (const card of castables) {
@@ -3125,7 +3128,12 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 const card = hand[Math.min(p._random ?? 0, hand.length - 1)];
                 return card
                     ? [
-                        revealEntity({ entityIds: [card.id], toPlayers: [p.toPlayer] }),
+                        // Revealed to EXACTLY the two involved players (batch 9 E,
+                        // user-corrected): the activator looks, and the hand's
+                        // owner physically shows the card — bystanders in a
+                        // multiplayer game learn nothing. (Mishra's LIBRARY peek
+                        // stays activator-only: the owner doesn't see their top.)
+                        revealEntity({ entityIds: [card.id], toPlayers: [...new Set([p.toPlayer, p.playerId])] }),
                         ...postChoice(state, choiceTemplateId('urzas_bauble', 'peek'), p.toPlayer, { cardId: card.id }, card.id),
                     ]
                     : [];

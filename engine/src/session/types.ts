@@ -31,6 +31,10 @@ export interface SeatUpdate<
      * may do.
      */
     actions: GameAction[];
+    /** Whether THIS seat's last root action qualifies for a consent-free LOCAL
+     *  UNDO right now (LocalMatchSession.canLocalUndo — batch 9 K: lets the
+     *  client label its button UNDO vs REQUEST TAKEBACK before the click). */
+    undoable?: boolean;
 }
 
 /** A rejected submit. Sent only to the seat that submitted; state is unchanged. */

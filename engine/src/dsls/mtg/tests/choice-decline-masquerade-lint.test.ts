@@ -59,10 +59,19 @@ describe('enumerated choice answers never masquerade as picks while resolving as
                 if (!Object.values(rec).some(v => v !== null && v !== undefined && typeof v !== 'boolean')) continue;
                 try {
                     if (def.validateAnswer(state, choice, a, 'player_1') !== true) continue;
-                    meaningful++;
+                } catch { continue; }
+                meaningful++;
+                try {
                     const resolved = JSON.stringify(def.resolveChoice(state, choice, a, 'player_1') ?? []);
                     if (resolved !== baseline) escaping++;
-                } catch { continue; }
+                } catch {
+                    // A THROWING resolution cannot be a silent-decline masquerade —
+                    // the {} baseline resolved cleanly, so a throw is maximally
+                    // different. (The stamp-family templates now throw in this
+                    // synthetic state, which lacks their paired stack mint —
+                    // batch 9 C's loud-stamp hardening.)
+                    escaping++;
+                }
             }
             if (meaningful > 0 && escaping === 0) violations.push(def.id);
         }
@@ -176,5 +185,29 @@ describe('enumerated choice answers never masquerade as picks while resolving as
             if (!src.includes('asEntersResolved')) problems.push(`${dir.name}: becomeCopyOf without an asEntersResolved stamp`);
         }
         expect(problems).toEqual([]);
+    });
+});
+
+// ─── Batch 9 G: free-activation lint ─────────────────────────────────────────
+// An `abilities:` entry with NO cost of any kind and no explicit
+// `activated: false` is almost always a trigger-minted helper leaking into the
+// activatable offers (Emrakul's shuffle_home: one click = free graveyard
+// shuffle). Cost-free abilities must DECLARE themselves player-activatable by
+// carrying a cost marker or opt out with `activated: false`.
+describe('free-activation lint (batch 9 G)', () => {
+    it('every cost-free ability is explicitly non-activated (or carries a cost)', () => {
+        const COST_KEYS = ['manaCost', 'tapCost', 'sacrificeSourceCost', 'loyaltyCost',
+            'costComponents', 'returnSourceToHandCost',
+            'lifeCost', 'discardCost', 'exileFromGraveyardCost', 'sacrificeCost', 'exertCost'];
+        const offenders: string[] = [];
+        for (const def of Object.values(mtgDsl.cards ?? {})) {
+            for (const [key, ab] of Object.entries((def as unknown as { abilities?: Record<string, Record<string, unknown>> }).abilities ?? {})) {
+                if (ab.activated === false) continue;
+                if (COST_KEYS.some(k => ab[k] !== undefined && ab[k] !== false)) continue;
+                if (ab.activationCondition !== undefined) continue; // gated another way — reviewed case
+                offenders.push(`${(def as { id: string }).id}.${key}`);
+            }
+        }
+        expect(offenders).toEqual([]);
     });
 });

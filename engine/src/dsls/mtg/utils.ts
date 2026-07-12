@@ -375,7 +375,13 @@ export function impulsePlayableCard(
     pid: string,
     cardId: string
 ): MtgCardInstance | undefined {
-    const card = (state.fields.exile[pid] || []).find(c => c.id === cardId);
+    // The PERMISSION (impulsePlayableBy) is the authority, not pile ownership:
+    // Ragavan exiles the top of the DAMAGED player's library into THAT player's
+    // exile pile, playable by Ragavan's controller (batch 9 J — scanning only
+    // the caster's own pile made every cross-pile impulse unplayable).
+    const card = state.players
+        .flatMap(p => state.fields.exile[p] || [])
+        .find(c => c.id === cardId);
     if (!card) return undefined;
     if (card.counters?.impulsePlayableBy !== pid) return undefined;
     // impulseTurn is the LAST turn the permission is valid (single-turn
@@ -1737,7 +1743,15 @@ export function stampTriggerTargets(
     targets: string[]
 ): GameAction[] {
     const pending = state.fields.stack.find(c => c.entityId === abilityTemplate && c.counters?.targetsPending === true);
-    if (!pending) return [];
+    if (!pending) {
+        // ALWAYS a bug, never a rules state (batch 9 C follow-up): the mint and
+        // the aim choice post TOGETHER under the choice freeze, so the pending
+        // ability cannot legitimately be gone when the answer stamps it. The
+        // old silent `return []` made the ability fizzle with no target and no
+        // trace — reported in play as "clicked the target, nothing happened".
+        throw new Error(`stampTriggerTargets: no pending '${abilityTemplate}' on the stack to stamp `
+            + `(stack: [${state.fields.stack.map(c => `${c.entityId}${c.counters?.targetsPending ? '*' : ''}`).join(', ')}])`);
+    }
     return [
         modifyEntityCounter({ entityId: pending.id, counterKey: 'targets', operation: 'set', value: targets.join(',') }),
         modifyEntityCounter({ entityId: pending.id, counterKey: 'targetsPending', operation: 'set', value: false }),

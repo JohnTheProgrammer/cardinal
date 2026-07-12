@@ -72,6 +72,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
     },
   ],
   "kind": "update",
+  "undoable": false,
   "view": {
     "counters": {
       "cant_gain_life": {
@@ -499,6 +500,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
     },
   ],
   "kind": "update",
+  "undoable": false,
   "view": {
     "counters": {
       "cant_gain_life": {

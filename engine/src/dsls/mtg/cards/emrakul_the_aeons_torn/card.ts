@@ -97,6 +97,9 @@ export const emrakul_the_aeons_torn = {
                 // Time Spiral whole-zone-to-deck + shuffleField shape).
                 shuffle_home: {
                     name: 'Emrakul, the Aeons Torn: shuffle graveyard into library',
+                    // Trigger-minted ONLY (batch 9 G: without this the battlefield
+                    // enumerator offered it as a free click-to-shuffle activation).
+                    activated: false,
                     resolveEffect: (state, instance, controllerId, _t) => [
                         ...(state.fields.graveyard[controllerId] || []).map(c =>
                             moveEntity({ entityId: c.id, toField: 'deck', toPlayerId: controllerId })),

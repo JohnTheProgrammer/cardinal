@@ -356,6 +356,8 @@ export class LocalMatchSession<
                 delta: playerDelta(this.dsl, prev, delta, pid),
                 view: playerView(this.dsl, next, pid),
                 actions: availableActions(this.dsl, next, pid),
+                // batch 9 K: the seat's button can say UNDO when the undo is free
+                undoable: this.canLocalUndo(pid),
             });
         }
     }

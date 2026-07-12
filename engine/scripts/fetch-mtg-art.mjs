@@ -54,12 +54,27 @@ if (process.env.DRY_RUN) {
   process.exit(0);
 }
 
+// Ambiguous token names get PINNED prints (batch 9 I: bare `named?exact=
+// Treasure` handed us the Jurassic World print — a dinosaur guarding the
+// hoard — for the game's most common token). Add a pin when a token's art
+// comes back themed for a crossover set.
+const PINNED_SETS = { Treasure: 'txln' };
+
+// Tokens the client SHOULD art (most tokens keep procedural frames, but the
+// ubiquitous ones deserve real crops) — every entry pins a set so Scryfall's
+// name resolution can't hand us a crossover print (batch 9 I: bare
+// `named?exact=Treasure` returned the Jurassic World dinosaur art).
+const TOKEN_ART = [
+  ['treasure_token', 'Treasure'],
+];
+
 async function grab(dest, name, version, label) {
   if (existsSync(dest)) {
     console.log(`skip   ${label} (exists)`);
     return;
   }
-  const url = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}&format=image&version=${version}`;
+  const pin = PINNED_SETS[name] ? `&set=${PINNED_SETS[name]}` : '';
+  const url = `https://api.scryfall.com/cards/named?exact=${encodeURIComponent(name)}${pin}&format=image&version=${version}`;
   let res = await fetch(url, { headers: HEADERS, redirect: 'follow' });
   if (res.status === 429) {
     await new Promise(r => setTimeout(r, 5000));
@@ -81,3 +96,8 @@ for (const [ourId, name] of pairs) {
   await grab(join(FULL, `${ourId}.jpg`), name, 'normal', `full/${ourId}`);
 }
 console.log('done.');
+
+for (const [id, name] of TOKEN_ART) {
+  await grab(join(OUT, `${id}.jpg`), name, 'art_crop', id);
+  await new Promise(r => setTimeout(r, 120));
+}

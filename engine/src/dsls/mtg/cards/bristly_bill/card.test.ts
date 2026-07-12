@@ -84,4 +84,32 @@ describe('Bristly Bill, Spine Sower', () => {
         });
         expect(act(s, 'ACTIVATE_ABILITY', 'player_1', { sourceId: 'bill', abilityKey: 'cultivate' }).error).toBeTruthy();
     });
+
+    it('TRANSFORMED token (batch 9 C): a hatched Incubator is a creature Bill can grow', () => {
+        let s = makeState({
+            hand: { player_1: [mtgCard('ld', 'forest')] },
+            battlefield: { player_1: [
+                onField('bill', 'bristly_bill'),
+                onField('inc', 'incubator_token', { tapped: false, plus1: 2 }),
+                onField('m1', 'forest'), onField('m2', 'forest'),
+            ], player_2: [] },
+        });
+        s = { ...s, effects: [...(s.effects ?? []), landfallRow('lf', 'bill')] } as MState;
+        // {2}: hatch → the token transforms into the 0/0 Phyrexian CREATURE
+        const tr = act(s, 'ACTIVATE_ABILITY', 'player_1', { sourceId: 'inc', abilityKey: 'hatch', targets: [] });
+        expect(tr.error).toBeUndefined();
+        s = drainStack(tr.state);
+        const inc = s.fields.battlefield.player_1!.find(c => c.id === 'inc')!;
+        expect(inc.entityId).toBe('phyrexian_token');
+        expect(inc.counters!.plus1).toBe(2); // counters survive the transform
+        // landfall → aim → the TRANSFORMED TOKEN is a legal, effective target
+        s = act(s, 'PLAY_LAND', 'player_1', { cardId: 'ld' }).state;
+        s = drainStack(s);
+        const aim = s.fields.pending_choices.find(c => c.entityId === 'bristly_bill_aim')!;
+        expect(aim).toBeDefined();
+        const r = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: aim.id, answer: { target: 'inc' } });
+        expect(r.error).toBeUndefined();
+        s = drainStack(r.state);
+        expect(s.fields.battlefield.player_1!.find(c => c.id === 'inc')!.counters!.plus1).toBe(3);
+    });
 });
