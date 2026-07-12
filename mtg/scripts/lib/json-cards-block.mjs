@@ -5,11 +5,11 @@
 import { readFileSync, readdirSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
-/** Regenerate the JSON CARDS block (imports + loadMtgCard consts) and drop
- *  stale `…/card.js` import lines for migrated ids. `newMapIds` (optional)
- *  are ids to INSERT into the mtgCards map (alphabetically) — needed when a
- *  card is new rather than migrated. */
-export function regenJsonCardsBlock(cardsDir, indexPath, newMapIds = []) {
+/** Regenerate the JSON CARDS block (imports + loadMtgCard consts), drop
+ *  stale `…/card.js` import lines for migrated ids, and INSERT a mtgCards map
+ *  entry (alphabetically) for any card.json dir the map doesn't know yet —
+ *  so a hand-finished draft becomes registered by `--wire` alone. */
+export function regenJsonCardsBlock(cardsDir, indexPath) {
     let index = readFileSync(indexPath, 'utf8');
     const jsonIds = readdirSync(cardsDir, { withFileTypes: true })
         .filter(d => d.isDirectory() && existsSync(join(cardsDir, d.name, 'card.json')))
@@ -30,7 +30,8 @@ export function regenJsonCardsBlock(cardsDir, indexPath, newMapIds = []) {
     if (!re.test(index)) throw new Error('JSON CARDS block markers not found in cards/index.ts');
     index = index.replace(re, block);
 
-    for (const id of newMapIds) {
+    const missingFromMap = jsonIds.filter(id => !new RegExp(`^\\s{4}${id},$`, 'm').test(index));
+    for (const id of missingFromMap) {
         if (new RegExp(`^\\s{4}${id},$`, 'm').test(index)) continue; // already in the map
         const mapStart = index.indexOf('export const mtgCards');
         const mapEnd = index.indexOf('};', mapStart);

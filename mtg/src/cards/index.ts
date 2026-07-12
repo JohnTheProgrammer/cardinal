@@ -152,6 +152,7 @@ import bristly_bill_data from './bristly_bill/card.json' with { type: 'json' };
 import * as bristly_bill_hooks from './bristly_bill/hooks.js';
 import broadside_bombardiers_data from './broadside_bombardiers/card.json' with { type: 'json' };
 import * as broadside_bombardiers_hooks from './broadside_bombardiers/hooks.js';
+import brushland_data from './brushland/card.json' with { type: 'json' };
 import burst_lightning_data from './burst_lightning/card.json' with { type: 'json' };
 import * as burst_lightning_hooks from './burst_lightning/hooks.js';
 import cabal_ritual_data from './cabal_ritual/card.json' with { type: 'json' };
@@ -269,6 +270,7 @@ import * as delayed_blast_fireball_hooks from './delayed_blast_fireball/hooks.js
 import delighted_halfling_data from './delighted_halfling/card.json' with { type: 'json' };
 import demonic_tutor_data from './demonic_tutor/card.json' with { type: 'json' };
 import * as demonic_tutor_hooks from './demonic_tutor/hooks.js';
+import deserted_beach_data from './deserted_beach/card.json' with { type: 'json' };
 import detectives_phoenix_data from './detectives_phoenix/card.json' with { type: 'json' };
 import * as detectives_phoenix_hooks from './detectives_phoenix/hooks.js';
 import dig_bin_data from './dig_bin/card.json' with { type: 'json' };
@@ -424,6 +426,7 @@ import gitaxian_probe_data from './gitaxian_probe/card.json' with { type: 'json'
 import * as gitaxian_probe_hooks from './gitaxian_probe/hooks.js';
 import giver_of_runes_data from './giver_of_runes/card.json' with { type: 'json' };
 import * as giver_of_runes_hooks from './giver_of_runes/hooks.js';
+import glacial_fortress_data from './glacial_fortress/card.json' with { type: 'json' };
 import glimmer_lens_data from './glimmer_lens/card.json' with { type: 'json' };
 import * as glimmer_lens_hooks from './glimmer_lens/hooks.js';
 import goblin_bombardment_data from './goblin_bombardment/card.json' with { type: 'json' };
@@ -575,6 +578,7 @@ import lion_sash_data from './lion_sash/card.json' with { type: 'json' };
 import * as lion_sash_hooks from './lion_sash/hooks.js';
 import lions_eye_diamond_data from './lions_eye_diamond/card.json' with { type: 'json' };
 import llanowar_elves_data from './llanowar_elves/card.json' with { type: 'json' };
+import llanowar_wastes_data from './llanowar_wastes/card.json' with { type: 'json' };
 import loot_the_pathfinder_data from './loot_the_pathfinder/card.json' with { type: 'json' };
 import * as loot_the_pathfinder_hooks from './loot_the_pathfinder/hooks.js';
 import loran_of_the_third_path_data from './loran_of_the_third_path/card.json' with { type: 'json' };
@@ -900,6 +904,7 @@ import sheoldreds_edict_data from './sheoldreds_edict/card.json' with { type: 'j
 import * as sheoldreds_edict_hooks from './sheoldreds_edict/hooks.js';
 import shifting_woodland_data from './shifting_woodland/card.json' with { type: 'json' };
 import * as shifting_woodland_hooks from './shifting_woodland/hooks.js';
+import shivan_reef_data from './shivan_reef/card.json' with { type: 'json' };
 import shock_data from './shock/card.json' with { type: 'json' };
 import shockland_entry_data from './shockland_entry/card.json' with { type: 'json' };
 import * as shockland_entry_hooks from './shockland_entry/hooks.js';
@@ -1015,6 +1020,7 @@ import * as teferi_time_raveler_hooks from './teferi_time_raveler/hooks.js';
 import tempest_djinn_data from './tempest_djinn/card.json' with { type: 'json' };
 import * as tempest_djinn_hooks from './tempest_djinn/hooks.js';
 import temple_garden_data from './temple_garden/card.json' with { type: 'json' };
+import temple_of_malady_data from './temple_of_malady/card.json' with { type: 'json' };
 import tendrils_of_agony_data from './tendrils_of_agony/card.json' with { type: 'json' };
 import * as tendrils_of_agony_hooks from './tendrils_of_agony/hooks.js';
 import territorial_kavu_data from './territorial_kavu/card.json' with { type: 'json' };
@@ -1274,6 +1280,7 @@ const brightglass_gearhulk = loadMtgCard(brightglass_gearhulk_data, brightglass_
 const brineborn_cutthroat = loadMtgCard(brineborn_cutthroat_data, brineborn_cutthroat_hooks);
 const bristly_bill = loadMtgCard(bristly_bill_data, bristly_bill_hooks);
 const broadside_bombardiers = loadMtgCard(broadside_bombardiers_data, broadside_bombardiers_hooks);
+const brushland = loadMtgCard(brushland_data);
 const burst_lightning = loadMtgCard(burst_lightning_data, burst_lightning_hooks);
 const cabal_ritual = loadMtgCard(cabal_ritual_data, cabal_ritual_hooks);
 const candelabra_of_tawnos = loadMtgCard(candelabra_of_tawnos_data, candelabra_of_tawnos_hooks);
@@ -1337,6 +1344,7 @@ const deferred_trigger = loadMtgCard(deferred_trigger_data, deferred_trigger_hoo
 const delayed_blast_fireball = loadMtgCard(delayed_blast_fireball_data, delayed_blast_fireball_hooks);
 const delighted_halfling = loadMtgCard(delighted_halfling_data);
 const demonic_tutor = loadMtgCard(demonic_tutor_data, demonic_tutor_hooks);
+const deserted_beach = loadMtgCard(deserted_beach_data);
 const detectives_phoenix = loadMtgCard(detectives_phoenix_data, detectives_phoenix_hooks);
 const dig_bin = loadMtgCard(dig_bin_data, dig_bin_hooks);
 const dig_hand_bottom = loadMtgCard(dig_hand_bottom_data, dig_hand_bottom_hooks);
@@ -1420,6 +1428,7 @@ const germ_token = loadMtgCard(germ_token_data);
 const get_lost = loadMtgCard(get_lost_data, get_lost_hooks);
 const gitaxian_probe = loadMtgCard(gitaxian_probe_data, gitaxian_probe_hooks);
 const giver_of_runes = loadMtgCard(giver_of_runes_data, giver_of_runes_hooks);
+const glacial_fortress = loadMtgCard(glacial_fortress_data);
 const glimmer_lens = loadMtgCard(glimmer_lens_data, glimmer_lens_hooks);
 const goblin_bombardment = loadMtgCard(goblin_bombardment_data, goblin_bombardment_hooks);
 const goblin_engineer = loadMtgCard(goblin_engineer_data, goblin_engineer_hooks);
@@ -1510,6 +1519,7 @@ const lingering_souls = loadMtgCard(lingering_souls_data, lingering_souls_hooks)
 const lion_sash = loadMtgCard(lion_sash_data, lion_sash_hooks);
 const lions_eye_diamond = loadMtgCard(lions_eye_diamond_data);
 const llanowar_elves = loadMtgCard(llanowar_elves_data);
+const llanowar_wastes = loadMtgCard(llanowar_wastes_data);
 const loot_the_pathfinder = loadMtgCard(loot_the_pathfinder_data, loot_the_pathfinder_hooks);
 const loran_of_the_third_path = loadMtgCard(loran_of_the_third_path_data, loran_of_the_third_path_hooks);
 const lorien_revealed = loadMtgCard(lorien_revealed_data, lorien_revealed_hooks);
@@ -1695,6 +1705,7 @@ const shelldock_isle = loadMtgCard(shelldock_isle_data, shelldock_isle_hooks);
 const sheoldred = loadMtgCard(sheoldred_data, sheoldred_hooks);
 const sheoldreds_edict = loadMtgCard(sheoldreds_edict_data, sheoldreds_edict_hooks);
 const shifting_woodland = loadMtgCard(shifting_woodland_data, shifting_woodland_hooks);
+const shivan_reef = loadMtgCard(shivan_reef_data);
 const shock = loadMtgCard(shock_data);
 const shockland_entry = loadMtgCard(shockland_entry_data, shockland_entry_hooks);
 const shore_up = loadMtgCard(shore_up_data, shore_up_hooks);
@@ -1764,6 +1775,7 @@ const teferi_hero_of_dominaria = loadMtgCard(teferi_hero_of_dominaria_data, tefe
 const teferi_time_raveler = loadMtgCard(teferi_time_raveler_data, teferi_time_raveler_hooks);
 const tempest_djinn = loadMtgCard(tempest_djinn_data, tempest_djinn_hooks);
 const temple_garden = loadMtgCard(temple_garden_data);
+const temple_of_malady = loadMtgCard(temple_of_malady_data);
 const tendrils_of_agony = loadMtgCard(tendrils_of_agony_data, tendrils_of_agony_hooks);
 const territorial_kavu = loadMtgCard(territorial_kavu_data, territorial_kavu_hooks);
 const tersa_lightshatter = loadMtgCard(tersa_lightshatter_data, tersa_lightshatter_hooks);
@@ -1945,6 +1957,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     brineborn_cutthroat,
     bristly_bill,
     broadside_bombardiers,
+    brushland,
     burst_lightning,
     cabal_ritual,
     candelabra_of_tawnos,
@@ -2009,6 +2022,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     delayed_blast_fireball,
     delighted_halfling,
     demonic_tutor,
+    deserted_beach,
     detectives_phoenix,
     dig_bin,
     dig_hand_bottom,
@@ -2094,6 +2108,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     get_lost,
     gitaxian_probe,
     giver_of_runes,
+    glacial_fortress,
     glimmer_lens,
     goblin_bombardment,
     goblin_engineer,
@@ -2186,6 +2201,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     lion_sash,
     lions_eye_diamond,
     llanowar_elves,
+    llanowar_wastes,
     loot_the_pathfinder,
     loran_of_the_third_path,
     lorien_revealed,
@@ -2376,6 +2392,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     sheoldred,
     sheoldreds_edict,
     shifting_woodland,
+    shivan_reef,
     shock,
     shockland_entry,
     shore_up,
@@ -2449,6 +2466,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     teferi_time_raveler,
     tempest_djinn,
     temple_garden,
+    temple_of_malady,
     tendrils_of_agony,
     territorial_kavu,
     tersa_lightshatter,

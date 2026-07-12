@@ -1,0 +1,20 @@
+{
+  "id": "deserted_beach",
+  "source": "scryfall",
+  "name": "Deserted Beach",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control two or more other lands.\n{T}: Add {W} or {U}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "U",
+    "W"
+  ]
+}

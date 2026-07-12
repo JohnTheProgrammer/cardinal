@@ -1,0 +1,20 @@
+{
+  "id": "glacial_fortress",
+  "source": "scryfall",
+  "name": "Glacial Fortress",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped unless you control a Plains or an Island.\n{T}: Add {W} or {U}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "U",
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "U",
+    "W"
+  ]
+}

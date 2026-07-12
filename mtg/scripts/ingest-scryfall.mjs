@@ -217,7 +217,7 @@ for (const card of cards) {
 }
 
 if (!DRY && (results.auto.length || WIRE_ONLY)) {
-    const wired = regenJsonCardsBlock(CARDS_DIR, INDEX, results.auto.map(r => r.id));
+    const wired = regenJsonCardsBlock(CARDS_DIR, INDEX);
     console.log(`index block regenerated (${wired} JSON cards total).`);
 }
 

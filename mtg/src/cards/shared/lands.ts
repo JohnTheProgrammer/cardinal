@@ -7,7 +7,7 @@
 import { MtgCardDef, MtgCounters, MtgFields, MtgEntityDef } from '../../types.js';
 import { findEntity, getCardBehavior, revealEntity } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
-import { postLibrarySearch, expireSourceNotOnBattlefield, postChoice } from '../../utils.js';
+import { postLibrarySearch, expireSourceNotOnBattlefield, postChoice, scryActions, scryChoiceDef } from '../../utils.js';
 
 /** One fetchland def ("{T}, Pay 1 life, Sacrifice ~: Search your library for
  *  a[n] A or B card, put it onto the battlefield, then shuffle") — 10 duals +
@@ -123,6 +123,80 @@ export function vergeLand(id: string, name: string, main: string, cond: string, 
             [abilityKeyOf[main]!]: { produces: main },
             [abilityKeyOf[cond]!]: { produces: cond, onlyIfControlsSubtype: [...condSubtypes] },
         },
+    };
+}
+
+/** Painland (Brushland / Llanowar Wastes cycle): {T}: Add {C} freely;
+ *  {T}: Add one of two colors with "this land deals 1 damage to you" — the
+ *  selfDamage mana-ability rider (Ancient Tomb's slot). Pure def data. */
+export function painland(id: string, name: string, colors: [string, string]): MtgCardDef {
+    const [c1, c2] = colors;
+    return {
+        id, name, types: ['land'],
+        text: `{T}: Add {C}. {T}: Add {${c1}} or {${c2}}. This land deals 1 damage to you.`,
+        manaAbilities: {
+            c: { produces: 'C' },
+            [abilityKeyOf[c1]!]: { produces: c1, selfDamage: 1 },
+            [abilityKeyOf[c2]!]: { produces: c2, selfDamage: 1 },
+        },
+    };
+}
+
+/** Slowland (Deserted Beach cycle): dual that enters tapped unless its
+ *  controller has two or more OTHER lands — fastland's pre-entry count,
+ *  inverted. */
+export function slowland(id: string, name: string, colors: [string, string]): MtgCardDef {
+    const [c1, c2] = colors;
+    return {
+        id, name, types: ['land'],
+        text: `This land enters tapped unless you control two or more other lands. {T}: Add {${c1}} or {${c2}}.`,
+        entersTappedIf: (state, controllerId) =>
+            (state.fields.battlefield[controllerId] || [])
+                .filter(c => getCardBehavior(getMtgDsl(), c).types.includes('land')).length < 2,
+        manaAbilities: { [abilityKeyOf[c1]!]: { produces: c1 }, [abilityKeyOf[c2]!]: { produces: c2 } },
+    };
+}
+
+/** Checkland (Glacial Fortress cycle): dual that enters tapped unless its
+ *  controller has a land with one of two BASIC land types (pre-entry scan of
+ *  battlefield behaviors' subtypes). */
+export function checkland(id: string, name: string, colors: [string, string], checkTypes: [string, string]): MtgCardDef {
+    const [c1, c2] = colors;
+    return {
+        id, name, types: ['land'],
+        text: `This land enters tapped unless you control a ${checkTypes[0]} or a${checkTypes[1] === 'Island' ? 'n' : ''} ${checkTypes[1]}. {T}: Add {${c1}} or {${c2}}.`,
+        entersTappedIf: (state, controllerId) =>
+            !(state.fields.battlefield[controllerId] || []).some(c => {
+                const b = getCardBehavior(getMtgDsl(), c);
+                return b.types.includes('land') && (b.subtypes ?? []).some(st => checkTypes.includes(st));
+            }),
+        manaAbilities: { [abilityKeyOf[c1]!]: { produces: c1 }, [abilityKeyOf[c2]!]: { produces: c2 } },
+    };
+}
+
+/** Temple (Theros scry-temples): enters tapped; "When this land enters,
+ *  scry 1" via the shared scry machinery (per-card inline choice, enumerable
+ *  default shape — the aangs_iceberg reference path). */
+export function templeLand(id: string, name: string, colors: [string, string]): MtgCardDef {
+    const [c1, c2] = colors;
+    return {
+        id, name, types: ['land'],
+        text: `This land enters tapped. When this land enters, scry 1. {T}: Add {${c1}} or {${c2}}.`,
+        entersTapped: true,
+        manaAbilities: { [abilityKeyOf[c1]!]: { produces: c1 }, [abilityKeyOf[c2]!]: { produces: c2 } },
+        triggers: {
+            peek: {
+                on: 'PERMANENT_ENTERED',
+                isExpired: expireSourceNotOnBattlefield,
+                handle: (state, self, action, index) => {
+                    if ((action.payload?.entityId as string | undefined) !== self.id) return [];
+                    const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
+                    if (!controller) return [];
+                    return scryActions(state, id, controller, 1, `${self.id}_${index}`);
+                },
+            },
+        },
+        choices: { scry: scryChoiceDef(1) },
     };
 }
 
