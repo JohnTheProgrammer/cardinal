@@ -1248,6 +1248,21 @@ export function primaryType(def: MtgCardDef): string {
     return def.types[0] ?? '';
 }
 
+/** THE card-vs-entity classification chokepoint — DERIVED, never stored.
+ *  'card'   a real Magic card (has a Scryfall printing, may appear in decks);
+ *  'token'  a battlefield object that is not a card (CR 108.2, 111);
+ *  'system' an engine pseudo-entity — lifted choice/ability templates,
+ *           emblems (CR 114 — not cards, not tokens), search/trigger shells.
+ *  Deck legality (isDeckableMtgCard), the oracle-file contract, ingest triage,
+ *  and client framing all ask THIS function; never re-derive from
+ *  types/isToken at a call site (scattered copies drift — the disease this
+ *  cures, same as hasCardType for "is it a creature?"). */
+export function cardKind(def: MtgCardDef): 'card' | 'token' | 'system' {
+    if (hasCardType(def, 'choice') || hasCardType(def, 'ability') || hasCardType(def, 'emblem')) return 'system';
+    if (def.isToken === true) return 'token';
+    return 'card';
+}
+
 // ─── Counter & Field Types ───────────────────────────────────────────────────
 
 export interface MtgCounters {

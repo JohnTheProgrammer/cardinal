@@ -6,7 +6,7 @@ import {
     removeEffect, revealEntity, concealEntity, visibleToOwner, visibleToNone, actionExecuted,
 } from '../../engine/index.js';
 import { modifyCounter, moveEntity, placeEntity } from './writes.js';
-import { MtgInstanceCounters, MtgCardDef, MtgAbilityDef, MtgChoiceDef, MtgEntityDef, MtgCardInstance, MtgEntityInstance, abilityTemplateId, choiceTemplateId, preparedSpellTemplateId, PERMANENT_TYPES, isPermanentType, hasCardType, primaryType, MtgCounters, MtgFields } from './types.js';
+import { MtgInstanceCounters, MtgCardDef, MtgAbilityDef, MtgChoiceDef, MtgEntityDef, MtgCardInstance, MtgEntityInstance, abilityTemplateId, choiceTemplateId, preparedSpellTemplateId, PERMANENT_TYPES, isPermanentType, hasCardType, primaryType, cardKind, MtgCounters, MtgFields } from './types.js';
 import { stampAnswerShapes } from './answerShapes.js';
 import { MtgDsl, getMtgDsl } from './dsl-ref.js';
 import { payMana, payTwoPools, impulsePlayableCard, resolveManaAbility, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, chosenOptions, chosenOptionTargets, MTG_LIVE_FIELDS, MTG_INHERITED_FIELDS, isCreatureNow, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, FACE_DOWN_CREATURE_ID, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, mintAbilityOnStack, postChoice, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, mtgCrownStealRow, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, MTG_REPLACEMENTS, madnessReplacement, sorcerySpeed, priorityPhase, priorityAction, emptyManaPools, manaStep } from './utils.js';
@@ -25,12 +25,11 @@ export * from './decks.js';
 
 // ─── The MTG DSL ─────────────────────────────────────────────────────────────
 
-/** May this template appear in a decklist? Tokens, emblems and lifted
- *  ability/choice templates may not. Game knowledge, exported for deck
- *  builders/validators. */
+/** May this template appear in a decklist? Only real cards may — tokens,
+ *  emblems and lifted ability/choice templates may not. Derived through
+ *  cardKind, THE card-vs-entity classification chokepoint (types.ts). */
 export function isDeckableMtgCard(def: MtgCardDef): boolean {
-    return !hasCardType(def, 'choice') && !hasCardType(def, 'ability')
-        && !hasCardType(def, 'emblem') && def.isToken !== true;
+    return cardKind(def) === 'card';
 }
 
 /**

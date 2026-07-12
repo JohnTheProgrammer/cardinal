@@ -16,6 +16,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mtgCards } from '../src/dsls/mtg/cards/index.ts';
+import { cardKind, hasCardType } from '../src/dsls/mtg/types.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const cardsDir = join(here, '..', 'src', 'dsls', 'mtg', 'cards');
@@ -53,10 +54,12 @@ const facesText = (hit) => (hit.card_faces ?? []).map((f) => (f.oracle_text ?? '
 const counts = { scryfall: 0, token: 0, emblem: 0, internal: 0 };
 const emptyText = [];
 for (const [id, def] of Object.entries(mtgCards)) {
-    const isEmblem = /_emblem$/.test(id) || /^Emblem/.test(def.name);
+    // cardKind (types.ts) is the classification chokepoint; the finer
+    // emblem-vs-internal split within 'system' comes from the declared type.
+    const isEmblem = cardKind(def) === 'system' && hasCardType(def, 'emblem');
     const hit = scryfall[def.name];
     let record;
-    if (def.isToken) {
+    if (cardKind(def) === 'token') {
         // Tokens are created by other cards; their text is defined by the maker,
         // not an independent Scryfall oracle. Marked honestly, never "scryfall".
         record = { id, name: def.name, mana_cost: toBraces(def.manaCost), type_line: typeLine(def), oracle_text: def.text ?? '', source: 'token' };

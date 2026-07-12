@@ -1920,6 +1920,18 @@ size/copy checker. See CLAUDE.md "Match sessions" for the full contract.
   two-sources-one-event or one-source-two-events test.
 - **Decision log**: `memory/mtg-stack-plan.md`, newest entries near "Still
   open". Major pattern changes get an entry there *and* here.
+- **cardKind — derived card-vs-entity classification (MTG, 2026-07-12;
+  reference: `mtg/types.ts`)**: `cardKind(def): 'card' | 'token' | 'system'`
+  is THE chokepoint for "is this a real card?" — derived from
+  `types`/`isToken`, never stored, never re-derived at call sites. Consumers:
+  `isDeckableMtgCard`, the oracle-file contract (source tag must cohere with
+  kind — replaced the hand-maintained INTERNAL_CONSTRUCTS list),
+  `generate-card-oracle.mjs` (replaced name-pattern emblem detection). This
+  is a DSL-level concept BY DESIGN: what counts as a "card" is a rules
+  question (CR 108.2, 111, 114) that differs per game — the engine fails the
+  two-gate test and stays ignorant of it. Companion ratchet: the card.ts
+  quarantine pin in `cards-registry.test.ts` (16 named holdouts, may only
+  shrink — new cards are JSON or the loader vocabulary grows).
 - **JSON card-data layer (MTG, 2026-07-12; reference: `mtg/cardData.ts`,
   pilots `llanowar_elves` / `lightning_bolt` / `ancestral_recall`)**: a card
   may be defined as `cards/<id>/card.json` (+ optional colocated `hooks.ts`)
