@@ -16,7 +16,7 @@ import { ConsentPrompt, GameOverOverlay, Toast } from '../../runtime/widgets';
 import { RailConfirm } from '../../runtime/railConfirm';
 import { TargetStage } from '../../runtime/interaction';
 import { CarryMachine } from '../../runtime/carry';
-import { GRID } from '../../ui/v2/grid';
+import { GRID , BF_ROWS } from '../../ui/v2/grid';
 import { PhaseRail } from '../../ui/v2/phaseRail';
 import { ZoneBrowser } from '../../ui/v2/zoneBrowser';
 import { bumpModalCardScale } from '../../ui/v2/uiPrefs';
@@ -60,16 +60,10 @@ const PHASES = ['untap', 'upkeep', 'draw', 'main1', 'combat_start', 'combat_atta
 // both players' creatures face off across the middle, lands sit at the outer
 // edges. A permanent that becomes a creature (crewed Vehicle, animated land) is
 // re-categorised each sync and slides up into the creature row.
-// Row pitch 150 (batch 8 F, was 140 since batch 4 D): attachment piles peek
-// UP from their host (k*-16 with the flatter batch-8 offsets), and at 140 an
-// own-creature pile crossed the seam into the opponent's creature row. At 150
-// with peek -16/attachment: a 2-pile host tops out at 525-59-32=434 vs the
-// opp creature bottom 375+59=434 — kissing, not crossing. 3+ piles may still
-// touch (rare; revisit with a real battlefield-zoom pass if reported).
-const ROW_V2 = {
-  oppLands: 75, oppPerms: 225, oppCreatures: 375,
-  ownCreatures: 525, ownPerms: 675, ownLands: 825,
-};
+// Battlefield rows are DERIVED from the v2 grid's field bands (batch 9 B —
+// see ui/v2/grid.ts BF_ROWS): rows and bands diverged twice when they lived
+// apart; the bands are now the single source and the rows follow them.
+const ROW_V2 = BF_ROWS;
 
 // Canonical click-stage-confirm (docs/interactions.md): target clicks STAGE;
 // the ConfirmBar is the only commit for casts/abilities. Combat composition
@@ -437,6 +431,12 @@ export class MtgTable extends Container {
         }
       }
     }
+  }
+
+  /** batch 9 K: relabel the takeback slot UNDO ⇄ REQUEST TAKEBACK per the
+   *  host's canLocalUndo verdict (rides every SeatUpdate). */
+  setTakebackUndoable(on: boolean): void {
+    this.v2Info?.setTakebackUndoable(on);
   }
 
   setInputEnabled(on: boolean): void {
@@ -943,9 +943,15 @@ export class MtgTable extends Container {
         const acts = this.match.actions;
         const gyPlayable = playOffersIn(acts, (state.fields.graveyard[pid] || []) as MtgCardInstance[]).size > 0;
         const exPlayable = playOffersIn(acts, (state.fields.exile[pid] || []) as MtgCardInstance[]).size > 0;
-        const chips: { label: string; count: number; playable?: boolean; open?: () => void }[] = [
-          { label: 'GY', count: gy, playable: gyPlayable, open: () => this.openZoneBrowser(pid, 'graveyard') },
-          { label: 'Exile', count: ex, playable: exPlayable, open: () => this.openZoneBrowser(pid, 'exile') },
+        // Off-board stack targets (batch 9 L — Cauldron aiming at a graveyard
+        // card): the ZONE CHIP lights targeted-orange; opening it shows the
+        // card (the browser dresses per offer/target as usual).
+        const hot = this.stackTargetIds();
+        const gyTargeted = (state.fields.graveyard[pid] || []).some(c => hot.has(c.id));
+        const exTargeted = (state.fields.exile[pid] || []).some(c => hot.has(c.id));
+        const chips: { label: string; count: number; playable?: boolean; targeted?: boolean; open?: () => void }[] = [
+          { label: 'GY', count: gy, playable: gyPlayable, targeted: gyTargeted, open: () => this.openZoneBrowser(pid, 'graveyard') },
+          { label: 'Exile', count: ex, playable: exPlayable, targeted: exTargeted, open: () => this.openZoneBrowser(pid, 'exile') },
           ...(known.length > 0
             ? [{ label: '👁', count: known.length, open: () => this.openKnownBrowser(pid, known) }]
             : []),
@@ -955,9 +961,13 @@ export class MtgTable extends Container {
           const cg = new Graphics();
           const browsable = c.count > 0;
           const playable = c.playable === true;
+          const targeted = c.targeted === true; // batch 9 L: a stack target lives inside
           const w = chips.length > 2 ? 62 : 92;
           cg.rect(-w / 2, -13, w, 26).fill({ color: browsable ? FLAT.button : FLAT.panelBg });
-          cg.rect(-w / 2, -13, w, 26).stroke({ width: playable ? 2 : 1, color: playable ? COLORS.playableGlow : browsable ? FLAT.buttonBorder : FLAT.paneBorder });
+          cg.rect(-w / 2, -13, w, 26).stroke({
+            width: targeted || playable ? 2 : 1,
+            color: targeted ? COLORS.selectedOutline : playable ? COLORS.playableGlow : browsable ? FLAT.buttonBorder : FLAT.paneBorder,
+          });
           chip.addChild(cg);
           const ct = new Text({
             text: `${c.label}  ${c.count}${playable ? ' ▶' : ''}`,
@@ -1360,6 +1370,9 @@ export class MtgTable extends Container {
       sprite.scale.set(0.56);
       sprite.position.set(80 + i * winGap, 118); // window-local
       sprite.setGlow(i === stack.length - 1 ? COLORS.hoverGlow : null, 0.5); // top of stack
+      // Targeted BY the top of stack (batch 9 L — a counterspell's victim):
+      // the orange TARGETED outline reads the same on the stack as anywhere.
+      if (this.stackTargetIds().has(obj.id)) sprite.setOutline('selected');
       // A deferred_trigger's frame/name is the generic "Triggered ability"; its
       // ART is the source card's (artKey) — but a cube card with no crop shows
       // procedural art, so the identity is still unclear. Banner the SOURCE name
@@ -1823,18 +1836,20 @@ export class MtgTable extends Container {
     sprite.on('pointerover', () => {
       const { state } = this.match;
       const card = sprite.card;
-      // a host shows its attachments alongside; an attachment shows its host
-      const group: MtgCardInstance[] = [card];
+      // Hovering ANY member of an attachment pile inspects the WHOLE pile,
+      // host first (batch 9 D: hovering an attachment used to show only
+      // [attachment, host] — the SIBLING attachments were missing, so a
+      // 2-attachment creature read (1/2) instead of (1/3)).
+      const rootId = (card.counters?.attachedTo as string | undefined) || card.id;
+      let root = card;
+      for (const pid of [P1, P2]) {
+        const h = (state.fields.battlefield[pid] || []).find(c => c.id === rootId);
+        if (h) { root = h; break; }
+      }
+      const group: MtgCardInstance[] = [root];
       for (const pid of [P1, P2]) {
         for (const perm of state.fields.battlefield[pid] || []) {
-          if (perm.counters?.attachedTo === card.id) group.push(perm);
-        }
-      }
-      const hostId = card.counters?.attachedTo as string | undefined;
-      if (hostId) {
-        for (const pid of [P1, P2]) {
-          const host = (state.fields.battlefield[pid] || []).find(c => c.id === hostId);
-          if (host) group.unshift(host);
+          if (perm.counters?.attachedTo === root.id) group.push(perm);
         }
       }
       this.queueInspect(group, sprite.x, sprite.y < 380 ? sprite.y + 200 : sprite.y - 200);

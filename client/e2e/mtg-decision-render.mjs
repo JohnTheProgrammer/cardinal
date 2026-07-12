@@ -325,7 +325,12 @@ await loadScenario('stacktarget', {
       { id: 'c1', entityId: 'hired_claw', counters: { tapped: false, summoningSickness: false, damage: 0 } },
       { id: 'c2', entityId: 'heartfire_hero', counters: { tapped: false, summoningSickness: false, damage: 0 } },
     ], player_2: [] },
-    stack: [{ id: 'sbolt', entityId: 'lightning_bolt', counters: { controller: 'player_2', targets: 'c1' } }],
+    // bolt targets c1; a counterspell on top targets the BOLT (batch 9 L:
+    // targets must read on STACK objects too, not just the battlefield)
+    stack: [
+      { id: 'sbolt', entityId: 'lightning_bolt', counters: { controller: 'player_2', targets: 'c1' } },
+      { id: 'scounter', entityId: 'spell_stutter', counters: { controller: 'player_1', targets: 'sbolt' } },
+    ],
   },
 });
 {
@@ -335,10 +340,18 @@ await loadScenario('stacktarget', {
       const sp = t.permSprites.get(id);
       return sp ? { outline: sp.outlineKind ?? null, z: sp.zIndex } : null;
     };
-    return { c1: read('c1'), c2: read('c2') };
+    const stackMark = (id) => {
+      const sp = (t.stackSprites || []).find(x => x.instanceId === id);
+      return sp ? (sp.outlineKind ?? null) : 'missing';
+    };
+    return { c1: read('c1'), c2: read('c2'), sbolt: stackMark('sbolt') };
   });
-  check(marks.c1?.outline === 'selected' && marks.c2?.outline !== 'selected',
-    "receiver sees the stack's target painted orange-red (and ONLY the target)",
+  // the TOP of stack (counter) aims at sbolt — the marker follows the top
+  check(marks.sbolt === 'selected',
+    'a stack object targeted by the top of stack is painted orange-red IN the stack',
+    JSON.stringify(marks));
+  check(marks.c1?.outline !== 'selected' && marks.c2?.outline !== 'selected',
+    "battlefield stays unmarked while the TOP's target is on the stack (marker tracks what resolves NEXT)",
     JSON.stringify(marks));
 }
 

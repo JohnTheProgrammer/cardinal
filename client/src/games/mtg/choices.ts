@@ -56,6 +56,12 @@ export class MtgChoiceOverlay extends Container {
   private shownChoiceId: string | null = null;
   private shownSig: string | null = null;
   private selected = new Set<string>();
+  /** In-progress selections PER CHOICE ID (batch 9 A): any update-driven
+   *  overlay rebuild (an opponent's simultaneous-mulligan answer landing, a
+   *  reconnect resync) must not wipe the picks a player is mid-way through —
+   *  restore them whenever the SAME choice re-renders. Pruned on hide when
+   *  the choice is no longer pending. */
+  private selectionsByChoice = new Map<string, Set<string>>();
   /** Bridge to the table: arm select-from-battlefield for a choice (live-zone
    *  selection — no dim, no overlay picker). Wired by the controller. */
   onFieldPick?: (ids: string[], onPick: (id: string) => void, onCancel: () => void) => void;
@@ -113,7 +119,14 @@ export class MtgChoiceOverlay extends Container {
     this.hideChoice();
     this.shownChoiceId = choice.id;
     this.shownSig = sig;
-    this.selected.clear();
+    // restore (or start) THIS choice's in-progress selection (batch 9 A)
+    this.selected = this.selectionsByChoice.get(choice.id) ?? new Set();
+    this.selectionsByChoice.set(choice.id, this.selected);
+    // prune selections whose choices are gone (resolved/cancelled)
+    const live = new Set((state.fields.pending_choices ?? []).map(c => c.id));
+    for (const id of [...this.selectionsByChoice.keys()]) {
+      if (!live.has(id)) this.selectionsByChoice.delete(id);
+    }
     this.visible = true;
     this.lastState = state;
     this.lastChoice = choice;
@@ -162,6 +175,14 @@ export class MtgChoiceOverlay extends Container {
       // through the same source-art resolution the stack sprites use. No-op when
       // the choice carries no source (renderSourceTag resolves nothing).
       this.renderSourceTag(state, counters);
+      // Button-only families still show the cards the decision is ABOUT
+      // (batch 9 E: the Bauble acknowledge posted a bare OK button — the
+      // params-named revealed card never rendered; the context resolver only
+      // ran on the GENERIC branch). Card-rendering families (orderedPick /
+      // partition / distribute) draw their own subjects — no double-draw.
+      if (spec.family === 'fixed' || spec.family === 'name' || spec.family === 'palette') {
+        this.renderContextCards(state, choice, chooser);
+      }
       if (spec.family === 'orderedPick') this.renderOrderedPick(state, chooser, counters, spec);
       else if (spec.family === 'fixed') this.renderFixed(state, chooser, counters, spec);
       else if (spec.family === 'partition') this.renderPartition(state, chooser, counters, spec);

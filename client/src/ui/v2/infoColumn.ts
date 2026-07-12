@@ -127,6 +127,15 @@ export class InfoColumn extends Container {
   /** Build (or rebuild) the slim 3-up session bar. In a networked match with
    *  takebacks allowed the third slot is REQUEST TAKEBACK (neutral parchment,
    *  the shared flatButton style) instead of the locally-only UNDO. */
+  private takebackUndoable = false;
+  /** batch 9 K: the host's per-update canLocalUndo verdict — relabels the
+   *  takeback slot UNDO ⇄ REQUEST TAKEBACK. */
+  setTakebackUndoable(on: boolean): void {
+    if (on === this.takebackUndoable) return;
+    this.takebackUndoable = on;
+    if (this.takebackEnabled) this.buildSessionBar();
+  }
+
   private buildSessionBar(): void {
     this.sessionBar.removeChildren().forEach(c => c.destroy());
     this.disarmLeave();
@@ -138,7 +147,9 @@ export class InfoColumn extends Container {
       { text: InfoColumn.LEAVE_LABEL, cb: () => this.tapLeave() },
       { text: 'RESTART', cb: () => this.onRestart?.() },
       this.takebackEnabled
-        ? { text: 'REQUEST TAKEBACK', cb: () => this.onRequestTakeback?.() }
+        // batch 9 K: when the host reports the last action is FREELY undoable
+        // (information-neutral — no consent needed), say UNDO, not REQUEST.
+        ? { text: this.takebackUndoable ? 'UNDO' : 'REQUEST TAKEBACK', cb: () => this.onRequestTakeback?.() }
         : { text: 'UNDO', cb: () => this.onUndo?.() },
     ];
     slots.forEach((slot, i) => {

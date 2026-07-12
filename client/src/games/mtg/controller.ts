@@ -606,6 +606,8 @@ export class MtgController {
     this.lastPhase = state.turnState.phaseId;
 
     this.table.sync();
+    // batch 9 K: the session-bar takeback slot says UNDO when the undo is free
+    this.table.setTakebackUndoable((this.match as { undoableNow?: boolean }).undoableNow === true);
 
     // only the perspective seat's decisions get an overlay (a bot's choices
     // are answered host-side; mid-drain glimpses of them must not flash UI)
@@ -645,7 +647,9 @@ export class MtgController {
     if (this.match.gameOver && !this.ended) {
       this.ended = true;
       this.table.setInputEnabled(false);
-      void this.table.gameOverOverlay.show(this.match.winner === 'player_1');
+      // PERSPECTIVE-relative, never seat-1-relative (batch 9 F: player_2 WON a
+      // remote match and got the defeat screen).
+      void this.table.gameOverOverlay.show(this.match.winner === this.match.perspective);
       return;
     }
     this.priority.maybeAutoPass();

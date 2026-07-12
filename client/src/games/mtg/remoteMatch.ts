@@ -41,6 +41,9 @@ export class MtgRemoteMatch implements MtgMatch {
 
   private queue: MtgStep[] = [];
 
+  /** Latest host verdict: is a consent-free local undo available (batch 9 K)? */
+  undoableNow = false;
+
   constructor(private readonly remote: RemoteSeat, readonly allowTakebacks = false) {
     this.perspective = remote.playerId;
     this.state = remote.initialView as MState;
@@ -48,6 +51,8 @@ export class MtgRemoteMatch implements MtgMatch {
     remote.onEvent(e => {
       if (e.kind === 'update') {
         const step = e as unknown as MtgStep; // SeatEventWire.update ≡ SeatUpdate
+        // batch 9 K: the host's canLocalUndo verdict rides every update
+        this.undoableNow = (e as { undoable?: boolean }).undoable === true;
         this.onStep?.(step); // telemetry at receipt, before pacing
         this.queue.push(step);
         this.onUpdates?.();

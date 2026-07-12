@@ -140,7 +140,7 @@ class GaController {
     if (this.disposed) return;
     if (this.match.gameOver) {
       this.table.sync();
-      void this.table.gameOverOverlay.show(this.match.winner === 'player_1');
+      void this.table.gameOverOverlay.show(this.match.winner === this.match.perspective); // perspective-relative (batch 9 F class sweep)
       return;
     }
     // arm any auto-pass BEFORE lighting affordances (outline-flicker fix)
