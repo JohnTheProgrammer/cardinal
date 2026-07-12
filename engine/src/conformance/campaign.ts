@@ -5,8 +5,7 @@
 // fingerprints with counts + examples), and MTG cube card-coverage. The same
 // aggregate powers both the fast jest baseline and the long standalone script.
 
-import { runMatch, type MatchResult, type Violation, type ShapeEntry, type ViolationClass, type RunOptions } from '../simulation/seat-fuzzer.js';
-import { mtgHarness, hearthstoneHarness, grandArchiveHarness } from './games.js';
+import { runMatch, type GameHarness, type MatchResult, type Violation, type ShapeEntry, type ViolationClass, type RunOptions } from '../simulation/seat-fuzzer.js';
 
 export type { ViolationClass, Violation, ShapeEntry } from '../simulation/seat-fuzzer.js';
 
@@ -14,15 +13,25 @@ const VIOLATION_CLASSES: ViolationClass[] = ['STALL', 'PARITY', 'VISIBILITY', 'J
 /** How many full-repro violation examples to retain per class per game. */
 const SAMPLE_CAP = 25;
 
+/** One scheduled fuzz match: the harness to build it, its (deterministic)
+ *  seed, and the harness meta a repro fixture needs to rebuild the session
+ *  (e.g. MTG's `{ mtgDeckIndex }` coverage-deck window). */
+export interface CampaignMatch {
+    harness: GameHarness;
+    seed: string;
+    meta?: Record<string, unknown>;
+}
+
+/** Game-agnostic campaign: each workspace schedules its own matches (the
+ *  engine suite schedules HS+GA; @cardinal/mtg schedules its coverage-deck
+ *  sweep). Aggregation groups by each harness's `game` id. */
 export interface CampaignSpec {
     stepCap: number;
     probeAll?: boolean;
-    mtg: { deckSlices: number; matchesPerSlice: number };
-    hearthstone: { matches: number };
-    grandArchive: { matches: number };
+    matches: CampaignMatch[];
     /** Per-match tap, called with each finished MatchResult + the harness meta
      *  needed to rebuild its session (the repro-harvest writer plugs in here). */
-    onMatch?: (result: MatchResult, meta: { mtgDeckIndex?: number }) => void;
+    onMatch?: (result: MatchResult, meta: Record<string, unknown>) => void;
 }
 
 export interface CoverageStats {
@@ -50,7 +59,8 @@ export interface GameCensus {
 
 export interface Census {
     generatedAt: string;
-    spec: CampaignSpec;
+    /** JSON-safe summary of the spec (harness objects don't serialize). */
+    spec: { stepCap: number; probeAll?: boolean; matches: number };
     totalViolations: Record<ViolationClass, number>;
     games: GameCensus[];
 }
@@ -115,47 +125,26 @@ function aggregate(game: string, results: MatchResult[]): GameCensus {
 }
 
 /** Run a whole campaign and return the folded census. Deterministic in the
- *  spec: seeds are derived, not random. */
+ *  spec: seeds are scheduled by the caller, never random. */
 export function runCampaign(spec: CampaignSpec): Census {
     const opts: RunOptions = { stepCap: spec.stepCap, ...(spec.probeAll !== undefined ? { probeAll: spec.probeAll } : {}) };
-    const games: GameCensus[] = [];
-
-    // MTG — sweep the cube across `deckSlices` different coverage decks.
-    const mtgResults: MatchResult[] = [];
-    for (let slice = 0; slice < spec.mtg.deckSlices; slice++) {
-        const h = mtgHarness(slice);
-        for (let m = 0; m < spec.mtg.matchesPerSlice; m++) {
-            const r = runMatch(h, `mtg-s${slice}-m${m}`, opts);
-            spec.onMatch?.(r, { mtgDeckIndex: slice });
-            mtgResults.push(r);
-        }
+    const byGame = new Map<string, MatchResult[]>();
+    for (const { harness, seed, meta } of spec.matches) {
+        const r = runMatch(harness, seed, opts);
+        spec.onMatch?.(r, meta ?? {});
+        if (!byGame.has(harness.game)) byGame.set(harness.game, []);
+        byGame.get(harness.game)!.push(r);
     }
-    games.push(aggregate('mtg', mtgResults));
-
-    // Hearthstone
-    const hsH = hearthstoneHarness();
-    const hsResults: MatchResult[] = [];
-    for (let m = 0; m < spec.hearthstone.matches; m++) {
-        const r = runMatch(hsH, `hs-m${m}`, opts);
-        spec.onMatch?.(r, {});
-        hsResults.push(r);
-    }
-    games.push(aggregate('hearthstone', hsResults));
-
-    // Grand Archive
-    const gaH = grandArchiveHarness();
-    const gaResults: MatchResult[] = [];
-    for (let m = 0; m < spec.grandArchive.matches; m++) {
-        const r = runMatch(gaH, `ga-m${m}`, opts);
-        spec.onMatch?.(r, {});
-        gaResults.push(r);
-    }
-    games.push(aggregate('grand-archive', gaResults));
+    const games = [...byGame.entries()].map(([game, results]) => aggregate(game, results));
 
     const totalViolations = zeroCounts();
     for (const g of games) for (const c of VIOLATION_CLASSES) totalViolations[c] += g.violationCounts[c];
 
-    return { generatedAt: new Date().toISOString(), spec, totalViolations, games };
+    return {
+        generatedAt: new Date().toISOString(),
+        spec: { stepCap: spec.stepCap, ...(spec.probeAll !== undefined ? { probeAll: spec.probeAll } : {}), matches: spec.matches.length },
+        totalViolations, games,
+    };
 }
 
 /** Total violations of one class across the whole campaign (ratchet input). */

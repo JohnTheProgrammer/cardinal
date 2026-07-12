@@ -23,7 +23,7 @@ import {
   effectsOn as rulesEffectsOn,
   type EffectOnCard,
   type MtgCounters, type MtgFields, type MtgCardDef, type MtgEntityDef, type MtgCardInstance,
-} from '@cardinal/engine/dsls/mtg/index.js';
+} from '@cardinal/mtg/index.js';
 
 export type MState = PlayerViewOf<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>;
 export type { GameAction, MtgCardInstance, MtgCardDef };

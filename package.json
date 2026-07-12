@@ -7,12 +7,13 @@
   "workspaces": [
     "engine",
     "protocol",
+    "mtg",
     "server",
     "bots",
     "client"
   ],
   "scripts": {
-    "test": "npm run test -w @cardinal/engine",
-    "fetch-art": "npm run fetch-art -w @cardinal/engine"
+    "test": "npm run test -w @cardinal/engine && npm run test -w @cardinal/mtg",
+    "fetch-art": "npm run fetch-art -w @cardinal/engine && npm run fetch-art -w @cardinal/mtg"
   }
 }

@@ -12,9 +12,9 @@
 // (scripts/arena.ts is the gate), the DEFAULT below flips — no host changes.
 
 export { makeOfferMtgBot, offerMtgBot, evaluateMtg, rolloutToQuiescence, type OfferBotOpts } from './mtg-offer-bot.js';
-export { greedyMtgBot } from '@cardinal/engine/simulation/mtg-greedy.js';
+export { greedyMtgBot } from '@cardinal/mtg/greedy.js';
 export { greedyHearthstoneBot } from '@cardinal/engine/simulation/greedy.js';
 
 // The DEFAULT opponents hosts should reach for (flip here on arena parity):
-export { greedyMtgBot as defaultMtgBot } from '@cardinal/engine/simulation/mtg-greedy.js';
+export { greedyMtgBot as defaultMtgBot } from '@cardinal/mtg/greedy.js';
 export { greedyHearthstoneBot as defaultHearthstoneBot } from '@cardinal/engine/simulation/greedy.js';

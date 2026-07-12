@@ -1,140 +1,9 @@
 import { createGameState, getCardBehavior } from '../engine/index.js';
-import { mtgDsl, MtgCounters, MtgFields, MtgCardDef, MtgEntityDef } from '../dsls/mtg/index.js';
 import { hearthstoneDsl, HSCounters, HSFields, HSCardDef, HSEntityDef } from '../dsls/hearthstone/index.js';
 import { grandArchiveDsl, GACounters, GAFields, GACardDef, GAEntityDef } from '../dsls/grand-archive/index.js';
 import { GameDefinition } from '../engine/types.js';
 
 describe('createGameState', () => {
-    describe('Magic The Gathering', () => {
-        it('should initialize a 2-player game correctly', () => {
-            const state = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 2);
-            expect(state).toEqual({
-                players: ['player_1', 'player_2'],
-                counters: {
-                    priority: 'player_1',
-                    health: { player_1: 20, player_2: 20 },
-                    poison: { player_1: 0, player_2: 0 },
-                    energy: { player_1: 0, player_2: 0 },
-                    experience: { player_1: 0, player_2: 0 },
-                    spells_cast_this_turn: { player_1: 0, player_2: 0 },
-                    creature_spells_cast_this_turn: { player_1: 0, player_2: 0 },
-                    spells_cast_this_game: { player_1: 0, player_2: 0 },
-                    life_gained_this_turn: { player_1: 0, player_2: 0 },
-                    life_lost_this_turn: { player_1: 0, player_2: 0 },
-                    city_blessing: { player_1: false, player_2: false },
-                    floating_mana: { player_1: '', player_2: '' },
-                    floating_mana_restricted: { player_1: '', player_2: '' },
-                    floating_mana_artifact: { player_1: '', player_2: '' },
-                    floating_mana_legendary: { player_1: '', player_2: '' },
-                    floating_mana_combat: { player_1: '', player_2: '' },
-                    floating_mana_haste: { player_1: '', player_2: '' },
-                    extra_turns: { player_1: 0, player_2: 0 },
-                    extra_combats: { player_1: 0, player_2: 0 },
-                    combat_reentry: false,
-                    permanents_left_this_turn: { player_1: 0, player_2: 0 },
-                    cards_left_graveyard_this_turn: { player_1: 0, player_2: 0 },
-                    monarch: '',
-                    consecutive_passes: 0,
-                    lands_played_this_turn: { player_1: 0, player_2: 0 },
-                    decked: { player_1: false, player_2: false },
-                    cards_drawn_this_turn: { player_1: 0, player_2: 0 },
-                    mulligans_taken: { player_1: 0, player_2: 0 },
-                    creatures_attacked_this_turn: 0,
-                    damage_prevention_off_turn: 0,
-                    first_strike_combat: false,
-                    cant_gain_life: { player_1: false, player_2: false },
-                    game_over: false,
-                    winner: '',
-                    entity_seq: 0
-                },
-                fields: {
-                    battlefield: { player_1: [], player_2: [] },
-                    stack: [],
-                    pending_choices: [],
-                    deck: { player_1: [], player_2: [] },
-                    hand: { player_1: [], player_2: [] },
-                    graveyard: { player_1: [], player_2: [] },
-                    exile: { player_1: [], player_2: [] },
-                    command: { player_1: [], player_2: [] }
-                },
-                turnState: {
-                    activePlayerId: 'player_1',
-                    turnId: 'standard_turn',
-                    phaseId: 'untap',
-                    turnNumber: 0,
-                    playerTurnCounts: { player_1: 0, player_2: 0 }
-                },
-                effects: [],
-                seed: expect.any(String),
-                nonce: 0
-            });
-        });
-
-        it('should initialize a 4-player game correctly (Commander)', () => {
-            const state = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 4);
-            expect(state).toEqual({
-                players: ['player_1', 'player_2', 'player_3', 'player_4'],
-                counters: {
-                    priority: 'player_1',
-                    health: { player_1: 20, player_2: 20, player_3: 20, player_4: 20 },
-                    poison: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    energy: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    experience: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    spells_cast_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    creature_spells_cast_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    spells_cast_this_game: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    life_gained_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    life_lost_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    city_blessing: { player_1: false, player_2: false, player_3: false, player_4: false },
-                    floating_mana: { player_1: '', player_2: '', player_3: '', player_4: '' },
-                    floating_mana_restricted: { player_1: '', player_2: '', player_3: '', player_4: '' },
-                    floating_mana_artifact: { player_1: '', player_2: '', player_3: '', player_4: '' },
-                    floating_mana_legendary: { player_1: '', player_2: '', player_3: '', player_4: '' },
-                    floating_mana_combat: { player_1: '', player_2: '', player_3: '', player_4: '' },
-                    floating_mana_haste: { player_1: '', player_2: '', player_3: '', player_4: '' },
-                    extra_turns: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    extra_combats: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    combat_reentry: false,
-                    permanents_left_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    cards_left_graveyard_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    monarch: '',
-                    consecutive_passes: 0,
-                    lands_played_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    decked: { player_1: false, player_2: false, player_3: false, player_4: false },
-                    cards_drawn_this_turn: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    mulligans_taken: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 },
-                    creatures_attacked_this_turn: 0,
-                    damage_prevention_off_turn: 0,
-                    first_strike_combat: false,
-                    cant_gain_life: { player_1: false, player_2: false, player_3: false, player_4: false },
-                    game_over: false,
-                    winner: '',
-                    entity_seq: 0
-                },
-                fields: {
-                    battlefield: { player_1: [], player_2: [], player_3: [], player_4: [] },
-                    stack: [],
-                    pending_choices: [],
-                    deck: { player_1: [], player_2: [], player_3: [], player_4: [] },
-                    hand: { player_1: [], player_2: [], player_3: [], player_4: [] },
-                    graveyard: { player_1: [], player_2: [], player_3: [], player_4: [] },
-                    exile: { player_1: [], player_2: [], player_3: [], player_4: [] },
-                    command: { player_1: [], player_2: [], player_3: [], player_4: [] }
-                },
-                turnState: {
-                    activePlayerId: 'player_1',
-                    turnId: 'standard_turn',
-                    phaseId: 'untap',
-                    turnNumber: 0,
-                    playerTurnCounts: { player_1: 0, player_2: 0, player_3: 0, player_4: 0 }
-                },
-                effects: [],
-                seed: expect.any(String),
-                nonce: 0
-            });
-        });
-    });
-
     describe('Hearthstone', () => {
         it('should initialize a 2-player game, run onSetup, with no side effects from onEnter', () => {
             // createGameState returns the game FULLY SET UP (the DSL's onSetup
@@ -247,20 +116,6 @@ describe('createGameState', () => {
     });
 
     describe('Error handling', () => {
-        it('should throw when numPlayers is 0', () => {
-            expect(() => createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 0)).toThrow('numPlayers must be at least 1');
-        });
-
-        it('should throw when a turn references an undefined phase', () => {
-            const badDsl = {
-                ...mtgDsl,
-                turns: {
-                    ...mtgDsl.turns,
-                    bad_turn: { id: 'bad_turn', name: 'Bad', phases: ['nonexistent_phase'] },
-                },
-            };
-            expect(() => createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(badDsl, 'test-seed', 2)).toThrow("Turn 'bad_turn' references undefined phase 'nonexistent_phase'");
-        });
     });
 });
 

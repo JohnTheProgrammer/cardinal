@@ -3,8 +3,11 @@
 A headless, pure-functional, immutable TypeScript/ESM rules-enforcement engine
 for card games. North star: take a description of rules/cards and enforce it.
 The ENGINE owns game-agnostic primitives (moving entities, modifying raw
-values, randomness, visibility, the dispatch lifecycle); each DSL
-(`src/dsls/<game>/`) implements its game's rules using those primitives.
+values, randomness, visibility, the dispatch lifecycle); each DSL implements
+its game's rules using those primitives. Hearthstone and Grand Archive live
+in this workspace (`src/dsls/<game>/`); **MTG is its own top-level workspace**
+(`../mtg`, `@cardinal/mtg`, split 2026-07-12) — see `mtg/CLAUDE.md` for all
+MTG card work.
 Purity and determinism are load-bearing (MCTS/replay): no `Date.now`, no
 ambient randomness (seed+nonce only), state is deep-frozen.
 
@@ -24,23 +27,12 @@ import the engine's SOURCE (no dist build) via the `@cardinal/engine` alias.
    Establishing or extending a pattern ⇒ update the catalog in the same commit.
 3. `memory/MEMORY.md` — index of project memory; `memory/mtg-stack-plan.md`
    is the full decision log, newest entries first near "Still open".
-4. For MTG card work: each card is self-contained in
-   `src/dsls/mtg/cards/<id>/` — `card.ts` (impl), `oracle.json` (official
-   Scryfall oracle text — THE per-card source of truth). Tests are TWO-TIER:
-   the ~28 pattern-ESTABLISHING reference cards carry a co-located `card.test.ts`
-   (behavior verified against the oracle); the ~540-card VOLUME is batch-covered
-   by the ~111 central test files under `src/dsls/mtg/tests/` (`wave-*` etc.).
-   Don't assume a given card has its own test. Fetch cache: `docs/mtg-oracle.json`
-   (+ `docs/mtg-cards-list.txt`), pulled by `scripts/fetch-mtg-oracle.mjs` /
-   `fetch-missing-oracle.mjs` and written per-card by `generate-card-oracle.mjs`.
-   The cube pool is rules-complete; `docs/mtg-cube-plan.md` retains the
-   historical wave plan + architecture beachheads, and references
-   `docs/mtg-cube-ledger.md` — the completed per-card status/wave tracker (all
-   rows done or cut). `docs/characteristic-explainer-design.md` is an
-   UNIMPLEMENTED design proposal (its `explainCharacteristics` / `foldWithTrace`
-   do NOT exist in `src/`) — don't read it as built behavior. (Grand Archive's
-   equivalents were temporary docs, removed 2026-07; GA is complete through
-   Wave 4, verified against `api.gatcg.com`.)
+4. For MTG card work: go to `../mtg` (`mtg/CLAUDE.md` has the onboarding —
+   the JSON card-data layer, oracle files, scripts, and test policy all moved
+   with the workspace). `docs/characteristic-explainer-design.md` is an
+   UNIMPLEMENTED design proposal — don't read it as built behavior. (Grand
+   Archive's equivalents were temporary docs, removed 2026-07; GA is complete
+   through Wave 4, verified against `api.gatcg.com`.)
 
 ## Browser client (`client/` workspace)
 
@@ -104,21 +96,9 @@ using synthetic mini-decks by default; hosts accepting player-supplied decks
 (client shell, future lobby server) turn it on. Named builtin decks:
 `HEARTHSTONE_DECKS`/`HS_HERO_POWERS`, `MTG_DECKS` in decks.ts.
 
-MTG payment follows CR 601.2g-h: CAST_SPELL / ACTIVATE_ABILITY guards accept
-whenever `planManaPayment` (mtg/utils.ts — exact: pools first, then untapped
-sources, most-constrained producer per colored pip) finds a plan; their
-executes emit the plan's taps as part of payment. NO pre-floated mana is
-required to cast; manual TAP_LAND floating still works and is spent first.
-A {T}-cost ability's own source is excluded from its plan. Goldens unchanged
-(the zero-tap path emits identical actions).
-
-MTG also has enumerate hooks (all player-facing actions; combat offers are
-SINGLES — `{attackerIds:[x]}` legal means x may attack; clients compose the
-real declaration and the guard validates it. Multi-mode spree combos are
-deliberately not enumerated). `buildMtgState` is the session factory;
-`src/dsls/mtg/decks.ts` exports the golden decklists. Untargeted spells must
-NOT get targeted enumeration shapes (the guard tolerates stray targets — the
-enumerator is what keeps offers meaningful).
+MTG session/payment/enumeration conventions moved to `mtg/CLAUDE.md` with
+the workspace split (`buildMtgState` and the golden decklists are exported by
+`@cardinal/mtg`).
 
 ## Commands
 
@@ -129,8 +109,7 @@ Run from `engine/` (or `npm test -w @cardinal/engine` from the repo root).
   run once spawned enough workers to OOM the machine; always keep these flags
   (add them to any raw `npx jest` invocation too).
 - Single file: `NODE_OPTIONS=--experimental-vm-modules npx jest --maxWorkers=4 --workerIdleMemoryLimit=1G <path>` — tests
-  live under `src/tests/`, `src/dsls/mtg/tests/`, and co-located
-  `src/dsls/mtg/cards/<id>/card.test.ts`.
+  live under `src/tests/` (MTG tests moved to the `mtg/` workspace).
 - `npx tsc --noEmit` — type check (strict).
 
 ## Load-bearing rules (violations have caused real bugs)
@@ -164,7 +143,7 @@ Run from `engine/` (or `npm test -w @cardinal/engine` from the repo root).
   choice-poster must also be ENUMERABLE at the seat boundary — a compound answer
   the generic soup can't brew (id array, partition, division, bijection, symbol
   string) MUST author `enumerateAnswers` (`cleanup_discard` is the reference) —
-  and carry an `answerShape` declaration (`src/dsls/mtg/answerShapes.ts` /
+  and carry an `answerShape` declaration (`mtg/src/answerShapes.ts` /
   `@cardinal/protocol` interaction-shapes); the seat-playability fuzzer ratchet
   (`seat-playability.fuzz.test.ts`, STALL 0) and the interaction-shape conformance
   suite (`interaction-shapes.conformance.test.ts`, TOTALITY + HONESTY) enforce it.
@@ -183,12 +162,12 @@ Run from `engine/` (or `npm test -w @cardinal/engine` from the repo root).
 
 ## Current state (2026-07)
 
-MTG (~683-card cube pool including planeswalkers), Hearthstone, and **Grand Archive** are all
-rules-complete for their implemented pools. MTG/HS carry mulligans on the
+MTG (~683-card cube pool, now in `../mtg`), Hearthstone, and **Grand Archive**
+are all rules-complete for their implemented pools. MTG/HS carry mulligans on the
 shared pending-choice machinery + the setup→play gate. A **seat-contract layer**
 now spans all three games: every choice template declares an interaction shape
 from the closed protocol vocabulary (`protocol/src/interaction-shapes.ts`;
-MTG stamps via `src/dsls/mtg/answerShapes.ts`) and the seat boundary is
+MTG stamps via `mtg/src/answerShapes.ts`) and the seat boundary is
 enumeration-complete (compound-answer choices author `enumerateAnswers`) —
 enforced by `interaction-shapes.conformance.test.ts` (TOTALITY + HONESTY) and the
 `seat-playability.fuzz.test.ts` ratchet (STALL 0). That fuzz ratchet is the

@@ -10,7 +10,7 @@ import {
   mtgDsl,
   buildMtgState,
   validateMtgDeck,
-} from '../../engine/src/dsls/mtg/index.js';
+} from '../../mtg/src/index.js';
 import {
   hearthstoneDsl,
   buildHearthstoneState,

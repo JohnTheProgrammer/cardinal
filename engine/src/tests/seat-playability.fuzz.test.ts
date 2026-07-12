@@ -41,7 +41,7 @@
 
 import { runCampaign, type CampaignSpec, type Census, type ViolationClass } from '../conformance/campaign.js';
 import { harvestFixture } from '../conformance/repro-harvest.js';
-import { mtgDsl } from '../dsls/mtg/index.js';
+import { hearthstoneHarness, grandArchiveHarness } from '../conformance/games.js';
 import { hearthstoneDsl } from '../dsls/hearthstone/index.js';
 import { grandArchiveDsl } from '../dsls/grand-archive/index.js';
 
@@ -51,7 +51,7 @@ import { grandArchiveDsl } from '../dsls/grand-archive/index.js';
  *  VISIBILITY check; this list surfaces them so an exemption is never silent. */
 function declaredBlindChoices(): { game: string; id: string; reason: string }[] {
     const out: { game: string; id: string; reason: string }[] = [];
-    for (const [game, dsl] of [['mtg', mtgDsl], ['hearthstone', hearthstoneDsl], ['grand-archive', grandArchiveDsl]] as const) {
+    for (const [game, dsl] of [['hearthstone', hearthstoneDsl], ['grand-archive', grandArchiveDsl]] as const) {
         for (const def of Object.values((dsl as { cards?: Record<string, any> }).cards ?? {})) {
             const t: unknown = def.types ?? (def.type ? [def.type] : []);
             const isChoice = Array.isArray(t) ? t.includes('choice') : t === 'choice';
@@ -63,8 +63,7 @@ function declaredBlindChoices(): { game: string; id: string; reason: string }[] 
     return out;
 }
 
-// Small + capped so the suite stays fast (~10s). 3 matches per game (MTG sweeps
-// 3 different cube coverage decks). probeAll:false keeps it quick — PARITY is
+// Small + capped so the suite stays fast. 3 matches per game. probeAll:false keeps it quick — PARITY is
 // still checked on every realized move, and because PARITY is currently zero the
 // driver's trajectory (hence STALL/shape/coverage) is identical to probeAll:true
 // (mtg-enumeration-soundness.test already probes ALL offers on full truth). The
@@ -72,9 +71,13 @@ function declaredBlindChoices(): { game: string; id: string; reason: string }[] 
 const SPEC: CampaignSpec = {
     stepCap: 500,
     probeAll: false,
-    mtg: { deckSlices: 3, matchesPerSlice: 1 },
-    hearthstone: { matches: 3 },
-    grandArchive: { matches: 3 },
+    // Engine builtin games only — @cardinal/mtg runs its own campaign twin
+    // (mtg/src/tests/seat-playability.fuzz.test.ts) over the cube coverage
+    // decks, with its own STALL baseline and card-coverage assertions.
+    matches: [
+        ...Array.from({ length: 3 }, (_, m) => ({ harness: hearthstoneHarness(), seed: `hs-m${m}` })),
+        ...Array.from({ length: 3 }, (_, m) => ({ harness: grandArchiveHarness(), seed: `ga-m${m}` })),
+    ],
     // REPRO-HARVEST (deferred-strengthening item 3): a violating match is
     // auto-serialized — transcript + violations + harness meta — into
     // src/tests/fixtures/repro/, where repro-regression.test.ts replays it
@@ -121,11 +124,8 @@ describe('seat-playability fuzz — the Playability Law at the seat boundary', (
         expect(hs.terminal).toBeGreaterThan(0);
     });
 
-    it('produced a shape census and MTG card coverage', () => {
+    it('produced a shape census for every game', () => {
         for (const g of census.games) expect(g.shapes.length).toBeGreaterThan(0);
-        const mtg = census.games.find(g => g.game === 'mtg')!;
-        expect(mtg.coverage.appeared).toBeGreaterThan(0);
-        expect(mtg.coverage.exercised).toBeGreaterThan(0);
     });
 
     // DECISION-INFORMATION opt-outs are DECLARED (a `blindIds` justification on the

@@ -26,7 +26,7 @@ import type { BotDriver } from '@cardinal/engine/session/types.js';
 import {
     mtgDsl, calculatePower, calculateToughness, hasKeyword,
     type MtgCounters, type MtgFields, type MtgCardDef, type MtgEntityDef, type MtgCardInstance,
-} from '@cardinal/engine/dsls/mtg/index.js';
+} from '@cardinal/mtg/index.js';
 
 type MState = GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>;
 

@@ -17,7 +17,8 @@
     "@fontsource/alegreya-sans": "^5.2.8",
     "@fontsource/cinzel": "^5.2.8",
     "pixi.js": "^8.6.6",
-    "seedrandom": "^3.0.5"
+    "seedrandom": "^3.0.5",
+    "@cardinal/mtg": "*"
   },
   "devDependencies": {
     "@types/node": "^26.1.0",

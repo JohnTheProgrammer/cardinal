@@ -1,7 +1,7 @@
 {
   "name": "@cardinal/engine",
   "version": "1.0.0",
-  "description": "Cardinal — card-game-agnostic engine (state tree, actions, effects, RNG, redaction, sessions).",
+  "description": "Cardinal \u2014 card-game-agnostic engine (state tree, actions, effects, RNG, redaction, sessions).",
   "main": "src/index.ts",
   "exports": {
     ".": "./src/index.ts",
@@ -13,7 +13,7 @@
   "scripts": {
     "build": "tsc",
     "test": "NODE_OPTIONS=--experimental-vm-modules jest --maxWorkers=4 --workerIdleMemoryLimit=1G",
-    "fetch-art": "tsx scripts/fetch-mtg-art.mjs && tsx scripts/fetch-hearthstone-art.mjs && tsx scripts/fetch-ga-art.mjs"
+    "fetch-art": "tsx scripts/fetch-hearthstone-art.mjs && tsx scripts/fetch-ga-art.mjs"
   },
   "keywords": [],
   "author": "",

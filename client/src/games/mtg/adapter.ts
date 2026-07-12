@@ -1,8 +1,8 @@
 import type { Application, Container } from 'pixi.js';
 import type { GameAdapter, MatchConfig, PoolCard } from '../../runtime/adapter';
 import { mtgDsl, artKeyFor } from './engine';
-import { isDeckableMtgCard, validateMtgDeck } from '@cardinal/engine/dsls/mtg/index.js';
-import { MTG_DECKS } from '@cardinal/engine/dsls/mtg/decks.js';
+import { isDeckableMtgCard, validateMtgDeck } from '@cardinal/mtg/index.js';
+import { MTG_DECKS } from '@cardinal/mtg/decks.js';
 import { mtgArt } from './art';
 import { MtgController } from './controller';
 

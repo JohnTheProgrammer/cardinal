@@ -2143,3 +2143,9 @@ deleted before the repo was put under git (2026-07-04). Older references to
 them (e.g. in `memory/`) are historical; the GA plan is complete through
 Wave 4 and verified card texts come from `api.gatcg.com` (send a
 `User-Agent` header). Do not recreate these docs.
+
+## Workspace split note (2026-07-12)
+
+MTG moved to the top-level `@cardinal/mtg` workspace: `src/dsls/mtg/<x>`
+paths in the entries above now read as `mtg/src/<x>`. The catalog remains
+THE single cross-DSL pattern reference for all games in both workspaces.

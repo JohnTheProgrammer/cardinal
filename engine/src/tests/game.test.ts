@@ -1,5 +1,4 @@
 import { createGameState, settleState, dispatch, modifyCounter, engineActionRegistry, availableActions } from '../engine/index.js';
-import { mtgDsl, MtgCounters, MtgFields, MtgCardDef, MtgEntityDef } from '../dsls/mtg/index.js';
 import { hearthstoneDsl, HSCounters, HSFields, HSCardDef, HSEntityDef, HSCardInstance, calculateAttack, calculateHealth } from '../dsls/hearthstone/index.js';
 import { grandArchiveDsl, GACounters, GAFields, GACardDef, GAEntityDef } from '../dsls/grand-archive/index.js';
 import { GameState, GameAction, GameDefinition } from '../engine/types.js';
@@ -27,146 +26,7 @@ function keepAllHands<S extends GameState<any, any, any, any>>(
     return s;
 }
 
-describe('MTG opening mulligans are SEQUENTIAL in turn order (CR 103.4 — batch 11 G)', () => {
-    const pregame = (): GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef> => {
-        const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'mull-seed', 2, {
-            player_1: { decks: { main: Array(12).fill('island') } },
-            player_2: { decks: { main: Array(12).fill('mountain') } },
-        });
-        return settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state;
-    };
-    const byChooser = (st: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>, pid: string) =>
-        st.fields.pending_choices.find(c => c.counters?.chooser === pid)!;
-
-    it('the starting player declares first; the second seat is rejected until then', () => {
-        const s0 = pregame();
-        // both opening decisions pend at once (seeded FIFO in APNAP order by
-        // onSetup); only the HEAD (the starting player's) is answerable —
-        // batch 11 G reverted batch 8's concurrent reading FOR MTG (the
-        // concurrent machinery stays; Hearthstone still exercises it).
-        expect(s0.fields.pending_choices.filter(c => c.entityId === 'mulligan')).toHaveLength(2);
-
-        // player_2 answering FIRST is rejected — P1's decision is the head
-        const p2c = byChooser(s0, 'player_2');
-        const early = dispatch(mtgDsl, s0, {
-            type: 'SUBMIT_CHOICE', playerId: 'player_2',
-            payload: { choiceId: p2c.id, answer: { keep: true, bottom: [] } },
-        });
-        expect(early.error).toMatch(/resolves first/);
-
-        // player_1 keeps → player_2's decision becomes the head and resolves
-        const p1c = byChooser(s0, 'player_1');
-        const r1 = dispatch(mtgDsl, s0, {
-            type: 'SUBMIT_CHOICE', playerId: 'player_1',
-            payload: { choiceId: p1c.id, answer: { keep: true, bottom: [] } },
-        });
-        expect(r1.error).toBeUndefined();
-        const r2 = dispatch(mtgDsl, r1.state, {
-            type: 'SUBMIT_CHOICE', playerId: 'player_2',
-            payload: { choiceId: byChooser(r1.state, 'player_2').id, answer: { keep: true, bottom: [] } },
-        });
-        expect(r2.error).toBeUndefined();
-        expect(r2.state.fields.pending_choices).toHaveLength(0);
-
-        // …and one player can never answer the OTHER's choice (chooser guard)
-        const bad = dispatch(mtgDsl, r1.state, {
-            type: 'SUBMIT_CHOICE', playerId: 'player_1',
-            payload: { choiceId: byChooser(r1.state, 'player_2').id, answer: { keep: true, bottom: [] } },
-        });
-        expect(bad.error).toBeTruthy();
-    });
-});
-
 describe('Pure Stateless Engine Core', () => {
-    describe('MTG — Priority and turn flow', () => {
-        it('should process turns normally with draw phase for both players in 1v1', () => {
-            // Real libraries: the draw step is a real draw now (an empty
-            // library is a decking loss, CR 704.5c).
-            const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 2, {
-                player_1: { decks: { main: Array(12).fill('island') } },
-                player_2: { decks: { main: Array(12).fill('mountain') } },
-            });
-            let state = keepAllHands(mtgDsl, settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state, { keep: true, bottom: [] });
-
-            // MTG starts in untap, which auto-advances to upkeep
-            expect(state.turnState.turnId).toBe('standard_turn');
-            expect(state.turnState.phaseId).toBe('upkeep');
-            expect(state.counters.priority).toBe('player_1');
-            expect(state.turnState.activePlayerId).toBe('player_1');
-
-            const passPriority = (
-                currentState: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>
-            ): GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef> => {
-                // Both players pass, in whatever order priority currently sits
-                // (the blockers step opens with the DEFENDER holding it).
-                let s = currentState;
-                // Declaring attackers/blockers is a turn-based action, not a
-                // priority pass: answer the (empty) declaration first so the
-                // priority round can run. With no attackers, combat_attackers
-                // routes straight to combat_end (CR 508.8 skip).
-                const decl = s.fields.pending_choices[0];
-                if (decl && (decl.entityId === 'declare_attackers' || decl.entityId === 'declare_blockers')) {
-                    const answer = decl.entityId === 'declare_attackers' ? { attackerIds: [] } : { blocks: [] };
-                    s = dispatch<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, s,
-                        { type: 'SUBMIT_CHOICE', playerId: decl.counters!.chooser as string, payload: { answer } }).state;
-                }
-                for (let i = 0; i < 2; i++) {
-                    s = dispatch<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, s, { type: 'EXCHANGE_PRIORITY', playerId: s.counters.priority! }).state;
-                }
-                // Nobody plays a card in this walkthrough, so hands exceed the
-                // maximum at cleanup — answer the discard demand (CR 514.1)
-                // like a real player, which also lets cleanup end.
-                const choice = s.fields.pending_choices[0];
-                if (choice && choice.entityId === 'cleanup_discard') {
-                    const chooser = choice.counters!.chooser as string;
-                    const excess = choice.counters!.excess as number;
-                    const discard = (s.fields.hand[chooser] || []).slice(0, excess).map(c => c.id);
-                    s = dispatch<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, s,
-                        { type: 'SUBMIT_CHOICE', playerId: chooser, payload: { answer: { discard } } }).state;
-                }
-                return s;
-            };
-
-            // Player 1's turn:
-            // upkeep → main1 → combat phases → main2 → end. The game's first
-            // turn has NO draw step at all — the starting player skips it
-            // (CR 103.8a) and a skipped step is never entered, so upkeep's
-            // `next` routes straight to main1.
-            state = passPriority(state); // upkeep → main1 (draw skipped)
-            expect(state.turnState.phaseId).toBe('main1');
-
-            state = passPriority(state); // main1 → combat_start
-            state = passPriority(state); // combat_start → combat_attackers
-            // No attackers declared → combat_attackers routes straight to
-            // combat_end, skipping the blockers and damage steps (CR 508.8).
-            state = passPriority(state); // combat_attackers → combat_end
-            state = passPriority(state); // combat_end → main2
-            state = passPriority(state); // main2 → end
-
-            // end → cleanup (auto-advances) → untap (auto-advances) → upkeep for Player 2
-            state = passPriority(state);
-            expect(state.turnState.activePlayerId).toBe('player_2');
-            expect(state.turnState.phaseId).toBe('upkeep');
-
-            // Player 2's turn:
-            state = passPriority(state); // upkeep → draw
-            expect(state.turnState.phaseId).toBe('draw');
-
-            state = passPriority(state); // draw → main1
-            state = passPriority(state); // main1 → combat_start
-            state = passPriority(state); // combat_start → combat_attackers
-            state = passPriority(state); // combat_attackers → combat_end (no attackers, CR 508.8)
-            state = passPriority(state); // combat_end → main2
-            state = passPriority(state); // main2 → end
-
-            // end → cleanup (auto-advances) → untap (auto-advances) → upkeep for Player 1 (second turn)
-            state = passPriority(state);
-            expect(state.turnState.activePlayerId).toBe('player_1');
-            expect(state.turnState.phaseId).toBe('upkeep');
-            expect(state.turnState.playerTurnCounts.player_1).toBe(1);
-        });
-    });
-
     describe('Grand Archive — First-turn rules', () => {
         it('should start player 1 at main phase on their first turn', () => {
             const raw = createGameState<GACounters, GAFields, GACardDef, GAEntityDef>(grandArchiveDsl, 'test-seed', 2);
@@ -565,27 +425,6 @@ describe('Pure Stateless Engine Core', () => {
     });
 
     describe('Action validation', () => {
-        it('should reject unknown action types with an error', () => {
-            const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 2);
-            const initial = keepAllHands(mtgDsl, settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state, { keep: true, bottom: [] });
-            const result = dispatch<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, initial, { type: 'NONEXISTENT_ACTION' });
-
-            expect(result.error).toContain("Unknown action type 'NONEXISTENT_ACTION'");
-            expect(result.delta).toEqual([]);
-        });
-
-        it('should reject EXCHANGE_PRIORITY from a player without priority', () => {
-            const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 2);
-            const initial = keepAllHands(mtgDsl, settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state, { keep: true, bottom: [] });
-            expect(initial.counters.priority).toBe('player_1');
-
-            const result = dispatch<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, initial, { type: 'EXCHANGE_PRIORITY', playerId: 'player_2' });
-
-            expect(result.error).toContain("does not have priority");
-            expect(result.delta).toEqual([]);
-            expect(result.state.counters.priority).toBe('player_1');
-        });
-
         it('should reject END_TURN from the wrong player', () => {
             const raw = createGameState<HSCounters, HSFields, HSCardDef, HSEntityDef>(hearthstoneDsl, 'test-seed', 2);
             const initial = keepAllHands(hearthstoneDsl, settleState<HSCounters, HSFields, HSCardDef, HSEntityDef>(hearthstoneDsl, raw).state, { replace: [] });
@@ -596,32 +435,6 @@ describe('Pure Stateless Engine Core', () => {
             expect(result.state.turnState.activePlayerId).toBe('player_1');
         });
 
-        it('should reject EXCHANGE_PRIORITY with no playerId', () => {
-            const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'test-seed', 2);
-            const initial = keepAllHands(mtgDsl, settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state, { keep: true, bottom: [] });
-            const result = dispatch<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, initial, { type: 'EXCHANGE_PRIORITY' });
-
-            expect(result.error).toContain("does not have priority");
-        });
-    });
-
-    describe('Infinite loop protection', () => {
-        it('should throw if shouldAdvance always returns true', () => {
-            const { resolveTurn: _, ...baseDsl } = mtgDsl;
-            const infiniteDsl = {
-                ...baseDsl,
-                phases: {
-                    loop: { id: 'loop', name: 'Loop', shouldAdvance: () => true }
-                },
-                turns: {
-                    t: { id: 't', name: 'T', phases: ['loop'] }
-                },
-                initialTurnId: 't',
-            };
-
-            const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(infiniteDsl, 'test-seed', 2);
-            expect(() => settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(infiniteDsl, raw)).toThrow(/exceeded 100 iterations/);
-        });
     });
 
     describe('Immutability checks', () => {
@@ -1604,45 +1417,4 @@ describe('the setup→play gate and onExit timing', () => {
         expect(r.state.counters.exit_phase).toBe('a');
     });
 
-    it('MOVE_TO_NEXT_PHASE is rejected while the setup gate holds', () => {
-        const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(
-            mtgDsl, 'gate-x', 2,
-            { player_1: { main: Array(20).fill('island') }, player_2: { main: Array(20).fill('mountain') } },
-        );
-        const s = settleState(mtgDsl, raw).state;
-        expect(s.turnState.phaseId).toBe('setup');
-        const r = dispatch(mtgDsl, s, { type: 'MOVE_TO_NEXT_PHASE' });
-        expect(r.error).toMatch(/has not begun/);
-    });
-
-    it("'setup' is a reserved phase id", () => {
-        const bad = {
-            ...mtgDsl,
-            phases: { ...mtgDsl.phases, setup: { id: 'setup', name: 'X', shouldAdvance: () => true } },
-        } as typeof mtgDsl;
-        expect(() => createGameState(bad, 'bad-x', 2)).toThrow(/reserved/);
-    });
-});
-
-describe('uniqueness by construction (the simultaneity-law backstops)', () => {
-    it('PLACE_ENTITY rejects a duplicate entity id loudly instead of corrupting silently', () => {
-        const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'dup-seed', 2, {
-            player_1: { decks: { main: ['island'] } }, player_2: { decks: { main: ['island'] } },
-        });
-        const state = keepAllHands(mtgDsl, settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state, { keep: true, bottom: [] });
-        const existingId = state.fields.hand.player_1![0]!.id;
-        expect(() => engineActionRegistry.PLACE_ENTITY!(state, {
-            type: 'PLACE_ENTITY',
-            payload: { entity: { id: existingId, entityId: 'island' }, toField: 'hand', toPlayerId: 'player_1' },
-        }, mtgDsl, () => {})).toThrow(/already exists/i);
-    });
-
-    it('ADD_EFFECT rejects a duplicate effect instanceId', () => {
-        const raw = createGameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, 'dup-seed-2', 2);
-        const state = keepAllHands(mtgDsl, settleState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(mtgDsl, raw).state, { keep: true, bottom: [] });
-        const eff = { instanceId: 'dup_e', sourceInstanceId: 'x', sourceTemplateId: 'island', kind: 'modifier', key: 'k', order: 0 };
-        const once = engineActionRegistry.ADD_EFFECT!(state, { type: 'ADD_EFFECT', payload: { effect: eff } }, mtgDsl, () => {});
-        expect(() => engineActionRegistry.ADD_EFFECT!(once, { type: 'ADD_EFFECT', payload: { effect: { ...eff } } }, mtgDsl, () => {}))
-            .toThrow(/already exists/i);
-    });
 });

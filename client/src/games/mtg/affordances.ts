@@ -32,7 +32,7 @@ import {
   type GameAction, type MState, type MtgCardInstance, type MtgCardDef,
 } from './engine';
 import { MTG_GESTURE_CLAIMS, claimedTypes, type GestureClaim } from './claims';
-import { isDeckableMtgCard } from '@cardinal/engine/dsls/mtg/index.js';
+import { isDeckableMtgCard } from '@cardinal/mtg/index.js';
 
 /** How a given offer surfaces on screen. Closed vocabulary (drivers key off it). */
 export type AffordanceKind =

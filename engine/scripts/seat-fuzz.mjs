@@ -4,10 +4,11 @@
 //
 // Options (all optional; defaults give a ~1-3 min campaign):
 //   --step-cap N        per-match step cap                 (default 4000)
-//   --mtg-slices N      # of different cube coverage decks (default 8)
-//   --mtg-matches N     matches per slice                  (default 2)
 //   --hs-matches N      Hearthstone matches                (default 12)
 //   --ga-matches N      Grand Archive matches              (default 8)
+//
+// ENGINE BUILTIN GAMES ONLY — the MTG cube campaign moved with the game to
+// @cardinal/mtg (mtg/scripts/seat-fuzz.mjs) in the workspace split.
 //   --fast              probe only the CHOSEN offer (faster; PARITY on realized moves only)
 //   --out DIR           report directory                   (default reports/)
 //
@@ -19,6 +20,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { runCampaign, renderMarkdown, toJson } from '../src/conformance/campaign.ts';
+import { hearthstoneHarness, grandArchiveHarness } from '../src/conformance/games.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -33,15 +35,16 @@ const num = (name, def) => Number(arg(name, def));
 const spec = {
     stepCap: num('step-cap', 4000),
     probeAll: process.argv.includes('--fast') ? false : true,
-    mtg: { deckSlices: num('mtg-slices', 8), matchesPerSlice: num('mtg-matches', 2) },
-    hearthstone: { matches: num('hs-matches', 12) },
-    grandArchive: { matches: num('ga-matches', 8) },
+    matches: [
+        ...Array.from({ length: num('hs-matches', 12) }, (_, m) => ({ harness: hearthstoneHarness(), seed: `hs-m${m}` })),
+        ...Array.from({ length: num('ga-matches', 8) }, (_, m) => ({ harness: grandArchiveHarness(), seed: `ga-m${m}` })),
+    ],
 };
 
 const outDir = join(root, String(arg('out', 'reports')));
 mkdirSync(outDir, { recursive: true });
 
-console.log('Running seat-fuzz campaign:', JSON.stringify(spec));
+console.log(`Running seat-fuzz campaign: stepCap=${spec.stepCap} probeAll=${spec.probeAll} matches=${spec.matches.length}`);
 const t0 = Date.now();
 const census = runCampaign(spec);
 const secs = ((Date.now() - t0) / 1000).toFixed(1);
