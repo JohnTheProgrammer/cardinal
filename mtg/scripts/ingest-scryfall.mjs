@@ -50,12 +50,12 @@ const HEADERS = { 'User-Agent': 'cardinal-engine-dev/0.1 (local development)', A
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 async function scry(url) {
-    for (let attempt = 0; attempt < 5; attempt++) {
+    for (let attempt = 0; attempt < 7; attempt++) {
         const res = await fetch(url, { headers: HEADERS });
-        if (res.status === 429) { await sleep(1500); continue; }
+        if (res.status === 429) { await sleep(2000 * 2 ** attempt); continue; } // exponential backoff
         if (res.status === 404) return null;
         if (!res.ok) throw new Error(`Scryfall ${res.status} for ${url}`);
-        await sleep(150);
+        await sleep(250);
         return res.json();
     }
     throw new Error(`Scryfall kept 429ing: ${url}`);
@@ -101,6 +101,21 @@ const KNOWN_TYPES = new Set(['creature', 'artifact', 'enchantment', 'instant', '
 
 const stripReminder = t => t.replace(/\s*\([^)]*\)/g, '');
 
+// ─── existing-pool index: by dir slug AND by exact card name ─────────────────
+// Some pool cards live under shortened ids (adeline, sheoldred), so a slug
+// check alone re-ingests them. The def's `name` is the identity that matters.
+import { readdirSync } from 'node:fs';
+const poolNames = new Set();
+for (const d of readdirSync(CARDS_DIR, { withFileTypes: true })) {
+    if (!d.isDirectory()) continue;
+    for (const f of ['card.json', 'oracle.json']) {
+        const fp = join(CARDS_DIR, d.name, f);
+        if (existsSync(fp)) {
+            try { const j = JSON.parse(readFileSync(fp, 'utf8')); if (j.name) { poolNames.add(j.name); break; } } catch { /* draft dirs etc. */ }
+        }
+    }
+}
+
 /** Try to fully express the card as data. Returns {fields} or {todo}. */
 function deriveBehavior(card, types) {
     const text = stripReminder(card.oracle_text ?? '').trim();
@@ -124,6 +139,7 @@ function deriveBehavior(card, types) {
 function scaffold(card) {
     const id = slugify(card.name);
     if (existsSync(join(CARDS_DIR, id))) return { id, status: 'exists' };
+    if (poolNames.has(card.name)) return { id, status: 'exists' }; // shortened-id pool card
     if (card.layout !== 'normal') return { id, status: 'draft', reason: `layout ${card.layout}` };
 
     const [typePart, subtypePart] = card.type_line.split('—').map(s => s.trim());
