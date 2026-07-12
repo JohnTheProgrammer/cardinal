@@ -46,7 +46,7 @@ await page.mouse.click(960, 480);
 await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
 await page.screenshot({ path: process.env.SCRATCH + '/arrange-picked.png' });
 // ponder has a Shuffle alternative → CONFIRM sits left of center
-await page.mouse.click(960 - 190, 1080 - 150);
+await page.mouse.click(960, 1024); // orderedPick CONFIRM at the reserved slot (batch 8)
 await page.waitForFunction(
   () => (window.__game?.debugState?.fields.pending_choices?.length ?? 0) === 0,
   null, { timeout: 10000 },

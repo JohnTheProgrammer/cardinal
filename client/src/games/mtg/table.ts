@@ -60,13 +60,15 @@ const PHASES = ['untap', 'upkeep', 'draw', 'main1', 'combat_start', 'combat_atta
 // both players' creatures face off across the middle, lands sit at the outer
 // edges. A permanent that becomes a creature (crewed Vehicle, animated land) is
 // re-categorised each sync and slides up into the creature row.
-// Row pitch 140 (was 125 vs 118-tall sprites — chips/badges/tap-tilt ate the
-// 7px air and rows visibly kissed; dogfood batch 4 D). Each band still fits
-// its 400px field: 75−59=16 (opp top), 355+59=414 < seam 426, 495−59=436
-// (own top), 775+59=834 < 836.
+// Row pitch 150 (batch 8 F, was 140 since batch 4 D): attachment piles peek
+// UP from their host (k*-16 with the flatter batch-8 offsets), and at 140 an
+// own-creature pile crossed the seam into the opponent's creature row. At 150
+// with peek -16/attachment: a 2-pile host tops out at 525-59-32=434 vs the
+// opp creature bottom 375+59=434 — kissing, not crossing. 3+ piles may still
+// touch (rare; revisit with a real battlefield-zoom pass if reported).
 const ROW_V2 = {
-  oppLands: 75, oppPerms: 215, oppCreatures: 355,
-  ownCreatures: 495, ownPerms: 635, ownLands: 775,
+  oppLands: 75, oppPerms: 225, oppCreatures: 375,
+  ownCreatures: 525, ownPerms: 675, ownLands: 825,
 };
 
 // Canonical click-stage-confirm (docs/interactions.md): target clicks STAGE;
@@ -461,7 +463,7 @@ export class MtgTable extends Container {
     this.manualCast = !smartCast;
     this.payLabel.text = this.manualCast ? 'Pay: Manual' : 'Pay: Auto';
     this.payLabel.style.fill = this.manualCast ? COLORS.parchment : COLORS.playableGlow;
-    this.modeLabel.text = mode === 'smart' ? 'Auto: Smart' : 'Auto: Full';
+    this.modeLabel.text = mode === 'smart' ? 'Priority: Smart' : 'Priority: Full Control'; // batch 8 G
     this.modeLabel.style.fill = mode === 'smart' ? COLORS.playableGlow : COLORS.parchment;
     this.passTurnLabel.text = passingTurn ? 'Passing turn…' : 'Pass turn';
     this.passTurnLabel.style.fill = passingTurn ? COLORS.goldBright : COLORS.parchment;
@@ -1126,7 +1128,9 @@ export class MtgTable extends Container {
         pileDepth.set(hostId, k);
         hostSprite.zIndex = 10;
         sprite.zIndex = 10 - k;
-        const off = { x: k * 14, y: k * -26 };
+        // Flatter peek (batch 8 F): mostly HORIZONTAL so tall piles stop
+        // spilling across rows; -16 still exposes the name strip's line.
+        const off = { x: k * 22, y: k * -16 };
         // Follow the host's DESTINATION, not its current (possibly mid-animation)
         // position — otherwise a re-laid-out host slides away and strands the
         // attachment (the Jitte-left-behind bug).
@@ -1282,7 +1286,7 @@ export class MtgTable extends Container {
         e.stopPropagation();
       });
       sprite.on('pointerover', () => {
-        if (staging) return;
+        if (staging || paying) return; // the held cast stays LIFTED (batch 8 I-1: hover used to drop it home)
         sprite.zIndex = 999;
         this.handLayer.sortableChildren = true;
         // unified hand hover (user): animated raise, same feel as Hearthstone
@@ -1293,7 +1297,7 @@ export class MtgTable extends Container {
         this.queueInspect([card], sprite.x, this.L.handY - 290);
       });
       sprite.on('pointerout', () => {
-        if (staging) return;
+        if (staging || paying) return;
         sprite.zIndex = i;
         killTweensOf(sprite);
         killTweensOf(sprite.scale);
@@ -1778,7 +1782,7 @@ export class MtgTable extends Container {
     const card = cardId ? findVisibleInstance(this.match.state, cardId) : null;
     const cost = card ? (cardDefOf(card.entityId)?.manaCost ?? '') : '';
     this.confirmBar.show();
-    this.toast.show(cost ? `Manual pay: float {${cost}} by tapping sources, then CAST` : 'Manual pay: tap sources, then CAST');
+    this.toast.show('Manual pay'); // batch 8 H — floating DURING the cast is supported, the long text was wrong
     this.sync(); // re-dress: hand glow off, staged card marked, CAST armed-or-gray
   }
 
@@ -2223,6 +2227,13 @@ export class MtgTable extends Container {
     // with Esc/right-click left the card on the board). Abilities stage no hand
     // card (castCardId undefined), so they need no re-sync.
     const wasStagingCast = this.mode.kind === 'target' && this.mode.castCardId !== undefined;
+    const wasPaying = this.mode.kind === 'payMana';
+    // Cancelling a manual cast keeps any floated mana IN THE POOL (real MTG —
+    // the taps were real mana abilities); the cast alone is retracted. SAY so
+    // (batch 8 I-4: silent kept-floats read as "my lands are stuck tapped").
+    if (wasPaying && (this.match.state.counters.floating_mana[this.match.perspective] ?? '') !== '') {
+      this.toast.show('Cast cancelled — floated mana stays in your pool');
+    }
     this.carry.cancel(); // delegate syncs the hand fan back
     this.mode = { kind: 'none' };
     this.arrow.hide();
@@ -2230,7 +2241,10 @@ export class MtgTable extends Container {
     this.closePicker();
     this.hideInspector();
     this.refreshDress();
-    if (wasStagingCast) this.sync(); // re-lay the hand so the staged card returns home
+    // Re-lay the hand whenever the mode owned hand presentation: a parked
+    // staging card returns home; a manual-pay cancel restores the dimmed +
+    // input-locked hand (batch 8 I-3 — the dim used to stick).
+    if (wasStagingCast || wasPaying) this.sync();
   }
 
   private refreshDress(): void {
@@ -2310,7 +2324,7 @@ export class MtgTable extends Container {
       confirm.cursor = enabled ? 'pointer' : 'default';
     };
     confirm.addChild(confirmBg, confirmLabel);
-    confirm.position.set(STAGE_W / 2 - 130, STAGE_H / 2 + 160);
+    confirm.position.set(STAGE_W / 2, STAGE_H - 56); // reserved CONFIRM slot (batch 8 B+C+D)
     confirm.eventMode = 'static';
     confirm.on('pointerdown', (e: FederatedPointerEvent) => e.stopPropagation());
     confirm.on('pointertap', (e: FederatedPointerEvent) => {
@@ -2377,7 +2391,7 @@ export class MtgTable extends Container {
     });
     cancelLabel.anchor.set(0.5);
     cancel.addChild(cancelBg, cancelLabel);
-    cancel.position.set(STAGE_W / 2 + 130, STAGE_H / 2 + 160);
+    cancel.position.set(STAGE_W / 2 - 320, STAGE_H - 56); // reserved CANCEL slot
     cancel.eventMode = 'static';
     cancel.cursor = 'pointer';
     cancel.on('pointerdown', (e: FederatedPointerEvent) => e.stopPropagation());

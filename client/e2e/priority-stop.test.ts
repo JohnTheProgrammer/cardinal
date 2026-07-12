@@ -119,7 +119,12 @@ ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass, castOffer], 
   "an OPPONENT's ability + a response in hand HOLDS the window (batch 7 E true scenario)");
 // a MARKED stop still holds even with a stack you cannot respond to
 ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass], stack: 1 }) === false,
-  'marked stop (your main1) still holds even with an unanswerable stack');
+  "marked stop (your main1) still holds an OPPONENT'S unanswerable stack");
+// batch 8 J: your own fresh cast auto-passes EVEN AT the marked main — the
+// default main1/main2 marks made batch 4's rule unreachable where most casts
+// happen (every main-phase cast demanded a manual RESOLVE).
+ok(decide({ active: 'p1', me: 'p1', phase: 'main1', actions: [pass, castOffer], stack: 1, topOurs: true }) === true,
+  'your own fresh cast at your OWN MARKED main still auto-passes (batch 8 J)');
 
 // ── PASS-TURN (one-shot) is Arena "auto-pass until something happens" ──
 ok(decide({ active: 'p2', me: 'p1', phase: 'main1', actions: [pass], passTurn: true }) === true,

@@ -39,7 +39,7 @@ if (played) {
 await page.goto(base + '?game=mtg&seed=v2b&testmode=1&ui=v2');
 await page.waitForFunction(() => (window.__game?.debugState?.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 60000 });
 await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {}); // keep-hand overlay laid out
-await page.mouse.click(769, 929); // Keep this hand
+await page.mouse.click(960, 1024); // Keep this hand (reserved CONFIRM slot, batch 8)
 await page.waitForFunction(() => {
   const g = window.__game;
   return g && !g.busy && g.debugActions.some(a => a.type === 'PLAY_LAND');

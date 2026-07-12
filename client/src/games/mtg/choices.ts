@@ -127,8 +127,8 @@ export class MtgChoiceOverlay extends Container {
     // dim, no centered modal — accept/decline sit where the priority-pass
     // buttons live, replacing them for the duration of the decision.
     if (template === 'spell_stutter_pay') {
-      this.button('Pay {2}', STAGE_W - 240, 690, () => this.submit({ pay: true }), true);
-      this.button("Don't pay\n(spell is countered)", STAGE_W - 240, 762, () => this.submit({ pay: false }), true);
+      this.button('Pay {2}', STAGE_W / 2 - 180, MtgChoiceOverlay.OPTION_BAND_Y, () => this.submit({ pay: true }), true);
+      this.button("Don't pay\n(spell is countered)", STAGE_W / 2 + 180, MtgChoiceOverlay.OPTION_BAND_Y, () => this.submit({ pay: false }), true);
       return;
     }
 
@@ -295,6 +295,24 @@ export class MtgChoiceOverlay extends Container {
     this.onSubmit?.(answer);
   }
 
+  // THE VERB SLOTS (batch 5 C, enforced in EVERY pattern since batch 8 B+C+D):
+  // CONFIRM / CANCEL / DECLINE sit at the SAME reserved positions in every
+  // choice-modal pattern; OPTION arms live in the band ABOVE. One constant
+  // set — a renderer inventing its own verb position is a bug.
+  static readonly VERB_Y = STAGE_H - 56;
+  static readonly SLOT_CONFIRM = STAGE_W / 2;
+  static readonly SLOT_CANCEL = STAGE_W / 2 - 320;
+  static readonly SLOT_DECLINE = STAGE_W / 2 + 320;
+  static readonly OPTION_BAND_Y = STAGE_H - 110;
+
+  /** The reserved slot X for a verb-labeled button, or null for option arms. */
+  static verbSlotX(label: string): number | null {
+    const l = label.trim();
+    return /^confirm\b/i.test(l) ? MtgChoiceOverlay.SLOT_CONFIRM
+      : /^cancel\b/i.test(l) ? MtgChoiceOverlay.SLOT_CANCEL
+      : /^decline\b/i.test(l) ? MtgChoiceOverlay.SLOT_DECLINE : null;
+  }
+
   private button(label: string, x: number, y: number, onTap: () => void, wide = false, labelColor?: number): Container {
     return this.verbButton(label, x, y, onTap, wide, labelColor).node;
   }
@@ -339,9 +357,15 @@ export class MtgChoiceOverlay extends Container {
   }
 
   private renderButtons(options: { label: string; answer: Answer }[]): void {
-    options.forEach((opt, i) => {
-      const x = STAGE_W / 2 + (i - (options.length - 1) / 2) * 360;
-      this.button(opt.label, x, STAGE_H / 2 + 160, () => this.submit(opt.answer), true);
+    // Verb-labeled arms take their RESERVED slots; everything else is an
+    // OPTION arm in the band above (batch 8 B+C+D — this row used to float at
+    // mid-stage and overlapped card bottoms on two-card picks).
+    const verbs = options.filter(o => MtgChoiceOverlay.verbSlotX(o.label) !== null);
+    const arms = options.filter(o => MtgChoiceOverlay.verbSlotX(o.label) === null);
+    verbs.forEach(opt => this.button(opt.label, MtgChoiceOverlay.verbSlotX(opt.label)!, MtgChoiceOverlay.VERB_Y, () => this.submit(opt.answer), true));
+    arms.forEach((opt, i) => {
+      const x = STAGE_W / 2 + (i - (arms.length - 1) / 2) * 360;
+      this.button(opt.label, x, MtgChoiceOverlay.OPTION_BAND_Y, () => this.submit(opt.answer), true);
     });
   }
 
@@ -434,7 +458,7 @@ export class MtgChoiceOverlay extends Container {
       refreshKeep();
     } : undefined);
 
-    const keepButton = this.verbButton(keepLabel(), STAGE_W / 2 - 190, STAGE_H - 150, () => {
+    const keepButton = this.verbButton(keepLabel(), MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (needBottom && this.selected.size !== bottomCount) {
         this.onToast?.(`Select ${bottomCount} card(s) to put on the bottom first.`);
         return;
@@ -448,7 +472,7 @@ export class MtgChoiceOverlay extends Container {
       keepButton.setLabel(keepLabel());
       keepButton.setEnabled(!needBottom || this.selected.size === bottomCount);
     };
-    this.button('Mulligan (redraw 7)', STAGE_W / 2 + 190, STAGE_H - 150, () => this.submit({ mulligan: true }), true);
+    this.button('Mulligan (redraw 7)', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.OPTION_BAND_Y, () => this.submit({ mulligan: true }), true);
   }
 
   private renderScry(state: MState, chooser: string): void {
@@ -486,7 +510,7 @@ export class MtgChoiceOverlay extends Container {
         sprite.setOutline('selected'); // orange-red = staged (outline language)
       }
     });
-    this.button(`Discard ${excess} selected`, STAGE_W / 2, STAGE_H - 150, () => {
+    this.button(`Discard ${excess} selected`, MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (this.selected.size !== excess) {
         this.onToast?.(`Select exactly ${excess} card(s).`);
         return;
@@ -646,7 +670,7 @@ export class MtgChoiceOverlay extends Container {
     this.on('pointerup', drop);
     this.on('pointerupoutside', drop);
 
-    this.button('CONFIRM ORDER', STAGE_W / 2, STAGE_H / 2 + 170,
+    this.button('CONFIRM ORDER', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y,
       () => this.submit({ order: arrangement }), true);
   }
 
@@ -714,7 +738,7 @@ export class MtgChoiceOverlay extends Container {
     // Mark the lone candidate as STAGED (orange 'selected' outline), matching the
     // affordance language (orange-red = part of a staged target set).
     sprite?.setOutline('selected');
-    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 150, () => this.submit(answer), true, COLORS.confirmGreen);
+    this.button('CONFIRM', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => this.submit(answer), true, COLORS.confirmGreen);
   }
 
   /** Tap-to-STAGE card row + green CONFIRM (batch 5 D — the confirmation is
@@ -776,8 +800,8 @@ export class MtgChoiceOverlay extends Container {
         }
       );
     };
-    this.button('Double strike', STAGE_W / 2 - 170, STAGE_H - 170, () => pickEntity('doubleStrike'), true);
-    this.button('Trample', STAGE_W / 2 + 170, STAGE_H - 170, () => pickEntity('trample'), true);
+    this.button('Double strike', STAGE_W / 2 - 180, MtgChoiceOverlay.OPTION_BAND_Y, () => pickEntity('doubleStrike'), true);
+    this.button('Trample', STAGE_W / 2 + 180, MtgChoiceOverlay.OPTION_BAND_Y, () => pickEntity('trample'), true);
   }
 
   private renderAssignDamage(state: MState, counters: Record<string, unknown>): void {
@@ -883,9 +907,8 @@ export class MtgChoiceOverlay extends Container {
       });
     });
 
-    const confirmY = Math.min(STAGE_H - 90, 270 + needs.length * 120 + 30);
-    this.button('CONFIRM', STAGE_W / 2 - 190, confirmY, () => this.submit({ assignments }), true);
-    this.button('Auto (lethal in order)', STAGE_W / 2 + 190, confirmY, () => this.submit({ assignments: autoAssignments }), true);
+    this.button('CONFIRM', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => this.submit({ assignments }), true);
+    this.button('Auto (lethal in order)', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.OPTION_BAND_Y, () => this.submit({ assignments: autoAssignments }), true);
   }
 
   // ─── family renderer (pattern: ordered pick / arrange) ──────────────────────
@@ -952,7 +975,7 @@ export class MtgChoiceOverlay extends Container {
     });
 
     const hasAlts = (spec.alternatives?.length ?? 0) > 0;
-    const confirm = this.verbButton(label(), STAGE_W / 2 - (hasAlts ? 190 : 0), STAGE_H - 150, () => {
+    const confirm = this.verbButton(label(), MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (this.pickOrder.length < min || this.pickOrder.length > max) {
         this.onToast?.(min === max ? `Pick ${min} card(s) first.` : `Pick ${min}–${max} card(s) first.`);
         return;
@@ -968,7 +991,7 @@ export class MtgChoiceOverlay extends Container {
     };
     refreshConfirm();
     spec.alternatives?.forEach((alt, i) =>
-      this.button(alt.label, STAGE_W / 2 + 190 + i * 340, STAGE_H - 150, () => this.submit(alt.answer), true));
+      this.button(alt.label, STAGE_W / 2 + (i - ((spec.alternatives?.length ?? 1) - 1) / 2) * 340, MtgChoiceOverlay.OPTION_BAND_Y, () => this.submit(alt.answer), true));
   }
 
   // ─── fixed / partition / distribute / palette / name family renderers ───────
@@ -988,7 +1011,7 @@ export class MtgChoiceOverlay extends Container {
     if (cardOpts.length > 0) this.renderCardGrid(cardOpts);
     buttons.forEach((opt, i) => {
       const x = STAGE_W / 2 + (i - (buttons.length - 1) / 2) * 360;
-      this.button(opt.label, x, cardOpts.length > 0 ? STAGE_H - 96 : STAGE_H / 2, () => this.submit(opt.answer), true);
+      this.button(opt.label, x, cardOpts.length > 0 ? MtgChoiceOverlay.OPTION_BAND_Y : STAGE_H / 2, () => this.submit(opt.answer), true);
     });
   }
 
@@ -1016,7 +1039,7 @@ export class MtgChoiceOverlay extends Container {
       tags.set(c.id, tag);
     });
     paint();
-    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 150, () => {
+    this.button('CONFIRM', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       const assignment: Record<string, string> = {};
       assign.forEach((binIdx, id) => { assignment[id] = spec.bins[binIdx]!.key; });
       this.submit(spec.build(assignment));
@@ -1050,7 +1073,7 @@ export class MtgChoiceOverlay extends Container {
       this.button('−', sx - 44, y, () => step(-1), true);
       this.button('+', sx + 44, y, () => step(1), true);
     });
-    const confirm = this.verbButton('CONFIRM (0/' + total + ')', STAGE_W / 2, STAGE_H - 150, () => {
+    const confirm = this.verbButton('CONFIRM (0/' + total + ')', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
       if (sum !== total) { this.onToast?.(`Assign all ${total} (currently ${sum}).`); return; }
       const division: Record<string, number> = {};
@@ -1084,8 +1107,8 @@ export class MtgChoiceOverlay extends Container {
         picked.push(sym.key); paint();
       }, true);
     });
-    this.button('Undo', STAGE_W / 2 - 190, STAGE_H - 150, () => { picked.pop(); paint(); }, true);
-    const confirm = this.verbButton('CONFIRM', STAGE_W / 2 + 190, STAGE_H - 150, () => {
+    this.button('Undo', MtgChoiceOverlay.SLOT_CANCEL, MtgChoiceOverlay.VERB_Y, () => { picked.pop(); paint(); }, true);
+    const confirm = this.verbButton('CONFIRM', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (picked.length !== count) { this.onToast?.(`Choose exactly ${count}.`); return; }
       this.submit(spec.build([...picked]));
     }, true);
@@ -1116,7 +1139,7 @@ export class MtgChoiceOverlay extends Container {
       else if (e.key.length === 1 && /[a-z0-9 ',-]/i.test(e.key)) { query += e.key; paint(); }
     };
     window.addEventListener('keydown', this.gridKeyHandler);
-    this.button('Name it (Enter — top match)', STAGE_W / 2, STAGE_H - 150, () => {
+    this.button('Name it (Enter — top match)', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (matches.length > 0) this.submit(spec.build(matches[0]!));
       else this.onToast?.('Type at least two letters of a card name.');
     }, true);
@@ -1146,7 +1169,7 @@ export class MtgChoiceOverlay extends Container {
       const badge = new Text({ text: '', style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 34, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 5 } }) });
       badge.anchor.set(0.5); badge.position.set(sprites[i]!.x, sprites[i]!.y - MTG_CARD_H / 2 - 26); this.addChild(badge); badges.set(c.id, badge);
     });
-    const confirm = this.verbButton(`CONFIRM (0/${need})`, STAGE_W / 2, STAGE_H - 150, () => {
+    const confirm = this.verbButton(`CONFIRM (0/${need})`, MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (picked.length !== need) { this.onToast?.(`Pick ${need} card(s) first.`); return; }
       const untap = (state.fields.battlefield[chooser] || [])
         .filter(p => p.counters?.tapped && behaviorOf(p).types.includes('land')).slice(0, 3).map(p => p.id);
@@ -1188,7 +1211,7 @@ export class MtgChoiceOverlay extends Container {
         this.addChild(sprite); outlines.set(card.id, sprite);
       });
     });
-    const confirm = this.verbButton('CONFIRM (0/' + rows.length + ')', STAGE_W / 2, STAGE_H - 100, () => {
+    const confirm = this.verbButton('CONFIRM (0/' + rows.length + ')', MtgChoiceOverlay.SLOT_CONFIRM, MtgChoiceOverlay.VERB_Y, () => {
       if (keep.size !== rows.length) { this.onToast?.('Choose one to keep for each type.'); return; }
       const answer: Record<string, string> = {};
       keep.forEach((id, type) => { answer[type] = id; });
@@ -1392,13 +1415,10 @@ export class MtgChoiceOverlay extends Container {
     // own reserved, positionally-distinct slots in the bottom band; OPTION
     // buttons (modes, booleans, per-card verbs) render in their own wrap band
     // ABOVE and never occupy the verb slots.
-    const verbSlot = (label: string): number | null =>
-      /^confirm\b/i.test(label.trim()) ? STAGE_W / 2
-      : /^cancel\b/i.test(label.trim()) ? STAGE_W / 2 - 320
-      : /^decline\b/i.test(label.trim()) ? STAGE_W / 2 + 320 : null;
+    const verbSlot = (label: string): number | null => MtgChoiceOverlay.verbSlotX(label);
     const verbs = buttons.filter(b => verbSlot(b.label) !== null);
     const options = buttons.filter(b => verbSlot(b.label) === null);
-    verbs.forEach(opt => this.button(opt.label, verbSlot(opt.label)!, STAGE_H - 56, () => this.submit(opt.answer), true));
+    verbs.forEach(opt => this.button(opt.label, verbSlot(opt.label)!, MtgChoiceOverlay.VERB_Y, () => this.submit(opt.answer), true));
     const perRow = Math.max(1, Math.floor((STAGE_W - 200) / 360));
     options.forEach((opt, i) => {
       const row = Math.floor(i / perRow);
@@ -1540,7 +1560,7 @@ export class MtgChoiceOverlay extends Container {
       sprite.zIndex = i; // fan order; hover (wirePick) floats to front
       sprite.position.set(STAGE_W / 2 + (col - (inRow - 1) / 2) * gap, topY + row * rowGap);
       sprite.alpha = 0;
-      animateProps(sprite, { alpha: pick.answer === null ? 0.45 : 1 }, { duration: 200, delay: Math.min(i * 25, 500) });
+      animateProps(sprite, { alpha: 1 }, { duration: 200, delay: Math.min(i * 25, 500) }); // context cards stay FULL-FACE (batch 8 E: dull means SPENT, not "not a choice")
       this.wirePick(sprite, pick, scale, pool);
       this.addChild(sprite);
     });
@@ -1566,6 +1586,7 @@ export class MtgChoiceOverlay extends Container {
     sprite.on('pointerout', () => { sprite.scale.set(scale); sprite.zIndex = baseZ; });
     if (pick.answer === null) return; // context card — readable, never actionable
     sprite.cursor = 'pointer';
+    if (!pool) sprite.setOutline('select'); // valid pick = GREEN (batch 8 E); pool mode paints below
     if (pool) {
       const apply = (o: 'select' | 'selected'): void => { if (!sprite.destroyed) sprite.setOutline(o); };
       apply(pool.staged() === pick.card.id ? 'selected' : 'select');
@@ -1629,7 +1650,8 @@ export class MtgChoiceOverlay extends Container {
           STAGE_W / 2 + (col - (perRow - 1) / 2) * gapX,
           viewTop + (MTG_CARD_H * scale) / 2 + 10 + row * rowGap,
         );
-        if (pick.answer === null) sprite.alpha = 0.45; // context card — inert
+        // context cards stay FULL-FACE (batch 8 E) — inert-ness is the absence of
+        // the green outline + cursor, not transparency
         this.wirePick(sprite, pick, scale, pool);
         content.addChild(sprite);
       });

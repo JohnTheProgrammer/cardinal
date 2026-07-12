@@ -70,10 +70,14 @@ await page.mouse.click(76, 500);
 await page.waitForTimeout(400);
 const done = await page.evaluate(() => ({
   stack: window.__game.debugState.fields.stack.length,
+  clawGone: (window.__game.debugState.fields.battlefield.player_2[0]?.counters?.damage ?? 0) !== 0
+    || window.__game.debugState.fields.battlefield.player_2.length === 0,
   tapped: window.__game.debugState.fields.battlefield.player_1.filter(p => p.counters?.tapped).length,
   mode: window.__game.table.mode?.kind,
 }));
-if (done.stack !== 1) fail(`expected the cast on the stack, got ${done.stack}`);
+// stack===1 is TRANSIENT since batch 8 J: the committed-then-resolved outcome
+// (claw damaged/dead) is equal evidence.
+if (done.stack < 1 && !done.clawGone) fail(`cast never committed (stack ${done.stack}, claw intact)`);
 if (done.tapped !== 1) fail(`exactly ONE land may be tapped (the user's), got ${done.tapped}`);
 if (done.mode !== 'none') fail('mode must clear after CAST');
 console.log('OK-3: CAST commits off the float, no auto-tapped extras');

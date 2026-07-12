@@ -256,8 +256,8 @@ await page.waitForTimeout(300);
   const illegalInert = ov.detail.find((d) => d.id === 'i1');
   check(ov.visible && pileIsWholeDeck && !info.gy.some((id) => ov.cards.includes(id)),
     'library-search pile is the WHOLE deck field (no graveyard/decklist leak)', `pile=${JSON.stringify(ov.cards)} gy=${JSON.stringify(info.gy)}`);
-  check(legalInteractive && illegalInert && !illegalInert.interactive && illegalInert.alpha < 0.6,
-    'search pile: legal finds interactive, non-matching card dulled + inert',
+  check(legalInteractive && illegalInert && !illegalInert.interactive && illegalInert.alpha === 1,
+    'search pile: legal finds interactive (green), non-matching card FULL-FACE + inert (batch 8 E: dull = spent, not not-a-choice)',
     `detail=${JSON.stringify(ov.detail)}`);
   // Staging: tapping a legal find must NOT submit — the choice stays pending
   // and a CONFIRM appears; CONFIRM commits the pick.

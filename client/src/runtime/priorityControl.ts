@@ -138,22 +138,24 @@ export class PriorityControl {
     if (held) return null;
     const ownTurn = view.turnState.activePlayerId === o.perspective();
     const stops = ownTurn ? this.stopsMine : this.stopsTheirs;
-    // A MARKED stop always holds — an explicit stop wins over any shortcut,
-    // even with a live stack you can't respond to.
+    // YOUR OWN fresh top-of-stack auto-passes EVEN AT A MARKED STOP (batch 8 J:
+    // main1/main2 are default marks, so every main-phase cast re-held its own
+    // response window and demanded a manual RESOLVE — batch 4's auto-pass was
+    // unreachable exactly where most casts happen). The mark did its job when
+    // the EMPTY window opened; your cast is that stop's outcome, not a new
+    // stop. An opponent's object at your marked stop still holds (below).
+    const liveStack = (view.fields.stack ?? []).length > 0;
+    const stack = view.fields.stack as { counters?: { controller?: unknown } }[] | undefined;
+    const topOurs = liveStack && stack![stack!.length - 1]?.counters?.controller === o.perspective();
+    if (topOurs) return pass;
+    // A MARKED stop holds everything else — an explicit stop wins over any
+    // shortcut, even with a live stack you can't respond to.
     if (stops.has(view.turnState.phaseId ?? '')) return null;
     const reactive = o.hasReactivePlay?.() ?? false;
     // Arena smart stack-stop: a live stack only holds you when you can actually
     // respond to it (an instant/flash or a non-mana ability). With no response
     // it resolves — no dead "pass" click.
-    if ((view.fields.stack ?? []).length > 0) {
-      // Smart mode auto-passes YOUR OWN freshly-stacked spell/ability (user
-      // directive, batch 4 E): holding priority to chain is FULL control's
-      // behavior, not the default — retention made every cast cost an extra
-      // click. An OPPONENT's stack object still holds you when you can respond
-      // (protect-your-creature case above stays intact).
-      const stack = view.fields.stack as { counters?: { controller?: unknown } }[];
-      const topOurs = stack[stack.length - 1]?.counters?.controller === o.perspective();
-      if (topOurs) return pass;
+    if (liveStack) {
       return reactive ? null : pass;
     }
     // REACTIVE COMBAT WINDOWS (batch 6 E — Arena parity): an empty-stack

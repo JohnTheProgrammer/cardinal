@@ -117,6 +117,32 @@ pending choices, so rule 5's set is empty for GA. Unit proofs:
 `e2e/priority-stop.test.ts` — extend it with any behavior change, and record
 new deviations HERE in the same commit.
 
+## The game-log contract (batch 8 A — logs are the unified REVEAL surface)
+
+User direction: the reveal ZONE stays minimal (appears on reveal, art only);
+the LOG carries the authoritative record. `games/mtg/logFormat.ts` implements
+this contract — a game event in the ALWAYS list that doesn't produce a line is
+a bug, and a new mechanic must slot its events into a category here:
+
+**ALWAYS logged** (with the viewer-visible name whenever the id resolves):
+- turn/phase transitions; every priority pass (dim);
+- casts (name + options + targets), land plays, ability activations,
+  mana taps (dim);
+- resolved choices (`describeChoice` — targets, discards, blocks, modes…);
+- zone transitions: enters-battlefield, deaths, discards, exile, transforms;
+- combat: attack/block declarations, spell countered;
+- **life changes**: every applied loss/gain ("P2 loses 3 life") — reads only
+  the `ll`-marked applied twin (see engine patterns.md "Journal shape
+  warning"), never the replaced original;
+- **reveals**: one line per revealed card — "Revealed to P1: Mountain
+  (player_2's hand)" — WHO sees it and WHERE it sits (`whereIs`). This covers
+  bauble looks, searches (LIBRARY_SEARCHED names the find when visible),
+  landcycling, and every future look/reveal WITHOUT per-card client code.
+
+**Never logged**: engine bookkeeping (counter stamps, markers, effect rows),
+redacted information (a reveal line renders only for viewers who may see the
+card — the per-seat delta already blanks the rest).
+
 ## Naming vocabulary (use these words EXACTLY — they are load-bearing)
 
 Three different things run under `e2e/`; conflating their names has caused real

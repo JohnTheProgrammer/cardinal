@@ -383,7 +383,7 @@ export class ShapeOverlay extends Container {
     const step = (d: number): void => { n = Math.max(min, Math.min(max, n + d)); value.text = String(n); };
     this.button('−', STAGE_W / 2 - 120, STAGE_H / 2 - 20, () => step(-1), 70);
     this.button('+', STAGE_W / 2 + 120, STAGE_H / 2 - 20, () => step(1), 70);
-    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 110, () => {
+    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 56, () => {
       const offer = host.offers.find(a => a[shape.key] === n);
       host.submit(offer ?? { [shape.key]: n });
     }, 320, COLORS.confirmGreen);
@@ -441,7 +441,7 @@ export class ShapeOverlay extends Container {
       this.addChild(badge);
       badges.push(badge);
     });
-    const confirmOrder = this.verbButton('CONFIRM ORDER', STAGE_W / 2, STAGE_H - 110, () => {
+    const confirmOrder = this.verbButton('CONFIRM ORDER', STAGE_W / 2, STAGE_H - 56, () => {
       if (chosen.length !== items.length) { host.toast(`Order all ${items.length} items first.`); return; }
       host.submit({ [shape.key]: chosen.map(i => items[i]) });
     }, 320, COLORS.confirmGreen);
@@ -477,7 +477,7 @@ export class ShapeOverlay extends Container {
       tags.set(id, tag);
     });
     paint();
-    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 110, () => {
+    this.button('CONFIRM', STAGE_W / 2, STAGE_H - 56, () => {
       const answer: Answer = {};
       bins.forEach(b => { answer[b] = []; });
       // Preserve first-bin ordering (a scry-like top) by candidate order.
@@ -527,7 +527,7 @@ export class ShapeOverlay extends Container {
       this.button('−', x - 60, STAGE_H / 2 + 60, () => step(-1), 60);
       this.button('+', x + 60, STAGE_H / 2 + 60, () => step(1), 60);
     });
-    const confirm = this.verbButton(`CONFIRM (0/${total})`, STAGE_W / 2, STAGE_H - 90, () => {
+    const confirm = this.verbButton(`CONFIRM (0/${total})`, STAGE_W / 2, STAGE_H - 56, () => {
       const sum = [...alloc.values()].reduce((a, b) => a + b, 0);
       if (sum !== total) { host.toast(`Assign all ${total} (currently ${sum}).`); return; }
       const division: Record<string, number> = {};
@@ -561,8 +561,8 @@ export class ShapeOverlay extends Container {
         picked.push(sym); paint();
       }, 96);
     });
-    this.button('Undo', STAGE_W / 2 - 180, STAGE_H - 110, () => { picked.pop(); paint(); }, 200, COLORS.cancelDullRed);
-    const confirm = this.verbButton('CONFIRM', STAGE_W / 2 + 180, STAGE_H - 110, () => {
+    this.button('Undo', STAGE_W / 2 - 320, STAGE_H - 56, () => { picked.pop(); paint(); }, 200, COLORS.cancelDullRed);
+    const confirm = this.verbButton('CONFIRM', STAGE_W / 2, STAGE_H - 56, () => {
       if (picked.length !== count) { host.toast(`Choose exactly ${count}.`); return; }
       host.submit({ [shape.key]: picked.join('') });
     }, 200, COLORS.confirmGreen);
@@ -649,7 +649,7 @@ export class ShapeOverlay extends Container {
       badges.set(id, badge);
     });
     const label = (): string => `CONFIRM (${picked.length}${opts.min === opts.max ? `/${opts.max}` : ''})`;
-    const confirm = this.verbButton(label(), STAGE_W / 2, STAGE_H - 90, () => {
+    const confirm = this.verbButton(label(), STAGE_W / 2, STAGE_H - 56, () => {
       if (picked.length < opts.min || picked.length > opts.max) {
         host.toast(opts.min === opts.max ? `Choose ${opts.min} first.` : `Choose ${opts.min}–${opts.max} first.`);
         return;

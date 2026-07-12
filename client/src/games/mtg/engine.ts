@@ -141,6 +141,24 @@ export function headChoice(state: MState): MtgCardInstance | null {
   return (state.fields.pending_choices[0] as MtgCardInstance | undefined) ?? null;
 }
 
+/** The pending choice THIS seat should be shown (batch 8 L — simultaneous
+ *  mulligans): the engine posts both seats' openers at once and accepts
+ *  answers in ANY order, but rendering only the FIFO head made the second
+ *  seat wait on the first. Contract-driven: prefer the perspective's own
+ *  first pending choice that the host actually OFFERS answers for (no client
+ *  rules re-derivation); fall back to the head (prior behavior). */
+export function renderableChoiceFor(
+  state: MState,
+  actions: GameAction[],
+  perspective: string,
+): MtgCardInstance | null {
+  const pending = (state.fields.pending_choices ?? []) as MtgCardInstance[];
+  const own = pending.find(c => chooserOf(c) === perspective
+    && actions.some(a => a.type === 'SUBMIT_CHOICE'
+      && (a.payload as { choiceId?: string } | undefined)?.choiceId === c.id));
+  return own ?? headChoice(state);
+}
+
 export function chooserOf(choice: MtgCardInstance): string {
   return ((choice.counters as unknown as Record<string, unknown>)?.chooser as string) ?? '';
 }

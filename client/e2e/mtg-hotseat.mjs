@@ -36,11 +36,11 @@ console.log(floats
   : `FAIL: display-only fan hover broken ${JSON.stringify(hover)}`);
 if (!floats) process.exit(1);
 const v0 = await page.evaluate(() => window.__game.debugState.viewerId);
-await page.mouse.click(960 - 190, 930); // P1 keeps
+await page.mouse.click(960, 1024); // P1 keeps (reserved CONFIRM slot, batch 8)
 // perspective flips to the P2 seat for its mulligan (the regression under test)
 await page.waitForFunction(() => window.__game.debugState.viewerId === 'player_2' && !window.__game.busy, undefined, { timeout: 30000 }).catch(() => {});
 const v1 = await page.evaluate(() => window.__game.debugState.viewerId);
-await page.mouse.click(960 - 190, 930); // P2 keeps
+await page.mouse.click(960, 1024); // P2 keeps
 // both mulligans resolved → the game leaves setup
 await page.waitForFunction(() => window.__game.debugState.fields.pending_choices.length === 0
   && window.__game.debugState.turnState.phaseId !== 'setup' && !window.__game.busy, undefined, { timeout: 30000 }).catch(() => {});

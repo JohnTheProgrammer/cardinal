@@ -5,7 +5,7 @@
 // themselves with a banner.
 
 import type { Application, Container } from 'pixi.js';
-import { MtgHotseat, blockPairs, headChoice, chooserOf, choiceAnswersFor, isCombatChoice, attackerChoiceId, passOffer, type GameAction, type MtgMatch } from './engine';
+import { MtgHotseat, blockPairs, headChoice, chooserOf, choiceAnswersFor, isCombatChoice, attackerChoiceId, passOffer, renderableChoiceFor, type GameAction, type MtgMatch } from './engine';
 import { MtgRemoteMatch } from './remoteMatch';
 import type { MatchConfig } from '../../runtime/adapter';
 import { DebugLog, logUpdate, type DebugLogEntry, type Scenario } from '../../runtime/debugTools';
@@ -168,7 +168,7 @@ export class MtgController {
     this.table.onToggleSmartCast = () => {
       this.smartCast = !this.smartCast;
       localStorage.setItem('cgc-mtg-smartcast', this.smartCast ? '1' : '0');
-      this.table.toast.show(this.smartCast ? 'Smart cast: auto-pay on CAST' : 'Manual pay: float mana, then CAST');
+      this.table.toast.show(this.smartCast ? 'Auto pay' : 'Manual pay');
       this.pushControls();
     };
     this.table.onPassTurn = () => this.priority.togglePassTurn();
@@ -297,7 +297,7 @@ export class MtgController {
       // while one of OUR choice grids is open, so it can't steal from the grid's
       // type-to-filter or from a browser/OS chord.
       if (e.key.toLowerCase() === 'f' && !e.ctrlKey && !e.metaKey && !e.altKey && !this.hotseat) {
-        const choice = headChoice(this.match.state);
+        const choice = renderableChoiceFor(this.match.state, this.match.actions, this.match.perspective);
         if (choice && chooserOf(choice) === this.match.perspective) return;
         this.priority.cycleMode();
         this.table.toast.show(this.priority.passMode === 'full' ? 'Full control' : 'Smart pass');
@@ -305,7 +305,7 @@ export class MtgController {
       // 'm' mutes/unmutes the prompt chime (persisted). Skipped while one of OUR
       // choice grids is open so it can't steal from the grid's type-to-filter.
       if (e.key.toLowerCase() === 'm' && !e.ctrlKey && !e.metaKey && !e.altKey) {
-        const choice = headChoice(this.match.state);
+        const choice = renderableChoiceFor(this.match.state, this.match.actions, this.match.perspective);
         if (choice && chooserOf(choice) === this.match.perspective) return;
         this.table.toast.show(toggleAudioMuted() ? 'Sound off' : 'Sound on');
       }
@@ -519,7 +519,9 @@ export class MtgController {
   }
 
   private probeChoiceAnswer(answer: Record<string, unknown>): string | null {
-    const choice = headChoice(this.match.state);
+    // Probe the RENDERED choice (batch 8 L): with simultaneous choices the
+    // overlay may be showing OUR choice while another seat's is the head.
+    const choice = renderableChoiceFor(this.match.state, this.match.actions, this.match.perspective);
     if (!choice) return 'No pending choice.';
     return this.match.probe({
       type: 'SUBMIT_CHOICE',
@@ -609,7 +611,11 @@ export class MtgController {
     // are answered host-side; mid-drain glimpses of them must not flash UI)
     // Combat declarations are pending choices too, but the battlefield staging
     // UI (syncButtons above) owns them — the generic overlay must skip them.
-    const choice = headChoice(state);
+    // SIMULTANEOUS choices (batch 8 L — mulligans): render OUR OWN answerable
+    // pending choice, not just the FIFO head — the engine posts both openers
+    // at once and accepts answers in any order; head-only rendering made the
+    // second seat wait on the first.
+    const choice = renderableChoiceFor(state, this.match.actions, perspective);
     if (choice && chooserOf(choice) === perspective && !isCombatChoice(choice)) {
       this.choices.showChoice(state, choice, choiceAnswersFor(this.match.actions, choice.id));
       // A rebuilt MODAL must be clickable IMMEDIATELY (batch 6 A root-cause):

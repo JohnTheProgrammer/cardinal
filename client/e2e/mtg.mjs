@@ -59,10 +59,10 @@ await settle();
 console.log('M0 (P1 mulligan):', JSON.stringify(await state()));
 await shot('m1-mulligan');
 
-// keep our hand via the real button (the KEEP sits at STAGE_W/2-190, ~930 —
-// the coord hotseat.mjs drives too); the BOT answers its own mulligan and
+// keep our hand via the real button (KEEP owns the reserved CONFIRM slot —
+// batch 8 B+C+D: 960, STAGE_H-56); the BOT answers its own mulligan and
 // auto-pass carries us through the empty pre-main priority windows.
-await page.mouse.click(960 - 190, 930);
+await page.mouse.click(960, 1024);
 await page.waitForFunction(() => {
   const s = window.__game.debugState;
   return s.turnState.phaseId === 'main1' && s.counters.priority === 'player_1' && !window.__game.busy;

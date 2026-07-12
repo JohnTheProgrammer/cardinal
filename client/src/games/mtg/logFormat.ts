@@ -38,6 +38,21 @@ const idList = (view: LogView, v: unknown): string =>
 
 type LogView = { fields: Record<string, unknown>; players: string[] };
 
+/** Where an id currently lives in the viewer's projection: "player_2's hand",
+ *  "your library top", … — the WHO/WHERE half of a reveal line (batch 8 A:
+ *  bare card art with no location context made the reveal zone unreadable). */
+function whereIs(view: LogView, id: string): string | null {
+  const ZONES: [string, string][] = [['hand', 'hand'], ['deck', 'library'], ['graveyard', 'graveyard'], ['exile', 'exile'], ['battlefield', 'battlefield']];
+  for (const [field, label] of ZONES) {
+    const zone = view.fields[field] as Record<string, { id: string }[]> | undefined;
+    for (const pid of view.players) {
+      if ((zone?.[pid] ?? []).some(c => c.id === id)) return `${pid}'s ${label}`;
+    }
+  }
+  if (((view.fields.stack as { id: string }[] | undefined) ?? []).some(c => c.id === id)) return 'the stack';
+  return null;
+}
+
 /** Human summary of a SUBMIT_CHOICE answer (targets, sacrifice, mode, …). */
 function describeChoice(view: LogView, pid: string, answer: Record<string, unknown>): string {
   if ('mulligan' in answer) return `${pid} takes a mulligan`;
@@ -173,9 +188,44 @@ export function formatMtgStep(step: MtgStepLike): LogEntry[] {
       case 'DISCARD_AT_RANDOM':
         out.push({ text: `${a.playerId ?? '?'} discards ${nameFrom(view, ap, ['cardId', 'entityId'])}`, color: C.death });
         break;
-      case 'LIBRARY_SEARCHED':
-        out.push({ text: `${a.playerId ?? '?'} searches their library`, color: C.choice });
+      case 'LIBRARY_SEARCHED': {
+        // Name the find when the viewer can see it (batch 8 A — the log is
+        // the unified reveal surface; a bare "searches" hid landcycling etc.).
+        const found = nameFrom(view, ap, ['cardId', 'foundId', 'entityId'], '');
+        out.push({ text: found && found !== 'a card'
+          ? `${a.playerId ?? '?'} searches their library — finds ${found}`
+          : `${a.playerId ?? '?'} searches their library`, color: C.choice, ...keyFrom(view, ap, ['cardId', 'foundId', 'entityId']) });
         break;
+      }
+      case 'REVEAL_ENTITY': {
+        // THE unified reveal surface (batch 8 A, user direction: logs — not
+        // the reveal zone — carry reveals). One line per revealed card with
+        // WHERE it sits; the viewer's delta only carries ids they may see.
+        const ids = (ap.entityIds as string[] | undefined) ?? [];
+        for (const id of ids) {
+          const name = nameOr(view, id, '');
+          if (!name) continue; // not visible to THIS viewer — nothing to say
+          const where = whereIs(view, id);
+          const to = ap.toPlayers as string[] | 'all' | undefined;
+          const toTxt = to === 'all' || to === undefined ? '' : ` to ${(to as string[]).join(', ')}`;
+          out.push({ text: `Revealed${toTxt}: ${name}${where ? ` (${where})` : ''}`, color: C.choice, ...keyFrom(view, { id }, ['id']) });
+        }
+        break;
+      }
+      case 'MODIFY_COUNTER': {
+        // Life changes ALWAYS log (batch 8 A contract) — only the APPLIED
+        // ll-marked twin counts (the life-loss chokepoint double-journals;
+        // see engine patterns.md "Journal shape warning"). Gains have no twin.
+        if (ap.counterId !== 'health') break;
+        const pid = String(ap.playerId ?? a.playerId ?? '?');
+        const v = typeof ap.value === 'number' ? ap.value : 0;
+        if (ap.operation === 'add' && v < 0 && ap.ll === true) {
+          out.push({ text: `${pid} loses ${-v} life`, color: C.life });
+        } else if (ap.operation === 'add' && v > 0) {
+          out.push({ text: `${pid} gains ${v} life`, color: C.life });
+        }
+        break;
+      }
       case 'TRANSFORMED':
         out.push({ text: `${nameFrom(view, ap, ['entityId', 'cardId'], 'A permanent')} transforms`, color: C.resolve });
         break;

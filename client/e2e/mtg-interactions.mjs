@@ -91,8 +91,12 @@ const preCommit = await page.evaluate(() => window.__game.debugState.fields.stac
 if (preCommit !== 0) fail('staging click committed early');
 await page.screenshot({ path: process.env.SCRATCH + '/mtg-staged.png' });
 await page.mouse.click(76, 500); // rail CONFIRM (pass slot)
-await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 1, null, { timeout: 20000 });
-console.log('CAST ON STACK ✓ (staged then confirmed)');
+// stack===1 is TRANSIENT since batch 8 J (own cast auto-resolves): accept the
+// resolved outcome (claw dead) as equal evidence the cast committed.
+await page.waitForFunction(() => window.__game.debugState.fields.stack.length >= 1
+  || (window.__game.debugState.fields.battlefield.player_2[0]?.counters?.damage ?? 0) !== 0
+  || window.__game.debugState.fields.battlefield.player_2.length === 0, null, { timeout: 20000 });
+console.log('CAST COMMITTED ✓ (staged then confirmed)');
 // resolve: pass both priorities via intents
 await page.evaluate(async () => {
   const g = window.__game;
@@ -149,7 +153,7 @@ await page.close();
   await page2.mouse.up();
   await page2.waitForTimeout(150);
   await page2.screenshot({ path: process.env.SCRATCH + '/order-drag.png' });
-  await page2.mouse.click(960, 710); // CONFIRM ORDER (STAGE_H/2+170)
+  await page2.mouse.click(960, 1024); // CONFIRM ORDER (reserved CONFIRM slot, batch 8)
   await page2.waitForFunction(() => window.__game.debugState.fields.pending_choices.length === 0, null, { timeout: 20000 });
   const stackLen = await page2.evaluate(() => window.__game.debugState.fields.stack.length);
   if (stackLen !== 2) fail(`expected 2 triggers on the stack, got ${stackLen}`);

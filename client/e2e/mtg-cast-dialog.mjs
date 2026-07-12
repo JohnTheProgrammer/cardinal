@@ -106,10 +106,17 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
   // X-option click landed on nothing → "no CONFIRM button" downstream).
   await carryToField(page, 'green_suns_zenith', 'CONFIRM');
   await page.screenshot({ path: process.env.SCRATCH + '/x-picker.png' });
-  await page.mouse.click(960, 530);  // middle option: X = 1
+  // Pick X = 1 by REAL position (batch 8: the last raw coordinate in this
+  // flow — under 4-way contention it missed the panel, leaving the picker
+  // CONFIRM disabled and the cast never firing; tier-red, standalone-green).
+  await clickLabel(page, 'X = 1');
   await page.waitForFunction(() => !window.__game.busy, null, { timeout: 8000 }).catch(() => {});
   await clickLabel(page, 'CONFIRM');  // picker CONFIRM (real position, not dead-center)
-  await page.waitForFunction(() => window.__game.debugState.fields.stack.length === 1, null, { timeout: 10000 })
+  // Since batch 8 J your own cast AUTO-RESOLVES (stack===1 is TRANSIENT and a
+  // contention-slow poll can miss it entirely — the tier-red mechanism):
+  // accept the downstream evidence too (the zenith search choice).
+  await page.waitForFunction(() => window.__game.debugState.fields.stack.length >= 1
+    || (window.__game.debugState.fields.pending_choices?.length ?? 0) > 0, null, { timeout: 10000 })
     .catch(() => fail('zenith did not reach the stack'));
   // resolve
   await page.evaluate(async () => {
@@ -181,6 +188,12 @@ const carryToField = async (page, entityId, readyLabel = 'CONFIRM') => {
   await page.goto(BASE + '?game=mtg&scenario=fow&seed=f1&testmode=1');
   await page.waitForFunction(() => window.__game?.debugState?.turnState.phaseId === 'main1', null, { timeout: 60000 });
   await page.waitForTimeout(500);
+  // FULL control from here (the 'f' hotkey): since batch 8 J your own fresh
+  // cast auto-passes even at the marked main, so the bait bolt would RESOLVE
+  // (correctly!) before FoW could be carried out to counter it. This scenario
+  // needs the bolt to SIT on the stack — that is full control's job.
+  await page.keyboard.press('f');
+  await page.waitForTimeout(150);
 
   // put a bolt on the stack (debug path — the dialog under test is FoW's)
   await page.evaluate(() => {
