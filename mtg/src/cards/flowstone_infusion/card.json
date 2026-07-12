@@ -1,0 +1,8 @@
+{
+    "id": "flowstone_infusion",
+    "name": "Flowstone Infusion",
+    "types": ["instant"],
+    "manaCost": "R",
+    "text": "Target creature gets +2/-2 until end of turn.",
+    "validateTargets": { "$": "targetCreature", "args": ["a creature on the battlefield"] }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "redcap_melee",
+  "source": "scryfall",
+  "name": "Redcap Melee",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Redcap Melee deals 4 damage to target creature or planeswalker. If a nonred permanent is dealt damage this way, you sacrifice a land.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

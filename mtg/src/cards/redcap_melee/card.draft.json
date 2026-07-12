@@ -1,0 +1,10 @@
+{
+    "id": "redcap_melee",
+    "name": "Redcap Melee",
+    "types": [
+        "instant"
+    ],
+    "manaCost": "R",
+    "text": "Redcap Melee deals 4 damage to target creature or planeswalker. If a nonred permanent is dealt damage this way, you sacrifice a land.",
+    "todo": "Redcap Melee deals 4 damage to target creature or planeswalker. If a nonred permanent is dealt damage this way, you sacrifice a land."
+}

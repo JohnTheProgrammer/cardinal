@@ -1,0 +1,7 @@
+{
+    "id": "pyroclasm",
+    "name": "Pyroclasm",
+    "types": ["sorcery"],
+    "manaCost": "1R",
+    "text": "Pyroclasm deals 2 damage to each creature."
+}

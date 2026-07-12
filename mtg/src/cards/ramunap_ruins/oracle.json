@@ -1,0 +1,19 @@
+{
+  "id": "ramunap_ruins",
+  "source": "scryfall",
+  "name": "Ramunap Ruins",
+  "mana_cost": "",
+  "type_line": "Land — Desert",
+  "oracle_text": "{T}: Add {C}.\n{T}, Pay 1 life: Add {R}.\n{2}{R}{R}, {T}, Sacrifice a Desert: This land deals 2 damage to each opponent.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "C",
+    "R"
+  ]
+}

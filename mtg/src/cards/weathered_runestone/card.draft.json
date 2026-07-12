@@ -1,0 +1,10 @@
+{
+    "id": "weathered_runestone",
+    "name": "Weathered Runestone",
+    "types": [
+        "artifact"
+    ],
+    "manaCost": "2",
+    "text": "Nonland permanent cards in graveyards and libraries can't enter the battlefield.\nPlayers can't cast spells from graveyards or libraries.",
+    "todo": "Nonland permanent cards in graveyards and libraries can't enter the battlefield.\nPlayers can't cast spells from graveyards or libraries."
+}

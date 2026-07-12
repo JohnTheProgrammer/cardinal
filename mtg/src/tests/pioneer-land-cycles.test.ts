@@ -3,10 +3,10 @@
 // ingest (shared/lands.ts). One test per factory locks the cycle's behavior;
 // every instance is a pure `$card` card.json and needs no test of its own
 // (the AUTO-tier policy: factory verified once, instances are data).
-import { mtgCard, makeState, act, drainStack } from './harness.js';
+import { mtgCard, makeState, act, drainStack, MtgCardInstance } from './harness.js';
 
 const artifact = (id: string, entityId: string, counters: Record<string, unknown> = {}) =>
-    ({ id, entityId, counters });
+    ({ ...mtgCard(id, entityId), counters }) as MtgCardInstance;
 
 describe('painland (Brushland cycle)', () => {
     it('adds {C} for free; a colored tap deals 1 damage to you', () => {

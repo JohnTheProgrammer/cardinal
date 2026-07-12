@@ -114,6 +114,8 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   // Annihilator's forced sacrifice: exactly min(n, controlled) of the
   // defender's own permanents (batch 11 J).
   emrakul_the_aeons_torn_annihilate: pickN(['sacrifice'], { max: 'dynamic' }),
+  // Redcap Melee's nonred rider: exactly one land you control.
+  redcap_melee_sacrifice_land: pickN(['sacrifice'], { max: 1, min: 1 }),
   liliana_of_the_veil_split: pickN(['pile']),
   balance_keep: pickN(['keep'], { max: 'dynamic' }),
 

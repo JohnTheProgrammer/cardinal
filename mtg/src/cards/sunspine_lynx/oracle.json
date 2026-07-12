@@ -1,0 +1,19 @@
+{
+  "id": "sunspine_lynx",
+  "source": "scryfall",
+  "name": "Sunspine Lynx",
+  "mana_cost": "{2}{R}{R}",
+  "type_line": "Creature — Elemental Cat",
+  "oracle_text": "Players can't gain life.\nDamage can't be prevented.\nWhen this creature enters, it deals damage to each player equal to the number of nonbasic lands that player controls.",
+  "power": "5",
+  "toughness": "4",
+  "cmc": 4,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -2967,7 +2967,10 @@ export function scryChoiceDef(n: number, opts: { thenDraw?: number; cardId?: str
         name: `Scry ${n}: keep some on top (in order), bottom the rest`,
         validateAnswer: (state, choice, answer, chooserId) => {
             const a = answer as { toTop?: unknown; toBottom?: unknown };
-            const actual = choice.counters!.n as number;
+            // The posted instance carries the ACTUAL window (empty-library
+            // clamp); fall back to the declared n so validate/enumerate agree
+            // on a bare instance (the totality lint's synthetic state).
+            const actual = (choice.counters?.n as number | undefined) ?? n;
             const top = (state.fields.deck[chooserId] || []).slice(0, actual).map(c => c.id);
             const toTop = Array.isArray(a.toTop) ? a.toTop as string[] : null;
             const toBottom = Array.isArray(a.toBottom) ? a.toBottom as string[] : null;
@@ -2976,6 +2979,20 @@ export function scryChoiceDef(n: number, opts: { thenDraw?: number; cardId?: str
                 return `Answer must be { toTop: [...], toBottom: [...] } — a partition of the top ${actual} card ids.`;
             }
             return true;
+        },
+        enumerateAnswers: (state, choice, chooserId) => {
+            const actual = (choice.counters?.n as number | undefined) ?? n;
+            const top = (state.fields.deck[chooserId] || []).slice(0, actual).map(c => c.id);
+            if (top.length === 0) return [{ toTop: [], toBottom: [] }];
+            if (top.length === 1) return [{ toTop: top, toBottom: [] }, { toTop: [], toBottom: top }];
+            // Window of 2: every partition, both keep-orders — the full answer
+            // space stays tiny (larger scries author their own enumerators).
+            const [a, b] = top as [string, string];
+            return [
+                { toTop: [a, b], toBottom: [] }, { toTop: [b, a], toBottom: [] },
+                { toTop: [a], toBottom: [b] }, { toTop: [b], toBottom: [a] },
+                { toTop: [], toBottom: [a, b] },
+            ];
         },
         resolveChoice: (state, choice, answer, chooserId) => {
             const a = answer as { toTop: string[]; toBottom: string[] };

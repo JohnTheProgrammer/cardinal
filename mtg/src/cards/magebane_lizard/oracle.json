@@ -1,0 +1,19 @@
+{
+  "id": "magebane_lizard",
+  "source": "scryfall",
+  "name": "Magebane Lizard",
+  "mana_cost": "{1}{R}",
+  "type_line": "Creature — Lizard",
+  "oracle_text": "Whenever a player casts a noncreature spell, this creature deals damage to that player equal to the number of noncreature spells they've cast this turn.",
+  "power": "1",
+  "toughness": "4",
+  "cmc": 2,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

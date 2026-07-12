@@ -1,0 +1,8 @@
+{
+    "id": "reckless_rage",
+    "name": "Reckless Rage",
+    "types": ["instant"],
+    "manaCost": "R",
+    "text": "Reckless Rage deals 4 damage to target creature you don't control and 2 damage to target creature you control.",
+    "targetArity": { "min": 2, "max": 2 }
+}

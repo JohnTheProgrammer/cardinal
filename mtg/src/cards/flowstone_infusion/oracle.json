@@ -1,0 +1,17 @@
+{
+  "id": "flowstone_infusion",
+  "source": "scryfall",
+  "name": "Flowstone Infusion",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Target creature gets +2/-2 until end of turn.",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

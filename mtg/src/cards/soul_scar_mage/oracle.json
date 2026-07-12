@@ -1,0 +1,21 @@
+{
+  "id": "soul_scar_mage",
+  "source": "scryfall",
+  "name": "Soul-Scar Mage",
+  "mana_cost": "{R}",
+  "type_line": "Creature — Human Wizard",
+  "oracle_text": "Prowess\nIf a source you control would deal noncombat damage to a creature an opponent controls, put that many -1/-1 counters on that creature instead.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Prowess"
+  ]
+}

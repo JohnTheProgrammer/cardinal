@@ -233,6 +233,10 @@ describe('card-source scanner coverage', () => {
         const empty: string[] = [];
         for (const dir of readdirSync(cardsDir, { withFileTypes: true })) {
             if (!dir.isDirectory() || dir.name === 'shared') continue;
+            // Unfinished ingest drafts (card.draft.json only) are unregistered
+            // by design — nothing to lint until a human finishes them.
+            if (existsSync(join(cardsDir, dir.name, 'card.draft.json'))
+                && readCardSources(cardsDir, dir.name).trim().length === 0) continue;
             if (readCardSources(cardsDir, dir.name).trim().length === 0) empty.push(dir.name);
         }
         expect(empty).toEqual([]);

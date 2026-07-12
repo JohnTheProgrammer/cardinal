@@ -388,6 +388,8 @@ import * as flickerwisp_hooks from './flickerwisp/hooks.js';
 import flooded_strand_data from './flooded_strand/card.json' with { type: 'json' };
 import flow_state_data from './flow_state/card.json' with { type: 'json' };
 import * as flow_state_hooks from './flow_state/hooks.js';
+import flowstone_infusion_data from './flowstone_infusion/card.json' with { type: 'json' };
+import * as flowstone_infusion_hooks from './flowstone_infusion/hooks.js';
 import food_token_data from './food_token/card.json' with { type: 'json' };
 import * as food_token_hooks from './food_token/hooks.js';
 import force_of_negation_data from './force_of_negation/card.json' with { type: 'json' };
@@ -598,6 +600,8 @@ import madness_window_data from './madness_window/card.json' with { type: 'json'
 import * as madness_window_hooks from './madness_window/hooks.js';
 import magda_brazen_outlaw_data from './magda_brazen_outlaw/card.json' with { type: 'json' };
 import * as magda_brazen_outlaw_hooks from './magda_brazen_outlaw/hooks.js';
+import magebane_lizard_data from './magebane_lizard/card.json' with { type: 'json' };
+import * as magebane_lizard_hooks from './magebane_lizard/hooks.js';
 import malcolm_alluring_scoundrel_data from './malcolm_alluring_scoundrel/card.json' with { type: 'json' };
 import * as malcolm_alluring_scoundrel_hooks from './malcolm_alluring_scoundrel/hooks.js';
 import malevolent_rumble_data from './malevolent_rumble/card.json' with { type: 'json' };
@@ -813,6 +817,8 @@ import profts_eidetic_memory_data from './profts_eidetic_memory/card.json' with 
 import * as profts_eidetic_memory_hooks from './profts_eidetic_memory/hooks.js';
 import psychic_frog_data from './psychic_frog/card.json' with { type: 'json' };
 import * as psychic_frog_hooks from './psychic_frog/hooks.js';
+import pyroclasm_data from './pyroclasm/card.json' with { type: 'json' };
+import * as pyroclasm_hooks from './pyroclasm/hooks.js';
 import pyrogoyf_data from './pyrogoyf/card.json' with { type: 'json' };
 import * as pyrogoyf_hooks from './pyrogoyf/hooks.js';
 import pyrokinesis_data from './pyrokinesis/card.json' with { type: 'json' };
@@ -831,9 +837,13 @@ import razorverge_thicket_data from './razorverge_thicket/card.json' with { type
 import reanimate_data from './reanimate/card.json' with { type: 'json' };
 import * as reanimate_hooks from './reanimate/hooks.js';
 import rebel_token_data from './rebel_token/card.json' with { type: 'json' };
+import reckless_rage_data from './reckless_rage/card.json' with { type: 'json' };
+import * as reckless_rage_hooks from './reckless_rage/hooks.js';
 import recurring_nightmare_data from './recurring_nightmare/card.json' with { type: 'json' };
 import * as recurring_nightmare_hooks from './recurring_nightmare/hooks.js';
 import red_elemental_token_data from './red_elemental_token/card.json' with { type: 'json' };
+import redcap_melee_data from './redcap_melee/card.json' with { type: 'json' };
+import * as redcap_melee_hooks from './redcap_melee/hooks.js';
 import reflection_of_kiki_jiki_data from './reflection_of_kiki_jiki/card.json' with { type: 'json' };
 import * as reflection_of_kiki_jiki_hooks from './reflection_of_kiki_jiki/hooks.js';
 import relic_of_sauron_data from './relic_of_sauron/card.json' with { type: 'json' };
@@ -867,6 +877,7 @@ import * as satyr_wayfinder_hooks from './satyr_wayfinder/hooks.js';
 import savai_triome_data from './savai_triome/card.json' with { type: 'json' };
 import savannah_data from './savannah/card.json' with { type: 'json' };
 import scalding_tarn_data from './scalding_tarn/card.json' with { type: 'json' };
+import scorching_shot_data from './scorching_shot/card.json' with { type: 'json' };
 import screaming_nemesis_data from './screaming_nemesis/card.json' with { type: 'json' };
 import * as screaming_nemesis_hooks from './screaming_nemesis/hooks.js';
 import scrubland_data from './scrubland/card.json' with { type: 'json' };
@@ -1408,6 +1419,7 @@ const flash = loadMtgCard(flash_data, flash_hooks);
 const flickerwisp = loadMtgCard(flickerwisp_data, flickerwisp_hooks);
 const flooded_strand = loadMtgCard(flooded_strand_data);
 const flow_state = loadMtgCard(flow_state_data, flow_state_hooks);
+const flowstone_infusion = loadMtgCard(flowstone_infusion_data, flowstone_infusion_hooks);
 const food_token = loadMtgCard(food_token_data, food_token_hooks);
 const force_of_negation = loadMtgCard(force_of_negation_data, force_of_negation_hooks);
 const force_of_vigor = loadMtgCard(force_of_vigor_data, force_of_vigor_hooks);
@@ -1531,6 +1543,7 @@ const lush_portico = loadMtgCard(lush_portico_data);
 const lutri_the_spellchaser = loadMtgCard(lutri_the_spellchaser_data, lutri_the_spellchaser_hooks);
 const madness_window = loadMtgCard(madness_window_data, madness_window_hooks);
 const magda_brazen_outlaw = loadMtgCard(magda_brazen_outlaw_data, magda_brazen_outlaw_hooks);
+const magebane_lizard = loadMtgCard(magebane_lizard_data, magebane_lizard_hooks);
 const malcolm_alluring_scoundrel = loadMtgCard(malcolm_alluring_scoundrel_data, malcolm_alluring_scoundrel_hooks);
 const malevolent_rumble = loadMtgCard(malevolent_rumble_data, malevolent_rumble_hooks);
 const mana_confluence = loadMtgCard(mana_confluence_data);
@@ -1649,6 +1662,7 @@ const prismatic_ending = loadMtgCard(prismatic_ending_data, prismatic_ending_hoo
 const prismatic_vista = loadMtgCard(prismatic_vista_data);
 const profts_eidetic_memory = loadMtgCard(profts_eidetic_memory_data, profts_eidetic_memory_hooks);
 const psychic_frog = loadMtgCard(psychic_frog_data, psychic_frog_hooks);
+const pyroclasm = loadMtgCard(pyroclasm_data, pyroclasm_hooks);
 const pyrogoyf = loadMtgCard(pyrogoyf_data, pyrogoyf_hooks);
 const pyrokinesis = loadMtgCard(pyrokinesis_data, pyrokinesis_hooks);
 const quantum_riddler = loadMtgCard(quantum_riddler_data, quantum_riddler_hooks);
@@ -1661,8 +1675,10 @@ const raugrin_triome = loadMtgCard(raugrin_triome_data);
 const razorverge_thicket = loadMtgCard(razorverge_thicket_data);
 const reanimate = loadMtgCard(reanimate_data, reanimate_hooks);
 const rebel_token = loadMtgCard(rebel_token_data);
+const reckless_rage = loadMtgCard(reckless_rage_data, reckless_rage_hooks);
 const recurring_nightmare = loadMtgCard(recurring_nightmare_data, recurring_nightmare_hooks);
 const red_elemental_token = loadMtgCard(red_elemental_token_data);
+const redcap_melee = loadMtgCard(redcap_melee_data, redcap_melee_hooks);
 const reflection_of_kiki_jiki = loadMtgCard(reflection_of_kiki_jiki_data, reflection_of_kiki_jiki_hooks);
 const relic_of_sauron = loadMtgCard(relic_of_sauron_data, relic_of_sauron_hooks);
 const remand = loadMtgCard(remand_data, remand_hooks);
@@ -1684,6 +1700,7 @@ const satyr_wayfinder = loadMtgCard(satyr_wayfinder_data, satyr_wayfinder_hooks)
 const savai_triome = loadMtgCard(savai_triome_data);
 const savannah = loadMtgCard(savannah_data);
 const scalding_tarn = loadMtgCard(scalding_tarn_data);
+const scorching_shot = loadMtgCard(scorching_shot_data);
 const screaming_nemesis = loadMtgCard(screaming_nemesis_data, screaming_nemesis_hooks);
 const scrubland = loadMtgCard(scrubland_data);
 const scythecat_cub = loadMtgCard(scythecat_cub_data, scythecat_cub_hooks);
@@ -2088,6 +2105,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     flickerwisp,
     flooded_strand,
     flow_state,
+    flowstone_infusion,
     food_token,
     force_of_negation,
     force_of_vigor,
@@ -2213,6 +2231,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     lutri_the_spellchaser,
     madness_window,
     magda_brazen_outlaw,
+    magebane_lizard,
     malcolm_alluring_scoundrel,
     malevolent_rumble,
     mana_confluence,
@@ -2335,6 +2354,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     prismatic_vista,
     profts_eidetic_memory,
     psychic_frog,
+    pyroclasm,
     pyrogoyf,
     pyrokinesis,
     quantum_riddler,
@@ -2347,8 +2367,10 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     razorverge_thicket,
     reanimate,
     rebel_token,
+    reckless_rage,
     recurring_nightmare,
     red_elemental_token,
+    redcap_melee,
     reflection_of_kiki_jiki,
     relic_of_sauron,
     remand,
@@ -2370,6 +2392,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     savai_triome,
     savannah,
     scalding_tarn,
+    scorching_shot,
     screaming_nemesis,
     scrubland,
     scythecat_cub,

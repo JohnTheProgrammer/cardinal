@@ -1,0 +1,9 @@
+{
+    "id": "scorching_shot",
+    "name": "Scorching Shot",
+    "types": ["sorcery"],
+    "manaCost": "RR",
+    "text": "Scorching Shot deals 5 damage to target creature.",
+    "validateTargets": { "$": "targetCreature", "args": ["a creature on the battlefield"] },
+    "resolveEffect": { "$": "damageAnyTarget", "args": [5] }
+}

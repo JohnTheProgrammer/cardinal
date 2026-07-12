@@ -1,0 +1,15 @@
+{
+    "id": "magebane_lizard",
+    "name": "Magebane Lizard",
+    "types": [
+        "creature"
+    ],
+    "subtypes": [
+        "Lizard"
+    ],
+    "manaCost": "1R",
+    "text": "Whenever a player casts a noncreature spell, this creature deals damage to that player equal to the number of noncreature spells they've cast this turn.",
+    "power": 1,
+    "toughness": 4,
+    "todo": "Whenever a player casts a noncreature spell, this creature deals damage to that player equal to the number of noncreature spells they've cast this turn."
+}

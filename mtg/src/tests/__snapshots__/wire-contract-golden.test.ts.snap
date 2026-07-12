@@ -1486,6 +1486,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen static: choic
   "profts_eidetic_memory_aim": "enumerable",
   "pyrogoyf_aim": "enumerable",
   "questing_beast_strike": "enumerable",
+  "redcap_melee_sacrifice_land": "pick-n",
   "relic_of_sauron_toss": "enumerable",
   "screaming_nemesis_reflect": "enumerable",
   "scythecat_cub_aim": "enumerable",

@@ -1,0 +1,13 @@
+{
+  "id": "weathered_runestone",
+  "source": "scryfall",
+  "name": "Weathered Runestone",
+  "mana_cost": "{2}",
+  "type_line": "Artifact",
+  "oracle_text": "Nonland permanent cards in graveyards and libraries can't enter the battlefield.\nPlayers can't cast spells from graveyards or libraries.",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": []
+}
