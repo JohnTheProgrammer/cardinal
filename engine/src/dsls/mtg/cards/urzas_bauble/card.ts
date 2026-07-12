@@ -1,6 +1,7 @@
-import { addEffect, concealEntity, generateRandom, removeEffect } from '../../../../engine/index.js';
+import { addEffect, concealEntity, generateRandom, removeEffect, revealEntity } from '../../../../engine/index.js';
 import { mintFromSeq } from '../../../shared.js';
-import { MtgCardDef } from '../../types.js';
+import { MtgCardDef, choiceTemplateId } from '../../types.js';
+import { cardContinuation, postChoice } from '../../utils.js';
 
 export const urzas_bauble = {
             id: 'urzas_bauble', name: "Urza's Bauble", types: ['artifact'], manaCost: '0',
@@ -25,7 +26,11 @@ export const urzas_bauble = {
                             // the continuation, like Opt).
                             ...(handN > 0 ? [generateRandom({
                                 spec: { mode: 'int', min: 0, max: handN - 1 },
-                                then: { type: 'REVEAL_RANDOM_HAND_CARD', payload: { playerId: targets[0]!, toPlayer: controllerId } },
+                                // roll follow-up lives ON this card (CARD_CONTINUATION
+                                // trampoline — the registry's REVEAL_RANDOM_HAND_CARD
+                                // was the last card-flavored continuation, migrated
+                                // per the user's long-standing refactor note)
+                                then: cardContinuation('urzas_bauble', 'reveal', { playerId: targets[0]!, toPlayer: controllerId }),
                             })] : []),
                             bump,
                             // Delayed draw: OWN effect row + OWN trigger def below
@@ -41,6 +46,24 @@ export const urzas_bauble = {
                             } }),
                         ];
                     },
+                },
+            },
+            continuations: {
+                /** GENERATE_RANDOM follow-up: `_random` indexes the target's
+                 *  hand; that card is revealed to EXACTLY the two involved
+                 *  players and the acknowledge choice holds the look open
+                 *  (reveal with the post, conceal in the continuation — the
+                 *  Opt reference; batch 7 G / batch 9 E). */
+                reveal: (state, action) => {
+                    const p = action.payload as { playerId: string; toPlayer: string; _random?: number };
+                    const hand = state.fields.hand[p.playerId] || [];
+                    const card = hand[Math.min(p._random ?? 0, hand.length - 1)];
+                    return card
+                        ? [
+                            revealEntity({ entityIds: [card.id], toPlayers: [...new Set([p.toPlayer, p.playerId])] }),
+                            ...postChoice(state, choiceTemplateId('urzas_bauble', 'peek'), p.toPlayer, { cardId: card.id }, card.id),
+                        ]
+                        : [];
                 },
             },
             choices: {

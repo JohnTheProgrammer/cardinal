@@ -3110,35 +3110,6 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
             execute: () => [],
         },
 
-        /** REVEAL_RANDOM_HAND_CARD — GENERATE_RANDOM continuation (Urza's
-         *  Bauble): the injected `_random` indexes the target's hand; that
-         *  card is revealed to the peeker and an ACKNOWLEDGE choice holds the
-         *  look open (batch 7 G: the old same-batch reveal+conceal gave the
-         *  client no moment to show the card — a decision-information gap).
-         *  The choice's continuation conceals, so the reveals store still
-         *  carries no permanent hole into that hand (the phantom-reveal
-         *  class stays dead); the params name the card for the VISIBILITY
-         *  invariant + the client's contextCards face render. */
-        REVEAL_RANDOM_HAND_CARD: {
-            id: 'REVEAL_RANDOM_HAND_CARD',
-            guard: internalOnly,
-            execute: (state, action) => {
-                const p = action.payload as { playerId: string; toPlayer: string; _random?: number };
-                const hand = state.fields.hand[p.playerId] || [];
-                const card = hand[Math.min(p._random ?? 0, hand.length - 1)];
-                return card
-                    ? [
-                        // Revealed to EXACTLY the two involved players (batch 9 E,
-                        // user-corrected): the activator looks, and the hand's
-                        // owner physically shows the card — bystanders in a
-                        // multiplayer game learn nothing. (Mishra's LIBRARY peek
-                        // stays activator-only: the owner doesn't see their top.)
-                        revealEntity({ entityIds: [card.id], toPlayers: [...new Set([p.toPlayer, p.playerId])] }),
-                        ...postChoice(state, choiceTemplateId('urzas_bauble', 'peek'), p.toPlayer, { cardId: card.id }, card.id),
-                    ]
-                    : [];
-            },
-        },
 
         /**
          * COIN_FLIP_DAMAGE — GENERATE_RANDOM continuation (Mana Crypt): the

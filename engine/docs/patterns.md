@@ -969,10 +969,12 @@ one card:
   `continuations[key](state, action)` (a `Record` on `MtgCardDef`) with the roll
   on `payload._random`; a missing template/key throws loudly. A card names it as
   its `then` via `cardContinuation(templateId, key, params)` (mtg/utils.ts), so
-  the follow-up lives ON the card. Reference: Crabomination's `exile`. GENERIC
-  multi-card random continuations (data-driven payload, no card name) STAY in
-  core — DISCARD_AT_RANDOM, IMPULSE_RANDOM_GRAVEYARD, IMPULSE_TOP_OF_LIBRARY,
-  REVEAL_RANDOM_HAND_CARD, COIN_FLIP_DAMAGE. New-client rule: roll follow-ups go
+  the follow-up lives ON the card. References: Crabomination's `exile`, Urza's
+  Bauble's `reveal` (migrated 2026-07-12 — the last card-flavored continuation
+  in core: it named the bauble's own choice template inside the registry).
+  GENERIC multi-card random continuations (data-driven payload, no card name)
+  STAY in core — DISCARD_AT_RANDOM, IMPULSE_RANDOM_GRAVEYARD,
+  IMPULSE_TOP_OF_LIBRARY, COIN_FLIP_DAMAGE. New-client rule: roll follow-ups go
   in `continuations`, never a new registry action.
 - **Infect / poison**: def flag `infect` routes player damage to poison
   counters and creature damage to -1/-1 (negative plus1, layer 7d) inside
