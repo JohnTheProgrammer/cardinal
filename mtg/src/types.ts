@@ -261,6 +261,17 @@ export interface MtgCardDef {
     /** Planeswalker only: printed starting loyalty (becomes the `loyalty`
      *  instance counter on entry; damage removes it, CR 120.3c; 0 → dies). */
     loyalty?: number;
+    /** Battle only (CR 310): printed starting defense (becomes the `defense`
+     *  instance counter on entry; damage removes it; 0 → DEFEATED: exiled,
+     *  then its backFace is cast — the SBA puts the back face on the stack).
+     *  In two-player games the opponent implicitly protects every Siege. */
+    defense?: number;
+    /** Lightshield Array: while a permanent with this flag is on any
+     *  battlefield, DECLARE_ATTACKERS stamps each attacker's
+     *  `attackedThisTurn` counter (cleanup-wiped with the combat marks).
+     *  Gated so it is inert (golden-neutral) otherwise — the
+     *  tracksDamageSources pattern. */
+    tracksAttackers?: boolean;
     /** Evasion keyword: can only be blocked by creatures with flying (reach TBD). */
     flying?: boolean;
     /** May attack (and activate {T} abilities) despite summoning sickness. */
@@ -349,6 +360,14 @@ export interface MtgCardDef {
      *  consulted by gainLife across ALL battlefields (abilitiesLost-gated),
      *  beside the permanent cant_gain_life player brand (Screaming Nemesis). */
     preventsLifeGain?: boolean;
+    /** Cavern of Souls: this permanent's mana carries the typed
+     *  uncounterable rider — when a cast's payment PLAN taps it and the cast
+     *  creature spell's subtypes include the permanent's chosenType counter,
+     *  the spell is stamped cantBeCountered (payAndTap; the Delighted
+     *  Halfling legendary-lane pattern, keyed by type instead of a pool).
+     *  Pre-floated mana loses the rider (pools carry no provenance) — noted
+     *  on the card. */
+    typedUncounterableMana?: boolean;
     /** "Noncreature spells cost {N} more to cast" (Thalia, Guardian of
      *  Thraben) — a standing tax scanned in castingCost across every
      *  battlefield (symmetric; guard, enumerator, and planner all read the

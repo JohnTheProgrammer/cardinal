@@ -72,6 +72,14 @@ export const mtgCardTypes: NonNullable<MtgDsl['cardTypes']> = {
             resolveSpell: (state, instance, controllerId, _targets) =>
                 enterBattlefield(state, instance, controllerId),
         },
+        // Battles (CR 310): sorcery-speed permanents; entry seeds the defense
+        // counter (enterBattlefield's battle block), the damage pipeline
+        // debits it, and the defeat SBA exiles + casts the back face.
+        battle: {
+            validateCast: sorcerySpeed,
+            resolveSpell: (state, instance, controllerId, _targets) =>
+                enterBattlefield(state, instance, controllerId),
+        },
         // Emblem pseudo-entities (Jaya's −8): battlefield-resident by
         // simplification, never cast, never targetable, never die.
         emblem: {},

@@ -1,9 +1,0 @@
-{
-    "id": "cavern_of_souls",
-    "name": "Cavern of Souls",
-    "types": [
-        "land"
-    ],
-    "text": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
-    "todo": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered."
-}

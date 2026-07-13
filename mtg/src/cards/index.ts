@@ -174,6 +174,8 @@ import cathar_commando_data from './cathar_commando/card.json' with { type: 'jso
 import * as cathar_commando_hooks from './cathar_commando/hooks.js';
 import caustic_bronco_data from './caustic_bronco/card.json' with { type: 'json' };
 import * as caustic_bronco_hooks from './caustic_bronco/hooks.js';
+import cavern_of_souls_data from './cavern_of_souls/card.json' with { type: 'json' };
+import * as cavern_of_souls_hooks from './cavern_of_souls/hooks.js';
 import celestial_colonnade_data from './celestial_colonnade/card.json' with { type: 'json' };
 import chain_lightning_data from './chain_lightning/card.json' with { type: 'json' };
 import * as chain_lightning_hooks from './chain_lightning/hooks.js';
@@ -527,6 +529,8 @@ import insect_token_data from './insect_token/card.json' with { type: 'json' };
 import inspiring_vantage_data from './inspiring_vantage/card.json' with { type: 'json' };
 import inti_seneschal_data from './inti_seneschal/card.json' with { type: 'json' };
 import * as inti_seneschal_hooks from './inti_seneschal/hooks.js';
+import invasion_of_gobakhan_data from './invasion_of_gobakhan/card.json' with { type: 'json' };
+import * as invasion_of_gobakhan_hooks from './invasion_of_gobakhan/hooks.js';
 import iron_shield_elf_data from './iron_shield_elf/card.json' with { type: 'json' };
 import * as iron_shield_elf_hooks from './iron_shield_elf/hooks.js';
 import island_data from './island/card.json' with { type: 'json' };
@@ -591,6 +595,8 @@ import * as life_death_hooks from './life_death/hooks.js';
 import lightning_bolt_data from './lightning_bolt/card.json' with { type: 'json' };
 import lightning_greaves_data from './lightning_greaves/card.json' with { type: 'json' };
 import lightning_strike_data from './lightning_strike/card.json' with { type: 'json' };
+import lightshield_array_data from './lightshield_array/card.json' with { type: 'json' };
+import * as lightshield_array_hooks from './lightshield_array/hooks.js';
 import liliana_of_the_veil_data from './liliana_of_the_veil/card.json' with { type: 'json' };
 import * as liliana_of_the_veil_hooks from './liliana_of_the_veil/hooks.js';
 import lingering_souls_data from './lingering_souls/card.json' with { type: 'json' };
@@ -1346,6 +1352,7 @@ const cat_warrior_token = loadMtgCard(cat_warrior_token_data);
 const cat_white_token = loadMtgCard(cat_white_token_data);
 const cathar_commando = loadMtgCard(cathar_commando_data, cathar_commando_hooks);
 const caustic_bronco = loadMtgCard(caustic_bronco_data, caustic_bronco_hooks);
+const cavern_of_souls = loadMtgCard(cavern_of_souls_data, cavern_of_souls_hooks);
 const celestial_colonnade = loadMtgCard(celestial_colonnade_data);
 const chain_lightning = loadMtgCard(chain_lightning_data, chain_lightning_hooks);
 const chain_of_smog = loadMtgCard(chain_of_smog_data, chain_of_smog_hooks);
@@ -1543,6 +1550,7 @@ const insect_flying_token = loadMtgCard(insect_flying_token_data);
 const insect_token = loadMtgCard(insect_token_data);
 const inspiring_vantage = loadMtgCard(inspiring_vantage_data);
 const inti_seneschal = loadMtgCard(inti_seneschal_data, inti_seneschal_hooks);
+const invasion_of_gobakhan = loadMtgCard(invasion_of_gobakhan_data, invasion_of_gobakhan_hooks);
 const iron_shield_elf = loadMtgCard(iron_shield_elf_data, iron_shield_elf_hooks);
 const island = loadMtgCard(island_data);
 const ivora_insatiable_heir = loadMtgCard(ivora_insatiable_heir_data, ivora_insatiable_heir_hooks);
@@ -1579,6 +1587,7 @@ const life_death = loadMtgCard(life_death_data, life_death_hooks);
 const lightning_bolt = loadMtgCard(lightning_bolt_data);
 const lightning_greaves = loadMtgCard(lightning_greaves_data);
 const lightning_strike = loadMtgCard(lightning_strike_data);
+const lightshield_array = loadMtgCard(lightshield_array_data, lightshield_array_hooks);
 const liliana_of_the_veil = loadMtgCard(liliana_of_the_veil_data, liliana_of_the_veil_hooks);
 const lingering_souls = loadMtgCard(lingering_souls_data, lingering_souls_hooks);
 const lion_sash = loadMtgCard(lion_sash_data, lion_sash_hooks);
@@ -2053,6 +2062,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     cat_white_token,
     cathar_commando,
     caustic_bronco,
+    cavern_of_souls,
     celestial_colonnade,
     chain_lightning,
     chain_of_smog,
@@ -2253,6 +2263,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     insect_token,
     inspiring_vantage,
     inti_seneschal,
+    invasion_of_gobakhan,
     iron_shield_elf,
     island,
     ivora_insatiable_heir,
@@ -2291,6 +2302,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     lightning_bolt,
     lightning_greaves,
     lightning_strike,
+    lightshield_array,
     liliana_of_the_veil,
     lingering_souls,
     lion_sash,

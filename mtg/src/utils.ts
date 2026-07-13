@@ -2094,8 +2094,10 @@ export function assignCombatDamage(
         // the battlefield, the defending player if none was declared, NOTHING
         // if the declared walker left (CR 506.4c — the attack punches air).
         const declared = (attacker.counters?.attackTarget as string | undefined) || '';
+        // The declared objective: a planeswalker the defender controls, or a
+        // BATTLE the attacker assaults (CR 310) — both take the damage lane.
         const objective = declared
-            ? (battlefieldTargetType(state, declared) === 'planeswalker' ? declared : null)
+            ? (['planeswalker', 'battle'].includes(battlefieldTargetType(state, declared) ?? '') ? declared : null)
             : defender;
 
         if (blockers.length === 0) {
@@ -2230,6 +2232,10 @@ export function enterBattlefield(
             modifyEntityCounter({ entityId: instance.id, counterKey: 'loyalty', operation: 'set', value: behavior.loyalty ?? 0 }),
             modifyEntityCounter({ entityId: instance.id, counterKey: 'activations_loyalty', operation: 'set', value: 0 }),
         );
+    }
+    if (behavior.types.includes('battle')) {
+        // CR 310: a battle enters with its printed defense (the loyalty pattern).
+        actions.push(modifyEntityCounter({ entityId: instance.id, counterKey: 'defense', operation: 'set', value: behavior.defense ?? 0 }));
     }
 
     // Kumano chapter II / Etching stamps: "when you NEXT cast a creature
@@ -2683,12 +2689,13 @@ export function emitTriggerSteps(
 export function battlefieldTargetType(
     state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
     id: string
-): 'creature' | 'planeswalker' | null {
+): 'creature' | 'planeswalker' | 'battle' | null {
     const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, id);
     if (!loc || loc.fieldName !== 'battlefield') return null;
     const b = getCardBehavior(getMtgDsl(), loc.entity as MtgCardInstance);
     if (isCreatureNow(state, loc.entity as MtgCardInstance)) return 'creature';
-    return b.types.includes('planeswalker') ? 'planeswalker' : null;
+    if (b.types.includes('planeswalker')) return 'planeswalker';
+    return b.types.includes('battle') ? 'battle' : null;
 }
 
 /** validateAnswer helper: is `t` a legal "any target" (CR 115.4) — a player, or

@@ -1,0 +1,13 @@
+{
+  "id": "lightshield_array",
+  "source": "scryfall",
+  "name": "Lightshield Array",
+  "mana_cost": "",
+  "type_line": "Enchantment",
+  "oracle_text": "At the beginning of your end step, put a +1/+1 counter on each creature that attacked this turn.\nSacrifice this enchantment: Creatures you control gain hexproof and indestructible until end of turn.",
+  "layout": "transform",
+  "full_name": "Invasion of Gobakhan // Lightshield Array",
+  "keywords": [
+    "Transform"
+  ]
+}

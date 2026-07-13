@@ -369,6 +369,10 @@ export const mtgPhases: MtgDsl['phases'] = {
                             // Damage provenance ends with the damage marks.
                             actions.push(modifyEntityCounter({ entityId: perm.id, counterKey: 'damagedByPlayers', operation: 'set', value: '' }));
                         }
+                        if (perm.counters?.attackedThisTurn) {
+                            // Attack provenance (Lightshield Array) ends with the turn.
+                            actions.push(modifyEntityCounter({ entityId: perm.id, counterKey: 'attackedThisTurn', operation: 'set', value: false }));
+                        }
                         for (const key of Object.keys(perm.counters ?? {})) {
                             if (key.startsWith('activations_') && (perm.counters![key] as number) > 0) {
                                 actions.push(modifyEntityCounter({ entityId: perm.id, counterKey: key, operation: 'set', value: 0 }));

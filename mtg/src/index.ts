@@ -325,7 +325,32 @@ export const mtgDsl: MtgDsl = {
         // (CREATURE_DIED is the generic permanent-death event despite its name.)
         for (const pid of state.players) {
             for (const perm of state.fields.battlefield[pid] || []) {
-                if (!getCardBehavior(mtgDsl, perm).types.includes('planeswalker')) continue;
+                const permBehavior = getCardBehavior(mtgDsl, perm);
+                // CR 310.9-ish: a battle with no defense is DEFEATED — exiled,
+                // then its back face is cast (put onto the stack; resolves as a
+                // normal permanent spell, respondable on the way).
+                if (permBehavior.types.includes('battle')) {
+                    if (((perm.counters?.defense as number | undefined) ?? 0) <= 0) {
+                        const back = permBehavior.backFace;
+                        for (const eff of state.effects ?? []) {
+                            if (eff.sourceInstanceId === perm.id) actions.push(removeEffect({ instanceId: eff.instanceId }));
+                        }
+                        actions.push(removeEntity({ entityId: perm.id }));
+                        if (back) {
+                            const backBehavior = getBehaviorByTemplateId(mtgDsl, back);
+                            actions.push(placeEntity({
+                                entity: {
+                                    id: perm.id, entityId: back, name: backBehavior.name, types: backBehavior.types,
+                                    ...(perm.owner !== undefined ? { owner: perm.owner } : {}),
+                                    counters: { controller: pid, targets: '' },
+                                } as { id: string; entityId: string } & Record<string, unknown>,
+                                toField: 'stack',
+                            }));
+                        }
+                    }
+                    continue;
+                }
+                if (!permBehavior.types.includes('planeswalker')) continue;
                 if (((perm.counters?.loyalty as number | undefined) ?? 0) <= 0) {
                     actions.push({ type: 'CREATURE_DIED', payload: { entityId: perm.id, toZone: 'graveyard', controllerId: pid, permanentType: 'planeswalker' } });
                 }

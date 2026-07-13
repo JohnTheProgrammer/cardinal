@@ -152,6 +152,9 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
 
   // ─── name (type-to-search a card name) ───────────────────────────────────
   tamiyo_collector_of_tales_name_a_card: name('name'),
+  // Cavern of Souls' as-enters creature type (enumerated from the chooser's
+  // own cards; free text accepted by the validator's type-name grammar).
+  cavern_of_souls_attune: name('type'),
 };
 
 /** The default for any choice template not in {@link MTG_ANSWER_SHAPES}. */

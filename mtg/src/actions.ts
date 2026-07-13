@@ -73,6 +73,10 @@ function applyMtgDamage(
     if (getCardBehavior(getMtgDsl(), loc.entity as MtgCardInstance).types.includes('planeswalker')) {
         return [modifyEntityCounter({ entityId: targetId, counterKey: 'loyalty', operation: 'add', value: -amount }), ...lifelinkActions];
     }
+    if (getCardBehavior(getMtgDsl(), loc.entity as MtgCardInstance).types.includes('battle')) {
+        // CR 310.8: damage to a battle removes that many defense counters.
+        return [modifyEntityCounter({ entityId: targetId, counterKey: 'defense', operation: 'add', value: -amount }), ...lifelinkActions];
+    }
     // Protection from [color] (CR 702.16e): damage from sources of that
     // color is prevented — UNLESS a "damage can't be prevented" window is up.
     if (srcInstance && !preventionOff) {
@@ -697,12 +701,20 @@ function payAndTap(
     let effectiveArtifact = artifactPool;
     let effectiveLegendary = legendaryPool;
     const tapActions: GameAction[] = [];
+    let typedUncounterable = false; // Cavern of Souls: plan-tap provenance
     for (const tap of plan.taps) {
         tapActions.push(modifyEntityCounter({ entityId: tap.permanentId, counterKey: 'tapped', operation: 'set', value: true }));
         if (tap.restriction === 'creature') effectiveRestricted += tap.produces;
         else if (tap.restriction === 'artifact') effectiveArtifact += tap.produces;
         else if (tap.restriction === 'legendary') effectiveLegendary += tap.produces;
         else effectiveGeneral += tap.produces;
+        const srcLoc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, tap.permanentId);
+        if (srcLoc && getCardBehavior(getMtgDsl(), srcLoc.entity as MtgCardInstance).typedUncounterableMana === true) {
+            const chosen = srcLoc.entity.counters?.chosenType as string | undefined;
+            if (chosen && behavior.types.includes('creature') && (behavior.subtypes ?? []).includes(chosen)) {
+                typedUncounterable = true;
+            }
+        }
     }
     // Ordered pools, most-restricted first (payPools). Legendary is the
     // narrowest (Delighted Halfling), then creature, artifact, then the
@@ -749,7 +761,7 @@ function payAndTap(
         ...(hastePool !== paid.haste
             ? [modifyCounter({ counterId: 'floating_mana_haste', playerId: pid, operation: 'set', value: paid.haste })]
             : []),
-        ...(legendarySpent
+        ...(legendarySpent || typedUncounterable
             ? [modifyEntityCounter({ entityId: cardId, counterKey: 'cantBeCountered', operation: 'set', value: true })]
             : []),
         ...(hasteSpent
@@ -1410,6 +1422,14 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                     modifyCounter({ counterId: 'consecutive_passes', operation: 'set', value: 0 }),
                     modifyCounter({ counterId: 'creatures_attacked_this_turn', operation: 'add', value: ids.length }),
                 ];
+                // Per-creature attack provenance (Lightshield Array) — GATED on a
+                // tracksAttackers static so it is inert (golden-neutral) otherwise.
+                if (state.players.some(pp => (state.fields.battlefield[pp] || []).some(c =>
+                    c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).tracksAttackers === true))) {
+                    for (const id of ids) {
+                        actions.push(modifyEntityCounter({ entityId: id, counterKey: 'attackedThisTurn', operation: 'set', value: true }));
+                    }
+                }
                 const attackTargets = (action.payload?.attackTargets ?? {}) as Record<string, string>;
                 const board = state.fields.battlefield[action.playerId!] || [];
                 for (const id of ids) {

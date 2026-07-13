@@ -27,11 +27,16 @@ export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state,
                 const defenderId = state.players.find(p => p !== chooserId);
                 for (const [attackerId, targetId] of Object.entries(attackTargets)) {
                     if (!(ids as string[]).includes(attackerId)) return `attackTargets names '${attackerId}', which is not attacking.`;
-                    if (typeof targetId !== 'string') return 'attackTargets values must be planeswalker ids.';
+                    if (typeof targetId !== 'string') return 'attackTargets values must be planeswalker or battle ids.';
                     const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targetId);
-                    if (!loc || loc.fieldName !== 'battlefield' || loc.playerId !== defenderId
-                        || !getCardBehavior(getMtgDsl(), loc.entity as MtgCardInstance).types.includes('planeswalker')) {
-                        return `'${targetId}' is not a planeswalker the defending player controls.`;
+                    const tb = loc ? getCardBehavior(getMtgDsl(), loc.entity as MtgCardInstance) : undefined;
+                    // Planeswalkers: the defender's. Battles (CR 310): the
+                    // ATTACKER's own — its protector is the defender, so the
+                    // attack lane is the same, only the controller differs.
+                    const legalPw = !!loc && loc.fieldName === 'battlefield' && loc.playerId === defenderId && !!tb && tb.types.includes('planeswalker');
+                    const legalBattle = !!loc && loc.fieldName === 'battlefield' && loc.playerId === chooserId && !!tb && tb.types.includes('battle');
+                    if (!legalPw && !legalBattle) {
+                        return `'${targetId}' is not a planeswalker the defending player controls or a battle you're assaulting.`;
                     }
                 }
                 for (const id of ids as string[]) {

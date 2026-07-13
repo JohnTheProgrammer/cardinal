@@ -1,0 +1,10 @@
+{
+    "id": "invasion_of_gobakhan",
+    "name": "Invasion of Gobakhan",
+    "types": ["battle"],
+    "subtypes": ["Siege"],
+    "manaCost": "1W",
+    "defense": 3,
+    "text": "(The opponent protects this Siege; attack it to remove defense counters. When it's defeated, exile it, then cast it transformed.) When this Siege enters, look at target opponent's hand. You may exile a nonland card from it. For as long as that card remains exiled, its owner may play it. A spell cast this way costs {2} more to cast.",
+    "backFace": "lightshield_array"
+}
