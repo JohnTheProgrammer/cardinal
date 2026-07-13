@@ -45,6 +45,7 @@ export const choices: NonNullable<MtgCardDef['choices']> = {
                             case 'token': return isCreature && perm.isToken === true ? true : `'${perm.name}' is not a creature token.`;
                             case 'nontoken_or_token': return isCreature ? true : `'${perm.name}' is not a creature.`;
                             case 'planeswalker': return b.types.includes('planeswalker') ? true : `'${perm.name}' is not a planeswalker.`;
+                            case 'enchantment': return b.types.includes('enchantment') ? true : `'${perm.name}' is not an enchantment.`;
                             default: return `Unknown sacrifice mode '${mode}'.`;
                         }
                     },

@@ -1,0 +1,7 @@
+{
+    "id": "withering_curse",
+    "name": "Withering Curse",
+    "types": ["sorcery"],
+    "manaCost": "1BB",
+    "text": "All creatures get -2/-2 until end of turn. Infusion — If you gained life this turn, destroy all creatures instead."
+}

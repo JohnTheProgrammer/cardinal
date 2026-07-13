@@ -1,0 +1,21 @@
+{
+  "id": "takenuma_abandoned_mire",
+  "source": "scryfall",
+  "name": "Takenuma, Abandoned Mire",
+  "mana_cost": "",
+  "type_line": "Legendary Land",
+  "oracle_text": "{T}: Add {B}.\nChannel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Mill",
+    "Channel"
+  ],
+  "produced_mana": [
+    "B"
+  ]
+}

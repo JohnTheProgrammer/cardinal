@@ -1378,6 +1378,9 @@ export function gainLife(
     return [
         modifyCounter({ counterId: 'health', playerId, operation: 'add', value: amount }),
         modifyCounter({ counterId: 'life_gained_this_turn', playerId, operation: 'add', value: amount }),
+        // Semantic event for "whenever you gain life" listeners — fired only
+        // here, only when the gain actually happened (gates above returned).
+        { type: 'LIFE_GAINED', payload: { playerId, amount } },
     ];
 }
 
@@ -1948,6 +1951,14 @@ export function wardChallenges(
         if (wl !== undefined && perm.counters?.abilitiesLost !== true) {
             actions.push(...postChoice(state, 'ward_ransom', actorId, {
                 stackObject: stackObjectId, amount: wl, kind, life: true,
+            }, `${stackObjectId}_${t}_${i++}`));
+        }
+        // Ward — Discard a card (Graveyard Trespasser): the ward_toll pick,
+        // because the payment is a hand-card choice, not a confirm.
+        const wd = getCardBehavior(getMtgDsl(), perm).wardDiscard;
+        if (wd !== undefined && perm.counters?.abilitiesLost !== true) {
+            actions.push(...postChoice(state, 'ward_toll', actorId, {
+                stackObject: stackObjectId, amount: wd, kind,
             }, `${stackObjectId}_${t}_${i++}`));
         }
         // Modifier-granted "Ward — Pay N life" (Hexing Squelcher's team ward) —

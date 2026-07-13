@@ -1,0 +1,17 @@
+{
+  "id": "go_blank",
+  "source": "scryfall",
+  "name": "Go Blank",
+  "mana_cost": "{2}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player discards two cards. Then exile that player's graveyard.",
+  "cmc": 3,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

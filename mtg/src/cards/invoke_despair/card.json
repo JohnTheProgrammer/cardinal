@@ -1,0 +1,7 @@
+{
+    "id": "invoke_despair",
+    "name": "Invoke Despair",
+    "types": ["sorcery"],
+    "manaCost": "1BBBB",
+    "text": "Target opponent sacrifices a creature of their choice. If they can't, they lose 2 life and you draw a card. Then repeat this process for an enchantment and a planeswalker."
+}

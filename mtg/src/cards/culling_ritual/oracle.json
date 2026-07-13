@@ -1,0 +1,23 @@
+{
+  "id": "culling_ritual",
+  "source": "scryfall",
+  "name": "Culling Ritual",
+  "mana_cost": "{2}{B}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way.",
+  "cmc": 4,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "G"
+  ]
+}

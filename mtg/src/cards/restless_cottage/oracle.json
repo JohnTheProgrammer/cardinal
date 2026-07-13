@@ -1,0 +1,22 @@
+{
+  "id": "restless_cottage",
+  "source": "scryfall",
+  "name": "Restless Cottage",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {B} or {G}.\n{2}{B}{G}: This land becomes a 4/4 black and green Horror creature until end of turn. It's still a land.\nWhenever this land attacks, create a Food token and exile up to one target card from a graveyard.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Food"
+  ],
+  "produced_mana": [
+    "B",
+    "G"
+  ]
+}

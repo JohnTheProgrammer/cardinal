@@ -1,0 +1,19 @@
+{
+  "id": "abrupt_decay",
+  "source": "scryfall",
+  "name": "Abrupt Decay",
+  "mana_cost": "{B}{G}",
+  "type_line": "Instant",
+  "oracle_text": "This spell can't be countered.\nDestroy target nonland permanent with mana value 3 or less.",
+  "cmc": 2,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

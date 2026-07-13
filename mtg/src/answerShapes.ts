@@ -103,6 +103,9 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   traumatic_critique_toss: pickN(['discard'], { min: 1, max: 1 }),
   wistfulness_toss: pickN(['discard'], { min: 1, max: 1 }),
   tersa_lightshatter_loot: pickN(['discard'], { min: 0, max: 2 }),
+  go_blank_toss: pickN(['discard'], { max: 'dynamic' }),
+  // Ward — Discard a card: {} declines (the object is countered), so min 0.
+  ward_toll: pickN(['discard'], { max: 'dynamic' }),
 
   // ─── sacrifice / tap / take / keep lists (subset of a zone) ──────────────
   portal_to_phyrexia_toll: pickN(['sacrifice'], { max: 'dynamic' }),
@@ -118,6 +121,9 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   redcap_melee_sacrifice_land: pickN(['sacrifice'], { max: 1, min: 1 }),
   liliana_of_the_veil_split: pickN(['pile']),
   balance_keep: pickN(['keep'], { max: 'dynamic' }),
+  // Hearse's tap ability: up to two cards, constrained to a single graveyard
+  // by the validator (the shape can't express the same-bin rule).
+  unlicensed_hearse_load: pickN(['cards'], { min: 0, max: 2 }),
 
   // ─── fixed discrete answers (confirm / mode / pick-one target) ───────────
   cascade: confirm('cast'),
@@ -149,6 +155,7 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   manamorphose_fix: palette('mana', WUBRG, 2),
   coalition_relic_hues: palette('colors', WUBRG, 'dynamic'),
   brave_the_elements_color: palette('color', WUBRG, 1),
+  culling_ritual_harvest: palette('mana', ['B', 'G'], 'dynamic'),
 
   // ─── name (type-to-search a card name) ───────────────────────────────────
   tamiyo_collector_of_tales_name_a_card: name('name'),

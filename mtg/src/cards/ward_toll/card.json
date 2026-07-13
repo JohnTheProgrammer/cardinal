@@ -1,0 +1,5 @@
+{
+    "id": "ward_toll",
+    "name": "Ward: discard, or the spell/ability is countered",
+    "types": ["choice"]
+}

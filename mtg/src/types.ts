@@ -332,6 +332,10 @@ export interface MtgCardDef {
     minBlockers?: number;
     /** Ward that ransoms LIFE instead of mana (Sedgemoor Witch's 3). */
     wardLife?: number;
+    /** Ward that ransoms a DISCARD instead of mana — "Ward — Discard a card"
+     *  (Graveyard Trespasser's 1). Posted as the ward_toll pick, not the
+     *  ward_ransom confirm, because the payment is a hand-card choice. */
+    wardDiscard?: number;
     /** "This spell can't be countered" — a printed static on the SPELL, read by
      *  targetStackSpell while the card is on the stack (Hexing Squelcher, before
      *  its battlefield static exists). */

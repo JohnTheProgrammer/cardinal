@@ -1,0 +1,17 @@
+{
+  "id": "unholy_annex_ritual_chamber",
+  "source": "scryfall",
+  "name": "Unholy Annex // Ritual Chamber",
+  "mana_cost": "{2}{B} // {3}{B}{B}",
+  "type_line": "Enchantment \u2014 Room // Enchantment \u2014 Room",
+  "oracle_text": "At the beginning of your end step, draw a card. If you control a Demon, each opponent loses 2 life and you gain 2 life. Otherwise, you lose 2 life.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)\n//\nWhen you unlock this door, create a 6/6 black Demon creature token with flying.\n(You may cast either half. That door unlocks on the battlefield. As a sorcery, you may pay the mana cost of a locked door to unlock it.)",
+  "cmc": 8.0,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "split",
+  "keywords": []
+}

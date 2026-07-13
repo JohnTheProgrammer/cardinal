@@ -1,0 +1,8 @@
+{
+    "id": "abrupt_decay",
+    "name": "Abrupt Decay",
+    "types": ["instant"],
+    "manaCost": "BG",
+    "text": "This spell can't be countered. Destroy target nonland permanent with mana value 3 or less.",
+    "uncounterable": true
+}

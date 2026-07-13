@@ -2936,6 +2936,19 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
         },
 
         /**
+         * LIFE_GAINED — semantic marker: a player actually gained life
+         * (synthesized once at the gainLife chokepoint in utils.ts, AFTER the
+         * can't-gain-life gates, so a prevented gain never fires it).
+         * "Whenever you gain life" triggers key on it (Dellian Fel's emblem).
+         * Payload: { playerId, amount }. No effect of its own.
+         */
+        LIFE_GAINED: {
+            id: 'LIFE_GAINED',
+            guard: internalOnly,
+            execute: () => [],
+        },
+
+        /**
          * STACK_FIZZLED — semantic marker: the top of the stack was removed by
          * the CR 608.2b resolution-time legality re-check WITHOUT resolving
          * (all its targets illegal — shroud/hexproof/protection/left the

@@ -1,0 +1,20 @@
+{
+  "id": "professor_dellian_fel",
+  "source": "scryfall",
+  "name": "Professor Dellian Fel",
+  "mana_cost": "{2}{B}{G}",
+  "type_line": "Legendary Planeswalker — Dellian",
+  "oracle_text": "+2: You gain 3 life.\n0: You draw a card and lose 1 life.\n−3: Destroy target creature.\n−6: You get an emblem with \"Whenever you gain life, target opponent loses that much life.\"",
+  "cmc": 4,
+  "colors": [
+    "B",
+    "G"
+  ],
+  "color_identity": [
+    "B",
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "loyalty": "5"
+}

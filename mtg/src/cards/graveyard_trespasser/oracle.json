@@ -1,0 +1,23 @@
+{
+  "id": "graveyard_trespasser",
+  "source": "scryfall",
+  "name": "Graveyard Trespasser",
+  "mana_cost": "{2}{B}",
+  "type_line": "Creature \u2014 Human Werewolf",
+  "oracle_text": "Ward\u2014Discard a card.\nWhenever this creature enters or attacks, exile up to one target card from a graveyard. If a creature card was exiled this way, each opponent loses 1 life and you gain 1 life.\nDaybound (If a player casts no spells during their own turn, it becomes night next turn.)",
+  "power": "3",
+  "toughness": "3",
+  "cmc": 3.0,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Daybound",
+    "Ward",
+    "Nightbound"
+  ]
+}

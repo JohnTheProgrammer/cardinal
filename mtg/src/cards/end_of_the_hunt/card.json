@@ -1,0 +1,7 @@
+{
+    "id": "end_of_the_hunt",
+    "name": "End of the Hunt",
+    "types": ["sorcery"],
+    "manaCost": "1B",
+    "text": "Target opponent exiles a creature or planeswalker they control with the greatest mana value among creatures and planeswalkers they control."
+}

@@ -1,0 +1,8 @@
+{
+    "id": "restless_cottage",
+    "name": "Restless Cottage",
+    "types": ["land"],
+    "entersTapped": true,
+    "text": "This land enters tapped. {T}: Add {B} or {G}. {2}{B}{G}: This land becomes a 4/4 black and green Horror creature until end of turn. It's still a land. Whenever this land attacks, create a Food token and exile up to one target card from a graveyard.",
+    "manaAbilities": { "b": { "produces": "B" }, "g": { "produces": "G" } }
+}

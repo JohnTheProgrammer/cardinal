@@ -1,0 +1,8 @@
+{
+    "id": "takenuma_abandoned_mire",
+    "name": "Takenuma, Abandoned Mire",
+    "types": ["land"],
+    "supertypes": ["Legendary"],
+    "text": "{T}: Add {B}. Channel — {3}{B}, Discard this card: Mill three cards, then return a creature or planeswalker card from your graveyard to your hand. This ability costs {1} less to activate for each legendary creature you control.",
+    "manaAbilities": { "b": { "produces": "B" } }
+}

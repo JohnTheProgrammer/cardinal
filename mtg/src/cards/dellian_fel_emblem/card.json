@@ -1,0 +1,6 @@
+{
+    "id": "dellian_fel_emblem",
+    "name": "Emblem — Dellian Fel",
+    "types": ["emblem"],
+    "text": "Whenever you gain life, target opponent loses that much life."
+}

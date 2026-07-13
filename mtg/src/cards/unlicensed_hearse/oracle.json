@@ -1,0 +1,17 @@
+{
+  "id": "unlicensed_hearse",
+  "source": "scryfall",
+  "name": "Unlicensed Hearse",
+  "mana_cost": "{2}",
+  "type_line": "Artifact — Vehicle",
+  "oracle_text": "{T}: Exile up to two target cards from a single graveyard.\nUnlicensed Hearse's power and toughness are each equal to the number of cards exiled with it.\nCrew 2",
+  "power": "*",
+  "toughness": "*",
+  "cmc": 2,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Crew"
+  ]
+}

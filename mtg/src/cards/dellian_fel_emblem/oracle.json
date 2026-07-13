@@ -1,0 +1,8 @@
+{
+  "id": "dellian_fel_emblem",
+  "name": "Emblem — Dellian Fel",
+  "mana_cost": "",
+  "type_line": "Emblem",
+  "oracle_text": "Whenever you gain life, target opponent loses that much life.",
+  "source": "emblem"
+}

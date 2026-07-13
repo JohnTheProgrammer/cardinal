@@ -1,0 +1,7 @@
+{
+    "id": "go_blank",
+    "name": "Go Blank",
+    "types": ["sorcery"],
+    "manaCost": "2B",
+    "text": "Target player discards two cards. Then exile that player's graveyard."
+}

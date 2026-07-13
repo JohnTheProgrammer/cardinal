@@ -1,0 +1,7 @@
+{
+    "id": "culling_ritual",
+    "name": "Culling Ritual",
+    "types": ["sorcery"],
+    "manaCost": "2BG",
+    "text": "Destroy each nonland permanent with mana value 2 or less. Add {B} or {G} for each permanent destroyed this way."
+}

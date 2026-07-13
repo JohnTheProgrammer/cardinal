@@ -1,0 +1,8 @@
+{
+    "id": "ray_of_enfeeblement",
+    "name": "Ray of Enfeeblement",
+    "types": ["instant"],
+    "manaCost": "B",
+    "text": "Target creature gets -4/-1 until end of turn. If that creature is white, it gets -4/-4 until end of turn instead.",
+    "validateTargets": { "$": "targetCreature", "args": ["a creature on the battlefield"] }
+}

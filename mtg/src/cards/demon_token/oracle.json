@@ -1,0 +1,8 @@
+{
+  "id": "demon_token",
+  "name": "Demon",
+  "mana_cost": "",
+  "type_line": "Creature — Demon",
+  "oracle_text": "Flying",
+  "source": "token"
+}

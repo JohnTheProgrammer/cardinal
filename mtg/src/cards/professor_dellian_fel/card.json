@@ -1,0 +1,10 @@
+{
+    "id": "professor_dellian_fel",
+    "name": "Professor Dellian Fel",
+    "types": ["planeswalker"],
+    "manaCost": "2BG",
+    "text": "+2: You gain 3 life. 0: You draw a card and lose 1 life. −3: Destroy target creature. −6: You get an emblem with \"Whenever you gain life, target opponent loses that much life.\"",
+    "supertypes": ["Legendary"],
+    "subtypes": ["Dellian"],
+    "loyalty": 5
+}
