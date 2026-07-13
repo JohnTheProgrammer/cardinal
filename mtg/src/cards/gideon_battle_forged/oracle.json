@@ -1,0 +1,14 @@
+{
+  "id": "gideon_battle_forged",
+  "source": "scryfall",
+  "name": "Gideon, Battle-Forged",
+  "mana_cost": "",
+  "type_line": "Legendary Planeswalker — Gideon",
+  "oracle_text": "+2: Up to one target creature an opponent controls attacks Gideon during its controller's next turn if able.\n+1: Until your next turn, target creature gains indestructible. Untap that creature.\n0: Until end of turn, Gideon becomes a 4/4 Human Soldier creature with indestructible that's still a planeswalker. Prevent all damage that would be dealt to him this turn.",
+  "loyalty": "3",
+  "layout": "transform",
+  "full_name": "Kytheon, Hero of Akros // Gideon, Battle-Forged",
+  "keywords": [
+    "Transform"
+  ]
+}

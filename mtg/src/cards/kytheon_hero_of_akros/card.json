@@ -1,0 +1,12 @@
+{
+    "id": "kytheon_hero_of_akros",
+    "name": "Kytheon, Hero of Akros",
+    "types": ["creature"],
+    "supertypes": ["Legendary"],
+    "manaCost": "W",
+    "text": "At end of combat, if Kytheon and at least two other creatures attacked this combat, exile Kytheon, then return him to the battlefield transformed under his owner's control. {2}{W}: Kytheon gains indestructible until end of turn.",
+    "subtypes": ["Human", "Soldier"],
+    "power": 2,
+    "toughness": 1,
+    "backFace": "gideon_battle_forged"
+}

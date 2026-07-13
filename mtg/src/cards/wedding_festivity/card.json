@@ -1,0 +1,8 @@
+{
+    "id": "wedding_festivity",
+    "name": "Wedding Festivity",
+    "types": ["enchantment"],
+    "text": "Creatures you control get +1/+1.",
+    "isBackFace": true,
+    "staticAbilities": ["revelry"]
+}

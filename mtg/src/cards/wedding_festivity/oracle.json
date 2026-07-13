@@ -1,0 +1,13 @@
+{
+  "id": "wedding_festivity",
+  "source": "scryfall",
+  "name": "Wedding Festivity",
+  "mana_cost": "",
+  "type_line": "Enchantment",
+  "oracle_text": "Creatures you control get +1/+1.",
+  "layout": "transform",
+  "full_name": "Wedding Announcement // Wedding Festivity",
+  "keywords": [
+    "Transform"
+  ]
+}

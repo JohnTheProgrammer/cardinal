@@ -435,6 +435,8 @@ import * as generous_plunderer_hooks from './generous_plunderer/hooks.js';
 import germ_token_data from './germ_token/card.json' with { type: 'json' };
 import get_lost_data from './get_lost/card.json' with { type: 'json' };
 import * as get_lost_hooks from './get_lost/hooks.js';
+import gideon_battle_forged_data from './gideon_battle_forged/card.json' with { type: 'json' };
+import * as gideon_battle_forged_hooks from './gideon_battle_forged/hooks.js';
 import gitaxian_probe_data from './gitaxian_probe/card.json' with { type: 'json' };
 import * as gitaxian_probe_hooks from './gitaxian_probe/hooks.js';
 import giver_of_runes_data from './giver_of_runes/card.json' with { type: 'json' };
@@ -569,6 +571,8 @@ import krang_utrom_warlord_data from './krang_utrom_warlord/card.json' with { ty
 import * as krang_utrom_warlord_hooks from './krang_utrom_warlord/hooks.js';
 import kumano_faces_kakkazan_data from './kumano_faces_kakkazan/card.json' with { type: 'json' };
 import * as kumano_faces_kakkazan_hooks from './kumano_faces_kakkazan/hooks.js';
+import kytheon_hero_of_akros_data from './kytheon_hero_of_akros/card.json' with { type: 'json' };
+import * as kytheon_hero_of_akros_hooks from './kytheon_hero_of_akros/hooks.js';
 import laelia_the_blade_reforged_data from './laelia_the_blade_reforged/card.json' with { type: 'json' };
 import * as laelia_the_blade_reforged_hooks from './laelia_the_blade_reforged/hooks.js';
 import lavaspur_boots_data from './lavaspur_boots/card.json' with { type: 'json' };
@@ -1216,6 +1220,10 @@ import wastewood_verge_data from './wastewood_verge/card.json' with { type: 'jso
 import waterlogged_grove_data from './waterlogged_grove/card.json' with { type: 'json' };
 import watery_grave_data from './watery_grave/card.json' with { type: 'json' };
 import weathered_runestone_data from './weathered_runestone/card.json' with { type: 'json' };
+import wedding_announcement_data from './wedding_announcement/card.json' with { type: 'json' };
+import * as wedding_announcement_hooks from './wedding_announcement/hooks.js';
+import wedding_festivity_data from './wedding_festivity/card.json' with { type: 'json' };
+import * as wedding_festivity_hooks from './wedding_festivity/hooks.js';
 import wheel_of_fortune_data from './wheel_of_fortune/card.json' with { type: 'json' };
 import * as wheel_of_fortune_hooks from './wheel_of_fortune/hooks.js';
 import winds_of_abandon_data from './winds_of_abandon/card.json' with { type: 'json' };
@@ -1479,6 +1487,7 @@ const generous_ent = loadMtgCard(generous_ent_data, generous_ent_hooks);
 const generous_plunderer = loadMtgCard(generous_plunderer_data, generous_plunderer_hooks);
 const germ_token = loadMtgCard(germ_token_data);
 const get_lost = loadMtgCard(get_lost_data, get_lost_hooks);
+const gideon_battle_forged = loadMtgCard(gideon_battle_forged_data, gideon_battle_forged_hooks);
 const gitaxian_probe = loadMtgCard(gitaxian_probe_data, gitaxian_probe_hooks);
 const giver_of_runes = loadMtgCard(giver_of_runes_data, giver_of_runes_hooks);
 const glacial_fortress = loadMtgCard(glacial_fortress_data);
@@ -1558,6 +1567,7 @@ const knight_token = loadMtgCard(knight_token_data);
 const kolaghans_command = loadMtgCard(kolaghans_command_data, kolaghans_command_hooks);
 const krang_utrom_warlord = loadMtgCard(krang_utrom_warlord_data, krang_utrom_warlord_hooks);
 const kumano_faces_kakkazan = loadMtgCard(kumano_faces_kakkazan_data, kumano_faces_kakkazan_hooks);
+const kytheon_hero_of_akros = loadMtgCard(kytheon_hero_of_akros_data, kytheon_hero_of_akros_hooks);
 const laelia_the_blade_reforged = loadMtgCard(laelia_the_blade_reforged_data, laelia_the_blade_reforged_hooks);
 const lavaspur_boots = loadMtgCard(lavaspur_boots_data);
 const ledger_shredder = loadMtgCard(ledger_shredder_data, ledger_shredder_hooks);
@@ -1931,6 +1941,8 @@ const wastewood_verge = loadMtgCard(wastewood_verge_data);
 const waterlogged_grove = loadMtgCard(waterlogged_grove_data);
 const watery_grave = loadMtgCard(watery_grave_data);
 const weathered_runestone = loadMtgCard(weathered_runestone_data);
+const wedding_announcement = loadMtgCard(wedding_announcement_data, wedding_announcement_hooks);
+const wedding_festivity = loadMtgCard(wedding_festivity_data, wedding_festivity_hooks);
 const wheel_of_fortune = loadMtgCard(wheel_of_fortune_data, wheel_of_fortune_hooks);
 const winds_of_abandon = loadMtgCard(winds_of_abandon_data, winds_of_abandon_hooks);
 const windswept_heath = loadMtgCard(windswept_heath_data);
@@ -2185,6 +2197,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     generous_plunderer,
     germ_token,
     get_lost,
+    gideon_battle_forged,
     gitaxian_probe,
     giver_of_runes,
     glacial_fortress,
@@ -2265,6 +2278,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     kolaghans_command,
     krang_utrom_warlord,
     kumano_faces_kakkazan,
+    kytheon_hero_of_akros,
     laelia_the_blade_reforged,
     lavaspur_boots,
     ledger_shredder,
@@ -2649,6 +2663,8 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     waterlogged_grove,
     watery_grave,
     weathered_runestone,
+    wedding_announcement,
+    wedding_festivity,
     wheel_of_fortune,
     winds_of_abandon,
     windswept_heath,

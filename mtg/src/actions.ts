@@ -61,6 +61,15 @@ function applyMtgDamage(
     }
     const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targetId);
     if (!loc) return [];
+    // Entity-targeted "prevent all damage" rows (Gideon 0) — PREVENTION only,
+    // deliberately a DIFFERENT key from protection_everything: protection also
+    // forbids targeting (CR 702.16), prevention does not (Gideon stays a legal
+    // target; the damage just doesn't happen). Honored unless a
+    // prevention-off window/static is up.
+    if (!preventionOff && (state.effects ?? []).some(e =>
+        e.kind === 'permission' && e.key === 'prevent_all_damage' && e.targetId === targetId)) {
+        return [...lifelinkActions];
+    }
     if (getCardBehavior(getMtgDsl(), loc.entity as MtgCardInstance).types.includes('planeswalker')) {
         return [modifyEntityCounter({ entityId: targetId, counterKey: 'loyalty', operation: 'add', value: -amount }), ...lifelinkActions];
     }
