@@ -10,6 +10,7 @@ import type { EventMode } from 'pixi.js';
 import { COLORS, FONT_BODY, FONT_DISPLAY, STAGE_H, STAGE_W } from '../../theme';
 import { animateProps } from '../../core/tween';
 import { MtgCardSprite } from './cardSprite';
+import { mtgArt } from './art';
 import type { MState, MtgCardInstance } from './engine';
 import {
   behaviorOf, calculatePower, calculateToughness, cardDefOf, chooserOf, findVisibleInstance, hasKeyword,
@@ -68,6 +69,9 @@ export class MtgChoiceOverlay extends Container {
   private lastState: MState | null = null;
   private lastChoice: MtgCardInstance | null = null;
   private lastOffers: Answer[] = [];
+  /** Every card sprite the current overlay drew — the lazy-art refresh scans
+   *  these for procedural faces whose real crop has since landed. */
+  private builtSprites: MtgCardSprite[] = [];
 
   constructor() {
     super();
@@ -76,8 +80,22 @@ export class MtgChoiceOverlay extends Container {
     this.zIndex = 900;
   }
 
+  /** Deck-scoped preload misses opponent-zone cards (a networked match only
+   *  preloads OUR deck) — their crops lazy-load AFTER the overlay drew its
+   *  procedural fallback, and showChoice's same-signature short-circuit then
+   *  kept the fallback forever (dogfood batch 12: Thoughtseize showing the
+   *  opponent's hand artless). When a texture lands, rebuild the overlay iff
+   *  any drawn face was procedural and its crop now exists. */
+  refreshLazyArt(): void {
+    if (!this.visible || !this.lastState || !this.lastChoice) return;
+    if (!this.builtSprites.some(sp => sp.artProcedural && mtgArt.hasCrop(sp.artKey))) return;
+    this.shownSig = ''; // bust the same-signature short-circuit
+    this.showChoice(this.lastState, this.lastChoice, this.lastOffers);
+  }
+
   hideChoice(): void {
     this.visible = false;
+    this.builtSprites = [];
     this.alpha = 1; // clear any held peek fade (dogfood #13)
     this.eventMode = 'static'; // clear any peek pass-through so the next overlay blocks again
     this.shownChoiceId = null;
@@ -438,6 +456,7 @@ export class MtgChoiceOverlay extends Container {
     const gap = n > 1 ? Math.max(minGap, Math.min(fullGap, (1460 - cardW) / (n - 1))) : 0; // wide spread (batch 5 A)
     return cards.map((card, i) => {
       const sprite = new MtgCardSprite(card, cardDefOf(card.entityId), this.faceArt(card));
+      this.builtSprites.push(sprite);
       sprite.scale.set(scale);
       sprite.position.set(STAGE_W / 2 + (i - (n - 1) / 2) * gap, y);
       sprite.zIndex = i; // fan order: later cards overlap earlier ones
@@ -1458,7 +1477,19 @@ export class MtgChoiceOverlay extends Container {
     const searchDecline = declaredFind || (dedupPicks.length === 0
       && uniqueOffers.some(o => 'cardId' in o && (o as { cardId?: unknown }).cardId === null));
     if (searchPick || searchDecline) {
-      this.renderSearchPick(state, dedupPicks, buttons, declaredFind || searchDecline || pickKey === 'cardId', chooser);
+      // Duress-family picks (counters.victim — Thoughtseize/Duress/IoK/Grief/
+      // Collective Brutality): the pool is the VICTIM'S revealed hand, not a
+      // library. Unlike own-zone picks, that hand has no on-table view — the
+      // choice overlay is its only window — so render the WHOLE hand with the
+      // non-qualifying cards (lands under a 'nonland' filter) visible but
+      // dulled and inert, exactly the search-with-restrictions pattern
+      // (dogfood batch 12).
+      const victim = (this.lastChoice?.counters as Record<string, unknown> | undefined)?.victim as string | undefined;
+      const victimHand = victim && state.players.includes(victim)
+        ? (state.fields.hand[victim] ?? []).filter(c => c.entityId !== '')
+        : undefined;
+      this.renderSearchPick(state, dedupPicks, buttons, declaredFind || searchDecline || pickKey === 'cardId', chooser,
+        victimHand && victimHand.length > 0 ? victimHand : undefined);
       return;
     }
     if (dedupPicks.length > 0) this.renderCardGrid(dedupPicks);
@@ -1491,7 +1522,10 @@ export class MtgChoiceOverlay extends Container {
     picks: { card: MtgCardInstance; answer: Answer }[],
     buttons: { label: string; answer: Answer }[],
     withDeckPool = true,
-    chooser?: string
+    chooser?: string,
+    /** Explicit pool (a victim's revealed hand): render ALL of these, legal
+     *  picks outlined, the rest dulled + inert. Overrides the deck pool. */
+    poolOverride?: MtgCardInstance[]
   ): void {
     const legal = new Map(picks.map(p => [p.card.id, p.answer] as const));
     // Library searches show the WHOLE revealed deck (dulled illegals); other
@@ -1499,21 +1533,23 @@ export class MtgChoiceOverlay extends Container {
     // picks only — the zone context is already visible on the table. With NO
     // legal picks (a zero-find search) the pool owner falls back to the
     // chooser — the deck must still render so the player can VERIFY the miss.
-    const ownerId = withDeckPool
+    const ownerId = withDeckPool && !poolOverride
       ? (picks.length > 0
         ? state.players.find(pid => (state.fields.deck[pid] ?? []).some(c => c.id === picks[0]!.card.id))
         : chooser)
       : undefined;
-    const deck = (ownerId ? state.fields.deck[ownerId] ?? [] : []).filter(c => c.entityId !== '');
+    const poolSource = poolOverride ?? (ownerId ? state.fields.deck[ownerId] ?? [] : []).filter(c => c.entityId !== '');
     const pool: { card: MtgCardInstance; answer: Answer | null }[] = [
-      ...deck.filter(c => legal.has(c.id)).map(c => ({ card: c, answer: legal.get(c.id)! })),
-      ...deck.filter(c => !legal.has(c.id)).map(c => ({ card: c, answer: null })),
+      ...poolSource.filter(c => legal.has(c.id)).map(c => ({ card: c, answer: legal.get(c.id)! })),
+      ...poolSource.filter(c => !legal.has(c.id)).map(c => ({ card: c, answer: null })),
     ];
     // an offer referencing a card outside the deck field still renders (defensive)
     for (const p of picks) if (!pool.some(e => e.card.id === p.card.id)) pool.unshift(p);
 
     if (legal.size === 0 && pool.length > 0) {
-      this.hintText('No matching cards in your library — this is everything; DECLINE shuffles it back.');
+      this.hintText(poolOverride
+        ? 'Nothing here qualifies — their whole hand is shown; DECLINE to continue.'
+        : 'No matching cards in your library — this is everything; DECLINE shuffles it back.');
     }
 
     let stagedId: string | null = null;

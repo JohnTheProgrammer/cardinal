@@ -8,7 +8,7 @@
 //   the runner (net-disconnect.sh / the Bash harness) starts one and sets URL.
 import { ServerConnection } from '../src/net/connection';
 import type { RemoteSeat } from '../src/net/remoteSeat';
-import { MTG_DECKS } from '@cardinal/engine/dsls/mtg/index.js';
+import { MTG_DECKS } from '@cardinal/mtg';
 
 const URL = process.env.URL ?? 'ws://localhost:4620';
 const wait = (ms: number) => new Promise(r => setTimeout(r, ms));

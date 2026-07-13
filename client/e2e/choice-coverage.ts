@@ -12,7 +12,7 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { mtgDsl } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl } from '@cardinal/mtg';
 import { MTG_CHOICE_FAMILIES } from '../src/games/mtg/choiceFamilies.ts';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -51,6 +51,9 @@ const mkCh = (id: string) => ({
   id: 'ch', entityId: id, name: c[id]?.name, counters: {
     chooser: 'P1', n: 3, take: 2, ids: dTop.slice(0, 3).join(','), excess: 1, source: 'P1zb_cre',
     mode: 'nontoken', amount: 3, victim: 'P2', jailer: 'P1zb_cre', x: 3, color: '', card: 'P1zg_sor',
+    // window_cast / emergent bin / hidden_strings pull (batch 12): exiled-set
+    // and stamped-target CSVs their enumerations read.
+    cards: 'P1zx_ins,P1zx_sor', targets: 'P1zb_cre,P2zb_cre', caster: 'P1',
   },
 });
 const tryV = (d: any, ch: any, a: any) => { try { return d.validateAnswer?.(state, ch, a, 'P1') === true; } catch { return false; } };

@@ -232,6 +232,7 @@ export class MtgController {
         this.lazyRepaintQueued = false;
         if (this.disposed || this.pumping) return;
         this.table.refreshLazyArt(); // repaint cached board permanents with the new crop
+        this.choices.refreshLazyArt(); // and any open overlay drawn before the crop landed
         this.render();
       });
     };

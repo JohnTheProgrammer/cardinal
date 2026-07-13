@@ -3,7 +3,7 @@
 // against a synthetic board and assert the ENGINE's real validateAnswer accepts
 // it. Catches wrong keys/pools/counters in the client-side answer shapes.
 //   Run:  npx tsx e2e/choice-verify.ts
-import { mtgDsl } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl } from '@cardinal/mtg';
 import { MTG_CHOICE_FAMILIES } from '../src/games/mtg/choiceFamilies.ts';
 
 const c = (mtgDsl as any).cards as Record<string, any>;

@@ -9,7 +9,7 @@
 //      defending player's life).
 //   Run:  npx tsx e2e/planeswalker-attack.test.ts
 import { LocalMatchSession } from '@cardinal/engine/session/index.js';
-import { mtgDsl, buildMtgState, RED_AGGRO, BLUE_TEMPO } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl, buildMtgState, RED_AGGRO, BLUE_TEMPO } from '@cardinal/mtg';
 import { attackerChoiceId, blockerChoiceId } from '../src/games/mtg/engine.ts';
 
 const P1 = 'player_1', P2 = 'player_2';

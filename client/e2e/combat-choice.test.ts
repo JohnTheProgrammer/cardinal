@@ -6,7 +6,7 @@
 // affordance readers extract the right offers and that a composed SUBMIT_CHOICE
 // is ACCEPTED by the host.  Run:  npx tsx e2e/combat-choice.test.ts
 import { LocalMatchSession } from '@cardinal/engine/session/index.js';
-import { mtgDsl, buildMtgState, BLUE_TEMPO, RED_AGGRO } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl, buildMtgState, BLUE_TEMPO, RED_AGGRO } from '@cardinal/mtg';
 import type { GameAction } from '@cardinal/engine/engine/types.js';
 import {
   attackerChoiceId, attackerCandidates, blockerChoiceId, blockPairs, isCombatChoice, headChoice, chooserOf,

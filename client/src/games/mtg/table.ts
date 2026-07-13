@@ -313,6 +313,28 @@ export class MtgTable extends Container {
     ({ button: this.objectiveButton, label: this.objectiveLabel } = this.buildButton(76, 460, 108));
     this.objectiveButton.visible = false;
     this.objectiveButton.on('pointertap', () => this.cycleAttackObjective());
+    // Per-attacker chip taps, TABLE-level fallback (batch 12, third sighting
+    // of "the pips aren't clickable"): after the first aim re-dress, the pill
+    // strip above a staged attacker stops resolving to the chip's subtree in
+    // Pixi's hit walk (the tap lands on the TABLE itself — reproduced by the
+    // mtg-attack-chip e2e's boundary probes). The chip's own handlers stay
+    // (and stopPropagation when they win), so this fires exactly when the
+    // subtree route failed: a direct-on-table tap inside a visible pill's
+    // bounds cycles that attacker's objective.
+    this.eventMode = 'static';
+    this.on('pointertap', (e: FederatedPointerEvent) => {
+      if (e.target !== this) return; // bubbled from a real child — already handled
+      if (!this.inputEnabled || this.match.state.turnState.phaseId !== 'combat_attackers') return;
+      for (const id of this.selectedAttackers) {
+        const b = this.permSprites.get(id)?.targetChipBounds();
+        if (!b) continue;
+        if (e.global.x >= b.x - 6 && e.global.x <= b.x + b.width + 6
+          && e.global.y >= b.y - 6 && e.global.y <= b.y + b.height + 6) {
+          this.cycleAttackerTarget(id);
+          return;
+        }
+      }
+    });
     this.passTurnButton.on('pointertap', () => this.onPassTurn?.());
     this.passButton.on('pointertap', () => {
       const pass = passOffer(this.match.actions);

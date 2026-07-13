@@ -23,7 +23,7 @@
 // per card is ~2s, too slow for all ~590; this headless sweep is the all-cards
 // tier and that .mjs is the render tier — the split the budget forces).
 //   Run:  npx tsx e2e/affordance-sweep.test.ts
-import { makeState, mtgCard, availableActions, dispatch, mtgDsl } from '@cardinal/engine/dsls/mtg/tests/harness.js';
+import { makeState, mtgCard, availableActions, dispatch, mtgDsl } from '@cardinal/mtg/tests/harness.js';
 import type { GameAction } from '@cardinal/engine/engine/types.js';
 import { computeAffordances, deckableCardMetas } from '../src/games/mtg/affordances.ts';
 

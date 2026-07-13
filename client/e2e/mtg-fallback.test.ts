@@ -10,7 +10,7 @@
 // (2) is what a brand-new action type looks like the day before anyone writes
 // its gesture: reachable and labeled through the fallback alone.
 //   Run:  npx tsx e2e/mtg-fallback.test.ts
-import { makeState, mtgCard, availableActions, dispatch, mtgDsl } from '@cardinal/engine/dsls/mtg/tests/harness.js';
+import { makeState, mtgCard, availableActions, dispatch, mtgDsl } from '@cardinal/mtg/tests/harness.js';
 import type { GameAction } from '@cardinal/engine/engine/types.js';
 import { MTG_GESTURE_CLAIMS, SIX_FALLBACK_TYPES, claimsWithout, unclaimedOffers } from '../src/games/mtg/claims.ts';
 import { fallbackLabel, fallbackSubjectId } from '../src/games/mtg/engine.ts';

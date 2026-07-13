@@ -16,7 +16,7 @@
 // Archive have simpler adapters and no claims registry — generalizing the guard
 // to them means giving each its own registry, deliberately left for later (see
 // the task note). This guard asserts the MTG surface today.
-import { mtgDsl } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl } from '@cardinal/mtg';
 import { MTG_GESTURE_CLAIMS, claimedTypes } from '../src/games/mtg/claims.ts';
 
 /** Action types intentionally reachable ONLY through the generic fallback (no

@@ -9,7 +9,7 @@
 //      donor's lifted template — NOT `${recipient.entityId}_${key}` (which misses).
 //   Run:  npx tsx e2e/agatha-granted.test.ts
 import { LocalMatchSession } from '@cardinal/engine/session/index.js';
-import { mtgDsl, buildMtgState, RED_AGGRO, BLUE_TEMPO } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl, buildMtgState, RED_AGGRO, BLUE_TEMPO } from '@cardinal/mtg';
 import { cardDefOf } from '../src/games/mtg/engine.ts';
 
 const P1 = 'player_1', P2 = 'player_2';

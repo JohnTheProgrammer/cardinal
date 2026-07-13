@@ -6,7 +6,7 @@
 // gets NO submit offer for its own choice and renders the WAITING fallback.
 //   npx tsx e2e/simultaneous-choice.test.ts   (headless tier member)
 import { settleState, availableActions } from '@cardinal/engine/engine/index.js';
-import { mtgDsl, buildMtgState, MTG_DECKS } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl, buildMtgState, MTG_DECKS } from '@cardinal/mtg';
 import { hearthstoneDsl, buildHearthstoneState } from '@cardinal/engine/dsls/hearthstone/index.js';
 import { HEARTHSTONE_DECKS, HS_HERO_POWERS } from '@cardinal/engine/dsls/hearthstone/decks.js';
 import { renderableChoiceFor, chooserOf } from '../src/games/mtg/engine';

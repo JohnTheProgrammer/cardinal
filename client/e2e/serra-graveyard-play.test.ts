@@ -11,7 +11,7 @@
 //   3. the card is NOT in hand, confirming the old syncHand-only path missed it.
 //   Run:  npx tsx e2e/serra-graveyard-play.test.ts
 import { LocalMatchSession } from '@cardinal/engine/session/index.js';
-import { mtgDsl, buildMtgState, RED_AGGRO, BLUE_TEMPO } from '@cardinal/engine/dsls/mtg/index.js';
+import { mtgDsl, buildMtgState, RED_AGGRO, BLUE_TEMPO } from '@cardinal/mtg';
 import { hasPlayOffer, playOffersIn } from '../src/games/mtg/engine.ts';
 
 const P1 = 'player_1', P2 = 'player_2';

@@ -270,22 +270,48 @@ export class PermanentSprite extends Container {
     this.targetChip.visible = false;
     this.targetChip.eventMode = 'static';
     this.targetChip.cursor = 'pointer';
-    // The WHOLE table acts on pointerDOWN (bindPermanent/hand). The chip must
-    // act — and stop propagation — on the SAME phase: its old pointertap
-    // (pointer-UP) let the parent card's pointerdown fire first, which
-    // UNSTAGED the attacker and destroyed the chip before the tap resolved
-    // (batch 11 I: "the pips aren't clickable").
+    // Generous tap zone for the pill itself (it's small; misses were reading
+    // as "not clickable").
+    this.targetChip.hitArea = new Rectangle(-46, -14, 92, 28);
+    // The chip acts on pointerDOWN — but the parent permanent acts on
+    // pointerTAP (pointer-up; bindPermanent line ~1885), a SEPARATE event
+    // that a stopPropagation on the down does NOT silence. Batch 11 moved
+    // the chip to pointerdown yet the card's tap still fired after it,
+    // unstaging the attacker and wiping the aim in the same click — the
+    // THIRD sighting of "the pips aren't clickable" (batch 12, proven by a
+    // real-pointer e2e spy). The chip must swallow the ENTIRE gesture:
+    // down (acts), up and tap (silenced), so the card's stage/unstage
+    // toggle never sees it.
     this.targetChip.on('pointerdown', (e) => {
       e.stopPropagation(); // per-attacker TOGGLE, distinct from the card-tap stage/unstage
       this.targetChipOnTap?.();
     });
+    this.targetChip.on('pointerup', (e) => e.stopPropagation());
+    this.targetChip.on('pointertap', (e) => e.stopPropagation());
     this.addChild(this.targetChip); // outside `body`: stays upright under tap rotation
+  }
+
+  /** The pill's live screen bounds when visible (the table-level tap
+   *  fallback routes clicks through this), else null. */
+  targetChipBounds(): { x: number; y: number; width: number; height: number } | null {
+    if (!this.targetChip.visible) return null;
+    const b = this.targetChip.getBounds();
+    return { x: b.x, y: b.y, width: b.width, height: b.height };
   }
 
   /** Show/hide the per-attacker target chip and (re)bind its tap callback.
    *  `text === null` hides it; otherwise it reads e.g. "→ Player" / "→ Gideon". */
   setTargetChip(text: string | null, onTap?: () => void): void {
     this.targetChip.visible = text !== null;
+    // THE batch-12 root cause of "the pips aren't clickable": Pixi v8 prunes
+    // hit-testing for the WHOLE subtree outside a container's hitArea, and
+    // this sprite's hitArea ends 6px above the card — the pill (centered
+    // ~14px above, ~17px tall) was visible but never hit-testable, so its
+    // pointerdown (the batch-11 ordering fix) could not fire. While the chip
+    // shows, extend the hit region to cover it; restore when hidden.
+    this.hitArea = text !== null
+      ? new Rectangle(-PERM_W / 2 - 6, -PERM_H / 2 - 28, PERM_W + 12, PERM_H + 34)
+      : new Rectangle(-PERM_W / 2 - 6, -PERM_H / 2 - 6, PERM_W + 12, PERM_H + 12);
     if (text === null) { this.targetChipOnTap = null; return; }
     this.targetChipOnTap = onTap ?? null;
     if (this.targetChipText.text !== text) {

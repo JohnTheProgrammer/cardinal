@@ -36,6 +36,20 @@ function keyFrom(view: LogView, p: Record<string, unknown>, keys: string[]): { c
 const idList = (view: LogView, v: unknown): string =>
   Array.isArray(v) ? (v as unknown[]).map(x => nameOr(view, x, String(x))).join(', ') : '';
 
+/** Name + location: "Grizzly Bears (player_2's battlefield)" — THE target
+ *  formatter (dogfood batch 12: a smart-passed stack blip was the only
+ *  window on Dauntless Bodyguard's pick; every targeted spell/ability/choice
+ *  now logs its object AND the zone it sits in). Players format as-is. */
+function namedWhere(view: LogView, id: unknown): string {
+  if (typeof id !== 'string') return String(id);
+  if ((view.players ?? []).includes(id)) return id;
+  const name = nameOr(view, id, id);
+  const where = whereIs(view, id);
+  return where ? `${name} (${where})` : name;
+}
+const namedWhereList = (view: LogView, v: unknown): string =>
+  Array.isArray(v) ? (v as unknown[]).map(x => namedWhere(view, x)).join(', ') : '';
+
 type LogView = { fields: Record<string, unknown>; players: string[] };
 
 /** Where an id currently lives in the viewer's projection: "player_2's hand",
@@ -59,7 +73,7 @@ function describeChoice(view: LogView, pid: string, answer: Record<string, unkno
   if ('keep' in answer) return `${pid} keeps their hand`;
   const tgt = answer.target ?? answer.targets;
   if (tgt !== undefined && tgt !== null) {
-    const names = Array.isArray(tgt) ? idList(view, tgt) : nameOr(view, tgt, String(tgt));
+    const names = Array.isArray(tgt) ? namedWhereList(view, tgt) : namedWhere(view, tgt);
     return names ? `${pid} chooses target: ${names}` : `${pid} chooses no target`;
   }
   if (Array.isArray(answer.sacrifice)) return `${pid} sacrifices ${idList(view, answer.sacrifice) || 'nothing'}`;
@@ -74,6 +88,16 @@ function describeChoice(view: LogView, pid: string, answer: Record<string, unkno
   if (typeof answer.mode === 'string') return `${pid} chooses mode: ${pretty(answer.mode)}`;
   if (typeof answer.name === 'string') return `${pid} names ${answer.name}`;
   if ('pay' in answer) return `${pid} ${answer.pay ? 'pays the cost' : 'declines to pay'}`;
+  // GENERIC entity fallback: any answer value that resolves to a visible
+  // card logs by name + zone — an as-enters pick (Dauntless Bodyguard's
+  // ward) or any future keyed answer is never a mute "makes a choice".
+  const resolved: string[] = [];
+  for (const v of Object.values(answer)) {
+    for (const id of Array.isArray(v) ? v : [v]) {
+      if (typeof id === 'string' && nameOr(view, id, '') !== '') resolved.push(namedWhere(view, id));
+    }
+  }
+  if (resolved.length > 0) return `${pid} chooses: ${resolved.join(', ')}`;
   return `${pid} makes a choice`;
 }
 
@@ -89,7 +113,7 @@ export function formatMtgStep(step: MtgStepLike): LogEntry[] {
     case 'CAST_SPELL': {
       const name = nameOr(view, p.cardId, 'a spell');
       const targets = Array.isArray(p.targets) && p.targets.length > 0
-        ? ` → ${(p.targets as string[]).map(t => nameOr(view, t, t)).join(', ')}` : '';
+        ? ` → ${(p.targets as string[]).map(t => namedWhere(view, t)).join(', ')}` : '';
       const options = Array.isArray(p.options) && p.options.length > 0 ? ` (+${(p.options as string[]).join(', ')})` : '';
       out.push({
         text: `${pid} casts ${name}${options}${targets}`, bold: true, color: C.cast,
@@ -107,7 +131,7 @@ export function formatMtgStep(step: MtgStepLike): LogEntry[] {
       out.push({ text: `${pid} taps ${nameOr(view, p.cardId, 'a land')} for mana`, color: C.priority });
       break;
     case 'ACTIVATE_ABILITY': {
-      const targets = Array.isArray(p.targets) && p.targets.length > 0 ? ` → ${idList(view, p.targets)}` : '';
+      const targets = Array.isArray(p.targets) && p.targets.length > 0 ? ` → ${namedWhereList(view, p.targets)}` : '';
       out.push({
         text: `${pid} activates ${nameFrom(view, p, ['sourceId', 'cardId'], 'an ability')}${p.abilityKey ? `: ${pretty(String(p.abilityKey))}` : ''}${targets}`,
         color: C.ability, ...keyFrom(view, p, ['sourceId', 'cardId']),
@@ -166,6 +190,15 @@ export function formatMtgStep(step: MtgStepLike): LogEntry[] {
       case 'START_TURN':
         out.push({ text: `— Turn ${(ap.turnNumber as number ?? 0) + 1}: ${a.playerId} —`, bold: true, color: C.turn });
         break;
+      case 'ABILITY_TARGETED': {
+        // A triggered ability's targets were just stamped (the aim pattern) —
+        // without this line a smart-passed stack blip is the ONLY window on
+        // who a trigger aimed at (batch 12: Dauntless Bodyguard).
+        const src = nameFrom(view, ap, ['sourceId'], 'A triggered ability');
+        const t = namedWhereList(view, ap.targets);
+        if (t) out.push({ text: `${src} targets ${t}`, color: C.trigger });
+        break;
+      }
       case 'STACK_FIZZLED': {
         // A stack object fizzled (CR 608.2b — all targets illegal). Without
         // this line "the ability just vanished" (batch 10 E: Bristly Bill

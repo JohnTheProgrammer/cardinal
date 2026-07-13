@@ -147,6 +147,25 @@ export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
     build: (picked, rest) => ({ toTop: picked, toBottom: rest }),
     hint: 'Click the cards to KEEP ON TOP in order (1 = topmost); the rest go to the bottom.',
   },
+  // Per-card scryChoiceDef lifts (batch 12: the resurrected choice-coverage
+  // lint caught these as deadlocks — the authored engine enumeration only
+  // covers scry windows ≤ 2, and nothing client-rendered them). Same widget
+  // as preordain.
+  aangs_iceberg_scry: {
+    family: 'orderedPick', pool: deckTop, pick: 'any',
+    build: (picked, rest) => ({ toTop: picked, toBottom: rest }),
+    hint: 'Click the cards to KEEP ON TOP in order (1 = topmost); the rest go to the bottom.',
+  },
+  temple_of_malady_scry: {
+    family: 'orderedPick', pool: deckTop, pick: 'any',
+    build: (picked, rest) => ({ toTop: picked, toBottom: rest }),
+    hint: 'Click the cards to KEEP ON TOP in order (1 = topmost); the rest go to the bottom.',
+  },
+  warden_of_the_inner_sky_scry: {
+    family: 'orderedPick', pool: deckTop, pick: 'any',
+    build: (picked, rest) => ({ toTop: picked, toBottom: rest }),
+    hint: 'Click the cards to KEEP ON TOP in order (1 = topmost); the rest go to the bottom.',
+  },
   ponder_arrange: {
     family: 'orderedPick', pool: deckTop, pick: 'all',
     build: picked => ({ order: picked }),
