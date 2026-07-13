@@ -2183,6 +2183,21 @@ export function enterBattlefield(
         );
     }
 
+    // Kumano chapter II / Etching stamps: "when you NEXT cast a creature
+    // spell this turn, it enters with an additional +1/+1 counter." Consumed
+    // in FULL here (stacked stamps all attach to the same next creature) —
+    // gated on STACK origin so reanimation/land plays/tokens never consume.
+    // (Model note: consumption is at ENTRY; a countered creature spell leaves
+    // the stamp for the next one — a slight kindness vs. paper.)
+    {
+        const originZone = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, instance.id)?.fieldName;
+        const pending = state.counters.pending_creature_entry_counters[controllerId] ?? 0;
+        if (originZone === 'stack' && pending > 0 && behavior.types.includes('creature')) {
+            actions.push(modifyEntityCounter({ entityId: instance.id, counterKey: 'plus1', operation: 'add', value: pending }));
+            actions.push(modifyCounter({ counterId: 'pending_creature_entry_counters', playerId: controllerId, operation: 'set', value: 0 }));
+        }
+    }
+
     // "Entered the battlefield this turn" queries (The Wandering Emperor's
     // instant-speed loyalty; future revolt-style checks) read this exact
     // stamp — summoning sickness is NOT a proxy (it persists into the
@@ -3980,6 +3995,28 @@ export const MTG_REPLACEMENTS: Record<string, ReplacementBehavior<MtgCounters, M
     //     `zc:true` guarantees a battlefield origin; `toField:'graveyard'` is
     //     what "would die" means (a bounce to hand or an already-exile move is
     //     not a death). Mirrors dauthi_void's MOVE_ENTITY rewrite above.
+    // Etching of Kumano: "If a creature dealt damage this turn by a source you
+    // controlled would die, exile it instead." STANDING (never self-consumes,
+    // unlike exile_on_death); reads the victim's damagedByPlayers provenance
+    // CSV (stamped by applyMtgDamage under the tracksDamageSources gate).
+    etching_exile: {
+        replace: (state, action, effect) => {
+            const srcLoc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, effect.sourceInstanceId);
+            if (!srcLoc || srcLoc.fieldName !== 'battlefield') return null;
+            const etcher = srcLoc.playerId!;
+            const damagedByEtcher = (id: string): boolean => {
+                const vLoc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, id);
+                const csv = (vLoc?.entity.counters?.damagedByPlayers as string | undefined) ?? '';
+                return csv.split(',').filter(Boolean).includes(etcher);
+            };
+            if (action.type === 'CREATURE_DIED') {
+                const payload = action.payload as { entityId: string; toZone: string } | undefined;
+                if (!payload || payload.toZone === 'exile' || !damagedByEtcher(payload.entityId)) return null;
+                return [{ ...action, payload: { ...payload, toZone: 'exile' } }];
+            }
+            return null;
+        },
+    },
     exile_on_death: {
         replace: (state, action, effect) => {
             // Optional life-gain rider (Serra Paragon): the controller gains N

@@ -40,8 +40,12 @@ function applyMtgDamage(
     // 615.9 / the Questing Beast ruling: an active window switches OFF every
     // prevention effect (protection's damage clause included). Self-expiring by
     // turn-number comparison; > 0 so the 0 default never matches a real turn.
-    const preventionOff = state.turnState.turnNumber > 0
-        && (state.counters.damage_prevention_off_turn ?? 0) === state.turnState.turnNumber;
+    const preventionOff = (state.turnState.turnNumber > 0
+        && (state.counters.damage_prevention_off_turn ?? 0) === state.turnState.turnNumber)
+        // Standing "damage can't be prevented" statics (Sunspine Lynx): any
+        // battlefield, abilitiesLost-gated — same switch, permanent-anchored.
+        || state.players.some(pp => (state.fields.battlefield[pp] || []).some(c =>
+            c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).damagePreventionOff === true));
     if (state.players.includes(targetId)) {
         // Protection from everything (The One Ring): all damage to the
         // sheltered player is prevented.
@@ -97,6 +101,20 @@ function applyMtgDamage(
         : modifyEntityCounter({ entityId: targetId, counterKey: 'damage', operation: 'add', value: amount })];
     if (srcInstance && hasKeyword(state, srcInstance, 'deathtouch')) {
         actions.push(modifyEntityCounter({ entityId: targetId, counterKey: 'deathtouched', operation: 'set', value: true }));
+    }
+    // Damage-source provenance (Etching of Kumano's "dealt damage this turn by
+    // a source you controlled"): GATED on a tracksDamageSources static so it is
+    // inert (golden-neutral) unless such a card is in play. CSV of controller
+    // ids on the victim; cleanup wipes it with the damage marks.
+    if (state.players.some(pp => (state.fields.battlefield[pp] || []).some(c =>
+        c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).tracksDamageSources === true))) {
+        const damagerController = (srcInstance?.counters?.controller as string | undefined) ?? srcLoc?.playerId;
+        if (damagerController) {
+            const prev = ((loc.entity.counters?.damagedByPlayers as string | undefined) ?? '').split(',').filter(Boolean);
+            if (!prev.includes(damagerController)) {
+                actions.push(modifyEntityCounter({ entityId: targetId, counterKey: 'damagedByPlayers', operation: 'set', value: [...prev, damagerController].join(',') }));
+            }
+        }
     }
     return [...actions, ...lifelinkActions];
 }

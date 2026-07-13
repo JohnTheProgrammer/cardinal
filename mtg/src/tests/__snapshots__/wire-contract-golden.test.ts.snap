@@ -167,6 +167,10 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
         "player_1": 0,
         "player_2": 0,
       },
+      "pending_creature_entry_counters": {
+        "player_1": 0,
+        "player_2": 0,
+      },
       "permanents_left_this_turn": {
         "player_1": 0,
         "player_2": 0,
@@ -595,6 +599,10 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
         "player_1": 0,
         "player_2": 0,
       },
+      "pending_creature_entry_counters": {
+        "player_1": 0,
+        "player_2": 0,
+      },
       "permanents_left_this_turn": {
         "player_1": 0,
         "player_2": 0,
@@ -1020,6 +1028,10 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
     },
     "monarch": "",
     "mulligans_taken": {
+      "player_1": 0,
+      "player_2": 0,
+    },
+    "pending_creature_entry_counters": {
       "player_1": 0,
       "player_2": 0,
     },

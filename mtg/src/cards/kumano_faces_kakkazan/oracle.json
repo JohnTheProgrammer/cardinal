@@ -1,0 +1,14 @@
+{
+  "id": "kumano_faces_kakkazan",
+  "source": "scryfall",
+  "name": "Kumano Faces Kakkazan",
+  "mana_cost": "{R}",
+  "type_line": "Enchantment — Saga",
+  "oracle_text": "(As this Saga enters and after your draw step, add a lore counter.)\nI — This Saga deals 1 damage to each opponent and each planeswalker they control.\nII — When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it.\nIII — Exile this Saga, then return it to the battlefield transformed under your control.",
+  "layout": "transform",
+  "full_name": "Kumano Faces Kakkazan // Etching of Kumano",
+  "keywords": [
+    "Transform",
+    "Haste"
+  ]
+}

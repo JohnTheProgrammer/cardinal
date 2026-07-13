@@ -1,18 +1,8 @@
 {
-    "id": "celestial_colonnade",
-    "name": "Celestial Colonnade",
-    "types": [
-        "land"
-    ],
-    "entersTapped": true,
-    "text": "This land enters tapped. {T}: Add {W} or {U}. {3}{W}{U}: Until end of turn, this land becomes a 4/4 white and blue Elemental creature with flying and vigilance. It's still a land.",
-    "colors": [],
-    "manaAbilities": {
-        "w": {
-            "produces": "W"
-        },
-        "u": {
-            "produces": "U"
-        }
-    }
+    "$card": "animationLand",
+    "args": ["celestial_colonnade", "Celestial Colonnade", {
+        "produces": ["W", "U"],
+        "entersTapped": true,
+        "animate": { "cost": "3WU", "power": 4, "toughness": 4, "subtypes": ["Elemental"], "keywords": ["flying", "vigilance"], "label": "become a 4/4 flier until end of turn" }
+    }]
 }

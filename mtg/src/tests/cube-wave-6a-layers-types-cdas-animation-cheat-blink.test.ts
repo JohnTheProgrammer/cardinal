@@ -49,7 +49,7 @@ describe('Cube Wave 6a — layers: types, CDAs, animation, cheat & blink', () =>
         expect(col().counters?.tapped).toBe(false); // vigilance
         // After the turn wraps, it is a land again.
         s = passUntil(s, 'upkeep', 'player_2');
-        expect((s.effects ?? []).filter(e => e.key === 'awaken')).toHaveLength(0);
+        expect((s.effects ?? []).filter(e => e.key === 'animate_land')).toHaveLength(0);
     });
 
     it('an animated land played THIS turn is summoning-sick', () => {

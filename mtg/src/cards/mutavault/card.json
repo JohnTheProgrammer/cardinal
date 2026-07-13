@@ -1,7 +1,7 @@
 {
-    "id": "mutavault",
-    "name": "Mutavault",
-    "types": ["land"],
-    "text": "{T}: Add {C}. {1}: Mutavault becomes a 2/2 Shapeshifter creature until end of turn. It's still a land.",
-    "producesMana": "C"
+    "$card": "animationLand",
+    "args": ["mutavault", "Mutavault", {
+        "produces": ["C"],
+        "animate": { "cost": "1", "power": 2, "toughness": 2, "subtypes": ["Shapeshifter"], "label": "become a 2/2 Shapeshifter until end of turn" }
+    }]
 }

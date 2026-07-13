@@ -349,6 +349,15 @@ export interface MtgCardDef {
      *  consulted by gainLife across ALL battlefields (abilitiesLost-gated),
      *  beside the permanent cant_gain_life player brand (Screaming Nemesis). */
     preventsLifeGain?: boolean;
+    /** "Damage can't be prevented" as a STANDING battlefield static (Sunspine
+     *  Lynx) — joins the damage_prevention_off_turn window in applyMtgDamage's
+     *  preventionOff switch. */
+    damagePreventionOff?: boolean;
+    /** Victim-side damage provenance (Etching of Kumano): while a permanent
+     *  with this flag is on any battlefield, applyMtgDamage stamps each
+     *  damaged creature's `damagedByPlayers` CSV with the damager's
+     *  controller. Inert (golden-neutral) otherwise; cleanup wipes the CSV. */
+    tracksDamageSources?: boolean;
     /** Weathered Runestone's paired statics: "Nonland permanent cards in
      *  graveyards and libraries can't enter the battlefield" AND "Players
      *  can't cast spells from graveyards or libraries." Consulted at the two
@@ -1348,6 +1357,10 @@ export interface MtgCounters {
     spells_cast_this_turn: Record<string, number>;
     /** Creature spells cast this turn (Vengevine's "second creature spell"). */
     creature_spells_cast_this_turn: Record<string, number>;
+    /** "When you next cast a creature spell this turn, it enters with an
+     *  additional +1/+1 counter" stamps (Kumano ch. II / Etching). Consumed in
+     *  FULL by the next stack-origin creature entry; cleanup zeroes it. */
+    pending_creature_entry_counters: Record<string, number>;
     /** Never resets — "the first spell you've cast this game" (Once Upon a
      *  Time). */
     spells_cast_this_game: Record<string, number>;

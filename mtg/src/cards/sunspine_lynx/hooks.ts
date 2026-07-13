@@ -1,9 +1,7 @@
-/** Bespoke hooks for sunspine_lynx (data half in card.json).
- *  DIVERGENCE from print: "Damage can't be prevented" is omitted — the MTG
- *  DSL has no damage-prevention effects for it to switch off, so the static
- *  is inert until prevention machinery exists; card.json text states the
- *  implemented behavior. The no-lifegain static is the preventsLifeGain def
- *  flag (gainLife chokepoint). */
+/** Bespoke hooks for sunspine_lynx (data half in card.json). Both statics
+ *  are def flags at their chokepoints: preventsLifeGain (gainLife) and
+ *  damagePreventionOff (applyMtgDamage's preventionOff switch, joining the
+ *  Stomp-style turn window). */
 import { findEntity, getCardBehavior } from '@cardinal/engine/engine/index.js';
 import { GameAction } from '@cardinal/engine/engine/types.js';
 import { getMtgDsl } from '../../dsl-ref.js';

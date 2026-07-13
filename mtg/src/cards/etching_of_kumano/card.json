@@ -1,0 +1,12 @@
+{
+    "id": "etching_of_kumano",
+    "name": "Etching of Kumano",
+    "types": ["enchantment", "creature"],
+    "subtypes": ["Human", "Shaman"],
+    "text": "Haste. If a creature dealt damage this turn by a source you controlled would die, exile it instead.",
+    "power": 2,
+    "toughness": 2,
+    "haste": true,
+    "tracksDamageSources": true,
+    "replacements": ["etching_exile"]
+}

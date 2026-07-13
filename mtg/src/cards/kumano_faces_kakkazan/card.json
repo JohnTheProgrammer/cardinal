@@ -1,0 +1,8 @@
+{
+    "id": "kumano_faces_kakkazan",
+    "name": "Kumano Faces Kakkazan",
+    "types": ["enchantment"],
+    "subtypes": ["Saga"],
+    "manaCost": "R",
+    "text": "I — This Saga deals 1 damage to each opponent and each planeswalker they control. II — When you next cast a creature spell this turn, that creature enters with an additional +1/+1 counter on it. III — Exile this Saga, then return it to the battlefield transformed under your control."
+}

@@ -68,6 +68,10 @@ export const mtgPhases: MtgDsl['phases'] = {
                     if ((state.counters.creature_spells_cast_this_turn[p] ?? 0) !== 0) {
                         actions.push(modifyCounter({ counterId: 'creature_spells_cast_this_turn', playerId: p, operation: 'set', value: 0 }));
                     }
+                    if ((state.counters.pending_creature_entry_counters[p] ?? 0) !== 0) {
+                        // Kumano chapter II's "this turn" stamp expires unconsumed.
+                        actions.push(modifyCounter({ counterId: 'pending_creature_entry_counters', playerId: p, operation: 'set', value: 0 }));
+                    }
                 }
                 if ((state.counters.creatures_attacked_this_turn ?? 0) !== 0) {
                     actions.push(modifyCounter({ counterId: 'creatures_attacked_this_turn', operation: 'set', value: 0 }));
@@ -357,6 +361,10 @@ export const mtgPhases: MtgDsl['phases'] = {
                         }
                         if (perm.counters?.deathtouched) {
                             actions.push(modifyEntityCounter({ entityId: perm.id, counterKey: 'deathtouched', operation: 'set', value: false }));
+                        }
+                        if (perm.counters?.damagedByPlayers) {
+                            // Damage provenance ends with the damage marks.
+                            actions.push(modifyEntityCounter({ entityId: perm.id, counterKey: 'damagedByPlayers', operation: 'set', value: '' }));
                         }
                         for (const key of Object.keys(perm.counters ?? {})) {
                             if (key.startsWith('activations_') && (perm.counters![key] as number) > 0) {

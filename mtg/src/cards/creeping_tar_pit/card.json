@@ -1,18 +1,8 @@
 {
-    "id": "creeping_tar_pit",
-    "name": "Creeping Tar Pit",
-    "types": [
-        "land"
-    ],
-    "entersTapped": true,
-    "text": "This land enters tapped. {T}: Add {U} or {B}. {1}{U}{B}: Until end of turn, this land becomes a 3/2 blue and black Elemental creature. It's still a land. It can't be blocked this turn.",
-    "colors": [],
-    "manaAbilities": {
-        "u": {
-            "produces": "U"
-        },
-        "b": {
-            "produces": "B"
-        }
-    }
+    "$card": "animationLand",
+    "args": ["creeping_tar_pit", "Creeping Tar Pit", {
+        "produces": ["U", "B"],
+        "entersTapped": true,
+        "animate": { "cost": "1UB", "power": 3, "toughness": 2, "subtypes": ["Elemental"], "keywords": ["cantBeBlocked"], "label": "become an unblockable 3/2 until end of turn" }
+    }]
 }

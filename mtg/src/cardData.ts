@@ -39,8 +39,8 @@ import {
     targetStackSpell,
 } from './utils.js';
 import {
-    checkland, dualLand, fastland, fetchland, horizonLand, painland, shockland,
-    slowland, surveilLand, templeLand, triome, vergeLand,
+    animationLand, checkland, dualLand, fastland, fetchland, horizonLand, painland,
+    shockland, slowland, surveilLand, templeLand, triome, vergeLand,
 } from './cards/shared/lands.js';
 import { equipmentDef, talismanDef } from './cards/shared/builders.js';
 
@@ -170,7 +170,7 @@ registerMtgHelpers({
 
 // Whole-card factories (the proto-DSL land/equipment cycles) for the $card form.
 registerMtgHelpers({
-    checkland, dualLand, equipmentDef, fastland, fetchland, horizonLand,
-    painland, shockland, slowland, surveilLand, talismanDef, templeLand,
-    triome, vergeLand,
+    animationLand, checkland, dualLand, equipmentDef, fastland, fetchland,
+    horizonLand, painland, shockland, slowland, surveilLand, talismanDef,
+    templeLand, triome, vergeLand,
 });

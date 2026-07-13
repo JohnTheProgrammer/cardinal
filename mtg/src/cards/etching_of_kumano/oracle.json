@@ -1,0 +1,16 @@
+{
+  "id": "etching_of_kumano",
+  "source": "scryfall",
+  "name": "Etching of Kumano",
+  "mana_cost": "",
+  "type_line": "Enchantment Creature — Human Shaman",
+  "oracle_text": "Haste\nIf a creature dealt damage this turn by a source you controlled would die, exile it instead.",
+  "power": "2",
+  "toughness": "2",
+  "layout": "transform",
+  "full_name": "Kumano Faces Kakkazan // Etching of Kumano",
+  "keywords": [
+    "Transform",
+    "Haste"
+  ]
+}

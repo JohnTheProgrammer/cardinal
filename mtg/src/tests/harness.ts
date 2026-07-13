@@ -53,6 +53,7 @@ export function makeState(opts: {
             experience: { player_1: 0, player_2: 0 },
             spells_cast_this_turn: { player_1: 0, player_2: 0 },
             creature_spells_cast_this_turn: { player_1: 0, player_2: 0 },
+            pending_creature_entry_counters: { player_1: 0, player_2: 0 },
             spells_cast_this_game: { player_1: 0, player_2: 0 },
             life_gained_this_turn: { player_1: 0, player_2: 0 },
             life_lost_this_turn: { player_1: 0, player_2: 0 },

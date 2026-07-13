@@ -173,7 +173,6 @@ import * as cathar_commando_hooks from './cathar_commando/hooks.js';
 import caustic_bronco_data from './caustic_bronco/card.json' with { type: 'json' };
 import * as caustic_bronco_hooks from './caustic_bronco/hooks.js';
 import celestial_colonnade_data from './celestial_colonnade/card.json' with { type: 'json' };
-import * as celestial_colonnade_hooks from './celestial_colonnade/hooks.js';
 import chain_lightning_data from './chain_lightning/card.json' with { type: 'json' };
 import * as chain_lightning_hooks from './chain_lightning/hooks.js';
 import chain_of_smog_data from './chain_of_smog/card.json' with { type: 'json' };
@@ -225,7 +224,6 @@ import * as coveted_jewel_hooks from './coveted_jewel/hooks.js';
 import crabomination_data from './crabomination/card.json' with { type: 'json' };
 import * as crabomination_hooks from './crabomination/hooks.js';
 import creeping_tar_pit_data from './creeping_tar_pit/card.json' with { type: 'json' };
-import * as creeping_tar_pit_hooks from './creeping_tar_pit/hooks.js';
 import currency_converter_data from './currency_converter/card.json' with { type: 'json' };
 import * as currency_converter_hooks from './currency_converter/hooks.js';
 import cut_down_data from './cut_down/card.json' with { type: 'json' };
@@ -335,6 +333,7 @@ import etali_primal_conqueror_data from './etali_primal_conqueror/card.json' wit
 import * as etali_primal_conqueror_hooks from './etali_primal_conqueror/hooks.js';
 import etali_primal_sickness_data from './etali_primal_sickness/card.json' with { type: 'json' };
 import * as etali_primal_sickness_hooks from './etali_primal_sickness/hooks.js';
+import etching_of_kumano_data from './etching_of_kumano/card.json' with { type: 'json' };
 import eternal_witness_data from './eternal_witness/card.json' with { type: 'json' };
 import * as eternal_witness_hooks from './eternal_witness/hooks.js';
 import everflowing_chalice_data from './everflowing_chalice/card.json' with { type: 'json' };
@@ -554,6 +553,8 @@ import kolaghans_command_data from './kolaghans_command/card.json' with { type: 
 import * as kolaghans_command_hooks from './kolaghans_command/hooks.js';
 import krang_utrom_warlord_data from './krang_utrom_warlord/card.json' with { type: 'json' };
 import * as krang_utrom_warlord_hooks from './krang_utrom_warlord/hooks.js';
+import kumano_faces_kakkazan_data from './kumano_faces_kakkazan/card.json' with { type: 'json' };
+import * as kumano_faces_kakkazan_hooks from './kumano_faces_kakkazan/hooks.js';
 import laelia_the_blade_reforged_data from './laelia_the_blade_reforged/card.json' with { type: 'json' };
 import * as laelia_the_blade_reforged_hooks from './laelia_the_blade_reforged/hooks.js';
 import lavaspur_boots_data from './lavaspur_boots/card.json' with { type: 'json' };
@@ -698,7 +699,6 @@ import * as mutagen_man_hooks from './mutagen_man/hooks.js';
 import mutagen_token_data from './mutagen_token/card.json' with { type: 'json' };
 import * as mutagen_token_hooks from './mutagen_token/hooks.js';
 import mutavault_data from './mutavault/card.json' with { type: 'json' };
-import * as mutavault_hooks from './mutavault/hooks.js';
 import myr_battlesphere_data from './myr_battlesphere/card.json' with { type: 'json' };
 import * as myr_battlesphere_hooks from './myr_battlesphere/hooks.js';
 import myr_token_data from './myr_token/card.json' with { type: 'json' };
@@ -1314,7 +1314,7 @@ const cat_warrior_token = loadMtgCard(cat_warrior_token_data);
 const cat_white_token = loadMtgCard(cat_white_token_data);
 const cathar_commando = loadMtgCard(cathar_commando_data, cathar_commando_hooks);
 const caustic_bronco = loadMtgCard(caustic_bronco_data, caustic_bronco_hooks);
-const celestial_colonnade = loadMtgCard(celestial_colonnade_data, celestial_colonnade_hooks);
+const celestial_colonnade = loadMtgCard(celestial_colonnade_data);
 const chain_lightning = loadMtgCard(chain_lightning_data, chain_lightning_hooks);
 const chain_of_smog = loadMtgCard(chain_of_smog_data, chain_of_smog_hooks);
 const chandra_emblem = loadMtgCard(chandra_emblem_data, chandra_emblem_hooks);
@@ -1342,7 +1342,7 @@ const councils_judgment = loadMtgCard(councils_judgment_data, councils_judgment_
 const counterspell = loadMtgCard(counterspell_data, counterspell_hooks);
 const coveted_jewel = loadMtgCard(coveted_jewel_data, coveted_jewel_hooks);
 const crabomination = loadMtgCard(crabomination_data, crabomination_hooks);
-const creeping_tar_pit = loadMtgCard(creeping_tar_pit_data, creeping_tar_pit_hooks);
+const creeping_tar_pit = loadMtgCard(creeping_tar_pit_data);
 const currency_converter = loadMtgCard(currency_converter_data, currency_converter_hooks);
 const cut_down = loadMtgCard(cut_down_data, cut_down_hooks);
 const cycling_draw = loadMtgCard(cycling_draw_data, cycling_draw_hooks);
@@ -1402,6 +1402,7 @@ const erode = loadMtgCard(erode_data, erode_hooks);
 const esikas_chariot = loadMtgCard(esikas_chariot_data, esikas_chariot_hooks);
 const etali_primal_conqueror = loadMtgCard(etali_primal_conqueror_data, etali_primal_conqueror_hooks);
 const etali_primal_sickness = loadMtgCard(etali_primal_sickness_data, etali_primal_sickness_hooks);
+const etching_of_kumano = loadMtgCard(etching_of_kumano_data);
 const eternal_witness = loadMtgCard(eternal_witness_data, eternal_witness_hooks);
 const everflowing_chalice = loadMtgCard(everflowing_chalice_data, everflowing_chalice_hooks);
 const exhume = loadMtgCard(exhume_data, exhume_hooks);
@@ -1526,6 +1527,7 @@ const ketria_triome = loadMtgCard(ketria_triome_data);
 const knight_token = loadMtgCard(knight_token_data);
 const kolaghans_command = loadMtgCard(kolaghans_command_data, kolaghans_command_hooks);
 const krang_utrom_warlord = loadMtgCard(krang_utrom_warlord_data, krang_utrom_warlord_hooks);
+const kumano_faces_kakkazan = loadMtgCard(kumano_faces_kakkazan_data, kumano_faces_kakkazan_hooks);
 const laelia_the_blade_reforged = loadMtgCard(laelia_the_blade_reforged_data, laelia_the_blade_reforged_hooks);
 const lavaspur_boots = loadMtgCard(lavaspur_boots_data);
 const ledger_shredder = loadMtgCard(ledger_shredder_data, ledger_shredder_hooks);
@@ -1608,7 +1610,7 @@ const mulligan = loadMtgCard(mulligan_data, mulligan_hooks);
 const multiversal_passage = loadMtgCard(multiversal_passage_data, multiversal_passage_hooks);
 const mutagen_man = loadMtgCard(mutagen_man_data, mutagen_man_hooks);
 const mutagen_token = loadMtgCard(mutagen_token_data, mutagen_token_hooks);
-const mutavault = loadMtgCard(mutavault_data, mutavault_hooks);
+const mutavault = loadMtgCard(mutavault_data);
 const myr_battlesphere = loadMtgCard(myr_battlesphere_data, myr_battlesphere_hooks);
 const myr_token = loadMtgCard(myr_token_data);
 const mystic_confluence = loadMtgCard(mystic_confluence_data, mystic_confluence_hooks);
@@ -2092,6 +2094,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     esikas_chariot,
     etali_primal_conqueror,
     etali_primal_sickness,
+    etching_of_kumano,
     eternal_witness,
     everflowing_chalice,
     exhume,
@@ -2219,6 +2222,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     knight_token,
     kolaghans_command,
     krang_utrom_warlord,
+    kumano_faces_kakkazan,
     laelia_the_blade_reforged,
     lavaspur_boots,
     ledger_shredder,

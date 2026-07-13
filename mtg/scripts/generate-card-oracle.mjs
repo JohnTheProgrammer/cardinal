@@ -12,7 +12,7 @@
 // added after the snapshot. The card def's `text` field stays the presentation
 // mirror; a jest guard (mtg-oracle-files.test.ts) asserts the two agree.
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { mtgCards } from '../src/cards/index.ts';
@@ -54,6 +54,19 @@ const facesText = (hit) => (hit.card_faces ?? []).map((f) => (f.oracle_text ?? '
 const counts = { scryfall: 0, token: 0, emblem: 0, internal: 0 };
 const emptyText = [];
 for (const [id, def] of Object.entries(mtgCards)) {
+    // Ingest-authoritative files: the Scryfall ingest pipeline writes per-card
+    // oracle.json directly (source:"scryfall") for cards OUTSIDE the cube
+    // cache — preserve those verbatim instead of downgrading them to
+    // 'internal' (the cache is cube-era; it doesn't know Pioneer cards).
+    {
+        const existing = join(cardsDir, id, 'oracle.json');
+        if (!scryfall[def.name] && existsSync(existing)) {
+            try {
+                const j = JSON.parse(readFileSync(existing, 'utf8'));
+                if (j.source === 'scryfall') { counts.scryfall++; continue; }
+            } catch { /* fall through to regeneration */ }
+        }
+    }
     // cardKind (types.ts) is the classification chokepoint; the finer
     // emblem-vs-internal split within 'system' comes from the declared type.
     const isEmblem = cardKind(def) === 'system' && hasCardType(def, 'emblem');

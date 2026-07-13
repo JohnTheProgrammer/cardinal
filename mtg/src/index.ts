@@ -143,6 +143,7 @@ export const mtgDsl: MtgDsl = {
         { id: 'mulligans_taken', name: 'Mulligans Taken', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'spells_cast_this_turn', name: 'Spells Cast This Turn', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'creature_spells_cast_this_turn', name: 'Creature Spells Cast This Turn', type: 'number', initialValue: 0, perPlayer: true },
+        { id: 'pending_creature_entry_counters', name: 'Next Creature Spell Bonus +1/+1 Counters', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'spells_cast_this_game', name: 'Spells Cast This Game', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'life_gained_this_turn', name: 'Life Gained This Turn', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'life_lost_this_turn', name: 'Life Lost This Turn', type: 'number', initialValue: 0, perPlayer: true },

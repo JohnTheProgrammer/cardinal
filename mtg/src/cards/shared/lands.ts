@@ -7,7 +7,7 @@
 import { MtgCardDef, MtgCounters, MtgFields, MtgEntityDef } from '../../types.js';
 import { findEntity, getCardBehavior, revealEntity } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
-import { postLibrarySearch, expireSourceNotOnBattlefield, postChoice, scryActions, scryChoiceDef } from '../../utils.js';
+import { postLibrarySearch, expireSourceNotOnBattlefield, postChoice, registerModifier, scryActions, scryChoiceDef } from '../../utils.js';
 
 /** One fetchland def ("{T}, Pay 1 life, Sacrifice ~: Search your library for
  *  a[n] A or B card, put it onto the battlefield, then shuffle") — 10 duals +
@@ -197,6 +197,58 @@ export function templeLand(id: string, name: string, colors: [string, string]): 
             },
         },
         choices: { scry: scryChoiceDef(1) },
+    };
+}
+
+/** Creature-land ("animation land"): an activated ability turns the land into
+ *  a creature until end of turn (layer 7b type add + stat set + optional
+ *  keyword grants). PROMOTED from three identical hook sets — Celestial
+ *  Colonnade, Creeping Tar Pit, Mutavault (the 3+-users rule); the Restless
+ *  cycle lands here too. */
+export function animationLand(id: string, name: string, opts: {
+    /** Mana the land taps for, one ability key per color letter ('C' allowed). */
+    produces: string[];
+    entersTapped?: boolean;
+    animate: {
+        cost: string;
+        power: number;
+        toughness: number;
+        subtypes: string[];
+        keywords?: string[];
+        /** Display line for the ability button. */
+        label: string;
+    };
+}): MtgCardDef {
+    const manaAbilities: NonNullable<MtgCardDef['manaAbilities']> = {};
+    for (const c of opts.produces) {
+        manaAbilities[c === 'C' ? 'c' : abilityKeyOf[c]!] = { produces: c };
+    }
+    return {
+        id, name, types: ['land'],
+        text: `${opts.entersTapped ? 'This land enters tapped. ' : ''}{T}: Add ${opts.produces.map(c => `{${c}}`).join(' or ')}. ${opts.animate.cost ? `{${opts.animate.cost}}` : ''}: ${opts.animate.label}`,
+        ...(opts.entersTapped ? { entersTapped: true } : {}),
+        manaAbilities,
+        abilities: {
+            animate: {
+                name: `${name}: ${opts.animate.label}`, manaCost: opts.animate.cost,
+                resolveEffect: (state, instance, _c, _targets) => {
+                    const source = instance.counters!.source as string;
+                    return findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, source)?.fieldName === 'battlefield'
+                        ? registerModifier(state, { key: 'animate_land', sourceTemplateId: id, sourceInstanceId: source, targetId: source })
+                        : [];
+                },
+            },
+        },
+        modifiers: {
+            animate_land: {
+                untilEndOfTurn: true, layer: '7b',
+                modifyTypes: (types) => types.includes('creature') ? types : [...types, 'creature'],
+                modifySubtypes: (subtypes) => [...subtypes, ...opts.animate.subtypes],
+                calculatePower: () => opts.animate.power,
+                calculateToughness: () => opts.animate.toughness,
+                ...(opts.animate.keywords?.length ? { grantKeywords: opts.animate.keywords } : {}),
+            },
+        },
     };
 }
 
