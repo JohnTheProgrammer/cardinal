@@ -1,0 +1,21 @@
+{
+  "id": "hopeful_initiate",
+  "source": "scryfall",
+  "name": "Hopeful Initiate",
+  "mana_cost": "{W}",
+  "type_line": "Creature — Human Warlock",
+  "oracle_text": "Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.)\n{2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Training"
+  ]
+}

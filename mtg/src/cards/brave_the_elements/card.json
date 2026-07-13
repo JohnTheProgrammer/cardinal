@@ -1,0 +1,7 @@
+{
+    "id": "brave_the_elements",
+    "name": "Brave the Elements",
+    "types": ["instant"],
+    "manaCost": "W",
+    "text": "Choose a color. White creatures you control gain protection from the chosen color until end of turn."
+}

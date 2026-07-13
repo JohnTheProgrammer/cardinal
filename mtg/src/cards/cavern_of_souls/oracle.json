@@ -1,0 +1,21 @@
+{
+  "id": "cavern_of_souls",
+  "source": "scryfall",
+  "name": "Cavern of Souls",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "As this land enters, choose a creature type.\n{T}: Add {C}.\n{T}: Add one mana of any color. Spend this mana only to cast a creature spell of the chosen type, and that spell can't be countered.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "B",
+    "C",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

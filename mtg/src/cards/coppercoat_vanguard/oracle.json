@@ -1,0 +1,19 @@
+{
+  "id": "coppercoat_vanguard",
+  "source": "scryfall",
+  "name": "Coppercoat Vanguard",
+  "mana_cost": "{1}{W}",
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "Each other Human you control gets +1/+0 and has ward {1}. (Whenever it becomes the target of a spell or ability an opponent controls, counter it unless that player pays {1}.)",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

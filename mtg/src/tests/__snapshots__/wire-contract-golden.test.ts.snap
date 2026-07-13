@@ -1353,6 +1353,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen static: choic
   "black_widow_super_spy_spoils": "enumerable",
   "blood_artist_drain_target": "enumerable",
   "brainstorm_putback": "pick-n",
+  "brave_the_elements_color": "palette",
   "brightglass_gearhulk_fetch": "enumerable",
   "bristly_bill_aim": "enumerable",
   "carnage_crimson_chaos_incarnate_target": "enumerable",

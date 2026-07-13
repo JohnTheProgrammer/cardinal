@@ -66,6 +66,8 @@ for (const d of readdirSync(CARDS, { withFileTypes: true })) {
     const op = join(CARDS, d.name, 'oracle.json');
     if (!existsSync(op)) continue;
     let o; try { o = JSON.parse(readFileSync(op, 'utf8')); } catch { continue; }
+    // Unimplemented drafts aren't precedents — their oracle is just the query's twin.
+    if (!existsSync(join(CARDS, d.name, 'card.json')) && !existsSync(join(CARDS, d.name, 'card.ts'))) continue;
     const text = (o.oracle_text ?? '').trim();
     if (!text) continue;
     const sh = shingles(normalize(text, o.name));

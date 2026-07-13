@@ -52,6 +52,10 @@ type Bucket = 'label' | 'self-named' | 'humanized-ok';
 //                    Acknowledged as reading acceptably — a LABEL CANDIDATE if
 //                    the humanised key reads badly ('Evoke doom', 'Etb seize').
 const REVIEW: Record<string, Record<string, Bucket>> = {
+    // Thalia's Lieutenant: both keys fire on PERMANENT_ENTERED but are DISJOINT
+    // by construction — muster acts only on SELF entry, rally only on OTHER
+    // Humans' entries; one event never fires both.
+    thalias_lieutenant: { muster: 'humanized-ok', rally: 'humanized-ok' },
     emberheart_challenger: { prowess: 'self-named', valiant: 'humanized-ok' },
     solitude: { etb_exile: 'label', evoke_sac: 'self-named' },
     subtlety: { deflect: 'humanized-ok', evoke_sac: 'self-named' },

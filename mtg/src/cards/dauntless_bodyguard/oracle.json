@@ -1,0 +1,19 @@
+{
+  "id": "dauntless_bodyguard",
+  "source": "scryfall",
+  "name": "Dauntless Bodyguard",
+  "mana_cost": "{W}",
+  "type_line": "Creature — Human Knight",
+  "oracle_text": "As this creature enters, choose another creature you control.\nSacrifice this creature: The chosen creature gains indestructible until end of turn.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

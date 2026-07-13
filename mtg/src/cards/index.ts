@@ -141,6 +141,8 @@ import brain_freeze_data from './brain_freeze/card.json' with { type: 'json' };
 import * as brain_freeze_hooks from './brain_freeze/hooks.js';
 import brainstorm_data from './brainstorm/card.json' with { type: 'json' };
 import * as brainstorm_hooks from './brainstorm/hooks.js';
+import brave_the_elements_data from './brave_the_elements/card.json' with { type: 'json' };
+import * as brave_the_elements_hooks from './brave_the_elements/hooks.js';
 import brazen_borrower_data from './brazen_borrower/card.json' with { type: 'json' };
 import * as brazen_borrower_hooks from './brazen_borrower/hooks.js';
 import breeding_pool_data from './breeding_pool/card.json' with { type: 'json' };
@@ -210,6 +212,8 @@ import construct_token_data from './construct_token/card.json' with { type: 'jso
 import * as construct_token_hooks from './construct_token/hooks.js';
 import containment_priest_data from './containment_priest/card.json' with { type: 'json' };
 import * as containment_priest_hooks from './containment_priest/hooks.js';
+import coppercoat_vanguard_data from './coppercoat_vanguard/card.json' with { type: 'json' };
+import * as coppercoat_vanguard_hooks from './coppercoat_vanguard/hooks.js';
 import copperline_gorge_data from './copperline_gorge/card.json' with { type: 'json' };
 import copy_retarget_data from './copy_retarget/card.json' with { type: 'json' };
 import * as copy_retarget_hooks from './copy_retarget/hooks.js';
@@ -269,6 +273,8 @@ import delighted_halfling_data from './delighted_halfling/card.json' with { type
 import demonic_tutor_data from './demonic_tutor/card.json' with { type: 'json' };
 import * as demonic_tutor_hooks from './demonic_tutor/hooks.js';
 import deserted_beach_data from './deserted_beach/card.json' with { type: 'json' };
+import destroy_evil_data from './destroy_evil/card.json' with { type: 'json' };
+import * as destroy_evil_hooks from './destroy_evil/hooks.js';
 import detectives_phoenix_data from './detectives_phoenix/card.json' with { type: 'json' };
 import * as detectives_phoenix_hooks from './detectives_phoenix/hooks.js';
 import dig_bin_data from './dig_bin/card.json' with { type: 'json' };
@@ -295,6 +301,8 @@ import eagles_of_the_north_data from './eagles_of_the_north/card.json' with { ty
 import * as eagles_of_the_north_hooks from './eagles_of_the_north/hooks.js';
 import echo_of_eons_data from './echo_of_eons/card.json' with { type: 'json' };
 import * as echo_of_eons_hooks from './echo_of_eons/hooks.js';
+import eiganjo_seat_of_the_empire_data from './eiganjo_seat_of_the_empire/card.json' with { type: 'json' };
+import * as eiganjo_seat_of_the_empire_hooks from './eiganjo_seat_of_the_empire/hooks.js';
 import eldrazi_spawn_token_data from './eldrazi_spawn_token/card.json' with { type: 'json' };
 import elegant_parlor_data from './elegant_parlor/card.json' with { type: 'json' };
 import elemental_argoth_token_data from './elemental_argoth_token/card.json' with { type: 'json' };
@@ -1052,6 +1060,9 @@ import tezzeret_cruel_captain_data from './tezzeret_cruel_captain/card.json' wit
 import * as tezzeret_cruel_captain_hooks from './tezzeret_cruel_captain/hooks.js';
 import tezzeret_emblem_data from './tezzeret_emblem/card.json' with { type: 'json' };
 import * as tezzeret_emblem_hooks from './tezzeret_emblem/hooks.js';
+import thalia_guardian_of_thraben_data from './thalia_guardian_of_thraben/card.json' with { type: 'json' };
+import thalias_lieutenant_data from './thalias_lieutenant/card.json' with { type: 'json' };
+import * as thalias_lieutenant_hooks from './thalias_lieutenant/hooks.js';
 import thassas_oracle_data from './thassas_oracle/card.json' with { type: 'json' };
 import * as thassas_oracle_hooks from './thassas_oracle/hooks.js';
 import the_legend_of_roku_data from './the_legend_of_roku/card.json' with { type: 'json' };
@@ -1296,6 +1307,7 @@ const boseiju_who_endures = loadMtgCard(boseiju_who_endures_data, boseiju_who_en
 const botanical_sanctum = loadMtgCard(botanical_sanctum_data);
 const brain_freeze = loadMtgCard(brain_freeze_data, brain_freeze_hooks);
 const brainstorm = loadMtgCard(brainstorm_data, brainstorm_hooks);
+const brave_the_elements = loadMtgCard(brave_the_elements_data, brave_the_elements_hooks);
 const brazen_borrower = loadMtgCard(brazen_borrower_data, brazen_borrower_hooks);
 const breeding_pool = loadMtgCard(breeding_pool_data);
 const brightglass_gearhulk = loadMtgCard(brightglass_gearhulk_data, brightglass_gearhulk_hooks);
@@ -1335,6 +1347,7 @@ const consider = loadMtgCard(consider_data, consider_hooks);
 const construct_4_4_token = loadMtgCard(construct_4_4_token_data);
 const construct_token = loadMtgCard(construct_token_data, construct_token_hooks);
 const containment_priest = loadMtgCard(containment_priest_data, containment_priest_hooks);
+const coppercoat_vanguard = loadMtgCard(coppercoat_vanguard_data, coppercoat_vanguard_hooks);
 const copperline_gorge = loadMtgCard(copperline_gorge_data);
 const copy_retarget = loadMtgCard(copy_retarget_data, copy_retarget_hooks);
 const corpse_dance = loadMtgCard(corpse_dance_data, corpse_dance_hooks);
@@ -1367,6 +1380,7 @@ const delayed_blast_fireball = loadMtgCard(delayed_blast_fireball_data, delayed_
 const delighted_halfling = loadMtgCard(delighted_halfling_data);
 const demonic_tutor = loadMtgCard(demonic_tutor_data, demonic_tutor_hooks);
 const deserted_beach = loadMtgCard(deserted_beach_data);
+const destroy_evil = loadMtgCard(destroy_evil_data, destroy_evil_hooks);
 const detectives_phoenix = loadMtgCard(detectives_phoenix_data, detectives_phoenix_hooks);
 const dig_bin = loadMtgCard(dig_bin_data, dig_bin_hooks);
 const dig_hand_bottom = loadMtgCard(dig_hand_bottom_data, dig_hand_bottom_hooks);
@@ -1381,6 +1395,7 @@ const duress = loadMtgCard(duress_data, duress_hooks);
 const dwarven_grunt = loadMtgCard(dwarven_grunt_data);
 const eagles_of_the_north = loadMtgCard(eagles_of_the_north_data, eagles_of_the_north_hooks);
 const echo_of_eons = loadMtgCard(echo_of_eons_data, echo_of_eons_hooks);
+const eiganjo_seat_of_the_empire = loadMtgCard(eiganjo_seat_of_the_empire_data, eiganjo_seat_of_the_empire_hooks);
 const eldrazi_spawn_token = loadMtgCard(eldrazi_spawn_token_data);
 const elegant_parlor = loadMtgCard(elegant_parlor_data);
 const elemental_argoth_token = loadMtgCard(elemental_argoth_token_data);
@@ -1816,6 +1831,8 @@ const territorial_kavu = loadMtgCard(territorial_kavu_data, territorial_kavu_hoo
 const tersa_lightshatter = loadMtgCard(tersa_lightshatter_data, tersa_lightshatter_hooks);
 const tezzeret_cruel_captain = loadMtgCard(tezzeret_cruel_captain_data, tezzeret_cruel_captain_hooks);
 const tezzeret_emblem = loadMtgCard(tezzeret_emblem_data, tezzeret_emblem_hooks);
+const thalia_guardian_of_thraben = loadMtgCard(thalia_guardian_of_thraben_data);
+const thalias_lieutenant = loadMtgCard(thalias_lieutenant_data, thalias_lieutenant_hooks);
 const thassas_oracle = loadMtgCard(thassas_oracle_data, thassas_oracle_hooks);
 const the_legend_of_roku = loadMtgCard(the_legend_of_roku_data, the_legend_of_roku_hooks);
 const the_mightstone_and_weakstone = loadMtgCard(the_mightstone_and_weakstone_data, the_mightstone_and_weakstone_hooks);
@@ -1987,6 +2004,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     botanical_sanctum,
     brain_freeze,
     brainstorm,
+    brave_the_elements,
     brazen_borrower,
     breeding_pool,
     brightglass_gearhulk,
@@ -2026,6 +2044,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     construct_4_4_token,
     construct_token,
     containment_priest,
+    coppercoat_vanguard,
     copperline_gorge,
     copy_retarget,
     cori_steel_cutter,
@@ -2059,6 +2078,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     delighted_halfling,
     demonic_tutor,
     deserted_beach,
+    destroy_evil,
     detectives_phoenix,
     dig_bin,
     dig_hand_bottom,
@@ -2073,6 +2093,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     dwarven_grunt,
     eagles_of_the_north,
     echo_of_eons,
+    eiganjo_seat_of_the_empire,
     eldrazi_spawn_token,
     elegant_parlor,
     elemental_argoth_token,
@@ -2521,6 +2542,8 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     tersa_lightshatter,
     tezzeret_cruel_captain,
     tezzeret_emblem,
+    thalia_guardian_of_thraben,
+    thalias_lieutenant,
     thassas_oracle,
     the_legend_of_roku,
     the_mightstone_and_weakstone,

@@ -1,0 +1,21 @@
+{
+  "id": "extraction_specialist",
+  "source": "scryfall",
+  "name": "Extraction Specialist",
+  "mana_cost": "{2}{W}",
+  "type_line": "Creature — Human Rogue",
+  "oracle_text": "Lifelink\nWhen this creature enters, return target creature card with mana value 2 or less from your graveyard to the battlefield. That creature can't attack or block for as long as you control this creature.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 3,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Lifelink"
+  ]
+}

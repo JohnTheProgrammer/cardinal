@@ -1,0 +1,14 @@
+{
+  "id": "invasion_of_gobakhan_lightshield_array",
+  "source": "scryfall",
+  "name": "Invasion of Gobakhan // Lightshield Array",
+  "type_line": "Battle — Siege // Enchantment",
+  "cmc": 2,
+  "color_identity": [
+    "W"
+  ],
+  "layout": "transform",
+  "keywords": [
+    "Transform"
+  ]
+}

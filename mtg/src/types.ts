@@ -349,6 +349,11 @@ export interface MtgCardDef {
      *  consulted by gainLife across ALL battlefields (abilitiesLost-gated),
      *  beside the permanent cant_gain_life player brand (Screaming Nemesis). */
     preventsLifeGain?: boolean;
+    /** "Noncreature spells cost {N} more to cast" (Thalia, Guardian of
+     *  Thraben) — a standing tax scanned in castingCost across every
+     *  battlefield (symmetric; guard, enumerator, and planner all read the
+     *  same folded cost). */
+    taxNoncreatureSpells?: number;
     /** "Damage can't be prevented" as a STANDING battlefield static (Sunspine
      *  Lynx) — joins the damage_prevention_off_turn window in applyMtgDamage's
      *  preventionOff switch. */

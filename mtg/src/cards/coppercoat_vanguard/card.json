@@ -1,0 +1,18 @@
+{
+    "id": "coppercoat_vanguard",
+    "name": "Coppercoat Vanguard",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "1W",
+    "text": "Each other Human you control gets +1/+0 and has ward {1}.",
+    "subtypes": [
+        "Human",
+        "Soldier"
+    ],
+    "power": 2,
+    "toughness": 2,
+    "staticAbilities": [
+        "human_anthem"
+    ]
+}

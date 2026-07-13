@@ -148,6 +148,7 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   // ─── palette (pick mana symbols from WUBRG) ──────────────────────────────
   manamorphose_fix: palette('mana', WUBRG, 2),
   coalition_relic_hues: palette('colors', WUBRG, 'dynamic'),
+  brave_the_elements_color: palette('color', WUBRG, 1),
 
   // ─── name (type-to-search a card name) ───────────────────────────────────
   tamiyo_collector_of_tales_name_a_card: name('name'),

@@ -1,0 +1,13 @@
+{
+    "id": "thalia_guardian_of_thraben",
+    "name": "Thalia, Guardian of Thraben",
+    "types": ["creature"],
+    "supertypes": ["Legendary"],
+    "manaCost": "1W",
+    "text": "First strike. Noncreature spells cost {1} more to cast.",
+    "subtypes": ["Human", "Soldier"],
+    "power": 2,
+    "toughness": 1,
+    "firstStrike": true,
+    "taxNoncreatureSpells": 1
+}

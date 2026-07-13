@@ -1,0 +1,17 @@
+{
+  "id": "brave_the_elements",
+  "source": "scryfall",
+  "name": "Brave the Elements",
+  "mana_cost": "{W}",
+  "type_line": "Instant",
+  "oracle_text": "Choose a color. White creatures you control gain protection from the chosen color until end of turn.",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

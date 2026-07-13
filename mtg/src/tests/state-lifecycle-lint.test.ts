@@ -36,7 +36,7 @@ describe('state-lifecycle lint — the state law, mechanized', () => {
         const indexSrc = readFileSync(join(srcDir, 'index.ts'), 'utf8');
         const phasesSrc = readFileSync(join(srcDir, 'phases.ts'), 'utf8');
         const perTurn = [...indexSrc.matchAll(/\{ id: '(\w+)'[^}]*perPlayer: true[^}]*\}/g)]
-            .map(m => m[1])
+            .map(m => m[1]!)
             .filter(id => /_this_turn$|^pending_/.test(id));
         expect(perTurn.length).toBeGreaterThan(3); // the extractor itself must keep working
         const orphans = perTurn.filter(id => !phasesSrc.includes(`counterId: '${id}'`));
@@ -53,8 +53,8 @@ describe('state-lifecycle lint — the state law, mechanized', () => {
                 if (!existsSync(p)) continue;
                 const src = readFileSync(p, 'utf8');
                 for (const m of src.matchAll(/modifyCounter\(\{([\s\S]{0,240}?)\}\)/g)) {
-                    if (!m[1].includes("operation: 'set'")) continue;
-                    const counter = /counterId: '(\w+)'/.exec(m[1])?.[1] ?? '(unparsed)';
+                    if (!m[1]!.includes("operation: 'set'")) continue;
+                    const counter = /counterId: '(\w+)'/.exec(m[1]!)?.[1] ?? '(unparsed)';
                     if (!SET_SAFE_COUNTERS.has(counter)) offenders.push(`${dir.name}/${file}: set ${counter}`);
                 }
             }

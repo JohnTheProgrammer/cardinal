@@ -1,0 +1,14 @@
+{
+    "id": "destroy_evil",
+    "name": "Destroy Evil",
+    "types": ["instant"],
+    "manaCost": "1W",
+    "text": "Choose one — • Destroy target creature with toughness 4 or greater. • Destroy target enchantment.",
+    "optionalCosts": {
+        "min": 1, "max": 1,
+        "options": {
+            "smite": { "cost": "0", "name": "Destroy target creature with toughness 4 or greater", "targets": { "min": 1, "max": 1 } },
+            "cleanse": { "cost": "0", "name": "Destroy target enchantment", "targets": { "min": 1, "max": 1 } }
+        }
+    }
+}

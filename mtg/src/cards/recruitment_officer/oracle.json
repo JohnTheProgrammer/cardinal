@@ -1,0 +1,19 @@
+{
+  "id": "recruitment_officer",
+  "source": "scryfall",
+  "name": "Recruitment Officer",
+  "mana_cost": "{W}",
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "{3}{W}: Look at the top four cards of your library. You may reveal a creature card with mana value 3 or less from among them and put it into your hand. Put the rest on the bottom of your library in a random order.",
+  "power": "2",
+  "toughness": "1",
+  "cmc": 1,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

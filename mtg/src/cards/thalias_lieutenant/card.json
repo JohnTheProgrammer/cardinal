@@ -1,0 +1,10 @@
+{
+    "id": "thalias_lieutenant",
+    "name": "Thalia's Lieutenant",
+    "types": ["creature"],
+    "manaCost": "1W",
+    "text": "When this creature enters, put a +1/+1 counter on each other Human you control. Whenever another Human you control enters, put a +1/+1 counter on this creature.",
+    "subtypes": ["Human", "Soldier"],
+    "power": 1,
+    "toughness": 1
+}

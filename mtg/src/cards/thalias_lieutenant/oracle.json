@@ -1,0 +1,19 @@
+{
+  "id": "thalias_lieutenant",
+  "source": "scryfall",
+  "name": "Thalia's Lieutenant",
+  "mana_cost": "{1}{W}",
+  "type_line": "Creature — Human Soldier",
+  "oracle_text": "When this creature enters, put a +1/+1 counter on each other Human you control.\nWhenever another Human you control enters, put a +1/+1 counter on this creature.",
+  "power": "1",
+  "toughness": "1",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

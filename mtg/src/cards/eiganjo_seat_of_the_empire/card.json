@@ -1,0 +1,8 @@
+{
+    "id": "eiganjo_seat_of_the_empire",
+    "name": "Eiganjo, Seat of the Empire",
+    "types": ["land"],
+    "supertypes": ["Legendary"],
+    "text": "{T}: Add {W}. Channel — {2}{W}, Discard this card: It deals 4 damage to target attacking or blocking creature. This ability costs {1} less to activate for each legendary creature you control.",
+    "manaAbilities": { "w": { "produces": "W" } }
+}

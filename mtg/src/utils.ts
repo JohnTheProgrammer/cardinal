@@ -1152,6 +1152,20 @@ export function computeCastCost(
         mana = addCosts(mana, String(penalty));
     }
 
+    // Standing tax statics (Thalia: "Noncreature spells cost {1} more to
+    // cast") — presence-scan over EVERY battlefield (symmetric, incl. the
+    // controller's own spells), abilitiesLost-gated, summed across copies.
+    if (!behavior.types.includes('creature')) {
+        let tax = 0;
+        for (const pp of state.players) {
+            for (const perm of state.fields.battlefield[pp] || []) {
+                if (perm.counters?.abilitiesLost === true) continue;
+                tax += getCardBehavior(getMtgDsl(), perm).taxNoncreatureSpells ?? 0;
+            }
+        }
+        if (tax > 0) mana = addCosts(mana, String(tax));
+    }
+
     // Multikicker / replicate: the per-instance cost paid payload.x times.
     if (behavior.multikicker !== undefined && (payload.x ?? 0) > 0) {
         for (let i = 0; i < payload.x!; i++) mana = addCosts(mana, behavior.multikicker);

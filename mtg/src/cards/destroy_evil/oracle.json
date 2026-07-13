@@ -1,0 +1,17 @@
+{
+  "id": "destroy_evil",
+  "source": "scryfall",
+  "name": "Destroy Evil",
+  "mana_cost": "{1}{W}",
+  "type_line": "Instant",
+  "oracle_text": "Choose one —\n• Destroy target creature with toughness 4 or greater.\n• Destroy target enchantment.",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}
