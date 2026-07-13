@@ -37,6 +37,10 @@ export interface OrderedPickSpec {
   hint: string;
   /** Whole-answer escape hatches (Ponder's "shuffle instead"). */
   alternatives?: { label: string; answer: Answer }[];
+  /** Per-card pickability (a FILTERED dig — batch 13: Recruitment Officer's
+   *  whiff staged unpickable lands and dead-ended). Ineligible cards render
+   *  dulled + inert; the pick count clamps to the eligible set. */
+  eligible?: (card: MtgCardInstance, state: MState, counters: Counters) => boolean;
 }
 
 /** Client-enumerated discrete answers: the engine can't (or won't) enumerate
@@ -137,6 +141,16 @@ const WUBRG = [
   { key: 'G', label: 'G', color: 0x9fdca0 },
 ];
 
+const mvOf = (b: { manaCost?: string }): number => {
+  const m = b.manaCost ?? '';
+  let mv = 0;
+  for (const pip of m.match(/\{[^}]+\}|./g) ?? []) {
+    const t = pip.replace(/[{}]/g, '');
+    if (/^\d+$/.test(t)) mv += Number(t);
+    else if (t !== 'X') mv += 1;
+  }
+  return mv;
+};
 const num = (v: unknown, dflt = 1): number => (typeof v === 'number' ? v : Number(v) || dflt);
 
 export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
@@ -214,6 +228,20 @@ export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
     pick: counters => ({ exactly: Math.min(num(counters.take), String(counters.ids ?? '').split(',').filter(Boolean).length) }),
     build: (picked, rest) => ({ hand: picked, bottom: rest }),
     hint: 'Click the card(s) to put into your HAND; the rest go to the bottom of your library.',
+    // Filtered digs (Recruitment Officer's {creature, maxManaValue}) mark
+    // non-matching reveals inert; a whiff clamps the pick to 0 so CONFIRM
+    // (bottom everything) is immediately live — batch 13's dead end.
+    eligible: (card, _s, counters) => {
+      const fj = counters.filter as string | undefined;
+      if (!fj) return true;
+      try {
+        const f = JSON.parse(fj) as { creature?: boolean; maxManaValue?: number };
+        const b = behaviorOf(card);
+        if (f.creature && !b.types.includes('creature')) return false;
+        if (f.maxManaValue !== undefined && mvOf(b) > f.maxManaValue) return false;
+        return true;
+      } catch { return true; }
+    },
   },
 
   // ─── discard N from hand → { discard: [ids] } ───────────────────────────────
@@ -266,6 +294,44 @@ export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
   portal_to_phyrexia_toll: {
     family: 'orderedPick', pool: (s, c) => creaturesOf(s, c), pick: c => ({ exactly: num(c.n) }),
     build: picked => ({ sacrifice: picked }), hint: 'Click the creatures to sacrifice.',
+  },
+  // Lotus Field's ETB toll (batch 13 — the raw-id permutation buttons were
+  // the fallback's worst look): pick exactly min(2, other lands) of YOUR
+  // lands, excluding the Field itself.
+  lotus_field_toll: {
+    family: 'orderedPick',
+    pool: (s, c, ct) => landsOf(s, c).filter(l => l.id !== (ct.source as string)),
+    pick: (_c) => ({ exactly: 2 }),
+    build: picked => ({ sacrifice: picked }),
+    hint: 'Lotus Field: click the two lands to sacrifice.',
+  },
+  go_blank_toss: {
+    family: 'orderedPick', pool: hand, pick: { exactly: 2 }, // normalizePick clamps to the pool
+    build: picked => ({ discard: picked }),
+    hint: 'Discard two cards (then your graveyard is exiled).',
+  },
+  ward_toll: {
+    family: 'orderedPick', pool: hand, pick: c => ({ exactly: num(c.amount) }),
+    build: picked => ({ discard: picked }),
+    hint: 'Ward — discard to pay, or DECLINE (the spell/ability is countered).',
+    alternatives: [{ label: 'DECLINE (countered)', answer: {} }],
+  },
+  unlicensed_hearse_load: {
+    family: 'orderedPick',
+    pool: (s, _c) => s.players.flatMap(p => s.fields.graveyard[p] ?? []),
+    pick: { upTo: 2 },
+    build: picked => ({ cards: picked }),
+    hint: 'Exile up to two cards from a SINGLE graveyard (or confirm none).',
+  },
+  behold_the_beyond_search: {
+    family: 'orderedPick', pool: deck, pick: { exactly: 3 },
+    build: picked => ({ cardIds: picked }),
+    hint: 'Choose three cards to put into your hand.',
+  },
+  emergent_ultimatum_assemble: {
+    family: 'orderedPick', pool: deck, pick: { upTo: 3 },
+    build: picked => ({ cardIds: picked }),
+    hint: 'Choose up to three monocolored cards with different names to exile.',
   },
   // Annihilator (batch 11 J): pick-exactly-N over YOUR battlefield — the
   // generic branch rendered the server's single representative combination as

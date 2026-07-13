@@ -11,7 +11,7 @@ import { enumerateIdCombinations } from '../../utils.js';
 export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state, choice, answer, chooserId) => {
     const d = (answer as { discard?: unknown })?.discard;
     if (d == null) return true; // decline — the object is countered
-    const need = choice.counters!.amount as number;
+    const need = (choice.counters?.amount as number | undefined) ?? 1;
     const hand = state.fields.hand[chooserId] || [];
     if (!Array.isArray(d) || d.some(x => typeof x !== 'string') || new Set(d).size !== d.length
         || d.length !== need) return `Pay the ward by discarding exactly ${need} card(s), or answer {} to decline.`;
@@ -19,7 +19,7 @@ export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state,
 };
 
 export const enumerateAnswers: NonNullable<MtgCardDef['enumerateAnswers']> = (state, choice, chooserId) => {
-    const need = choice.counters!.amount as number;
+    const need = (choice.counters?.amount as number | undefined) ?? 1;
     const ids = (state.fields.hand[chooserId] || []).map(c => c.id);
     const out: unknown[] = [{}];
     if (ids.length >= need) for (const combo of enumerateIdCombinations(ids, need, 25)) out.push({ discard: combo });

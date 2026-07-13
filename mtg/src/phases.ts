@@ -91,6 +91,9 @@ export const mtgPhases: MtgDsl['phases'] = {
                 if ((state.counters.creatures_attacked_this_turn ?? 0) !== 0) {
                     actions.push(modifyCounter({ counterId: 'creatures_attacked_this_turn', operation: 'set', value: 0 }));
                 }
+                if ((state.counters.creatures_attacked_this_combat ?? 0) !== 0) {
+                    actions.push(modifyCounter({ counterId: 'creatures_attacked_this_combat', operation: 'set', value: 0 }));
+                }
                 // Defensive: the extra-combat re-entry latch never survives a turn
                 // (it is set on a reroute and cleared at the very next combat_start
                 // in the same turn), but clear it at the turn boundary in case a
@@ -164,6 +167,10 @@ export const mtgPhases: MtgDsl['phases'] = {
                 const pid = state.turnState.activePlayerId!;
                 return [
                     ...(manaStep.onEnter?.(state) ?? []),
+                    // "This combat" is ONE combat's window — a fresh combat
+                    // phase (incl. extra combats) opens with a clean tally.
+                    ...((state.counters.creatures_attacked_this_combat ?? 0) !== 0
+                        ? [modifyCounter({ counterId: 'creatures_attacked_this_combat', operation: 'set', value: 0 })] : []),
                     // An extra combat phase beginning consumes one pending extra
                     // combat (combat_end.next kept us in-turn; this is the debit —
                     // mirrors untap's extra_turns consumption). Gated on the

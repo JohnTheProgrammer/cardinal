@@ -1,0 +1,5 @@
+{
+    "id": "attacker_objective",
+    "name": "Choose what this attacker is attacking",
+    "types": ["choice"]
+}

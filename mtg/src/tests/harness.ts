@@ -81,6 +81,7 @@ export function makeState(opts: {
             cards_drawn_this_turn: { player_1: 0, player_2: 0 },
             mulligans_taken: { player_1: 0, player_2: 0 },
             creatures_attacked_this_turn: 0,
+            creatures_attacked_this_combat: 0,
             first_strike_combat: false,
             cant_gain_life: { player_1: false, player_2: false },
             game_over: false,

@@ -24,6 +24,7 @@ import { InfoColumn } from '../../ui/v2/infoColumn';
 import { FloatingWindow } from '../../ui/v2/floatWindow';
 import { leaveToMainMenu } from '../../net/connection';
 import { MtgCardSprite, PermanentSprite, MTG_CARD_H, MTG_CARD_W, PERM_H, PERM_W } from './cardSprite';
+import { mtgArt } from './art';
 import type { GameAction, MState, MtgCardInstance } from './engine';
 import {
   P1, P2,
@@ -466,6 +467,15 @@ export class MtgTable extends Container {
         if (typeof blocking === 'string' && blocking !== '' && !this.stagedBlocks.has(perm.id)) {
           line(perm.id, blocking, COLORS.bad, 0.6);
         }
+        // DECLARED attack objectives (batch 13): an attacker aimed at a
+        // planeswalker/battle draws its line for BOTH seats until combat
+        // ends — the aim is public information (CR 508.2), and the defender
+        // could not see it at all before this.
+        const aim = perm.counters?.attackTarget;
+        if (perm.counters?.attacking === true && typeof aim === 'string' && aim !== ''
+            && !this.attackerTargets.has(perm.id)) {
+          line(perm.id, aim, COLORS.bad, 0.7);
+        }
       }
     }
   }
@@ -525,9 +535,22 @@ export class MtgTable extends Container {
     this.hideInspector();
   }
 
+  /** The current inspector's face sprites + args — a lazily-arriving crop
+   *  rebuilds the pages (batch 13: the DFC pager's face 2 stayed procedural
+   *  until the NEXT hover). */
+  private inspectSprites: MtgCardSprite[] = [];
+  private inspectArgs: MtgCardInstance[] | null = null;
+  refreshInspectorLazyArt(): void {
+    if (!this.inspectArgs) return;
+    if (!this.inspectSprites.some(sp => sp.artProcedural && mtgArt.hasCrop(sp.artKey))) return;
+    this.showInspector(this.inspectArgs, 0, 0);
+  }
+
   private showInspector(cards: MtgCardInstance[], _x: number, _y: number): void {
     this.hideInspector();
     if (cards.length === 0) return;
+    this.inspectArgs = cards;
+    this.inspectSprites = [];
     // MDFC/transform: a lone double-faced card previews BOTH faces.
     const frontDef = cardDefOf(cards[0]!.entityId);
     const backId = cards.length === 1 ? frontDef?.backFace : undefined;
@@ -561,11 +584,21 @@ export class MtgTable extends Container {
       holder.eventMode = 'none';
       holder.zIndex = Z.overlay;
       const face = new MtgCardSprite(card, def, pres?.artKey);
+      this.inspectSprites.push(face);
       face.scale.set(1.6);
       holder.addChild(face);
       const layers = this.buildLayerInfo(card);
       const name = pres ? pres.name : card.name;
-      const text = pres ? pres.text : def?.text;
+      let text = pres ? pres.text : def?.text;
+      // Retained abilities (batch 13: a copied Thespian's Stage kept its
+      // copy ability but the inspect text showed only the copied land's) —
+      // surface them from the counters stamp, like the engine grants them.
+      const retainedFrom = card.counters?.retainedAbilityFrom as string | undefined;
+      if (retainedFrom && retainedFrom !== card.entityId) {
+        const rdef = cardDefOf(retainedFrom) as (MtgCardDef & { abilities?: Record<string, { name?: string }> }) | undefined;
+        const names = Object.values(rdef?.abilities ?? {}).map(a => a.name).filter(Boolean);
+        if (names.length > 0) text = `${text ?? ''}\nRetained (${rdef?.name ?? retainedFrom}): ${names.join('; ')}`;
+      }
       return {
         face: holder,
         meta: {
@@ -631,6 +664,8 @@ export class MtgTable extends Container {
   }
 
   private hideInspector(): void {
+    this.inspectArgs = null;
+    this.inspectSprites = [];
     if (this.inspector) {
       this.inspector.destroy({ children: true });
       this.inspector = null;
@@ -1283,6 +1318,13 @@ export class MtgTable extends Container {
       } else {
         sprite.setTargetChip(null);
       }
+    } else if (sprite.card.counters?.attacking === true
+        && typeof sprite.card.counters?.attackTarget === 'string' && sprite.card.counters.attackTarget !== '') {
+      // DECLARED objective (batch 13): display-only chip for BOTH seats —
+      // no tap handler; the aim is committed and public (CR 508.2). Clears
+      // itself when combat ends (the 'attacking' sweep).
+      const aimEntity = findVisibleInstance(this.match.state, sprite.card.counters.attackTarget as string)?.entityId;
+      sprite.setTargetChip(`→ ${aimEntity ? (cardDefOf(aimEntity)?.name ?? 'Planeswalker') : 'Player'}`);
     } else {
       sprite.setTargetChip(null);
     }

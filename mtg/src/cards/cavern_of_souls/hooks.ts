@@ -9,19 +9,25 @@ import { findEntity, getCardBehavior } from '@cardinal/engine/engine/index.js';
 import { modifyEntityCounter } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
 import { MtgCardDef, MtgCounters, MtgEntityDef, MtgFields, choiceTemplateId } from '../../types.js';
-import { postChoice } from '../../utils.js';
+import { postChoice, allKnownCreatureTypes } from '../../utils.js';
 
-/** Creature subtypes visible in the chooser's own cards (hand, battlefield,
- *  graveyard, library — you know your decklist), deduped and sorted. */
+/** The pickable type universe: EVERY creature type the registry knows
+ *  (batch 13 — the old own-cards scan hid legal picks; CR 601.2b allows any
+ *  creature type, and naming outside your deck is a real play against
+ *  Meddling-Mage-class effects). The chooser's OWN types sort first so the
+ *  common pick is one tap; the client's name-family search bar covers the
+ *  rest, and the validator's grammar still accepts free text beyond the
+ *  registry. */
 function typeUniverse(state: Parameters<NonNullable<MtgCardDef['validateAnswer']>>[0], pid: string): string[] {
-    const out = new Set<string>();
+    const own = new Set<string>();
     for (const zone of ['hand', 'battlefield', 'graveyard', 'deck'] as const) {
         for (const c of state.fields[zone]?.[pid] || []) {
             const b = getCardBehavior(getMtgDsl(), c);
-            if (b.types.includes('creature')) for (const st of b.subtypes ?? []) out.add(st);
+            if (b.types.includes('creature')) for (const st of b.subtypes ?? []) own.add(st);
         }
     }
-    return out.size ? [...out].sort() : ['Human'];
+    const all = allKnownCreatureTypes().filter(t => t !== '*');
+    return [...[...own].sort(), ...all.filter(t => !own.has(t))];
 }
 
 export const triggers: NonNullable<MtgCardDef['triggers']> = {
@@ -45,7 +51,7 @@ export const choices: NonNullable<MtgCardDef['choices']> = {
                 ? true : 'Answer must be { type: <a creature type, e.g. "Human"> }.';
         },
         enumerateAnswers: (state, choice) =>
-            typeUniverse(state, choice.counters?.chooser as string).slice(0, 30).map(type => ({ type })),
+            typeUniverse(state, choice.counters?.chooser as string).map(type => ({ type })),
         resolveChoice: (state, choice, answer, _chooserId) => {
             const cavern = choice.counters?.cavern as string;
             if (!findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, cavern)) return [];

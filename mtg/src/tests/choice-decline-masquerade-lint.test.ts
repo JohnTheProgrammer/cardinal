@@ -68,7 +68,10 @@ describe('enumerated choice answers never masquerade as picks while resolving as
             let escaping = 0;
             for (const a of answers) {
                 const rec = a as Record<string, unknown>;
-                if (!Object.values(rec).some(v => v !== null && v !== undefined && typeof v !== 'boolean')) continue;
+                // Empty arrays are DECLINE-shaped ({untap: []} — pick none):
+                // resolving like the {} baseline is correct, not masquerade.
+                if (!Object.values(rec).some(v => v !== null && v !== undefined && typeof v !== 'boolean'
+                    && !(Array.isArray(v) && v.length === 0))) continue;
                 try {
                     if (def.validateAnswer(state, choice, a, 'player_1') !== true) continue;
                 } catch { continue; }

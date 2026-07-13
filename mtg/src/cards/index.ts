@@ -85,6 +85,8 @@ import assign_combat_damage_data from './assign_combat_damage/card.json' with { 
 import * as assign_combat_damage_hooks from './assign_combat_damage/hooks.js';
 import atraxa_grand_unifier_data from './atraxa_grand_unifier/card.json' with { type: 'json' };
 import * as atraxa_grand_unifier_hooks from './atraxa_grand_unifier/hooks.js';
+import attacker_objective_data from './attacker_objective/card.json' with { type: 'json' };
+import * as attacker_objective_hooks from './attacker_objective/hooks.js';
 import avacyns_pilgrim_data from './avacyns_pilgrim/card.json' with { type: 'json' };
 import avatar_roku_data from './avatar_roku/card.json' with { type: 'json' };
 import * as avatar_roku_hooks from './avatar_roku/hooks.js';
@@ -1393,6 +1395,7 @@ const arid_mesa = loadMtgCard(arid_mesa_data);
 const arwen_mortal_queen = loadMtgCard(arwen_mortal_queen_data, arwen_mortal_queen_hooks);
 const assign_combat_damage = loadMtgCard(assign_combat_damage_data, assign_combat_damage_hooks);
 const atraxa_grand_unifier = loadMtgCard(atraxa_grand_unifier_data, atraxa_grand_unifier_hooks);
+const attacker_objective = loadMtgCard(attacker_objective_data, attacker_objective_hooks);
 const avacyns_pilgrim = loadMtgCard(avacyns_pilgrim_data);
 const avatar_roku = loadMtgCard(avatar_roku_data, avatar_roku_hooks);
 const badgermole_cub = loadMtgCard(badgermole_cub_data, badgermole_cub_hooks);
@@ -2154,6 +2157,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     assign_combat_damage,
     astrologians_planisphere,
     atraxa_grand_unifier,
+    attacker_objective,
     avacyns_pilgrim,
     avatar_roku,
     badgermole_cub,

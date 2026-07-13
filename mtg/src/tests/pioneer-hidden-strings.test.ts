@@ -306,7 +306,8 @@ describe('Pore Over the Pages — draw 3, untap up to two lands, discard 1', () 
             battlefield: { player_1: [onField('l1', 'island', { tapped: true }), onField('l2', 'island', { tapped: true })], player_2: [] },
         });
         s = cast(s, 'player_1', 'pp');
-        s = submit(s, 'player_1', { untap: ['l1', 'l2'], discard: 'd1' });
+        s = submit(s, 'player_1', { untap: ['l1', 'l2'] });
+        s = submit(s, 'player_1', { discard: 'd1' });
         expect(s.fields.battlefield.player_1!.find(c => c.id === 'l1')!.counters?.tapped).toBe(false);
         expect(s.fields.battlefield.player_1!.find(c => c.id === 'l2')!.counters?.tapped).toBe(false);
         expect(s.fields.graveyard.player_1!.map(c => c.id)).toContain('d1');

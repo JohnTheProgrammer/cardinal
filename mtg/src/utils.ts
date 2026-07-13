@@ -2501,6 +2501,17 @@ export function mintCreatureTokens(
     const doublers = (state.fields.battlefield[controllerId] || []).filter(c =>
         getCardBehavior(getMtgDsl(), c).doublesTokens === true && c.counters?.abilitiesLost !== true).length;
     count = count * Math.pow(2, doublers);
+    // An "enters tapped and ATTACKING" token picks its objective when a
+    // non-player one exists (CR 508.4a) — the attacker_objective choice,
+    // posted from THE token chokepoint so every attacking-token card
+    // (Adeline, future mints, doubled copies included) inherits it.
+    const entersAttacking = opts.enterCounters?.attacking === true;
+    const defenderForAim = state.players.find(p => p !== controllerId);
+    const hasObjective = entersAttacking && (
+        (defenderForAim ? (state.fields.battlefield[defenderForAim] ?? []) : []).some(c =>
+            getCardBehavior(getMtgDsl(), c).types.includes('planeswalker'))
+        || (state.fields.battlefield[controllerId] ?? []).some(c =>
+            getCardBehavior(getMtgDsl(), c).types.includes('battle')));
     return mintTokens(state, templateId, controllerId, count, (id) => {
         const actions: GameAction[] = [placeEntity({
             entity: {
@@ -2515,6 +2526,9 @@ export function mintCreatureTokens(
         actions.push(...enterBattlefield(state, { id, entityId: templateId }, controllerId, { placed: true }));
         for (const [key, value] of Object.entries(opts.enterCounters ?? {})) {
             actions.push(modifyEntityCounter({ entityId: id, counterKey: key, operation: 'set', value }));
+        }
+        if (hasObjective) {
+            actions.push(...postChoice(state, 'attacker_objective', controllerId, { token: id }, id));
         }
         return actions;
     }, opts.uniq !== undefined ? { uniq: opts.uniq } : {});

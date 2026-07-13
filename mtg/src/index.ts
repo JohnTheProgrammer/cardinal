@@ -153,6 +153,7 @@ export const mtgDsl: MtgDsl = {
         { id: 'life_lost_this_turn', name: 'Life Lost This Turn', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'city_blessing', name: "The City's Blessing", type: 'boolean', initialValue: false, perPlayer: true },
         { id: 'creatures_attacked_this_turn', name: 'Creatures That Attacked This Turn', type: 'number', initialValue: 0, perPlayer: false },
+        { id: 'creatures_attacked_this_combat', name: 'Attackers Declared This Combat', type: 'number', initialValue: 0, perPlayer: false },
         { id: 'first_strike_combat', name: 'First-Strike Step Ran', type: 'boolean', initialValue: false, perPlayer: false },
         { id: 'damage_prevention_off_turn', name: "Damage Can't Be Prevented (turn)", type: 'number', initialValue: 0, perPlayer: false },
         { id: 'cant_gain_life', name: "Can't Gain Life", type: 'boolean', initialValue: false, perPlayer: true },

@@ -233,6 +233,7 @@ export class MtgController {
         if (this.disposed || this.pumping) return;
         this.table.refreshLazyArt(); // repaint cached board permanents with the new crop
         this.choices.refreshLazyArt(); // and any open overlay drawn before the crop landed
+        this.table.refreshInspectorLazyArt(); // and an open inspect pane's faces
         this.render();
       });
     };
@@ -656,7 +657,12 @@ export class MtgController {
       this.table.setInputEnabled(false);
       // PERSPECTIVE-relative, never seat-1-relative (batch 9 F: player_2 WON a
       // remote match and got the defeat screen).
-      void this.table.gameOverOverlay.show(this.match.winner === this.match.perspective);
+      // A networked match can't restart client-side (restart() no-ops for
+      // remote — the seat belongs to the server), so PLAY AGAIN was a dead
+      // button there (batch 13). Drop it; MAIN MENU is the way back to a
+      // fresh lobby.
+      void this.table.gameOverOverlay.show(this.match.winner === this.match.perspective,
+        this.config?.remote ? { showRestart: false } : undefined);
       return;
     }
     this.priority.maybeAutoPass();

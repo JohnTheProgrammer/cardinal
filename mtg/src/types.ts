@@ -1481,6 +1481,12 @@ export interface MtgCounters {
      *  Frenzy's cost reduction counts attackers even after they die or combat
      *  ends). Incremented at DECLARE_ATTACKERS; reset at untap. */
     creatures_attacked_this_turn: number;
+    /** Attackers declared THIS COMBAT (Kytheon's "it and at least two other
+     *  creatures attacked this combat" is HISTORY — an attacker that died to
+     *  a blocker still counts, which live `attacking` flags at end of combat
+     *  miss). Reset at combat_start onEnter (each combat is its own window —
+     *  extra combats must not bleed) and defensively at untap. */
+    creatures_attacked_this_combat: number;
     /** "Damage can't be prevented this turn" (Stomp, Impractical Joke): the
      *  turn number during which damage prevention (protection) is switched off.
      *  Self-expiring — the damage path compares it to the current turn, like an

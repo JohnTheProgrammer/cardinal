@@ -1505,6 +1505,7 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 const actions: GameAction[] = [
                     modifyCounter({ counterId: 'consecutive_passes', operation: 'set', value: 0 }),
                     modifyCounter({ counterId: 'creatures_attacked_this_turn', operation: 'add', value: ids.length }),
+                    modifyCounter({ counterId: 'creatures_attacked_this_combat', operation: 'add', value: ids.length }),
                 ];
                 // Per-creature attack provenance (Lightshield Array) — GATED on a
                 // tracksAttackers static so it is inert (golden-neutral) otherwise.

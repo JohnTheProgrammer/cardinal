@@ -1,0 +1,8 @@
+{
+  "id": "attacker_objective",
+  "name": "Choose what this attacker is attacking",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

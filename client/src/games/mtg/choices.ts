@@ -994,9 +994,14 @@ export class MtgChoiceOverlay extends Container {
   private renderOrderedPick(state: MState, chooser: string, counters: Record<string, unknown>, spec: OrderedPickSpec): void {
     this.pickOrder = [];
     const cards = spec.pool(state, chooser, counters);
+    // Per-card eligibility (filtered digs): ineligible cards stay visible as
+    // context but can't be staged, and the pick bounds clamp to the eligible
+    // set — a whiff means CONFIRM-with-none is immediately live.
+    const canPick = (card: MtgCardInstance): boolean => spec.eligible?.(card, state, counters as Parameters<NonNullable<OrderedPickSpec['eligible']>>[2]) ?? true;
+    const eligibleCount = cards.filter(canPick).length;
     // `take`-style templates (Flow State) size the pick from the choice counters.
     const raw = typeof spec.pick === 'function' ? spec.pick(counters) : spec.pick;
-    const { min, max } = this.normalizePick(raw, cards.length);
+    const { min, max } = this.normalizePick(raw, Math.min(cards.length, spec.eligible ? eligibleCount : cards.length));
     if (cards.length === 0) {
       this.renderButtons([{ label: 'Confirm', answer: spec.build([], []) }]);
       return;
@@ -1010,6 +1015,7 @@ export class MtgChoiceOverlay extends Container {
 
     const badges = new Map<string, Text>();
     const sprites = this.cardRow(cards, STAGE_H / 2 - 60, (card) => {
+      if (!canPick(card)) return; // context card — visible but inert
       const at = this.pickOrder.indexOf(card.id);
       if (at >= 0) this.pickOrder.splice(at, 1);
       else if (this.pickOrder.length >= max) {
@@ -1025,6 +1031,7 @@ export class MtgChoiceOverlay extends Container {
       refreshConfirm();
     });
     cards.forEach((c, i) => {
+      if (!canPick(c)) { sprites[i]!.alpha = 0.45; sprites[i]!.setOutline(null); }
       const badge = new Text({
         text: '',
         style: new TextStyle({ fontFamily: FONT_DISPLAY, fontSize: 34, fontWeight: 'bold', fill: 0xffd27a, stroke: { color: 0x000000, width: 5 } }),
@@ -1494,6 +1501,37 @@ export class MtgChoiceOverlay extends Container {
         victimHand && victimHand.length > 0 ? victimHand : undefined);
       return;
     }
+    // DECLARATION-DRIVEN pick-N floor (batch 13): a template whose declared
+    // shape is pick-n but which has no family entry renders as a synthesized
+    // stage-N pool (ids harvested from the enumerated answers) instead of
+    // raw permutation buttons — any future pick-n template lands here
+    // playable by construction.
+    if (this.lastChoice) {
+      const declared = (cardDefOf(this.lastChoice.entityId) as (Record<string, unknown> & { answerShape?: { kind?: string; answerKeys?: string[]; min?: number; max?: number | 'dynamic' } }) | undefined)?.answerShape;
+      if (declared?.kind === 'pick-n' && declared.answerKeys?.length === 1 && uniqueOffers.length > 0) {
+        const key = declared.answerKeys[0]!;
+        const ids: string[] = [];
+        for (const o of uniqueOffers) {
+          const v = (o as Record<string, unknown>)[key];
+          for (const id of Array.isArray(v) ? v : []) {
+            if (typeof id === 'string' && !ids.includes(id) && findVisibleInstance(state, id)) ids.push(id);
+          }
+        }
+        if (ids.length > 0) {
+          const cards = ids.map(id => findVisibleInstance(state, id)!);
+          const maxN = typeof declared.max === 'number' ? declared.max : ids.length;
+          const minN = declared.min ?? 0;
+          this.renderOrderedPick(state, chooser ?? '', (this.lastChoice.counters ?? {}) as Record<string, unknown>, {
+            family: 'orderedPick',
+            pool: () => cards,
+            pick: minN === maxN ? { exactly: maxN } : { upTo: maxN },
+            build: picked => ({ [key]: picked }),
+            hint: `Pick ${minN === maxN ? maxN : `up to ${maxN}`} — then CONFIRM.`,
+          } as OrderedPickSpec);
+          return;
+        }
+      }
+    }
     if (dedupPicks.length > 0) this.renderCardGrid(dedupPicks);
     // BUTTON CLASSES (batch 5 C): the three VERBS (CONFIRM/CANCEL/DECLINE)
     // own reserved, positionally-distinct slots in the bottom band; OPTION
@@ -1510,7 +1548,7 @@ export class MtgChoiceOverlay extends Container {
       const inRow = Math.min(perRow, options.length - row * perRow);
       const x = STAGE_W / 2 + (col - (inRow - 1) / 2) * 360;
       const y = STAGE_H - 110 - (Math.ceil(options.length / perRow) - 1 - row) * 46;
-      this.button(opt.label, x, y, () => this.submit(opt.answer), true);
+      this.button(this.resolveIdsInLabel(this.lastState, opt.label), x, y, () => this.submit(opt.answer), true);
     });
   }
 
@@ -1595,6 +1633,16 @@ export class MtgChoiceOverlay extends Container {
       if (card) return card;
     }
     return null;
+  }
+
+  /** Resolve raw entity ids inside an answer label to card names (batch 13:
+   *  the lotus fallback printed "sacrifice: player_1_main_card9, …"). */
+  private resolveIdsInLabel(state: MState | null, label: string): string {
+    if (!state) return label;
+    return label.replace(/[a-z0-9_]{6,}/gi, tok => {
+      const inst = findVisibleInstance(state, tok);
+      return inst?.name ? inst.name : tok;
+    });
   }
 
   private labelForAnswer(answer: Answer): string {

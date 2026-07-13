@@ -1,6 +1,6 @@
 import type { Application, Container } from 'pixi.js';
 import type { GameAdapter, MatchConfig, PoolCard } from '../../runtime/adapter';
-import { mtgDsl, artKeyFor } from './engine';
+import { mtgDsl, artKeyFor, cardDefOf } from './engine';
 import { isDeckableMtgCard, validateMtgDeck } from '@cardinal/mtg/index.js';
 import { MTG_DECKS } from '@cardinal/mtg/decks.js';
 import { mtgArt } from './art';
@@ -51,7 +51,16 @@ const adapter: GameAdapter = {
     const decks = [config?.playerDeck?.cards, config?.aiDeck?.cards];
     const keys = new Set<string>();
     decks.forEach((cards, i) => {
-      for (const id of cards ?? MTG_DECKS[i]?.cards ?? []) keys.add(artKeyFor(id));
+      for (const id of cards ?? MTG_DECKS[i]?.cards ?? []) {
+        keys.add(artKeyFor(id));
+        // The DFC closure (batch 13: a flipped Kytheon and the inspect
+        // pager's face 2 rendered procedurally until a lazy fetch + repaint
+        // aligned): a decklist card's other faces are knowable up front.
+        const def = cardDefOf(id) as { backFace?: string; daybound?: { night?: string }; nightbound?: { day?: string } } | undefined;
+        for (const face of [def?.backFace, def?.daybound?.night, def?.nightbound?.day]) {
+          if (face) keys.add(artKeyFor(face));
+        }
+      }
     });
     await mtgArt.preload({ keys });
     mtgArt.warm(app.renderer);
