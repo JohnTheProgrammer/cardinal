@@ -548,6 +548,12 @@ export interface MtgCardDef {
      *  payload.face 'back' transforms the card to this template, then plays
      *  it as a land. */
     backFace?: string;
+    /** Marks a template as BEING a back face (Etching of Kumano, Revealing
+     *  Eye): reachable only by transforming its front — never castable, never
+     *  deckable (isDeckableMtgCard gates on it; cardKind stays 'card' so the
+     *  oracle contract still applies). The `backFace` STRING above is the
+     *  front-side pointer; this boolean is the back-side marker. */
+    isBackFace?: boolean;
     /** Printed permission to cast this card FROM THE GRAVEYARD using the
      *  named casting method (flashback: destination exile; escape: normal
      *  destinations). The method itself is an ordinary alternateCosts entry —

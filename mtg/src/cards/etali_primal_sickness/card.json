@@ -21,5 +21,6 @@
     "power": 11,
     "toughness": 11,
     "trample": true,
-    "indestructible": true
+    "indestructible": true,
+    "isBackFace": true
 }

@@ -11,5 +11,6 @@
     ],
     "power": 3,
     "toughness": 4,
-    "menace": true
+    "menace": true,
+    "isBackFace": true
 }

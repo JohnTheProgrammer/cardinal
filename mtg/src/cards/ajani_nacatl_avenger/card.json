@@ -4,7 +4,7 @@
     "types": [
         "planeswalker"
     ],
-    "text": "+2: Put a +1/+1 counter on each Cat you control. 0: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target. −4: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.",
+    "text": "+2: Put a +1/+1 counter on each Cat you control. 0: Create a 2/1 white Cat Warrior creature token. When you do, if you control a red permanent other than Ajani, he deals damage equal to the number of creatures you control to any target. \u22124: Each opponent chooses an artifact, a creature, an enchantment, and a planeswalker from among the nonland permanents they control, then sacrifices the rest.",
     "colors": [
         "R",
         "W"
@@ -15,5 +15,6 @@
     "subtypes": [
         "Ajani"
     ],
-    "loyalty": 3
+    "loyalty": 3,
+    "isBackFace": true
 }

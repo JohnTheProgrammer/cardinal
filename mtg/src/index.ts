@@ -29,7 +29,7 @@ export * from './decks.js';
  *  emblems and lifted ability/choice templates may not. Derived through
  *  cardKind, THE card-vs-entity classification chokepoint (types.ts). */
 export function isDeckableMtgCard(def: MtgCardDef): boolean {
-    return cardKind(def) === 'card';
+    return cardKind(def) === 'card' && def.isBackFace !== true;
 }
 
 /**

@@ -1920,6 +1920,22 @@ size/copy checker. See CLAUDE.md "Match sessions" for the full contract.
   two-sources-one-event or one-source-two-events test.
 - **Decision log**: `memory/mtg-stack-plan.md`, newest entries near "Still
   open". Major pattern changes get an entry there *and* here.
+- **THE STATE LAW — the state altitude ladder (MTG, 2026-07-12; enforced by
+  `mtg/src/tests/state-lifecycle-lint.test.ts`)**: shared game state is
+  expressed at the highest workable tier: (1) PRESENCE STATICS — def flag +
+  chokepoint scan (preventsLifeGain, graveyardLibraryLockdown,
+  damagePreventionOff): zero lifecycle, overlap-safe by construction;
+  (2) EFFECT ROWS — engine-owned expiry (untilEndOfTurn / isExpired / the
+  boundary sweep); (3) GENERIC HISTORY TALLIES — per-turn player counters
+  (spells_cast_this_turn…): cards READ or ADD only, the cleanup phase owns
+  every reset (record facts about what happened; cards derive conditions
+  from facts — Vengevine/Arclight-style conditions need no new state);
+  (4) PENDING STATE (pending_creature_entry_counters): additive semantics so
+  stacked sources compose per paper, centrally swept, consumption at a named
+  chokepoint. Cards NEVER set/clear shared counters outside the documented
+  set-safe family (idempotent turn-stamps, terminal results, permanent
+  brands). The lint's first run caught life_gained_this_turn accreting
+  forever (Ocelot Pride's condition stuck true) — the law is not theoretical.
 - **cardKind — derived card-vs-entity classification (MTG, 2026-07-12;
   reference: `mtg/types.ts`)**: `cardKind(def): 'card' | 'token' | 'system'`
   is THE chokepoint for "is this a real card?" — derived from

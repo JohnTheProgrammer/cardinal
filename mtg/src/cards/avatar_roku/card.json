@@ -12,5 +12,6 @@
         "Avatar"
     ],
     "power": 4,
-    "toughness": 4
+    "toughness": 4,
+    "isBackFace": true
 }

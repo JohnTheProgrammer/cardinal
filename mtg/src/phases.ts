@@ -68,6 +68,9 @@ export const mtgPhases: MtgDsl['phases'] = {
                     if ((state.counters.creature_spells_cast_this_turn[p] ?? 0) !== 0) {
                         actions.push(modifyCounter({ counterId: 'creature_spells_cast_this_turn', playerId: p, operation: 'set', value: 0 }));
                     }
+                    if ((state.counters.life_gained_this_turn[p] ?? 0) !== 0) {
+                        actions.push(modifyCounter({ counterId: 'life_gained_this_turn', playerId: p, operation: 'set', value: 0 }));
+                    }
                     if ((state.counters.pending_creature_entry_counters[p] ?? 0) !== 0) {
                         // Kumano chapter II's "this turn" stamp expires unconsumed.
                         actions.push(modifyCounter({ counterId: 'pending_creature_entry_counters', playerId: p, operation: 'set', value: 0 }));

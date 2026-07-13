@@ -20,5 +20,6 @@
     "power": 5,
     "toughness": 5,
     "reach": true,
-    "trample": true
+    "trample": true,
+    "isBackFace": true
 }
