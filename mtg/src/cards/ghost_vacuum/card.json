@@ -1,0 +1,7 @@
+{
+    "id": "ghost_vacuum",
+    "name": "Ghost Vacuum",
+    "types": ["artifact"],
+    "manaCost": "1",
+    "text": "{T}: Exile target card from a graveyard. {6}, {T}, Sacrifice this artifact: Put each creature card exiled with this artifact onto the battlefield under your control with a flying counter on it. Each of them is a 1/1 Spirit in addition to its other types. Activate only as a sorcery."
+}

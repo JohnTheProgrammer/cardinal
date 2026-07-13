@@ -9,5 +9,6 @@
         "u": {
             "produces": "U"
         }
-    }
+    },
+    "isBackFace": true
 }

@@ -1,0 +1,17 @@
+{
+  "id": "itll_quench_ya",
+  "source": "scryfall",
+  "name": "It'll Quench Ya!",
+  "mana_cost": "{1}{U}",
+  "type_line": "Instant — Lesson",
+  "oracle_text": "Counter target spell unless its controller pays {2}.",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

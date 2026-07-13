@@ -1,0 +1,18 @@
+{
+    "id": "itll_quench_ya",
+    "name": "It'll Quench Ya!",
+    "types": [
+        "instant"
+    ],
+    "subtypes": [
+        "Lesson"
+    ],
+    "manaCost": "1U",
+    "text": "Counter target spell unless its controller pays {2}.",
+    "validateTargets": {
+        "$": "targetStackSpell",
+        "args": [
+            {}
+        ]
+    }
+}

@@ -1,0 +1,10 @@
+{
+    "id": "firebending_lesson",
+    "name": "Firebending Lesson",
+    "types": ["instant"],
+    "subtypes": ["Lesson"],
+    "manaCost": "R",
+    "text": "Kicker {4}. Firebending Lesson deals 2 damage to target creature. If this spell was kicked, it deals 5 damage to that creature instead.",
+    "multikicker": "4",
+    "validateTargets": { "$": "targetCreature", "args": ["a creature on the battlefield"] }
+}

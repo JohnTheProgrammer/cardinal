@@ -1,0 +1,8 @@
+{
+    "id": "academic_dispute",
+    "name": "Academic Dispute",
+    "types": ["instant"],
+    "manaCost": "R",
+    "text": "Target creature gains reach until end of turn. Learn. (Discard a card to draw a card, or decline.)",
+    "validateTargets": { "$": "targetCreature", "args": ["a creature on the battlefield"] }
+}

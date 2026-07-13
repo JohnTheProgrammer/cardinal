@@ -1,0 +1,9 @@
+{
+    "id": "octopus_form",
+    "name": "Octopus Form",
+    "types": ["instant"],
+    "subtypes": ["Lesson"],
+    "manaCost": "U",
+    "text": "Target creature you control gets +1/+1 and gains hexproof until end of turn. Untap it.",
+    "validateTargets": { "$": "targetCreature", "args": ["a creature you control", { "controller": "self" }] }
+}

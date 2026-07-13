@@ -1,0 +1,19 @@
+{
+  "id": "academic_dispute",
+  "source": "scryfall",
+  "name": "Academic Dispute",
+  "mana_cost": "{R}",
+  "type_line": "Instant",
+  "oracle_text": "Target creature blocks this turn if able. You may have it gain reach until end of turn.\nLearn. (You may reveal a Lesson card you own from outside the game and put it into your hand, or discard a card to draw a card.)",
+  "cmc": 1,
+  "colors": [
+    "R"
+  ],
+  "color_identity": [
+    "R"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Learn"
+  ]
+}

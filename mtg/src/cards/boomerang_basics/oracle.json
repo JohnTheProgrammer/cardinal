@@ -1,0 +1,17 @@
+{
+  "id": "boomerang_basics",
+  "source": "scryfall",
+  "name": "Boomerang Basics",
+  "mana_cost": "{U}",
+  "type_line": "Sorcery — Lesson",
+  "oracle_text": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card.",
+  "cmc": 1,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -42,6 +42,10 @@ import abhorrent_oculus_data from './abhorrent_oculus/card.json' with { type: 'j
 import * as abhorrent_oculus_hooks from './abhorrent_oculus/hooks.js';
 import abrade_data from './abrade/card.json' with { type: 'json' };
 import * as abrade_hooks from './abrade/hooks.js';
+import academic_dispute_data from './academic_dispute/card.json' with { type: 'json' };
+import * as academic_dispute_hooks from './academic_dispute/hooks.js';
+import accumulate_wisdom_data from './accumulate_wisdom/card.json' with { type: 'json' };
+import * as accumulate_wisdom_hooks from './accumulate_wisdom/hooks.js';
 import adeline_data from './adeline/card.json' with { type: 'json' };
 import * as adeline_hooks from './adeline/hooks.js';
 import aether_spellbomb_data from './aether_spellbomb/card.json' with { type: 'json' };
@@ -134,6 +138,8 @@ import * as bone_shards_hooks from './bone_shards/hooks.js';
 import bonecrusher_giant_data from './bonecrusher_giant/card.json' with { type: 'json' };
 import * as bonecrusher_giant_hooks from './bonecrusher_giant/hooks.js';
 import boo_token_data from './boo_token/card.json' with { type: 'json' };
+import boomerang_basics_data from './boomerang_basics/card.json' with { type: 'json' };
+import * as boomerang_basics_hooks from './boomerang_basics/hooks.js';
 import boseiju_who_endures_data from './boseiju_who_endures/card.json' with { type: 'json' };
 import * as boseiju_who_endures_hooks from './boseiju_who_endures/hooks.js';
 import botanical_sanctum_data from './botanical_sanctum/card.json' with { type: 'json' };
@@ -354,6 +360,8 @@ import exhume_data from './exhume/card.json' with { type: 'json' };
 import * as exhume_hooks from './exhume/hooks.js';
 import expedition_map_data from './expedition_map/card.json' with { type: 'json' };
 import * as expedition_map_hooks from './expedition_map/hooks.js';
+import experimental_synthesizer_data from './experimental_synthesizer/card.json' with { type: 'json' };
+import * as experimental_synthesizer_hooks from './experimental_synthesizer/hooks.js';
 import expressive_iteration_data from './expressive_iteration/card.json' with { type: 'json' };
 import * as expressive_iteration_hooks from './expressive_iteration/hooks.js';
 import extraction_specialist_data from './extraction_specialist/card.json' with { type: 'json' };
@@ -387,6 +395,8 @@ import figure_of_fable_data from './figure_of_fable/card.json' with { type: 'jso
 import * as figure_of_fable_hooks from './figure_of_fable/hooks.js';
 import fire_covenant_data from './fire_covenant/card.json' with { type: 'json' };
 import * as fire_covenant_hooks from './fire_covenant/hooks.js';
+import firebending_lesson_data from './firebending_lesson/card.json' with { type: 'json' };
+import * as firebending_lesson_hooks from './firebending_lesson/hooks.js';
 import fireblast_data from './fireblast/card.json' with { type: 'json' };
 import firebolt_data from './firebolt/card.json' with { type: 'json' };
 import * as firebolt_hooks from './firebolt/hooks.js';
@@ -437,6 +447,8 @@ import * as generous_plunderer_hooks from './generous_plunderer/hooks.js';
 import germ_token_data from './germ_token/card.json' with { type: 'json' };
 import get_lost_data from './get_lost/card.json' with { type: 'json' };
 import * as get_lost_hooks from './get_lost/hooks.js';
+import ghost_vacuum_data from './ghost_vacuum/card.json' with { type: 'json' };
+import * as ghost_vacuum_hooks from './ghost_vacuum/hooks.js';
 import gideon_battle_forged_data from './gideon_battle_forged/card.json' with { type: 'json' };
 import * as gideon_battle_forged_hooks from './gideon_battle_forged/hooks.js';
 import gitaxian_probe_data from './gitaxian_probe/card.json' with { type: 'json' };
@@ -531,9 +543,13 @@ import inti_seneschal_data from './inti_seneschal/card.json' with { type: 'json'
 import * as inti_seneschal_hooks from './inti_seneschal/hooks.js';
 import invasion_of_gobakhan_data from './invasion_of_gobakhan/card.json' with { type: 'json' };
 import * as invasion_of_gobakhan_hooks from './invasion_of_gobakhan/hooks.js';
+import irohs_demonstration_data from './irohs_demonstration/card.json' with { type: 'json' };
+import * as irohs_demonstration_hooks from './irohs_demonstration/hooks.js';
 import iron_shield_elf_data from './iron_shield_elf/card.json' with { type: 'json' };
 import * as iron_shield_elf_hooks from './iron_shield_elf/hooks.js';
 import island_data from './island/card.json' with { type: 'json' };
+import itll_quench_ya_data from './itll_quench_ya/card.json' with { type: 'json' };
+import * as itll_quench_ya_hooks from './itll_quench_ya/hooks.js';
 import ivora_insatiable_heir_data from './ivora_insatiable_heir/card.json' with { type: 'json' };
 import * as ivora_insatiable_heir_hooks from './ivora_insatiable_heir/hooks.js';
 import jace_emblem_data from './jace_emblem/card.json' with { type: 'json' };
@@ -579,6 +595,7 @@ import kytheon_hero_of_akros_data from './kytheon_hero_of_akros/card.json' with 
 import * as kytheon_hero_of_akros_hooks from './kytheon_hero_of_akros/hooks.js';
 import laelia_the_blade_reforged_data from './laelia_the_blade_reforged/card.json' with { type: 'json' };
 import * as laelia_the_blade_reforged_hooks from './laelia_the_blade_reforged/hooks.js';
+import lavaglide_pathway_data from './lavaglide_pathway/card.json' with { type: 'json' };
 import lavaspur_boots_data from './lavaspur_boots/card.json' with { type: 'json' };
 import ledger_shredder_data from './ledger_shredder/card.json' with { type: 'json' };
 import * as ledger_shredder_hooks from './ledger_shredder/hooks.js';
@@ -760,6 +777,8 @@ import occult_epiphany_data from './occult_epiphany/card.json' with { type: 'jso
 import * as occult_epiphany_hooks from './occult_epiphany/hooks.js';
 import ocelot_pride_data from './ocelot_pride/card.json' with { type: 'json' };
 import * as ocelot_pride_hooks from './ocelot_pride/hooks.js';
+import octopus_form_data from './octopus_form/card.json' with { type: 'json' };
+import * as octopus_form_hooks from './octopus_form/hooks.js';
 import oko_thief_of_crowns_data from './oko_thief_of_crowns/card.json' with { type: 'json' };
 import * as oko_thief_of_crowns_hooks from './oko_thief_of_crowns/hooks.js';
 import okoye_mighty_and_adored_data from './okoye_mighty_and_adored/card.json' with { type: 'json' };
@@ -888,6 +907,7 @@ import retrofitter_foundry_data from './retrofitter_foundry/card.json' with { ty
 import * as retrofitter_foundry_hooks from './retrofitter_foundry/hooks.js';
 import revealing_eye_data from './revealing_eye/card.json' with { type: 'json' };
 import * as revealing_eye_hooks from './revealing_eye/hooks.js';
+import riverglide_pathway_data from './riverglide_pathway/card.json' with { type: 'json' };
 import riverpyre_verge_data from './riverpyre_verge/card.json' with { type: 'json' };
 import robber_of_the_rich_data from './robber_of_the_rich/card.json' with { type: 'json' };
 import * as robber_of_the_rich_hooks from './robber_of_the_rich/hooks.js';
@@ -1274,6 +1294,8 @@ const aangs_iceberg = loadMtgCard(aangs_iceberg_data, aangs_iceberg_hooks);
 const abandoned_air_temple = loadMtgCard(abandoned_air_temple_data, abandoned_air_temple_hooks);
 const abhorrent_oculus = loadMtgCard(abhorrent_oculus_data, abhorrent_oculus_hooks);
 const abrade = loadMtgCard(abrade_data, abrade_hooks);
+const academic_dispute = loadMtgCard(academic_dispute_data, academic_dispute_hooks);
+const accumulate_wisdom = loadMtgCard(accumulate_wisdom_data, accumulate_wisdom_hooks);
 const adeline = loadMtgCard(adeline_data, adeline_hooks);
 const aether_spellbomb = loadMtgCard(aether_spellbomb_data, aether_spellbomb_hooks);
 const agathas_soul_cauldron = loadMtgCard(agathas_soul_cauldron_data, agathas_soul_cauldron_hooks);
@@ -1329,6 +1351,7 @@ const bolass_citadel = loadMtgCard(bolass_citadel_data, bolass_citadel_hooks);
 const bone_shards = loadMtgCard(bone_shards_data, bone_shards_hooks);
 const bonecrusher_giant = loadMtgCard(bonecrusher_giant_data, bonecrusher_giant_hooks);
 const boo_token = loadMtgCard(boo_token_data);
+const boomerang_basics = loadMtgCard(boomerang_basics_data, boomerang_basics_hooks);
 const boseiju_who_endures = loadMtgCard(boseiju_who_endures_data, boseiju_who_endures_hooks);
 const botanical_sanctum = loadMtgCard(botanical_sanctum_data);
 const brain_freeze = loadMtgCard(brain_freeze_data, brain_freeze_hooks);
@@ -1450,6 +1473,7 @@ const eternal_witness = loadMtgCard(eternal_witness_data, eternal_witness_hooks)
 const everflowing_chalice = loadMtgCard(everflowing_chalice_data, everflowing_chalice_hooks);
 const exhume = loadMtgCard(exhume_data, exhume_hooks);
 const expedition_map = loadMtgCard(expedition_map_data, expedition_map_hooks);
+const experimental_synthesizer = loadMtgCard(experimental_synthesizer_data, experimental_synthesizer_hooks);
 const expressive_iteration = loadMtgCard(expressive_iteration_data, expressive_iteration_hooks);
 const extraction_specialist = loadMtgCard(extraction_specialist_data, extraction_specialist_hooks);
 const fable_of_the_mirror_breaker = loadMtgCard(fable_of_the_mirror_breaker_data, fable_of_the_mirror_breaker_hooks);
@@ -1467,6 +1491,7 @@ const fiery_confluence = loadMtgCard(fiery_confluence_data, fiery_confluence_hoo
 const figure_of_destiny = loadMtgCard(figure_of_destiny_data, figure_of_destiny_hooks);
 const figure_of_fable = loadMtgCard(figure_of_fable_data, figure_of_fable_hooks);
 const fire_covenant = loadMtgCard(fire_covenant_data, fire_covenant_hooks);
+const firebending_lesson = loadMtgCard(firebending_lesson_data, firebending_lesson_hooks);
 const fireblast = loadMtgCard(fireblast_data);
 const firebolt = loadMtgCard(firebolt_data, firebolt_hooks);
 const flame_of_anor = loadMtgCard(flame_of_anor_data, flame_of_anor_hooks);
@@ -1494,6 +1519,7 @@ const generous_ent = loadMtgCard(generous_ent_data, generous_ent_hooks);
 const generous_plunderer = loadMtgCard(generous_plunderer_data, generous_plunderer_hooks);
 const germ_token = loadMtgCard(germ_token_data);
 const get_lost = loadMtgCard(get_lost_data, get_lost_hooks);
+const ghost_vacuum = loadMtgCard(ghost_vacuum_data, ghost_vacuum_hooks);
 const gideon_battle_forged = loadMtgCard(gideon_battle_forged_data, gideon_battle_forged_hooks);
 const gitaxian_probe = loadMtgCard(gitaxian_probe_data, gitaxian_probe_hooks);
 const giver_of_runes = loadMtgCard(giver_of_runes_data, giver_of_runes_hooks);
@@ -1551,8 +1577,10 @@ const insect_token = loadMtgCard(insect_token_data);
 const inspiring_vantage = loadMtgCard(inspiring_vantage_data);
 const inti_seneschal = loadMtgCard(inti_seneschal_data, inti_seneschal_hooks);
 const invasion_of_gobakhan = loadMtgCard(invasion_of_gobakhan_data, invasion_of_gobakhan_hooks);
+const irohs_demonstration = loadMtgCard(irohs_demonstration_data, irohs_demonstration_hooks);
 const iron_shield_elf = loadMtgCard(iron_shield_elf_data, iron_shield_elf_hooks);
 const island = loadMtgCard(island_data);
+const itll_quench_ya = loadMtgCard(itll_quench_ya_data, itll_quench_ya_hooks);
 const ivora_insatiable_heir = loadMtgCard(ivora_insatiable_heir_data, ivora_insatiable_heir_hooks);
 const jace_emblem = loadMtgCard(jace_emblem_data, jace_emblem_hooks);
 const jace_telepath_unbound = loadMtgCard(jace_telepath_unbound_data, jace_telepath_unbound_hooks);
@@ -1577,6 +1605,7 @@ const krang_utrom_warlord = loadMtgCard(krang_utrom_warlord_data, krang_utrom_wa
 const kumano_faces_kakkazan = loadMtgCard(kumano_faces_kakkazan_data, kumano_faces_kakkazan_hooks);
 const kytheon_hero_of_akros = loadMtgCard(kytheon_hero_of_akros_data, kytheon_hero_of_akros_hooks);
 const laelia_the_blade_reforged = loadMtgCard(laelia_the_blade_reforged_data, laelia_the_blade_reforged_hooks);
+const lavaglide_pathway = loadMtgCard(lavaglide_pathway_data);
 const lavaspur_boots = loadMtgCard(lavaspur_boots_data);
 const ledger_shredder = loadMtgCard(ledger_shredder_data, ledger_shredder_hooks);
 const legend_rule = loadMtgCard(legend_rule_data, legend_rule_hooks);
@@ -1679,6 +1708,7 @@ const oath_of_druids = loadMtgCard(oath_of_druids_data, oath_of_druids_hooks);
 const obliterating_bolt = loadMtgCard(obliterating_bolt_data, obliterating_bolt_hooks);
 const occult_epiphany = loadMtgCard(occult_epiphany_data, occult_epiphany_hooks);
 const ocelot_pride = loadMtgCard(ocelot_pride_data, ocelot_pride_hooks);
+const octopus_form = loadMtgCard(octopus_form_data, octopus_form_hooks);
 const oko_thief_of_crowns = loadMtgCard(oko_thief_of_crowns_data, oko_thief_of_crowns_hooks);
 const okoye_mighty_and_adored = loadMtgCard(okoye_mighty_and_adored_data, okoye_mighty_and_adored_hooks);
 const oliphaunt = loadMtgCard(oliphaunt_data, oliphaunt_hooks);
@@ -1751,6 +1781,7 @@ const reprieve = loadMtgCard(reprieve_data, reprieve_hooks);
 const rest_in_peace = loadMtgCard(rest_in_peace_data, rest_in_peace_hooks);
 const retrofitter_foundry = loadMtgCard(retrofitter_foundry_data, retrofitter_foundry_hooks);
 const revealing_eye = loadMtgCard(revealing_eye_data, revealing_eye_hooks);
+const riverglide_pathway = loadMtgCard(riverglide_pathway_data);
 const riverpyre_verge = loadMtgCard(riverpyre_verge_data);
 const robber_of_the_rich = loadMtgCard(robber_of_the_rich_data, robber_of_the_rich_hooks);
 const robot_2_2_token = loadMtgCard(robot_2_2_token_data);
@@ -1983,6 +2014,8 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     abandoned_air_temple,
     abhorrent_oculus,
     abrade,
+    academic_dispute,
+    accumulate_wisdom,
     adeline,
     aether_spellbomb,
     agathas_soul_cauldron,
@@ -2039,6 +2072,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     bone_shards,
     bonecrusher_giant,
     boo_token,
+    boomerang_basics,
     boseiju_who_endures,
     botanical_sanctum,
     brain_freeze,
@@ -2161,6 +2195,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     everflowing_chalice,
     exhume,
     expedition_map,
+    experimental_synthesizer,
     expressive_iteration,
     extraction_specialist,
     fable_of_the_mirror_breaker,
@@ -2180,6 +2215,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     figure_of_destiny,
     figure_of_fable,
     fire_covenant,
+    firebending_lesson,
     fireblast,
     firebolt,
     flame_of_anor,
@@ -2207,6 +2243,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     generous_plunderer,
     germ_token,
     get_lost,
+    ghost_vacuum,
     gideon_battle_forged,
     gitaxian_probe,
     giver_of_runes,
@@ -2264,8 +2301,10 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     inspiring_vantage,
     inti_seneschal,
     invasion_of_gobakhan,
+    irohs_demonstration,
     iron_shield_elf,
     island,
+    itll_quench_ya,
     ivora_insatiable_heir,
     jace_emblem,
     jace_telepath_unbound,
@@ -2291,6 +2330,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     kumano_faces_kakkazan,
     kytheon_hero_of_akros,
     laelia_the_blade_reforged,
+    lavaglide_pathway,
     lavaspur_boots,
     ledger_shredder,
     legend_rule,
@@ -2395,6 +2435,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     obliterating_bolt,
     occult_epiphany,
     ocelot_pride,
+    octopus_form,
     oko_thief_of_crowns,
     okoye_mighty_and_adored,
     oliphaunt,
@@ -2470,6 +2511,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     rest_in_peace,
     retrofitter_foundry,
     revealing_eye,
+    riverglide_pathway,
     riverpyre_verge,
     robber_of_the_rich,
     robot_2_2_token,

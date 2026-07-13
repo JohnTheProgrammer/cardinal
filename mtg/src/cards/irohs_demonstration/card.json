@@ -1,0 +1,15 @@
+{
+    "id": "irohs_demonstration",
+    "name": "Iroh's Demonstration",
+    "types": ["sorcery"],
+    "subtypes": ["Lesson"],
+    "manaCost": "1R",
+    "text": "Choose one — • Iroh's Demonstration deals 1 damage to each creature your opponents control. • Iroh's Demonstration deals 4 damage to target creature.",
+    "optionalCosts": {
+        "min": 1, "max": 1,
+        "options": {
+            "spray": { "cost": "0", "name": "1 damage to each creature your opponents control" },
+            "focus": { "cost": "0", "name": "4 damage to target creature", "targets": { "min": 1, "max": 1 } }
+        }
+    }
+}

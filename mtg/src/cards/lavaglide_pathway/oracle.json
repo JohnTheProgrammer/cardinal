@@ -1,0 +1,11 @@
+{
+  "id": "lavaglide_pathway",
+  "source": "scryfall",
+  "name": "Lavaglide Pathway",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "{T}: Add {R}.",
+  "layout": "modal_dfc",
+  "full_name": "Riverglide Pathway // Lavaglide Pathway",
+  "keywords": []
+}

@@ -1,0 +1,17 @@
+{
+  "id": "accumulate_wisdom",
+  "source": "scryfall",
+  "name": "Accumulate Wisdom",
+  "mana_cost": "{1}{U}",
+  "type_line": "Instant — Lesson",
+  "oracle_text": "Look at the top three cards of your library. Put one of those cards into your hand and the rest on the bottom of your library in any order. Put each of those cards into your hand instead if there are three or more Lesson cards in your graveyard.",
+  "cmc": 2,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

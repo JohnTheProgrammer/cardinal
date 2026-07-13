@@ -1,0 +1,8 @@
+{
+    "id": "boomerang_basics",
+    "name": "Boomerang Basics",
+    "types": ["sorcery"],
+    "subtypes": ["Lesson"],
+    "manaCost": "U",
+    "text": "Return target nonland permanent to its owner's hand. If you controlled that permanent, draw a card."
+}

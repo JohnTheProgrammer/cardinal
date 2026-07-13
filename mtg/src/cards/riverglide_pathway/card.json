@@ -1,0 +1,8 @@
+{
+    "id": "riverglide_pathway",
+    "name": "Riverglide Pathway",
+    "types": ["land"],
+    "text": "{T}: Add {U}. (You may play this face down as Lavaglide Pathway.)",
+    "producesMana": "U",
+    "backFace": "lavaglide_pathway"
+}

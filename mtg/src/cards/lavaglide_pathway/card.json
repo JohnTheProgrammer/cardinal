@@ -1,0 +1,8 @@
+{
+    "id": "lavaglide_pathway",
+    "name": "Lavaglide Pathway",
+    "types": ["land"],
+    "text": "{T}: Add {R}.",
+    "producesMana": "R",
+    "isBackFace": true
+}
