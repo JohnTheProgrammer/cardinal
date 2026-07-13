@@ -1,0 +1,17 @@
+{
+  "id": "peer_into_the_abyss",
+  "source": "scryfall",
+  "name": "Peer into the Abyss",
+  "mana_cost": "{4}{B}{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time.",
+  "cmc": 7,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

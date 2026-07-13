@@ -1,0 +1,10 @@
+{
+    "id": "grand_abolisher",
+    "name": "Grand Abolisher",
+    "types": ["creature"],
+    "manaCost": "WW",
+    "text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+    "subtypes": ["Human", "Cleric"],
+    "power": 2,
+    "toughness": 2
+}

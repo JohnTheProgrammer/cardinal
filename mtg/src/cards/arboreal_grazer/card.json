@@ -1,0 +1,11 @@
+{
+    "id": "arboreal_grazer",
+    "name": "Arboreal Grazer",
+    "types": ["creature"],
+    "manaCost": "G",
+    "text": "Reach. When this creature enters, you may put a land card from your hand onto the battlefield tapped.",
+    "subtypes": ["Sloth", "Beast"],
+    "power": 0,
+    "toughness": 3,
+    "reach": true
+}

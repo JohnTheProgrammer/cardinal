@@ -121,6 +121,9 @@ export const MTG_ANSWER_SHAPES: Record<string, InteractionShape> = {
   redcap_melee_sacrifice_land: pickN(['sacrifice'], { max: 1, min: 1 }),
   liliana_of_the_veil_split: pickN(['pile']),
   balance_keep: pickN(['keep'], { max: 'dynamic' }),
+  lotus_field_toll: pickN(['sacrifice'], { max: 'dynamic' }),
+  behold_the_beyond_search: pickN(['cardIds'], { max: 'dynamic' }),
+  emergent_ultimatum_assemble: pickN(['cardIds'], { min: 0, max: 3 }),
   // Hearse's tap ability: up to two cards, constrained to a single graveyard
   // by the validator (the shape can't express the same-bin rule).
   unlicensed_hearse_load: pickN(['cards'], { min: 0, max: 2 }),

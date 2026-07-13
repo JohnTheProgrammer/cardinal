@@ -1,0 +1,17 @@
+{
+  "id": "pore_over_the_pages",
+  "source": "scryfall",
+  "name": "Pore Over the Pages",
+  "mana_cost": "{3}{U}{U}",
+  "type_line": "Sorcery",
+  "oracle_text": "Draw three cards, untap up to two lands, then discard a card.",
+  "cmc": 5,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

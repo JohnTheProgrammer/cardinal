@@ -1,0 +1,19 @@
+{
+  "id": "kaervek_the_spiteful",
+  "source": "scryfall",
+  "name": "Kaervek, the Spiteful",
+  "mana_cost": "{2}{B}{B}",
+  "type_line": "Legendary Creature — Human Warlock",
+  "oracle_text": "Other creatures get -1/-1.",
+  "power": "3",
+  "toughness": "2",
+  "cmc": 4,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

@@ -1,0 +1,13 @@
+{
+    "id": "lier_disciple_of_the_drowned",
+    "name": "Lier, Disciple of the Drowned",
+    "types": ["creature"],
+    "manaCost": "3UU",
+    "text": "Spells can't be countered. Each instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost.",
+    "supertypes": ["Legendary"],
+    "subtypes": ["Human", "Wizard"],
+    "power": 3,
+    "toughness": 4,
+    "spellsCantBeCountered": true,
+    "grantsInstantSorceryFlashback": true
+}

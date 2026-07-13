@@ -1,0 +1,8 @@
+{
+    "id": "hidden_strings",
+    "name": "Hidden Strings",
+    "types": ["sorcery"],
+    "manaCost": "1U",
+    "text": "You may tap or untap target permanent, then you may tap or untap another target permanent. Cipher.",
+    "targetArity": { "min": 0, "max": 2 }
+}

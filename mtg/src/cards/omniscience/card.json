@@ -1,0 +1,8 @@
+{
+    "id": "omniscience",
+    "name": "Omniscience",
+    "types": ["enchantment"],
+    "manaCost": "7UUU",
+    "text": "You may cast spells from your hand without paying their mana costs.",
+    "freeHandCasts": true
+}

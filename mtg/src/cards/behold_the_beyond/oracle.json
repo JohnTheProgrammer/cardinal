@@ -1,0 +1,17 @@
+{
+  "id": "behold_the_beyond",
+  "source": "scryfall",
+  "name": "Behold the Beyond",
+  "mana_cost": "{5}{B}{B}",
+  "type_line": "Sorcery",
+  "oracle_text": "Discard your hand. Search your library for three cards, put them into your hand, then shuffle.",
+  "cmc": 7,
+  "colors": [
+    "B"
+  ],
+  "color_identity": [
+    "B"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

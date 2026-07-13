@@ -1,0 +1,7 @@
+{
+    "id": "lair_of_the_hydra",
+    "name": "Lair of the Hydra",
+    "types": ["land"],
+    "text": "If you control two or more other lands, this land enters tapped. {T}: Add {G}. {X}{G}: Until end of turn, this land becomes an X/X green Hydra creature. It's still a land. X can't be 0.",
+    "manaAbilities": { "g": { "produces": "G" } }
+}

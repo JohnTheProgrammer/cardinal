@@ -1,0 +1,9 @@
+{
+    "id": "bala_ged_sanctuary",
+    "name": "Bala Ged Sanctuary",
+    "types": ["land"],
+    "text": "This land enters tapped. {T}: Add {G}.",
+    "entersTapped": true,
+    "manaAbilities": { "g": { "produces": "G" } },
+    "isBackFace": true
+}

@@ -6,9 +6,9 @@ import {
     removeEffect, addEffect, revealEntity, concealEntity, setEntityVisibility, visibleToOwner, visibleToNone,
 } from '@cardinal/engine/engine/index.js';
 import { modifyCounter, moveEntity, placeEntity } from './writes.js';
-import { MtgInstanceCounters, MtgCostComponents, MtgCardDef, MtgAbilityDef, MtgChoiceDef, MtgEntityDef, MtgCardInstance, MtgEntityInstance, abilityTemplateId, choiceTemplateId, preparedSpellTemplateId, PERMANENT_TYPES, isPermanentType, isPermanent, MtgCounters, MtgFields } from './types.js';
+import { MtgInstanceCounters, MtgCostComponents, MtgCardDef, MtgAbilityDef, MtgChoiceDef, MtgEntityDef, MtgCardInstance, MtgEntityInstance, abilityTemplateId, choiceTemplateId, preparedSpellTemplateId, cardKind, PERMANENT_TYPES, isPermanentType, isPermanent, MtgCounters, MtgFields } from './types.js';
 import { MtgDsl, getMtgDsl } from './dsl-ref.js';
-import { payMana, payTwoPools, planManaPayment, impulsePlayableCard, resolveManaAbility, resolveManaCost, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, computeCastCost, CastCostQuote, MTG_PAYMENT_KINDS, chosenOptions, chosenOptionTargets, chosenMethod, cardColors, gainLife, controlsAnySubtype, graveyardCastPermission, grantedCastActive, stampDeferredCast, manaOptionsFor, graftDonorTemplates, isGraftRecipient, spendAnyColorForAbility, spendAsAnyColor, isCreatureNow, currentSubtypes, currentTypes, transformTo, castProhibitionError, MTG_LIVE_FIELDS, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, landDropAllowance, canPlayLandsFromGraveyard, availableGraveyardRecast, availableGraveyardRecasters, availableGraveyardLandRecaster, controlsLibraryTopCaster, exileOnDeathEffect, mintAbilityOnStack, postChoice, postUginColoredExile, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefield, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, mintSpellCopiesOnStack, becomeMonarch, planAndPay, wardChallenges, payPools, foldAbilityCostReduction, manaValue, protectionColors, sorcerySpeed, priorityPhase, priorityAction, stackPriorityAction, emptyManaPools, manaStep } from './utils.js';
+import { payMana, payTwoPools, planManaPayment, impulsePlayableCard, resolveManaAbility, resolveManaCost, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, computeCastCost, CastCostQuote, MTG_PAYMENT_KINDS, chosenOptions, chosenOptionTargets, chosenMethod, cardColors, gainLife, controlsAnySubtype, graveyardCastPermission, grantedCastActive, stampDeferredCast, manaOptionsFor, graftDonorTemplates, isGraftRecipient, spendAnyColorForAbility, spendAsAnyColor, isCreatureNow, currentSubtypes, currentTypes, transformTo, castProhibitionError, MTG_LIVE_FIELDS, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, activateProhibitionError, landDropAllowance, canPlayLandsFromGraveyard, availableGraveyardRecast, availableGraveyardRecasters, availableGraveyardLandRecaster, controlsLibraryTopCaster, exileOnDeathEffect, mintAbilityOnStack, postChoice, postUginColoredExile, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefield, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, mintSpellCopiesOnStack, becomeMonarch, planAndPay, wardChallenges, payPools, foldAbilityCostReduction, manaValue, protectionColors, sorcerySpeed, priorityPhase, priorityAction, stackPriorityAction, emptyManaPools, manaStep } from './utils.js';
 
 /**
  * How a confirmed MTG hit lands (the `applyDamageDealt` policy for the shared
@@ -465,6 +465,14 @@ function graveyardCastMethods(
     }
     // Granted stamp (Snapcaster Mage & friends).
     if (grantedCastActive(state, card)) add((card.counters?.grantedCastMethod as string | undefined) ?? 'granted');
+    // Lier: every instant/sorcery in YOUR graveyard has flashback at its
+    // printed mana cost while you control the granter (destination exile —
+    // stamped at cast time).
+    if ((behavior.types.includes('instant') || behavior.types.includes('sorcery'))
+        && (state.fields.battlefield[pid] || []).some(c =>
+            c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).grantsInstantSorceryFlashback === true)) {
+        add('lier_flashback');
+    }
     // Underworld Breach: any NONLAND card, normal cost + exile three OTHER
     // graveyard cards, while you control a grantsGraveyardEscape permanent.
     if (!behavior.types.includes('land')
@@ -625,6 +633,13 @@ function locateCastableCard(
         if (m === 'breach'
             && (state.fields.battlefield[pid] || []).some(c => getCardBehavior(getMtgDsl(), c).grantsGraveyardEscape)
             && !behavior.types.includes('land')) return inGY;
+        // Lier's blanket flashback: instants/sorceries at their mana cost.
+        if (m === 'lier_flashback'
+            && (behavior.types.includes('instant') || behavior.types.includes('sorcery'))
+            && (state.fields.battlefield[pid] || []).some(c =>
+                c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).grantsInstantSorceryFlashback === true)) {
+            return inGY;
+        }
         // Wrenn and Six's emblem: instants/sorceries retrace from the yard.
         if (m === 'retrace'
             && (behavior.types.includes('instant') || behavior.types.includes('sorcery'))
@@ -863,7 +878,10 @@ function castStampActions(
         }
         const dest = behavior.graveyardCasting?.method === quote.method && behavior.graveyardCasting.destination
             ? behavior.graveyardCasting.destination
-            : (quote.method === 'granted' && card.counters?.grantedCastDestination === 'exile' ? 'exile' : undefined);
+            // Flashback exiles on any stack departure (CR 702.34a) — Lier's
+            // blanket grant shares the granted-exile lane.
+            : (quote.method === 'lier_flashback' ? 'exile'
+            : (quote.method === 'granted' && card.counters?.grantedCastDestination === 'exile' ? 'exile' : undefined));
         if (dest) {
             stampActions.push(modifyEntityCounter({ entityId: cardId, counterKey: 'stackDestination', operation: 'set', value: dest }));
         }
@@ -2043,6 +2061,26 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 actions.push(...mintAbilityOnStack(state,
                     cycling.search ? 'cycling_search' : 'cycling_draw', cardId, pid, [], cardId,
                     cycling.search ? { subtypes: JSON.stringify(cycling.search.subtypes) } : {}));
+                // "When you cycle this card" (CR 702.29e — Vizier of Tumbling
+                // Sands): mint the card's own lifted ability beside the draw.
+                // A targeted one goes out `targetsPending` + its aim choice
+                // (the targeted-trigger pattern), and is skipped entirely when
+                // no target exists (the empty-universe-skip discipline).
+                const ct = getCardBehavior(getMtgDsl(), card).cycleTrigger;
+                if (ct) {
+                    if (ct.aimChoiceKey) {
+                        if (state.players.some(p => (state.fields.battlefield[p] || []).length > 0)) {
+                            actions.push(
+                                ...mintAbilityOnStack(state, abilityTemplateId(card.entityId, ct.abilityKey),
+                                    cardId, pid, [], `${cardId}_cycle`, { targetsPending: true }),
+                                ...postChoice(state, choiceTemplateId(card.entityId, ct.aimChoiceKey), pid, {}, `${cardId}_cycle`),
+                            );
+                        }
+                    } else {
+                        actions.push(...mintAbilityOnStack(state, abilityTemplateId(card.entityId, ct.abilityKey),
+                            cardId, pid, [], `${cardId}_cycle`));
+                    }
+                }
                 return actions;
             },
         },
@@ -2553,6 +2591,12 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 // every other ability must be activated from the battlefield.
                 const gyActivated = inline?.activateFromGraveyard === true && loc.fieldName === 'graveyard';
                 if (loc.fieldName !== 'battlefield' && !gyActivated) return `'${sourceId}' is not on the battlefield.`;
+                // Rule-changing activation vetoes (Grand Abolisher) — the
+                // castProhibitionError mirror. Mana abilities route through
+                // ACTIVATE_MANA_ABILITY and are not consulted (divergence
+                // noted on the card).
+                const activationVeto = activateProhibitionError(state, pid, source);
+                if (activationVeto) return activationVeto;
                 if (loc.playerId !== pid) return 'You can only activate abilities of your own permanents.';
                 if (source.counters?.abilitiesLost === true) {
                     return `'${source.name}' has lost all abilities.`;
@@ -2803,7 +2847,10 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                         ? { ...(params as object), sourceId } : params;
                     actions.push(...MTG_PAYMENT_KINDS[k]!.pay(state, pid, withSource, abilityPayment[k]));
                 }
-                actions.push(...mintAbilityOnStack(state, templateId, sourceId, pid, targets, sourceId));
+                // The announced X rides the minted ability (Lair of the Hydra's
+                // X/X animate reads counters.x at resolution).
+                actions.push(...mintAbilityOnStack(state, templateId, sourceId, pid, targets, sourceId,
+                    action.payload!.x !== undefined ? { x: action.payload!.x as number } : {}));
                 // The minted ability's deterministic id (same seq read).
                 const abilitySeq = state.counters.entity_seq as number;
                 const abilityId = `ability_${templateId}_${abilitySeq}_${sourceId}`;
@@ -2933,6 +2980,33 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
             id: 'BECAME_TAPPED',
             guard: internalOnly,
             execute: () => [],
+        },
+
+        /**
+         * END_THE_TURN — CR 728 (Ultima), THE end-the-turn chokepoint: exile
+         * every spell and ability on the stack except `payload.exceptId`
+         * (real cards to exile, minted objects cease), then raise
+         * `end_turn_requested` — every step's shouldAdvance fast-forwards to
+         * CLEANUP, whose onEnter resets it (the state law's central reset).
+         * Card code emits this action; only this execute sets the counter.
+         */
+        END_THE_TURN: {
+            id: 'END_THE_TURN',
+            guard: internalOnly,
+            execute: (state, action) => {
+                const exceptId = action.payload?.exceptId as string | undefined;
+                const actions: GameAction[] = [];
+                for (const obj of state.fields.stack) {
+                    if (obj.id === exceptId) continue;
+                    if (cardKind(getMtgDsl().cards![(obj as MtgCardInstance).entityId]!) === 'card' && obj.isToken !== true) {
+                        actions.push(moveEntity({ entityId: obj.id, toField: 'exile', toPlayerId: ((obj as MtgCardInstance).owner as string | undefined) ?? (obj.counters?.controller as string) }));
+                    } else {
+                        actions.push(removeEntity({ entityId: obj.id }));
+                    }
+                }
+                actions.push(modifyCounter({ counterId: 'end_turn_requested', operation: 'set', value: true }));
+                return actions;
+            },
         },
 
         /**

@@ -1,0 +1,19 @@
+{
+  "id": "grand_abolisher",
+  "source": "scryfall",
+  "name": "Grand Abolisher",
+  "mana_cost": "{W}{W}",
+  "type_line": "Creature — Human Cleric",
+  "oracle_text": "During your turn, your opponents can't cast spells or activate abilities of artifacts, creatures, or enchantments.",
+  "power": "2",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "W"
+  ],
+  "color_identity": [
+    "W"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

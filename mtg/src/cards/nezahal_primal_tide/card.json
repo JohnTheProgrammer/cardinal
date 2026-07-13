@@ -1,0 +1,19 @@
+{
+    "id": "nezahal_primal_tide",
+    "name": "Nezahal, Primal Tide",
+    "types": [
+        "creature"
+    ],
+    "manaCost": "5UU",
+    "text": "This spell can't be countered. You have no maximum hand size. Whenever an opponent casts a noncreature spell, draw a card. Discard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step.",
+    "supertypes": [
+        "Legendary"
+    ],
+    "subtypes": [
+        "Elder",
+        "Dinosaur"
+    ],
+    "power": 7,
+    "toughness": 7,
+    "uncounterable": true
+}

@@ -1,0 +1,19 @@
+{
+  "id": "voyaging_satyr",
+  "source": "scryfall",
+  "name": "Voyaging Satyr",
+  "mana_cost": "{1}{G}",
+  "type_line": "Creature — Satyr Druid",
+  "oracle_text": "{T}: Untap target land.",
+  "power": "1",
+  "toughness": "2",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

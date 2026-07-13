@@ -1,0 +1,21 @@
+{
+  "id": "arboreal_grazer",
+  "source": "scryfall",
+  "name": "Arboreal Grazer",
+  "mana_cost": "{G}",
+  "type_line": "Creature — Sloth Beast",
+  "oracle_text": "Reach\nWhen this creature enters, you may put a land card from your hand onto the battlefield tapped.",
+  "power": "0",
+  "toughness": "3",
+  "cmc": 1,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [
+    "Reach"
+  ]
+}

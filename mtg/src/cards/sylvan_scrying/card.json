@@ -1,0 +1,7 @@
+{
+    "id": "sylvan_scrying",
+    "name": "Sylvan Scrying",
+    "types": ["sorcery"],
+    "manaCost": "1G",
+    "text": "Search your library for a land card, reveal it, put it into your hand, then shuffle."
+}

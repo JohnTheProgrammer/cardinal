@@ -1,0 +1,18 @@
+{
+  "id": "lair_of_the_hydra",
+  "source": "scryfall",
+  "name": "Lair of the Hydra",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "If you control two or more other lands, this land enters tapped.\n{T}: Add {G}.\n{X}{G}: Until end of turn, this land becomes an X/X green Hydra creature. It's still a land. X can't be 0.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": [],
+  "produced_mana": [
+    "G"
+  ]
+}

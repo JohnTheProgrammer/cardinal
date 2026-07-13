@@ -1,0 +1,17 @@
+{
+  "id": "bala_ged_recovery",
+  "source": "scryfall",
+  "name": "Bala Ged Recovery",
+  "type_line": "Sorcery",
+  "cmc": 3,
+  "color_identity": [
+    "G"
+  ],
+  "layout": "modal_dfc",
+  "keywords": [],
+  "produced_mana": [
+    "G"
+  ],
+  "mana_cost": "{2}{G}",
+  "oracle_text": "Return target card from your graveyard to your hand."
+}

@@ -1,0 +1,8 @@
+{
+    "id": "bala_ged_recovery",
+    "name": "Bala Ged Recovery",
+    "types": ["sorcery"],
+    "manaCost": "2G",
+    "text": "Return target card from your graveyard to your hand. // Bala Ged Sanctuary (land back face).",
+    "backFace": "bala_ged_sanctuary"
+}

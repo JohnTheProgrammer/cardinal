@@ -1,0 +1,17 @@
+{
+  "id": "sylvan_scrying",
+  "source": "scryfall",
+  "name": "Sylvan Scrying",
+  "mana_cost": "{1}{G}",
+  "type_line": "Sorcery",
+  "oracle_text": "Search your library for a land card, reveal it, put it into your hand, then shuffle.",
+  "cmc": 2,
+  "colors": [
+    "G"
+  ],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

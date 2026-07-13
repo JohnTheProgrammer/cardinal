@@ -1,0 +1,7 @@
+{
+    "id": "shoot_the_sheriff",
+    "name": "Shoot the Sheriff",
+    "types": ["instant"],
+    "manaCost": "1B",
+    "text": "Destroy target non-outlaw creature. (Assassins, Mercenaries, Pirates, Rogues, and Warlocks are outlaws.)"
+}

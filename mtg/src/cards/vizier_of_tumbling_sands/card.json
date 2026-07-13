@@ -1,0 +1,12 @@
+{
+    "id": "vizier_of_tumbling_sands",
+    "name": "Vizier of Tumbling Sands",
+    "types": ["creature"],
+    "manaCost": "2U",
+    "text": "{T}: Untap another target permanent. Cycling {1}{U}. When you cycle this card, untap target permanent.",
+    "subtypes": ["Human", "Cleric"],
+    "power": 1,
+    "toughness": 3,
+    "cycling": { "cost": "1U" },
+    "cycleTrigger": { "abilityKey": "windfall", "aimChoiceKey": "aim" }
+}

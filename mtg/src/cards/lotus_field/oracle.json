@@ -1,0 +1,22 @@
+{
+  "id": "lotus_field",
+  "source": "scryfall",
+  "name": "Lotus Field",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "Hexproof\nThis land enters tapped.\nWhen this land enters, sacrifice two lands.\n{T}: Add three mana of any one color.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [],
+  "layout": "normal",
+  "keywords": [
+    "Hexproof"
+  ],
+  "produced_mana": [
+    "B",
+    "G",
+    "R",
+    "U",
+    "W"
+  ]
+}

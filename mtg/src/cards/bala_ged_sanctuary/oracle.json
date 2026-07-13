@@ -1,0 +1,15 @@
+{
+  "id": "bala_ged_sanctuary",
+  "source": "scryfall",
+  "name": "Bala Ged Sanctuary",
+  "mana_cost": "",
+  "type_line": "Land",
+  "oracle_text": "This land enters tapped.\n{T}: Add {G}.",
+  "cmc": 0,
+  "colors": [],
+  "color_identity": [
+    "G"
+  ],
+  "layout": "modal_dfc",
+  "keywords": []
+}

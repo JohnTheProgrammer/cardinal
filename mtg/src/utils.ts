@@ -1148,6 +1148,9 @@ export function computeCastCost(
         const granted = card.counters?.grantedCastCost as string | undefined;
         if (granted === undefined) return `'${card.name}' has no granted casting cost.`;
         mana = granted;
+    } else if (method === 'lier_flashback') {
+        // Lier's blanket flashback: the card's own printed mana cost.
+        mana = behavior.manaCost ?? '';
     } else if (method === 'breach') {
         // Underworld Breach's blanket escape: own mana cost + exile three
         // other cards from your graveyard. Zone legality is the guard's check.
@@ -1185,6 +1188,19 @@ export function computeCastCost(
     const penalty = card.counters?.costPenalty as number | undefined;
     if (penalty !== undefined && penalty > 0) {
         mana = addCosts(mana, String(penalty));
+    }
+
+    // Omniscience: a default-method cast from YOUR OWN HAND is mana-free
+    // while you control a freeHandCasts permanent. Zeroes only the mana half
+    // — additional/optional cost components below still apply. Checked before
+    // the tax fold (a freed cast has no cost for the tax to raise... but taxes
+    // are ADDED costs, so they still land per CR 601.2f — fold order keeps
+    // Thalia + Omniscience = {1}).
+    if (method === 'default'
+        && (state.fields.hand[casterId] || []).some(c => c.id === card.id)
+        && (state.fields.battlefield[casterId] || []).some(c =>
+            c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).freeHandCasts === true)) {
+        mana = '';
     }
 
     // Standing tax statics (Thalia: "Noncreature spells cost {1} more to
@@ -3852,6 +3868,24 @@ export function castProhibitionError(
     return null;
 }
 
+/** The ACTIVATE_ABILITY mirror of {@link castProhibitionError}: scan every
+ *  battlefield for a `prohibitActivate` static (Grand Abolisher) and return
+ *  its veto, or null. abilitiesLost-gated like every printed static. */
+export function activateProhibitionError(
+    state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+    actorId: string,
+    source: MtgCardInstance
+): string | null {
+    for (const p of state.players) {
+        for (const perm of state.fields.battlefield[p] || []) {
+            if (perm.counters?.abilitiesLost === true) continue;
+            const veto = getCardBehavior(getMtgDsl(), perm).prohibitActivate?.(state, actorId, source);
+            if (veto) return veto;
+        }
+    }
+    return null;
+}
+
 // ─── Replacement-effect registry ──────────────────────────────────────────────
 //
 // `kind: 'replacement'` behaviors, keyed by `Effect.key`, dispatched generically
@@ -4234,6 +4268,12 @@ export function targetStackSpell(opts: {
             c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).grantsUncounterable === true)) {
             return `'${target.name}' can't be countered.`;
         }
+        // "Spells can't be countered" — EVERY spell (Lier, Disciple of the
+        // Drowned): any battlefield, any controller, abilitiesLost-gated.
+        if (state.players.some(p => (state.fields.battlefield[p] || []).some(c =>
+            c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).spellsCantBeCountered === true))) {
+            return `'${target.name}' can't be countered (a battlefield static).`;
+        }
         if (opts.noncreature && b.types.includes('creature')) return `'${target.name}' is a creature spell.`;
         if (opts.creatureOnly && !b.types.includes('creature')) return `'${target.name}' is not a creature spell.`;
         if (opts.maxPowerOrToughness !== undefined
@@ -4375,11 +4415,17 @@ export const manaStep: Pick<
     'shouldAdvance' | 'onEnter'
 > = {
     shouldAdvance: (state, lastAction) =>
-        priorityPhase.shouldAdvance(state, lastAction) && state.fields.stack.length === 0
+        // "End the turn" (CR 728, Ultima): fast-forward every step — no
+        // priority round — until cleanup resets the flag. A pending choice or
+        // live stack still holds (728.1a exiled the stack; anything else
+        // pending must settle first).
+        (state.counters.end_turn_requested === true
+            && state.fields.stack.length === 0 && pendingChoice(state) === null)
+        || (priorityPhase.shouldAdvance(state, lastAction) && state.fields.stack.length === 0
         // A step also can't end while a resolution awaits a decision. (Redundant
         // in practice — the freeze keeps the pass count at 0 — but the phase
         // rule is stated here, not implied by guard choreography.)
-        && pendingChoice(state) === null,
+        && pendingChoice(state) === null),
     onEnter: (state) => priorityPhase.onEnter?.(state) ?? [],
 };
 

@@ -1,0 +1,19 @@
+{
+  "id": "lier_disciple_of_the_drowned",
+  "source": "scryfall",
+  "name": "Lier, Disciple of the Drowned",
+  "mana_cost": "{3}{U}{U}",
+  "type_line": "Legendary Creature — Human Wizard",
+  "oracle_text": "Spells can't be countered.\nEach instant and sorcery card in your graveyard has flashback. The flashback cost is equal to that card's mana cost.",
+  "power": "3",
+  "toughness": "4",
+  "cmc": 5,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

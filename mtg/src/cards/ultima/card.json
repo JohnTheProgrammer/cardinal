@@ -1,0 +1,7 @@
+{
+    "id": "ultima",
+    "name": "Ultima",
+    "types": ["sorcery"],
+    "manaCost": "3WW",
+    "text": "Destroy all artifacts and creatures. End the turn."
+}

@@ -1,0 +1,7 @@
+{
+    "id": "peer_into_the_abyss",
+    "name": "Peer into the Abyss",
+    "types": ["sorcery"],
+    "manaCost": "4BBB",
+    "text": "Target player draws cards equal to half the number of cards in their library and loses half their life. Round up each time."
+}

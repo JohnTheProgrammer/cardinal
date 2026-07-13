@@ -1,0 +1,19 @@
+{
+  "id": "nezahal_primal_tide",
+  "source": "scryfall",
+  "name": "Nezahal, Primal Tide",
+  "mana_cost": "{5}{U}{U}",
+  "type_line": "Legendary Creature — Elder Dinosaur",
+  "oracle_text": "This spell can't be countered.\nYou have no maximum hand size.\nWhenever an opponent casts a noncreature spell, draw a card.\nDiscard three cards: Exile Nezahal. Return it to the battlefield tapped under its owner's control at the beginning of the next end step.",
+  "power": "7",
+  "toughness": "7",
+  "cmc": 7,
+  "colors": [
+    "U"
+  ],
+  "color_identity": [
+    "U"
+  ],
+  "layout": "normal",
+  "keywords": []
+}

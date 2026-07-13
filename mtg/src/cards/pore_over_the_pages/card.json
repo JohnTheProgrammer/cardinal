@@ -1,0 +1,7 @@
+{
+    "id": "pore_over_the_pages",
+    "name": "Pore Over the Pages",
+    "types": ["sorcery"],
+    "manaCost": "3UU",
+    "text": "Draw three cards, untap up to two lands, then discard a card."
+}

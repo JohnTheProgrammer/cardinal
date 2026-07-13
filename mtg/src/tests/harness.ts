@@ -68,6 +68,7 @@ export function makeState(opts: {
             extra_turns: { player_1: 0, player_2: 0 },
             extra_combats: { player_1: 0, player_2: 0 },
             combat_reentry: false,
+            end_turn_requested: false,
             permanents_left_this_turn: { player_1: 0, player_2: 0 },
             cards_left_graveyard_this_turn: { player_1: 0, player_2: 0 },
             monarch: '',

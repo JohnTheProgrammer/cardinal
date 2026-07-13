@@ -1,0 +1,7 @@
+{
+    "id": "behold_the_beyond",
+    "name": "Behold the Beyond",
+    "types": ["sorcery"],
+    "manaCost": "5BB",
+    "text": "Discard your hand. Search your library for three cards, put them into your hand, then shuffle."
+}

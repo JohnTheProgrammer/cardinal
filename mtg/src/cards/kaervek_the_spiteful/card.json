@@ -1,0 +1,12 @@
+{
+    "id": "kaervek_the_spiteful",
+    "name": "Kaervek, the Spiteful",
+    "types": ["creature"],
+    "manaCost": "2BB",
+    "text": "Other creatures get -1/-1.",
+    "supertypes": ["Legendary"],
+    "subtypes": ["Human", "Warlock"],
+    "power": 3,
+    "toughness": 2,
+    "staticAbilities": ["spite"]
+}

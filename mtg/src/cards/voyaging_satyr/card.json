@@ -1,0 +1,10 @@
+{
+    "id": "voyaging_satyr",
+    "name": "Voyaging Satyr",
+    "types": ["creature"],
+    "manaCost": "1G",
+    "text": "{T}: Untap target land.",
+    "subtypes": ["Satyr", "Druid"],
+    "power": 1,
+    "toughness": 2
+}

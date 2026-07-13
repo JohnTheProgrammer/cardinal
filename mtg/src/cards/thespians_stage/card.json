@@ -1,0 +1,7 @@
+{
+    "id": "thespians_stage",
+    "name": "Thespian's Stage",
+    "types": ["land"],
+    "text": "{T}: Add {C}. {2}, {T}: This land becomes a copy of target land, except it has this ability.",
+    "manaAbilities": { "c": { "produces": "C" } }
+}

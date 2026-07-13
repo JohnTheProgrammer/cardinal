@@ -158,6 +158,13 @@ export interface MtgCardDef {
     /** Cycling {N} (CR 702.29): discard this card from hand for its cycling
      *  cost, put a draw ability on the stack. Dispatched via CYCLE_CARD. */
     cycling?: { cost: string; search?: { subtypes: string[] } };
+    /** "When you cycle this card, …" (CR 702.29e — Vizier of Tumbling Sands).
+     *  Minted by the CYCLE_CARD chokepoint beside the cycling_draw ability:
+     *  `abilityKey` names the card's lifted ability; `aimChoiceKey` (optional)
+     *  makes it a TARGETED trigger — minted `targetsPending` with the card's
+     *  named aim choice posted, skipped entirely on an empty target universe
+     *  (the empty-universe-skip discipline). */
+    cycleTrigger?: { abilityKey: string; aimChoiceKey?: string };
     /** Miracle (CR 702.94): the FIRST card you draw each turn, if it has a
      *  miracle cost, may be revealed. If it is, a triggered ability allows it
      *  to be cast for that cost. Modeled via an `alternateCosts.miracle` entry
@@ -340,6 +347,19 @@ export interface MtgCardDef {
      *  targetStackSpell while the card is on the stack (Hexing Squelcher, before
      *  its battlefield static exists). */
     uncounterable?: boolean;
+    /** "Spells can't be countered" — EVERY spell, either side (Lier). A
+     *  battlefield static scanned by targetStackSpell, abilitiesLost-gated. */
+    spellsCantBeCountered?: boolean;
+    /** "Each instant and sorcery card in your graveyard has flashback [its
+     *  mana cost]" (Lier) — a standing graveyard-cast grant: the ladder offers
+     *  method 'lier_flashback' at the printed mana cost, destination EXILE
+     *  (CR 702.34a). Battlefield presence-scan, abilitiesLost-gated. */
+    grantsInstantSorceryFlashback?: boolean;
+    /** "You may cast spells from your hand without paying their mana costs"
+     *  (Omniscience) — computeCastCost zeroes the MANA half of a default-method
+     *  cast from the controller's hand. DIVERGENCE: modeled as always-free (the
+     *  "may" to pay the real cost instead is not offered). */
+    freeHandCasts?: boolean;
     /** "Spells you control can't be countered" — a battlefield static (Hexing
      *  Squelcher): targetStackSpell rejects countering any spell whose
      *  controller controls a permanent with this flag. */
@@ -551,6 +571,17 @@ export interface MtgCardDef {
         state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
         casterId: string,
         card: MtgCardInstance
+    ) => string | null;
+    /** Rule-changing static: while this permanent is on the battlefield, may
+     *  veto another player's ACTIVATE_ABILITY announcement (Grand Abolisher's
+     *  your-turn lock on artifact/creature/enchantment abilities). Return the
+     *  rejection message or null. Consulted by the ACTIVATE_ABILITY guard;
+     *  silenced by abilitiesLost. Mana abilities are NOT consulted (divergence
+     *  noted on the card). */
+    prohibitActivate?: (
+        state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+        actorId: string,
+        source: MtgCardInstance
     ) => string | null;
     /** Elspeth, Storm Slayer: tokens created under your control are doubled
      *  (consulted by mintCreatureTokens — the token chokepoint). */
@@ -1372,6 +1403,10 @@ export interface MtgCounters {
      *  controller. */
     monarch: string;
     consecutive_passes: number;
+    /** "End the turn" (CR 728 — Ultima): when true, every step's shouldAdvance
+     *  fast-forwards (no priority, no turn-based combat choices) until CLEANUP,
+     *  whose onEnter resets it — the central-chokepoint reset (state law). */
+    end_turn_requested: boolean;
     /** Lands played this turn (the one-land-per-turn rule). Reset at untap. */
     lands_played_this_turn: Record<string, number>;
     /** Latched when a player attempted to draw from an empty library — the

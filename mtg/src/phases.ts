@@ -181,7 +181,9 @@ export const mtgPhases: MtgDsl['phases'] = {
             // priority = active) runs only AFTER the choice resolves.
             onEnter: (state) => [
                 ...(manaStep.onEnter?.(state) ?? []),
-                ...postChoice(state, 'declare_attackers', state.turnState.activePlayerId!, {}, 'combat'),
+                // An ended turn (CR 728) skips the turn-based declaration.
+                ...(state.counters.end_turn_requested === true ? []
+                    : postChoice(state, 'declare_attackers', state.turnState.activePlayerId!, {}, 'combat')),
             ],
             // CR 508.8: with no attacking creature once this step ends, skip the
             // declare-blockers and both combat-damage steps → straight to end of
@@ -203,7 +205,9 @@ export const mtgPhases: MtgDsl['phases'] = {
                 const defender = state.players.find(p => p !== state.turnState.activePlayerId);
                 return [
                     ...(manaStep.onEnter?.(state) ?? []),
-                    ...(defender ? postChoice(state, 'declare_blockers', defender, {}, 'combat') : []),
+                    // An ended turn (CR 728) skips the turn-based declaration.
+                    ...(defender && state.counters.end_turn_requested !== true
+                        ? postChoice(state, 'declare_blockers', defender, {}, 'combat') : []),
                 ];
             },
         },
@@ -349,6 +353,10 @@ export const mtgPhases: MtgDsl['phases'] = {
             onEnter: (state) => {
                 const actions: GameAction[] = [];
                 const active = state.turnState.activePlayerId!;
+                // "End the turn" consumed — cleanup is the reset chokepoint.
+                if (state.counters.end_turn_requested === true) {
+                    actions.push(modifyCounter({ counterId: 'end_turn_requested', operation: 'set', value: false }));
+                }
                 // Tamiyo's emblem: a permanent player-anchored 'no_max_hand'
                 // permission row lifts the limit entirely (CR 402.2).
                 const noMax = (state.effects ?? []).some(e =>
