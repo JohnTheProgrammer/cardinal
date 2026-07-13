@@ -1261,6 +1261,7 @@ export class MtgChoiceOverlay extends Container {
       lbl.anchor.set(0.5); lbl.position.set(120, y); this.addChild(lbl);
       row.cards.forEach((card, ci) => {
         const sprite = new MtgCardSprite(card, cardDefOf(card.entityId));
+        this.builtSprites.push(sprite); // lazy-art refresh tracking (EVERY construction site)
         sprite.scale.set(0.55);
         sprite.position.set(280 + ci * (MTG_CARD_W * 0.55 + 16), y);
         sprite.eventMode = 'static'; sprite.cursor = 'pointer';
@@ -1398,6 +1399,7 @@ export class MtgChoiceOverlay extends Container {
   private previewCardAt(inst: MtgCardInstance, cx: number, label: string): void {
     const cy = STAGE_H / 2 + 20;
     const sprite = new MtgCardSprite(inst, cardDefOf(inst.entityId));
+    this.builtSprites.push(sprite); // lazy-art refresh tracking (EVERY construction site)
     sprite.scale.set(0.95);
     sprite.position.set(cx, cy);
     this.addChild(sprite);
@@ -1653,6 +1655,7 @@ export class MtgChoiceOverlay extends Container {
       const gap = Math.max(0.28 * MTG_CARD_W * scale,
         Math.min(170 * scale + 10, (1460 - MTG_CARD_W * scale) / Math.max(1, inRow - 1 || 1))); // wide spread (batch 5 A)
       const sprite = new MtgCardSprite(pick.card, cardDefOf(pick.card.entityId), this.faceArt(pick.card));
+      this.builtSprites.push(sprite); // lazy-art refresh tracking (EVERY construction site)
       sprite.scale.set(scale);
       sprite.zIndex = i; // fan order; hover (wirePick) floats to front
       sprite.position.set(STAGE_W / 2 + (col - (inRow - 1) / 2) * gap, topY + row * rowGap);
@@ -1742,6 +1745,7 @@ export class MtgChoiceOverlay extends Container {
         const row = Math.floor(i / perRow);
         const col = i % perRow;
         const sprite = new MtgCardSprite(pick.card, cardDefOf(pick.card.entityId), this.faceArt(pick.card));
+        this.builtSprites.push(sprite); // lazy-art refresh tracking (EVERY construction site)
         sprite.scale.set(scale);
         sprite.position.set(
           STAGE_W / 2 + (col - (perRow - 1) / 2) * gapX,
