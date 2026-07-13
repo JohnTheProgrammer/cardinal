@@ -1,8 +1,20 @@
 {
     "id": "unholy_annex_ritual_chamber",
     "name": "Unholy Annex // Ritual Chamber",
-    "types": ["enchantment"],
+    "types": [
+        "enchantment"
+    ],
     "manaCost": "2B",
-    "text": "Unholy Annex — At the beginning of your end step, draw a card. If you control a Demon, each opponent loses 2 life and you gain 2 life. Otherwise, you lose 2 life. Ritual Chamber ({3}{B}{B}, unlock as a sorcery) — When you unlock this door, create a 6/6 black Demon creature token with flying.",
-    "subtypes": ["Room"]
+    "text": "Unholy Annex // Ritual Chamber \u2014 a Room: cast either door ({2}{B} Unholy Annex / {3}{B}{B} Ritual Chamber); unlock the other as a sorcery for its cost. Unholy Annex: At the beginning of your end step, draw a card. If you control a Demon, each opponent loses 2 life and you gain 2 life. Otherwise, you lose 2 life. Ritual Chamber: When you unlock this door, create a 6/6 black Demon creature token with flying.",
+    "subtypes": [
+        "Room"
+    ],
+    "alternateCosts": {
+        "chamber": {
+            "name": "Ritual Chamber {3}{B}{B} \u2014 the Demon door",
+            "cost": {
+                "mana": "3BB"
+            }
+        }
+    }
 }

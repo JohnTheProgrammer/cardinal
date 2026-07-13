@@ -1,10 +1,11 @@
 /** Bespoke hooks for thespians_stage (data half in card.json) — the
- *  shifting_woodland transformTo shape, PERMANENT (no revertTo stamp).
- *  DIVERGENCE: "except it has this ability" is dropped — once copied, the
- *  Stage is fully the copied land and cannot re-copy. The deck's line
- *  (copy Lotus Field once) never re-copies. transformTo preserves the
- *  instance id, so the copy does NOT re-trigger ETBs (CR 707.9 — a copy
- *  effect isn't an entry; Lotus Field's sacrifice-two does not re-fire). */
+ *  shifting_woodland transformTo shape, PERMANENT (no revertTo stamp), with
+ *  the printed "except it has this ability" rider: the retainedAbilityFrom
+ *  stamp keeps this copy ability on the copied instance (the retained-
+ *  ability lane in ACTIVATE_ABILITY), so a copied Stage can copy again.
+ *  transformTo preserves the instance id, so the copy does NOT re-trigger
+ *  ETBs (CR 707.9 — a copy effect isn't an entry; Lotus Field's
+ *  sacrifice-two does not re-fire). */
 import { findEntity, getCardBehavior } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
 import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields } from '../../types.js';
@@ -26,7 +27,12 @@ export const abilities: NonNullable<MtgCardDef['abilities']> = {
             const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, source);
             const targetLoc = targets[0] ? findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targets[0]) : null;
             if (!loc || loc.fieldName !== 'battlefield' || !targetLoc || targetLoc.fieldName !== 'battlefield') return [];
-            return transformTo(state, source, (targetLoc.entity as MtgCardInstance).entityId);
+            // "except it has this ability": the copied instance retains the
+            // Stage's own copy ability (the retained-ability lane) — carried
+            // THROUGH transformTo (a sibling stamp would be clobbered by its
+            // snapshot rebuild).
+            return transformTo(state, source, (targetLoc.entity as MtgCardInstance).entityId,
+                { extraCounters: { retainedAbilityFrom: 'thespians_stage' } });
         },
     },
 };

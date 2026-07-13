@@ -213,7 +213,11 @@ export interface MtgCardDef {
          *  `activations_<key>` counter (cleanup-swept, like stack abilities).
          *  Never auto-planned (a once-per-turn resource, like exhaust). */
         oncePerTurn?: boolean;
-        restriction?: 'creature' | 'artifact' | 'legendary';
+        restriction?: 'creature' | 'artifact' | 'legendary'
+            /** Cavern of Souls: spendable only on creature spells of the
+             *  SOURCE's counters.chosenType; floats into the typed pool
+             *  tagged with that type; any spend stamps cantBeCountered. */
+            | 'chosenType';
         /** Haste rider (Arena of Glory): the produced mana goes to the
          *  `floating_mana_haste` pool. Unlike `restriction`, it is NOT a
          *  spend gate — the mana pays for anything — but if it is spent on a
@@ -355,10 +359,10 @@ export interface MtgCardDef {
      *  method 'lier_flashback' at the printed mana cost, destination EXILE
      *  (CR 702.34a). Battlefield presence-scan, abilitiesLost-gated. */
     grantsInstantSorceryFlashback?: boolean;
-    /** "You may cast spells from your hand without paying their mana costs"
-     *  (Omniscience) — computeCastCost zeroes the MANA half of a default-method
-     *  cast from the controller's hand. DIVERGENCE: modeled as always-free (the
-     *  "may" to pay the real cost instead is not offered). */
+    /** "You MAY cast spells from your hand without paying their mana costs"
+     *  (Omniscience) — offered as the OPTIONAL casting method 'omniscience'
+     *  (enumCastShapes adds the shape; computeCastCost prices it at zero mana
+     *  from the controller's hand). The normal-cost cast stays available. */
     freeHandCasts?: boolean;
     /** "Spells you control can't be countered" — a battlefield static (Hexing
      *  Squelcher): targetStackSpell rejects countering any spell whose
@@ -1369,6 +1373,11 @@ export interface MtgCounters {
      *  emptied with the main pool. Generalize to a keyed record when a SECOND
      *  restriction kind appears — not before. */
     floating_mana_restricted: Record<string, string>;
+    /** Cavern of Souls' typed pool: comma-joined `Type:symbols` entries
+     *  (e.g. "Human:UB,Goblin:R"). Spendable only on a creature spell of the
+     *  named type; any spend stamps cantBeCountered on the spell. Emptied by
+     *  the step-boundary sweep with the other pools. */
+    floating_mana_typed: Record<string, string>;
     /** Artifact-spells-only mana (Mishra's Workshop) — the second keyed
      *  restricted pool; payPools drains applicable pools most-restricted
      *  first. */

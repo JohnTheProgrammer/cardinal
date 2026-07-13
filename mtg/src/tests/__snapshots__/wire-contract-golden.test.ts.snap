@@ -146,6 +146,10 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
         "player_1": "",
         "player_2": "",
       },
+      "floating_mana_typed": {
+        "player_1": "",
+        "player_2": "",
+      },
       "game_over": false,
       "health": {
         "player_1": 20,
@@ -579,6 +583,10 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
         "player_1": "",
         "player_2": "",
       },
+      "floating_mana_typed": {
+        "player_1": "",
+        "player_2": "",
+      },
       "game_over": false,
       "health": {
         "player_1": 20,
@@ -1009,6 +1017,10 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
       "player_2": "",
     },
     "floating_mana_restricted": {
+      "player_1": "",
+      "player_2": "",
+    },
+    "floating_mana_typed": {
       "player_1": "",
       "player_2": "",
     },

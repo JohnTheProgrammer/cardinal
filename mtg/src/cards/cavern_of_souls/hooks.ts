@@ -1,11 +1,10 @@
 /** Bespoke hooks for cavern_of_souls (data half in card.json): the as-enters
  *  type choice (entry-posted — the shockland atomicity model) storing
- *  counters.chosenType; five creature-restricted any-color mana keys gated on
- *  the choice. DIVERGENCES (text states implemented behavior): the colored
- *  mana is restricted to CREATURE spells (existing creature pool), not
- *  chosen-type spells only; pre-floated cavern mana loses the uncounterable
- *  rider (pools carry no provenance) — the auto-payment plan path, i.e. the
- *  normal way to cast, carries it (payAndTap's typedUncounterableMana scan). */
+ *  counters.chosenType; five 'chosenType'-restricted any-color mana keys
+ *  gated on the choice. The typed pool (floating_mana_typed, a Type:symbols
+ *  CSV) is spendable ONLY on creature spells of the chosen type, and ANY
+ *  spend — floated or plan-tapped — stamps cantBeCountered (the payment
+ *  executor's typed-pool arm). Strict per the printed card. */
 import { findEntity, getCardBehavior } from '@cardinal/engine/engine/index.js';
 import { modifyEntityCounter } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
@@ -57,7 +56,7 @@ export const choices: NonNullable<MtgCardDef['choices']> = {
 
 import type { MtgCardInstance } from '../../types.js';
 const gated = {
-    restriction: 'creature' as const,
+    restriction: 'chosenType' as const,
     availableIf: (_s: unknown, perm: MtgCardInstance) => typeof perm.counters?.chosenType === 'string',
 };
 

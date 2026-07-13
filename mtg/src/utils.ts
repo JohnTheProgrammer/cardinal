@@ -1160,6 +1160,20 @@ export function computeCastCost(
     } else if (method === 'lier_flashback') {
         // Lier's blanket flashback: the card's own printed mana cost.
         mana = behavior.manaCost ?? '';
+    } else if (method === 'omniscience') {
+        // "You MAY cast spells from your hand without paying their mana
+        // costs" — an OPTIONAL method (the normal-cost cast stays offered):
+        // legal only from the caster's own hand while they control a
+        // freeHandCasts permanent. Zeroes the mana half; additional/optional
+        // components and tax statics below still apply (CR 601.2f).
+        if (!(state.fields.hand[casterId] || []).some(c => c.id === card.id)) {
+            return `'${card.name}' can only be cast via Omniscience from your hand.`;
+        }
+        if (!(state.fields.battlefield[casterId] || []).some(c =>
+            c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).freeHandCasts === true)) {
+            return `You control no permanent allowing free casts from hand.`;
+        }
+        mana = '';
     } else if (method === 'breach') {
         // Underworld Breach's blanket escape: own mana cost + exile three
         // other cards from your graveyard. Zone legality is the guard's check.
@@ -1197,19 +1211,6 @@ export function computeCastCost(
     const penalty = card.counters?.costPenalty as number | undefined;
     if (penalty !== undefined && penalty > 0) {
         mana = addCosts(mana, String(penalty));
-    }
-
-    // Omniscience: a default-method cast from YOUR OWN HAND is mana-free
-    // while you control a freeHandCasts permanent. Zeroes only the mana half
-    // — additional/optional cost components below still apply. Checked before
-    // the tax fold (a freed cast has no cost for the tax to raise... but taxes
-    // are ADDED costs, so they still land per CR 601.2f — fold order keeps
-    // Thalia + Omniscience = {1}).
-    if (method === 'default'
-        && (state.fields.hand[casterId] || []).some(c => c.id === card.id)
-        && (state.fields.battlefield[casterId] || []).some(c =>
-            c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).freeHandCasts === true)) {
-        mana = '';
     }
 
     // Standing tax statics (Thalia: "Noncreature spells cost {1} more to
@@ -3748,7 +3749,13 @@ export function gainControl(
 export function transformTo(
     state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
     id: string,
-    newTemplateId: string
+    newTemplateId: string,
+    opts: {
+        /** Counters merged over the snapshot's — a SIBLING modifyEntityCounter
+         *  in the same batch would be clobbered by this placeEntity's stale
+         *  snapshot read (Thespian's Stage's retainedAbilityFrom stamp). */
+        extraCounters?: Record<string, number | boolean | string>;
+    } = {}
 ): GameAction[] {
     const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, id);
     if (!loc) return [];
@@ -3765,7 +3772,8 @@ export function transformTo(
                 id, entityId: newTemplateId, name: behavior.name, types: behavior.types,
                 ...(inst.owner !== undefined ? { owner: inst.owner } : {}),
                 ...(inst.isToken === true ? { isToken: true } : {}),
-                ...(inst.counters !== undefined ? { counters: { ...inst.counters } } : {}),
+                ...(inst.counters !== undefined || opts.extraCounters !== undefined
+                    ? { counters: { ...(inst.counters ?? {}), ...(opts.extraCounters ?? {}) } } : {}),
             } as { id: string; entityId: string } & Record<string, unknown>,
             toField: zoneField, ...(loc.playerId != null ? { toPlayerId: loc.playerId } : {}),
         }),
@@ -4424,6 +4432,9 @@ export function emptyManaPools(state: GameState<MtgCounters, MtgFields, MtgCardD
         if ((state.counters.floating_mana_restricted[p] ?? '') !== '') {
             actions.push(modifyCounter({ counterId: 'floating_mana_restricted', playerId: p, operation: 'set', value: '' }));
         }
+        if ((state.counters.floating_mana_typed[p] ?? '') !== '') {
+            actions.push(modifyCounter({ counterId: 'floating_mana_typed', playerId: p, operation: 'set', value: '' }));
+        }
         if ((state.counters.floating_mana_artifact[p] ?? '') !== '') {
             actions.push(modifyCounter({ counterId: 'floating_mana_artifact', playerId: p, operation: 'set', value: '' }));
         }
@@ -4476,14 +4487,33 @@ export const manaStep: Pick<
  * emit the plan's taps as part of payment. Null = genuinely unpayable.
  */
 export interface ManaTapPlan {
-    taps: { permanentId: string; abilityKey?: string; produces: string; restricted: boolean; restriction?: 'creature' | 'artifact' | 'legendary' }[];
+    taps: { permanentId: string; abilityKey?: string; produces: string; restricted: boolean; restriction?: 'creature' | 'artifact' | 'legendary' | 'chosenType' }[];
+}
+
+/** Parse the typed pool CSV ("Human:UB,Goblin:R") into entries. */
+export function parseTypedPool(csv: string): { type: string; symbols: string }[] {
+    return csv.split(',').filter(Boolean).map(e => {
+        const i = e.indexOf(':');
+        return { type: e.slice(0, i), symbols: e.slice(i + 1) };
+    }).filter(e => e.symbols.length > 0);
+}
+
+/** Serialize typed-pool entries back to the CSV (empty entries dropped). */
+export function serializeTypedPool(entries: { type: string; symbols: string }[]): string {
+    return entries.filter(e => e.symbols.length > 0).map(e => `${e.type}:${e.symbols}`).join(',');
+}
+
+/** The symbols in `csv` spendable on a spell with `subtypes` — the Cavern
+ *  gate: only entries whose type the spell carries. */
+export function eligibleTypedMana(csv: string, subtypes: readonly string[]): string {
+    return parseTypedPool(csv).filter(e => subtypes.includes(e.type)).map(e => e.symbols).join('');
 }
 
 export function planManaPayment(
     state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
     playerId: string,
     cost: string,
-    opts: { forCreatureSpell?: boolean; forArtifactSpell?: boolean; forLegendarySpell?: boolean; forSpell?: boolean; excludeSourceId?: string;
+    opts: { forCreatureSpell?: boolean; forArtifactSpell?: boolean; forLegendarySpell?: boolean; forSubtypes?: readonly string[]; forSpell?: boolean; excludeSourceId?: string;
         /** Manual-payment mode (full-control cast, batch 6 C): plan from the
          *  FLOATING POOLS ONLY — never auto-tap a source. A null plan then
          *  means "the float doesn't cover it yet", which is exactly the
@@ -4524,11 +4554,13 @@ export function planManaPayment(
     // through payPools with exact per-pool remainders).
     const restrictedPool = [
         ...(forCreature ? (state.counters.floating_mana_restricted[playerId] ?? '').split('') : []),
+        // Cavern's typed pool: only symbols whose type the spell carries.
+        ...(forCreature ? eligibleTypedMana(state.counters.floating_mana_typed[playerId] ?? '', opts.forSubtypes ?? []).split('') : []),
         ...(forArtifact ? (state.counters.floating_mana_artifact[playerId] ?? '').split('') : []),
         ...(forLegendary ? (state.counters.floating_mana_legendary[playerId] ?? '').split('') : []),
     ].filter(Boolean);
 
-    interface Source { permanentId: string; penalty: number; options: { abilityKey?: string; produces: string; restricted: boolean; restriction?: 'creature' | 'artifact' | 'legendary' }[] }
+    interface Source { permanentId: string; penalty: number; options: { abilityKey?: string; produces: string; restricted: boolean; restriction?: 'creature' | 'artifact' | 'legendary' | 'chosenType' }[] }
     // Utility penalty: among sources that pay a requirement EQUALLY WELL, prefer
     // a plain land over one whose tap costs the board something else. Tapping a
     // creature (a creature-land that's been animated, a mana-dork) spends a
@@ -4567,6 +4599,10 @@ export function planManaPayment(
             if (restriction === 'creature' && !forCreature) continue;
             if (restriction === 'artifact' && !forArtifact) continue;
             if (restriction === 'legendary' && !forLegendary) continue;
+            // Cavern: its colored mana pays only for a creature spell OF THE
+            // SOURCE'S chosen type.
+            if (restriction === 'chosenType'
+                && !(forCreature && (opts.forSubtypes ?? []).includes(perm.counters?.chosenType as string))) continue;
             const produces = mode.producesDynamic ? mode.producesDynamic(state, playerId) : mode.produces;
             if (produces.length === 0) continue; // a dry Cradle taps for nothing
             // 'tap' is the producesMana shorthand — ACTIVATE_MANA_ABILITY resolves it with
@@ -4667,7 +4703,7 @@ export function couldCastAfterTapping(
         const behavior = getCardBehavior(getMtgDsl(), card);
         if (!behavior.validateCast) continue;
         if (behavior.validateCast(state, card, playerId) !== true) continue;
-        if (planManaPayment(state, playerId, castingCost(state, card, playerId), { forSpell: true, forCreatureSpell: behavior.types.includes('creature') })) return true;
+        if (planManaPayment(state, playerId, castingCost(state, card, playerId), { forSpell: true, forCreatureSpell: behavior.types.includes('creature'), forSubtypes: behavior.subtypes ?? [] })) return true;
     }
     return false;
 }

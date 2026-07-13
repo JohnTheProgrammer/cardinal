@@ -126,6 +126,7 @@ export const mtgDsl: MtgDsl = {
         { id: 'priority', name: 'Priority', type: 'player', initialValue: '', perPlayer: false },
         { id: 'floating_mana', name: 'Floating Mana', type: 'string', initialValue: '', perPlayer: true },
         { id: 'floating_mana_restricted', name: 'Floating Mana (creature spells only)', type: 'string', initialValue: '', perPlayer: true },
+        { id: 'floating_mana_typed', name: 'Floating Mana (chosen-type creature spells only, uncounterable rider)', type: 'string', initialValue: '', perPlayer: true },
         { id: 'floating_mana_artifact', name: 'Floating Mana (artifact spells only)', type: 'string', initialValue: '', perPlayer: true },
         { id: 'floating_mana_legendary', name: 'Floating Mana (legendary spells only)', type: 'string', initialValue: '', perPlayer: true },
         { id: 'floating_mana_combat', name: 'Combat-Persistent Mana', type: 'string', initialValue: '', perPlayer: true },

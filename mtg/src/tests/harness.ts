@@ -61,6 +61,7 @@ export function makeState(opts: {
             priority: opts.priority ?? active,
             floating_mana: opts.floating ?? { player_1: '', player_2: '' },
             floating_mana_restricted: { player_1: '', player_2: '' },
+            floating_mana_typed: { player_1: '', player_2: '' },
             floating_mana_artifact: { player_1: '', player_2: '' },
             floating_mana_legendary: { player_1: '', player_2: '' },
             floating_mana_combat: { player_1: '', player_2: '' },

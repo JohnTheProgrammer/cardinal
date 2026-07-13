@@ -335,6 +335,41 @@ describe('Graveyard Trespasser — ward-discard and the graveyard plunder', () =
 });
 
 describe('Unholy Annex // Ritual Chamber — the Room', () => {
+    it('cast as the CHAMBER door: the Demon arrives, but the Annex tithe stays locked', () => {
+        let s = makeState({
+            floating: { player_1: 'CCCBB', player_2: '' },
+            hand: { player_1: [mtgCard('ua', 'unholy_annex_ritual_chamber')], player_2: [] },
+            deck: { player_1: [mtgCard('d1', 'island'), mtgCard('d2', 'swamp')], player_2: [mtgCard('e1', 'island'), mtgCard('e2', 'island')] },
+        });
+        s = cast(s, 'player_1', 'ua', { method: 'chamber' });
+        expect(s.fields.battlefield.player_1!.some(c => c.entityId === 'demon_token')).toBe(true);
+        s = passUntil(s, 'end');
+        s = drainStack(s);
+        // Annex door locked: no draw, no tithe — even with a Demon out.
+        expect(s.fields.hand.player_1!).toHaveLength(0);
+        expect(s.counters.health.player_1).toBe(20);
+        expect(s.counters.health.player_2).toBe(20);
+    });
+
+    it('the other door unlocks later for its printed cost', () => {
+        let s = makeState({
+            floating: { player_1: 'CCCBB', player_2: '' },
+            hand: { player_1: [mtgCard('ua', 'unholy_annex_ritual_chamber')], player_2: [] },
+            deck: { player_1: [mtgCard('d1', 'island'), mtgCard('d2', 'swamp')], player_2: [mtgCard('e1', 'island'), mtgCard('e2', 'island')] },
+        });
+        s = cast(s, 'player_1', 'ua', { method: 'chamber' });
+        s = { ...s, counters: { ...s.counters, floating_mana: { ...s.counters.floating_mana, player_1: 'CCB' } } };
+        const r = act(s, 'ACTIVATE_ABILITY', 'player_1', { sourceId: 'ua', abilityKey: 'unlock_annex' });
+        if (r.error) throw new Error(r.error);
+        s = drainStack(r.state);
+        s = passUntil(s, 'end');
+        s = drainStack(s);
+        // Both doors open + the Demon: draw AND drain.
+        expect(s.fields.hand.player_1!.map(c => c.id)).toContain('d1');
+        expect(s.counters.health.player_2).toBe(18);
+        expect(s.counters.health.player_1).toBe(22);
+    });
+
     it('end step without a Demon: draw a card and lose 2 life', () => {
         let s = makeState({
             floating: { player_1: 'CCB', player_2: '' },

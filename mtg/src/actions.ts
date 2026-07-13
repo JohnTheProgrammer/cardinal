@@ -8,7 +8,7 @@ import {
 import { modifyCounter, moveEntity, placeEntity } from './writes.js';
 import { MtgInstanceCounters, MtgCostComponents, MtgCardDef, MtgAbilityDef, MtgChoiceDef, MtgEntityDef, MtgCardInstance, MtgEntityInstance, abilityTemplateId, choiceTemplateId, preparedSpellTemplateId, cardKind, PERMANENT_TYPES, isPermanentType, isPermanent, MtgCounters, MtgFields } from './types.js';
 import { MtgDsl, getMtgDsl } from './dsl-ref.js';
-import { payMana, payTwoPools, planManaPayment, impulsePlayableCard, resolveManaAbility, resolveManaCost, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, computeCastCost, CastCostQuote, MTG_PAYMENT_KINDS, chosenOptions, chosenOptionTargets, chosenMethod, cardColors, gainLife, controlsAnySubtype, graveyardCastPermission, grantedCastActive, stampDeferredCast, manaOptionsFor, graftDonorTemplates, isGraftRecipient, spendAnyColorForAbility, spendAsAnyColor, isCreatureNow, currentSubtypes, currentTypes, transformTo, castProhibitionError, MTG_LIVE_FIELDS, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, activateProhibitionError, landDropAllowance, canPlayLandsFromGraveyard, availableGraveyardRecast, availableGraveyardRecasters, availableGraveyardLandRecaster, controlsLibraryTopCaster, exileOnDeathEffect, mintAbilityOnStack, postChoice, postUginColoredExile, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefield, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, mintSpellCopiesOnStack, becomeMonarch, planAndPay, wardChallenges, payPools, foldAbilityCostReduction, manaValue, protectionColors, sorcerySpeed, priorityPhase, priorityAction, stackPriorityAction, emptyManaPools, manaStep } from './utils.js';
+import { payMana, payTwoPools, planManaPayment, impulsePlayableCard, resolveManaAbility, resolveManaCost, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, computeCastCost, CastCostQuote, MTG_PAYMENT_KINDS, chosenOptions, chosenOptionTargets, chosenMethod, cardColors, gainLife, controlsAnySubtype, graveyardCastPermission, grantedCastActive, stampDeferredCast, manaOptionsFor, graftDonorTemplates, isGraftRecipient, spendAnyColorForAbility, spendAsAnyColor, isCreatureNow, currentSubtypes, currentTypes, transformTo, castProhibitionError, MTG_LIVE_FIELDS, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, activateProhibitionError, landDropAllowance, canPlayLandsFromGraveyard, availableGraveyardRecast, availableGraveyardRecasters, availableGraveyardLandRecaster, controlsLibraryTopCaster, exileOnDeathEffect, mintAbilityOnStack, postChoice, postUginColoredExile, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefield, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, mintSpellCopiesOnStack, becomeMonarch, planAndPay, wardChallenges, payPools, foldAbilityCostReduction, manaValue, parseTypedPool, serializeTypedPool, eligibleTypedMana, protectionColors, sorcerySpeed, priorityPhase, priorityAction, stackPriorityAction, emptyManaPools, manaStep } from './utils.js';
 
 /**
  * How a confirmed MTG hit lands (the `applyDamageDealt` policy for the shared
@@ -359,6 +359,17 @@ function enumCastShapes(
             shapes.push({ cardId: card.id, targets: [], options: [key] });
         }
     }
+    // Omniscience (freeHandCasts): a hand card ALSO offers the free method
+    // beside its normal-cost shapes — the printed "may" is a real choice.
+    if ((state.fields.battlefield[pid] || []).some(c =>
+        c.counters?.abilitiesLost !== true && getCardBehavior(getMtgDsl(), c).freeHandCasts === true)
+        && (state.fields.hand[pid] || []).some(c => c.id === card.id)) {
+        if (behavior.validateTargets) {
+            for (const t of universe) shapes.push({ cardId: card.id, targets: [t], method: 'omniscience' });
+        } else {
+            shapes.push({ cardId: card.id, targets: [], method: 'omniscience' });
+        }
+    }
     // Casting-method shapes: one representative payment per alternate cost
     // (availability/payability is the guard's call — over-proposing is fine).
     for (const [key, alt] of Object.entries(behavior.alternateCosts ?? {})) {
@@ -705,6 +716,9 @@ function payAndTap(
     const pool = state.counters.floating_mana[pid] ?? '';
     const restrictedPool = isCreature
         ? (state.counters.floating_mana_restricted[pid] ?? '') : '';
+    // Cavern's typed pool: symbols whose type this creature spell carries.
+    const typedCsv = state.counters.floating_mana_typed[pid] ?? '';
+    const typedPool = isCreature ? eligibleTypedMana(typedCsv, behavior.subtypes ?? []) : '';
     const artifactPool = isArtifact
         ? (state.counters.floating_mana_artifact[pid] ?? '') : '';
     const legendaryPool = isLegendary
@@ -715,8 +729,9 @@ function payAndTap(
     const hastePool = state.counters.floating_mana_haste[pid] ?? '';
     // guard proved a plan exists; recompute it (same pure inputs →
     // same plan), tap its sources, and pay from the effective pools
-    const plan = planManaPayment(state, pid, cost, { forSpell: true, poolsOnly, forCreatureSpell: isCreature, forArtifactSpell: isArtifact, forLegendarySpell: isLegendary })!;
+    const plan = planManaPayment(state, pid, cost, { forSpell: true, poolsOnly, forCreatureSpell: isCreature, forArtifactSpell: isArtifact, forLegendarySpell: isLegendary, forSubtypes: behavior.subtypes ?? [] })!;
     let effectiveGeneral = pool;
+    let effectiveTyped = typedPool;
     let effectiveRestricted = restrictedPool;
     let effectiveArtifact = artifactPool;
     let effectiveLegendary = legendaryPool;
@@ -725,6 +740,7 @@ function payAndTap(
     for (const tap of plan.taps) {
         tapActions.push(modifyEntityCounter({ entityId: tap.permanentId, counterKey: 'tapped', operation: 'set', value: true }));
         if (tap.restriction === 'creature') effectiveRestricted += tap.produces;
+        else if (tap.restriction === 'chosenType') effectiveTyped += tap.produces;
         else if (tap.restriction === 'artifact') effectiveArtifact += tap.produces;
         else if (tap.restriction === 'legendary') effectiveLegendary += tap.produces;
         else effectiveGeneral += tap.produces;
@@ -736,11 +752,12 @@ function payAndTap(
             }
         }
     }
-    // Ordered pools, most-restricted first (payPools). Legendary is the
-    // narrowest (Delighted Halfling), then creature, artifact, then the
-    // ungated-but-tagged haste pool, then general.
-    const pools = payPools([effectiveLegendary, effectiveRestricted, effectiveArtifact, hastePool, effectiveGeneral], cost)!;
-    const paid = { legendary: pools[0]!, restricted: pools[1]!, artifact: pools[2]!, haste: pools[3]!, general: pools[4]! };
+    // Ordered pools, most-restricted first (payPools). Cavern's typed mana
+    // is the narrowest (one creature TYPE), then legendary (Delighted
+    // Halfling), then creature, artifact, then the ungated-but-tagged haste
+    // pool, then general.
+    const pools = payPools([effectiveTyped, effectiveLegendary, effectiveRestricted, effectiveArtifact, hastePool, effectiveGeneral], cost)!;
+    const paid = { typed: pools[0]!, legendary: pools[1]!, restricted: pools[2]!, artifact: pools[3]!, haste: pools[4]!, general: pools[5]! };
     const remaining = paid.general;
     // If haste-rider mana was spent on a creature spell, that
     // creature enters with haste until end of turn (stamped on the
@@ -749,12 +766,15 @@ function payAndTap(
     // Delighted Halfling: any spend of legendary-restricted mana on
     // this (necessarily legendary) spell makes it uncounterable.
     const legendarySpent = effectiveLegendary.length > paid.legendary.length;
+    // Cavern: any spend of chosen-type mana on this (necessarily matching)
+    // spell makes it uncounterable — floated or plan-tapped alike.
+    if (effectiveTyped.length > paid.typed.length) typedUncounterable = true;
     // Converge: distinct WUBRG colors among the mana actually
     // spent (multiset diff of the effective pools).
     const colorsSpentActions: GameAction[] = [];
     if (behavior.tracksColorsSpent) {
-        const before = (effectiveLegendary + effectiveRestricted + effectiveArtifact + effectiveGeneral).split('');
-        for (const ch of (paid.legendary + paid.restricted + paid.artifact + paid.general)) {
+        const before = (effectiveTyped + effectiveLegendary + effectiveRestricted + effectiveArtifact + effectiveGeneral).split('');
+        for (const ch of (paid.typed + paid.legendary + paid.restricted + paid.artifact + paid.general)) {
             const i = before.indexOf(ch);
             if (i !== -1) before.splice(i, 1);
         }
@@ -767,8 +787,34 @@ function payAndTap(
         colorsSpentActions.push(modifyEntityCounter({ entityId: cardId, counterKey: 'colorsSpent', operation: 'set', value: colors.size }));
         colorsSpentActions.push(modifyEntityCounter({ entityId: cardId, counterKey: 'pipsSpent', operation: 'set', value: spentColored.sort().join('') }));
     }
+    // Typed-pool writeback (Cavern): pool[0] was floatedEligible + plan-tap
+    // production; paid.typed is the surviving multiset. Survivors are
+    // attributed back to the FLOATED entries in order (max preservation);
+    // any overflow (unconsumed tap production) joins the first eligible
+    // entry. Ineligible entries (other types) are untouched.
+    const typedWriteback: GameAction[] = [];
+    if (isCreature && (typedPool !== '' || effectiveTyped.length > typedPool.length)) {
+        const entries = parseTypedPool(typedCsv);
+        const subtypes = behavior.subtypes ?? [];
+        let pot = paid.typed.split('');
+        for (const e of entries) {
+            if (!subtypes.includes(e.type)) continue;
+            const cap = e.symbols.length;
+            e.symbols = pot.splice(0, cap).join('');
+        }
+        if (pot.length > 0) {
+            const home = entries.find(e => subtypes.includes(e.type));
+            if (home) home.symbols += pot.join('');
+            else if (subtypes.length > 0) entries.push({ type: subtypes[0]!, symbols: pot.join('') });
+        }
+        const next = serializeTypedPool(entries);
+        if (next !== typedCsv) {
+            typedWriteback.push(modifyCounter({ counterId: 'floating_mana_typed', playerId: pid, operation: 'set', value: next }));
+        }
+    }
     const poolActions: GameAction[] = [
         modifyCounter({ counterId: 'floating_mana', playerId: pid, operation: 'set', value: remaining }),
+        ...typedWriteback,
         ...(restrictedPool !== paid.restricted
             ? [modifyCounter({ counterId: 'floating_mana_restricted', playerId: pid, operation: 'set', value: paid.restricted })]
             : []),
@@ -1218,6 +1264,7 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                     forCreatureSpell: behavior.types.includes('creature'),
                     forArtifactSpell: behavior.types.includes('artifact'),
                     forLegendarySpell: behavior.supertypes?.includes('Legendary') === true,
+                    forSubtypes: behavior.subtypes ?? [],
                 }) === null) {
                     return poolsOnly
                         ? `Cannot pay '${card.name}' cost '${castMana}' from floating mana alone — float the mana first (manual payment).`
@@ -1862,6 +1909,7 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                     ?? (execOptions['tap'] ? 'tap' : Object.keys(execOptions)[0]!);
                 const ability = execOptions[execKey]!;
                 const poolId = ability.restriction === 'creature' ? 'floating_mana_restricted'
+                    : ability.restriction === 'chosenType' ? 'floating_mana_typed'
                     : ability.restriction === 'artifact' ? 'floating_mana_artifact'
                     : ability.restriction === 'legendary' ? 'floating_mana_legendary'
                     : ability.hasteRider ? 'floating_mana_haste' : 'floating_mana';
@@ -1948,7 +1996,18 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                         bonus += b.add;
                     }
                 }
-                actions.push(modifyCounter({ counterId: poolId, playerId: pid, operation: 'set', value: pool + produced + bonus }));
+                if (poolId === 'floating_mana_typed') {
+                    // Cavern: the typed pool is a `Type:symbols` CSV keyed by
+                    // THIS source's chosen type — append under its entry.
+                    const chosen = (card.counters?.chosenType as string | undefined) ?? '';
+                    const entries = parseTypedPool(pool);
+                    const home = entries.find(e => e.type === chosen);
+                    if (home) home.symbols += produced + bonus;
+                    else entries.push({ type: chosen, symbols: produced + bonus });
+                    actions.push(modifyCounter({ counterId: poolId, playerId: pid, operation: 'set', value: serializeTypedPool(entries) }));
+                } else {
+                    actions.push(modifyCounter({ counterId: poolId, playerId: pid, operation: 'set', value: pool + produced + bonus }));
+                }
                 return actions;
             },
         },
@@ -2548,6 +2607,28 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                             out.push({ type: 'ACTIVATE_ABILITY', playerId, payload: { sourceId: perm.id, abilityKey, targets: [], ...xPayload, ...payWrap } });
                         }
                     }
+                    // Retained ability ("except it has this ability"): a
+                    // permanent stamped retainedAbilityFrom offers that
+                    // template's abilities under grantedFrom (a copied Stage
+                    // can copy again).
+                    const retainedFrom = perm.counters?.retainedAbilityFrom as string | undefined;
+                    if (retainedFrom !== undefined && retainedFrom !== perm.entityId) {
+                        for (const [abilityKey, ab] of Object.entries(getMtgDsl().cards?.[retainedFrom]?.abilities ?? {})) {
+                            if (ab.activated === false) continue;
+                            const template = getMtgDsl().cards?.[abilityTemplateId(retainedFrom, abilityKey)];
+                            if (!template) continue;
+                            const payRetained = representativeAbilityPayment(state, playerId, template, perm.id);
+                            if (payRetained === null) continue;
+                            const payWrapR = Object.keys(payRetained).length > 0 ? { payment: payRetained } : {};
+                            if (template.validateTargets) {
+                                for (const t of enumTargetUniverse(state)) {
+                                    out.push({ type: 'ACTIVATE_ABILITY', playerId, payload: { sourceId: perm.id, abilityKey, grantedFrom: retainedFrom, targets: [t], ...payWrapR } });
+                                }
+                            } else {
+                                out.push({ type: 'ACTIVATE_ABILITY', playerId, payload: { sourceId: perm.id, abilityKey, grantedFrom: retainedFrom, targets: [], ...payWrapR } });
+                            }
+                        }
+                    }
                     // Graft (graftsExiledAbilities): a recipient permanent also
                     // offers the (non-mana) activated abilities of the donor
                     // cards, resolved against the DONOR's template. Mana abilities
@@ -2596,11 +2677,17 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                 // the RECIPIENT stays the source (its taps, colors, counters gate).
                 const grantedFrom = action.payload?.grantedFrom as string | undefined;
                 if (grantedFrom !== undefined) {
-                    if (!isGraftRecipient(state, source, pid)) {
-                        return `'${source.name}' is not a creature you control with a +1/+1 counter.`;
-                    }
-                    if (!graftDonorTemplates(state, pid).includes(grantedFrom)) {
-                        return `'${grantedFrom}' is not a card exiled with a graft-source you control.`;
+                    // Retained ability ("except it has this ability" — a copied
+                    // Thespian's Stage keeps its own copy ability): the stamp
+                    // names the template whose abilities the instance keeps.
+                    const retained = source.counters?.retainedAbilityFrom === grantedFrom;
+                    if (!retained) {
+                        if (!isGraftRecipient(state, source, pid)) {
+                            return `'${source.name}' is not a creature you control with a +1/+1 counter.`;
+                        }
+                        if (!graftDonorTemplates(state, pid).includes(grantedFrom)) {
+                            return `'${grantedFrom}' is not a card exiled with a graft-source you control.`;
+                        }
                     }
                 }
                 const abilityOwner = grantedFrom ?? source.entityId;

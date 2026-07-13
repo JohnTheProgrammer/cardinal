@@ -250,15 +250,25 @@ describe('Nezahal, Primal Tide', () => {
     });
 });
 
-describe('Omniscience — free spells from hand', () => {
-    it('spells cast from hand cost no mana while it is on the battlefield', () => {
+describe('Omniscience — the OPTIONAL free cast from hand', () => {
+    it('the omniscience method casts for free; the default method still demands mana', () => {
         let s = makeState({
             floating: { player_1: '', player_2: '' }, // NO mana at all
             battlefield: { player_1: [mtgCard('omni', 'omniscience')], player_2: [readyCreature('bears', 'grizzly_bears')] },
             hand: { player_1: [mtgCard('sh', 'shock')], player_2: [] },
         });
-        s = cast(s, 'player_1', 'sh', { targets: ['bears'] });
+        // The printed cost is still a real option — and unpayable here.
+        expect(act(s, 'CAST_SPELL', 'player_1', { cardId: 'sh', targets: ['bears'] }).error).toBeTruthy();
+        s = cast(s, 'player_1', 'sh', { targets: ['bears'], method: 'omniscience' });
         expect(s.fields.graveyard.player_2!.map(c => c.id)).toContain('bears');
+    });
+
+    it('the method is refused without Omniscience or from other zones', () => {
+        let s = makeState({
+            battlefield: { player_1: [], player_2: [readyCreature('bears', 'grizzly_bears')] },
+            hand: { player_1: [mtgCard('sh', 'shock')], player_2: [] },
+        });
+        expect(act(s, 'CAST_SPELL', 'player_1', { cardId: 'sh', targets: ['bears'], method: 'omniscience' }).error).toBeTruthy();
     });
 });
 
@@ -332,6 +342,13 @@ describe("Thespian's Stage — copy target land", () => {
         expect(stage.entityId).toBe('lotus_field');
         // No sacrifice-two choice posted — a copy effect is not an entry.
         expect(s.fields.pending_choices ?? []).toHaveLength(0);
+        // "except it has this ability": the copied Stage can copy AGAIN.
+        s = { ...s, counters: { ...s.counters, floating_mana: { ...s.counters.floating_mana, player_1: 'CC' } } };
+        const uncopied = s.fields.battlefield.player_1!.find(c => c.id === 'lf')!;
+        // untap the (now Lotus Field) stage first — perform taps it.
+        s = { ...s, fields: { ...s.fields, battlefield: { ...s.fields.battlefield, player_1: s.fields.battlefield.player_1!.map(c => c.id === 'stage' ? { ...c, counters: { ...c.counters, tapped: false } } : c) } } } as MState;
+        const again = act(s, 'ACTIVATE_ABILITY', 'player_1', { sourceId: 'stage', abilityKey: 'perform', grantedFrom: 'thespians_stage', targets: [uncopied.id] });
+        expect(again.error).toBeUndefined();
     });
 });
 
