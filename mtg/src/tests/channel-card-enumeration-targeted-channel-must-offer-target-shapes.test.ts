@@ -17,12 +17,17 @@ describe('CHANNEL_CARD enumeration — targeted channel must offer target shapes
         .map(([id]) => id);
 
     // Battlefield stocked so every targeted channel in the pool has ≥1 legal
-    // target: a creature (Otawara / Harvester) AND an artifact (Boseiju / Otawara).
+    // target: a creature (Otawara / Harvester), an artifact (Boseiju / Otawara),
+    // AND an ATTACKING creature (Eiganjo — combat-conditional targets).
     // Targets sit on the OPPONENT's side — Boseiju only hits permanents an
     // opponent controls, and the others impose no controller restriction.
     const targetsInPlay = () => ({
         player_1: [] as MtgCardInstance[],
-        player_2: [mtgCard('t_creature', 'spectral_sailor'), mtgCard('t_artifact', 'mox_pearl')],
+        player_2: [
+            mtgCard('t_creature', 'spectral_sailor'),
+            mtgCard('t_artifact', 'mox_pearl'),
+            { ...mtgCard('t_attacker', 'grizzly_bears'), counters: { tapped: false, summoningSickness: false, damage: 0, attacking: true } } as MtgCardInstance,
+        ],
     });
     // Generous pool so the guard's channel-cost payability check never gates the
     // offer (we are asserting target expansion, not affordability).
