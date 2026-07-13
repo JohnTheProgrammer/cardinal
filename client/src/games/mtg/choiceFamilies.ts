@@ -225,7 +225,13 @@ export const MTG_CHOICE_FAMILIES: Record<string, FamilySpec> = {
   // {hand: [take], bottom: [rest]}
   dig_hand_bottom: {
     family: 'orderedPick', pool: namedDeck,
-    pick: counters => ({ exactly: Math.min(num(counters.take), String(counters.ids ?? '').split(',').filter(Boolean).length) }),
+    // A "you MAY put it into your hand" dig (counters.optional — Recruitment
+    // Officer) is up-to: CONFIRM with zero picks is always live (batch 13
+    // follow-up: the exactly-clamp FORCED a take whenever a match existed).
+    pick: counters => {
+      const cap = Math.min(num(counters.take), String(counters.ids ?? '').split(',').filter(Boolean).length);
+      return counters.optional === true ? { upTo: cap } : { exactly: cap };
+    },
     build: (picked, rest) => ({ hand: picked, bottom: rest }),
     hint: 'Click the card(s) to put into your HAND; the rest go to the bottom of your library.',
     // Filtered digs (Recruitment Officer's {creature, maxManaValue}) mark

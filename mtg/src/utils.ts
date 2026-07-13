@@ -2492,6 +2492,11 @@ export function mintCreatureTokens(
         /** Sibling-mint disambiguator (spec §4.1a). A reflexive-trigger mint
          *  passes its firing `index`; lone mints omit it (bare id scheme). */
         uniq?: string | number;
+        /** For enterCounters.attacking mints whose effect SPECIFIES the aim
+         *  ("attacking that player or a planeswalker they control" — Adeline,
+         *  myriad): the objective pick is restricted to this player + their
+         *  planeswalkers. Omit for unspecified effects (wide CR 508.4a set). */
+        aimSpec?: { player: string };
     } = {}
 ): GameAction[] {
     const template = getMtgDsl().cards![templateId]!;
@@ -2506,12 +2511,13 @@ export function mintCreatureTokens(
     // posted from THE token chokepoint so every attacking-token card
     // (Adeline, future mints, doubled copies included) inherits it.
     const entersAttacking = opts.enterCounters?.attacking === true;
-    const defenderForAim = state.players.find(p => p !== controllerId);
+    const aimPlayer = opts.aimSpec?.player ?? state.players.find(p => p !== controllerId);
     const hasObjective = entersAttacking && (
-        (defenderForAim ? (state.fields.battlefield[defenderForAim] ?? []) : []).some(c =>
+        (aimPlayer ? (state.fields.battlefield[aimPlayer] ?? []) : []).some(c =>
             getCardBehavior(getMtgDsl(), c).types.includes('planeswalker'))
-        || (state.fields.battlefield[controllerId] ?? []).some(c =>
-            getCardBehavior(getMtgDsl(), c).types.includes('battle')));
+        // Battles join the universe only for UNSPECIFIED aims.
+        || (opts.aimSpec === undefined && (state.fields.battlefield[controllerId] ?? []).some(c =>
+            getCardBehavior(getMtgDsl(), c).types.includes('battle'))));
     return mintTokens(state, templateId, controllerId, count, (id) => {
         const actions: GameAction[] = [placeEntity({
             entity: {
@@ -2528,7 +2534,8 @@ export function mintCreatureTokens(
             actions.push(modifyEntityCounter({ entityId: id, counterKey: key, operation: 'set', value }));
         }
         if (hasObjective) {
-            actions.push(...postChoice(state, 'attacker_objective', controllerId, { token: id }, id));
+            actions.push(...postChoice(state, 'attacker_objective', controllerId,
+                { token: id, ...(opts.aimSpec ? { player: opts.aimSpec.player } : {}) }, id));
         }
         return actions;
     }, opts.uniq !== undefined ? { uniq: opts.uniq } : {});

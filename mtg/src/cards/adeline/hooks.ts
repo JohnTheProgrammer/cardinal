@@ -27,10 +27,15 @@ export const triggers: NonNullable<MtgCardDef['triggers']> = {
                     handle: (state, self, action, index) => {
                         const controller = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, self.id)?.playerId;
                         if (!controller || action.playerId !== controller) return [];
-                        // 2-player: one token per (single) opponent, entering
-                        // tapped and attacking the defending player.
+                        // "…for each opponent, … attacking THAT PLAYER or a
+                        // planeswalker they control" — a SPECIFIED aim (user
+                        // rules note, batch 13): the objective pick is that
+                        // opponent + their planeswalkers only. 2-player: one
+                        // token, one opponent.
+                        const opp = state.players.find(p => p !== controller)!;
                         return mintCreatureTokens(state, 'human_token', controller, 1, { uniq: index,
                             enterCounters: { tapped: true, attacking: true, attackTarget: '' },
+                            aimSpec: { player: opp },
                         });
                     },
                 },

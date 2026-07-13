@@ -10,31 +10,39 @@ import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields } fro
 
 const objectives = (
     state: Parameters<NonNullable<MtgCardDef['validateAnswer']>>[0],
-    chooserId: string
+    chooserId: string,
+    specifiedPlayer?: string
 ): { id: string; name: string }[] => {
-    const defender = state.players.find(p => p !== chooserId);
+    // SPECIFIED aims (Adeline, myriad — "attacking that player or a
+    // planeswalker they control", user rules note batch 13): the universe is
+    // exactly the named player + THEIR planeswalkers, never battles or other
+    // players. Unspecified effects keep the wide CR 508.4a set.
+    const aimAt = specifiedPlayer ?? state.players.find(p => p !== chooserId);
     const out: { id: string; name: string }[] = [];
-    for (const perm of (defender ? state.fields.battlefield[defender] ?? [] : [])) {
+    for (const perm of (aimAt ? state.fields.battlefield[aimAt] ?? [] : [])) {
         const b = getCardBehavior(getMtgDsl(), perm);
         if (b.types.includes('planeswalker')) out.push({ id: perm.id, name: perm.name ?? perm.id });
     }
-    // Battles are the ATTACKER's own (CR 310 — the protector defends them).
-    for (const perm of state.fields.battlefield[chooserId] ?? []) {
-        const b = getCardBehavior(getMtgDsl(), perm);
-        if (b.types.includes('battle')) out.push({ id: perm.id, name: perm.name ?? perm.id });
+    if (specifiedPlayer === undefined) {
+        // Battles are the ATTACKER's own (CR 310 — the protector defends them).
+        for (const perm of state.fields.battlefield[chooserId] ?? []) {
+            const b = getCardBehavior(getMtgDsl(), perm);
+            if (b.types.includes('battle')) out.push({ id: perm.id, name: perm.name ?? perm.id });
+        }
     }
     return out;
 };
 
 export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state, _choice, answer, chooserId) => {
     const t = (answer as { target?: unknown })?.target;
-    if (t === '') return true; // the defending player
-    return typeof t === 'string' && objectives(state, chooserId).some(o => o.id === t)
-        ? true : "Answer must be { target: '' } (the player) or a defending planeswalker / your battle.";
+    if (t === '') return true; // the (specified or defending) player
+    const spec = _choice.counters?.player as string | undefined;
+    return typeof t === 'string' && objectives(state, chooserId, spec).some(o => o.id === t)
+        ? true : "Answer must be { target: '' } (the player) or a legal planeswalker objective.";
 };
 
-export const enumerateAnswers: NonNullable<MtgCardDef['enumerateAnswers']> = (state, _choice, chooserId) =>
-    [{ target: '' }, ...objectives(state, chooserId).map(o => ({ target: o.id }))];
+export const enumerateAnswers: NonNullable<MtgCardDef['enumerateAnswers']> = (state, choice, chooserId) =>
+    [{ target: '' }, ...objectives(state, chooserId, choice.counters?.player as string | undefined).map(o => ({ target: o.id }))];
 
 export const resolveChoice: NonNullable<MtgCardDef['resolveChoice']> = (state, choice, answer, _chooserId) => {
     const token = choice.counters!.token as string;
