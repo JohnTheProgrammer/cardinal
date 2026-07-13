@@ -1205,7 +1205,10 @@ export interface MtgCostComponents {
     /** Tap `count` untapped permanents you control matching `subtype` (Otharri's
      *  "Tap an untapped Rebel you control"). Chosen ids ride
      *  payload.payment.tapPermanents. */
-    tapPermanents?: { subtype?: string; count: number };
+    tapPermanents?: { subtype?: string; types?: string[]; count: number };
+    /** "Remove N +1/+1 counters from among creatures you control" (Hopeful
+     *  Initiate) — payment is a creature-id list of length N, repeats legal. */
+    removePlus1Among?: { count: number };
 }
 
 /** The caster's concrete payment choices, front-loaded on the CAST_SPELL /

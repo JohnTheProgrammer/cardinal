@@ -249,6 +249,8 @@ import * as dark_confidant_hooks from './dark_confidant/hooks.js';
 import dark_ritual_data from './dark_ritual/card.json' with { type: 'json' };
 import * as dark_ritual_hooks from './dark_ritual/hooks.js';
 import darkslick_shores_data from './darkslick_shores/card.json' with { type: 'json' };
+import dauntless_bodyguard_data from './dauntless_bodyguard/card.json' with { type: 'json' };
+import * as dauntless_bodyguard_hooks from './dauntless_bodyguard/hooks.js';
 import dauthi_voidwalker_data from './dauthi_voidwalker/card.json' with { type: 'json' };
 import * as dauthi_voidwalker_hooks from './dauthi_voidwalker/hooks.js';
 import day_of_judgment_data from './day_of_judgment/card.json' with { type: 'json' };
@@ -352,6 +354,8 @@ import expedition_map_data from './expedition_map/card.json' with { type: 'json'
 import * as expedition_map_hooks from './expedition_map/hooks.js';
 import expressive_iteration_data from './expressive_iteration/card.json' with { type: 'json' };
 import * as expressive_iteration_hooks from './expressive_iteration/hooks.js';
+import extraction_specialist_data from './extraction_specialist/card.json' with { type: 'json' };
+import * as extraction_specialist_hooks from './extraction_specialist/hooks.js';
 import fable_of_the_mirror_breaker_data from './fable_of_the_mirror_breaker/card.json' with { type: 'json' };
 import * as fable_of_the_mirror_breaker_hooks from './fable_of_the_mirror_breaker/hooks.js';
 import fabled_passage_data from './fabled_passage/card.json' with { type: 'json' };
@@ -491,6 +495,8 @@ import * as hexing_squelcher_hooks from './hexing_squelcher/hooks.js';
 import hired_claw_data from './hired_claw/card.json' with { type: 'json' };
 import * as hired_claw_hooks from './hired_claw/hooks.js';
 import hogaak_arisen_necropolis_data from './hogaak_arisen_necropolis/card.json' with { type: 'json' };
+import hopeful_initiate_data from './hopeful_initiate/card.json' with { type: 'json' };
+import * as hopeful_initiate_hooks from './hopeful_initiate/hooks.js';
 import horizon_canopy_data from './horizon_canopy/card.json' with { type: 'json' };
 import hullbreacher_data from './hullbreacher/card.json' with { type: 'json' };
 import * as hullbreacher_hooks from './hullbreacher/hooks.js';
@@ -851,6 +857,8 @@ import * as reanimate_hooks from './reanimate/hooks.js';
 import rebel_token_data from './rebel_token/card.json' with { type: 'json' };
 import reckless_rage_data from './reckless_rage/card.json' with { type: 'json' };
 import * as reckless_rage_hooks from './reckless_rage/hooks.js';
+import recruitment_officer_data from './recruitment_officer/card.json' with { type: 'json' };
+import * as recruitment_officer_hooks from './recruitment_officer/hooks.js';
 import recurring_nightmare_data from './recurring_nightmare/card.json' with { type: 'json' };
 import * as recurring_nightmare_hooks from './recurring_nightmare/hooks.js';
 import red_elemental_token_data from './red_elemental_token/card.json' with { type: 'json' };
@@ -864,6 +872,8 @@ import remand_data from './remand/card.json' with { type: 'json' };
 import * as remand_hooks from './remand/hooks.js';
 import reprieve_data from './reprieve/card.json' with { type: 'json' };
 import * as reprieve_hooks from './reprieve/hooks.js';
+import rest_in_peace_data from './rest_in_peace/card.json' with { type: 'json' };
+import * as rest_in_peace_hooks from './rest_in_peace/hooks.js';
 import retrofitter_foundry_data from './retrofitter_foundry/card.json' with { type: 'json' };
 import * as retrofitter_foundry_hooks from './retrofitter_foundry/hooks.js';
 import revealing_eye_data from './revealing_eye/card.json' with { type: 'json' };
@@ -1197,6 +1207,8 @@ import wan_shi_tong_librarian_data from './wan_shi_tong_librarian/card.json' wit
 import * as wan_shi_tong_librarian_hooks from './wan_shi_tong_librarian/hooks.js';
 import ward_ransom_data from './ward_ransom/card.json' with { type: 'json' };
 import * as ward_ransom_hooks from './ward_ransom/hooks.js';
+import warden_of_the_inner_sky_data from './warden_of_the_inner_sky/card.json' with { type: 'json' };
+import * as warden_of_the_inner_sky_hooks from './warden_of_the_inner_sky/hooks.js';
 import warrior_red_token_data from './warrior_red_token/card.json' with { type: 'json' };
 import wasteland_data from './wasteland/card.json' with { type: 'json' };
 import * as wasteland_hooks from './wasteland/hooks.js';
@@ -1367,6 +1379,7 @@ const damnation = loadMtgCard(damnation_data, damnation_hooks);
 const dark_confidant = loadMtgCard(dark_confidant_data, dark_confidant_hooks);
 const dark_ritual = loadMtgCard(dark_ritual_data, dark_ritual_hooks);
 const darkslick_shores = loadMtgCard(darkslick_shores_data);
+const dauntless_bodyguard = loadMtgCard(dauntless_bodyguard_data, dauntless_bodyguard_hooks);
 const dauthi_voidwalker = loadMtgCard(dauthi_voidwalker_data, dauthi_voidwalker_hooks);
 const day_of_judgment = loadMtgCard(day_of_judgment_data, day_of_judgment_hooks);
 const daze = loadMtgCard(daze_data, daze_hooks);
@@ -1423,6 +1436,7 @@ const everflowing_chalice = loadMtgCard(everflowing_chalice_data, everflowing_ch
 const exhume = loadMtgCard(exhume_data, exhume_hooks);
 const expedition_map = loadMtgCard(expedition_map_data, expedition_map_hooks);
 const expressive_iteration = loadMtgCard(expressive_iteration_data, expressive_iteration_hooks);
+const extraction_specialist = loadMtgCard(extraction_specialist_data, extraction_specialist_hooks);
 const fable_of_the_mirror_breaker = loadMtgCard(fable_of_the_mirror_breaker_data, fable_of_the_mirror_breaker_hooks);
 const fabled_passage = loadMtgCard(fabled_passage_data, fabled_passage_hooks);
 const faebloom_trick = loadMtgCard(faebloom_trick_data, faebloom_trick_hooks);
@@ -1501,6 +1515,7 @@ const hexdrinker = loadMtgCard(hexdrinker_data, hexdrinker_hooks);
 const hexing_squelcher = loadMtgCard(hexing_squelcher_data, hexing_squelcher_hooks);
 const hired_claw = loadMtgCard(hired_claw_data, hired_claw_hooks);
 const hogaak_arisen_necropolis = loadMtgCard(hogaak_arisen_necropolis_data);
+const hopeful_initiate = loadMtgCard(hopeful_initiate_data, hopeful_initiate_hooks);
 const horizon_canopy = loadMtgCard(horizon_canopy_data);
 const hullbreacher = loadMtgCard(hullbreacher_data, hullbreacher_hooks);
 const human_token = loadMtgCard(human_token_data);
@@ -1706,6 +1721,7 @@ const razorverge_thicket = loadMtgCard(razorverge_thicket_data);
 const reanimate = loadMtgCard(reanimate_data, reanimate_hooks);
 const rebel_token = loadMtgCard(rebel_token_data);
 const reckless_rage = loadMtgCard(reckless_rage_data, reckless_rage_hooks);
+const recruitment_officer = loadMtgCard(recruitment_officer_data, recruitment_officer_hooks);
 const recurring_nightmare = loadMtgCard(recurring_nightmare_data, recurring_nightmare_hooks);
 const red_elemental_token = loadMtgCard(red_elemental_token_data);
 const redcap_melee = loadMtgCard(redcap_melee_data, redcap_melee_hooks);
@@ -1713,6 +1729,7 @@ const reflection_of_kiki_jiki = loadMtgCard(reflection_of_kiki_jiki_data, reflec
 const relic_of_sauron = loadMtgCard(relic_of_sauron_data, relic_of_sauron_hooks);
 const remand = loadMtgCard(remand_data, remand_hooks);
 const reprieve = loadMtgCard(reprieve_data, reprieve_hooks);
+const rest_in_peace = loadMtgCard(rest_in_peace_data, rest_in_peace_hooks);
 const retrofitter_foundry = loadMtgCard(retrofitter_foundry_data, retrofitter_foundry_hooks);
 const revealing_eye = loadMtgCard(revealing_eye_data, revealing_eye_hooks);
 const riverpyre_verge = loadMtgCard(riverpyre_verge_data);
@@ -1907,6 +1924,7 @@ const walking_ballista = loadMtgCard(walking_ballista_data, walking_ballista_hoo
 const wan_shi_tong_all_knowing = loadMtgCard(wan_shi_tong_all_knowing_data, wan_shi_tong_all_knowing_hooks);
 const wan_shi_tong_librarian = loadMtgCard(wan_shi_tong_librarian_data, wan_shi_tong_librarian_hooks);
 const ward_ransom = loadMtgCard(ward_ransom_data, ward_ransom_hooks);
+const warden_of_the_inner_sky = loadMtgCard(warden_of_the_inner_sky_data, warden_of_the_inner_sky_hooks);
 const warrior_red_token = loadMtgCard(warrior_red_token_data);
 const wasteland = loadMtgCard(wasteland_data, wasteland_hooks);
 const wastewood_verge = loadMtgCard(wastewood_verge_data);
@@ -2065,6 +2083,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     dark_confidant,
     dark_ritual,
     darkslick_shores,
+    dauntless_bodyguard,
     dauthi_voidwalker,
     day_of_judgment,
     daze,
@@ -2121,6 +2140,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     exhume,
     expedition_map,
     expressive_iteration,
+    extraction_specialist,
     fable_of_the_mirror_breaker,
     fabled_passage,
     face_down_creature,
@@ -2201,6 +2221,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     hexing_squelcher,
     hired_claw,
     hogaak_arisen_necropolis,
+    hopeful_initiate,
     horizon_canopy,
     hullbreacher,
     human_token,
@@ -2412,6 +2433,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     reanimate,
     rebel_token,
     reckless_rage,
+    recruitment_officer,
     recurring_nightmare,
     red_elemental_token,
     redcap_melee,
@@ -2419,6 +2441,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     relic_of_sauron,
     remand,
     reprieve,
+    rest_in_peace,
     retrofitter_foundry,
     revealing_eye,
     riverpyre_verge,
@@ -2619,6 +2642,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     wan_shi_tong_all_knowing,
     wan_shi_tong_librarian,
     ward_ransom,
+    warden_of_the_inner_sky,
     warrior_red_token,
     wasteland,
     wastewood_verge,

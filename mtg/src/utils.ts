@@ -917,7 +917,7 @@ export const MTG_PAYMENT_KINDS: Record<string, PaymentKindBehavior> = {
     // power). Pays by tapping the chosen ids.
     tapPermanents: {
         validate: (state, casterId, params, chosen) => {
-            const p = params as { subtype?: string; count: number };
+            const p = params as { subtype?: string; types?: string[]; count: number };
             if (!isStringIds(chosen)
                 || chosen.length !== p.count || new Set(chosen).size !== chosen.length) {
                 return `tapPermanents: requires exactly ${p.count} distinct permanent id(s).`;
@@ -929,11 +929,46 @@ export const MTG_PAYMENT_KINDS: Record<string, PaymentKindBehavior> = {
                 if (p.subtype && !currentSubtypes(state, perm).includes(p.subtype)) {
                     return `tapPermanents: '${perm.name}' is not a ${p.subtype}.`;
                 }
+                // Type-family filter ("three untapped artifacts and/or
+                // creatures" — Warden of the Inner Sky): EFFECTIVE types.
+                if (p.types && !p.types.some(t => currentTypes(state, perm).includes(t))) {
+                    return `tapPermanents: '${perm.name}' is not a ${p.types.join(' or ')}.`;
+                }
             }
             return true;
         },
         pay: (_state, _casterId, _params, chosen) => (chosen as string[]).map(id =>
             modifyEntityCounter({ entityId: id, counterKey: 'tapped', operation: 'set', value: true })),
+    },
+    // "Remove N +1/+1 counters from among creatures you control" (Hopeful
+    // Initiate). Payment is a creature-id list of length N — REPEATS legal
+    // (two counters off one creature); each id must hold enough counters for
+    // its occurrences. The enumerator's greedy picker proposes distinct-id
+    // forms; the guard accepts client-composed repeats.
+    removePlus1Among: {
+        validate: (state, casterId, params, chosen) => {
+            const p = params as { count: number };
+            if (!isStringIds(chosen) || chosen.length !== p.count) {
+                return `removePlus1Among: requires exactly ${p.count} creature id(s) (repeats allowed).`;
+            }
+            const uses = new Map<string, number>();
+            for (const id of chosen) uses.set(id, (uses.get(id) ?? 0) + 1);
+            for (const [id, n] of uses) {
+                const perm = controlledPermanent(state, casterId, id);
+                if (!perm) return `removePlus1Among: '${id}' is not a permanent you control.`;
+                if (!isCreatureNow(state, perm)) return `removePlus1Among: '${perm.name}' is not a creature.`;
+                if (((perm.counters?.plus1 as number | undefined) ?? 0) < n) {
+                    return `removePlus1Among: '${perm.name}' does not have ${n} +1/+1 counter(s).`;
+                }
+            }
+            return true;
+        },
+        pay: (_state, _casterId, _params, chosen) => {
+            const uses = new Map<string, number>();
+            for (const id of chosen as string[]) uses.set(id, (uses.get(id) ?? 0) + 1);
+            return [...uses].map(([id, n]) =>
+                modifyEntityCounter({ entityId: id, counterKey: 'plus1', operation: 'add', value: -n }));
+        },
     },
     // Sacrifice matching controlled permanents. A sacrificed CREATURE dies —
     // routed through CREATURE_DIED so dies-triggers and death replacements
@@ -3914,6 +3949,21 @@ export const MTG_REPLACEMENTS: Record<string, ReplacementBehavior<MtgCounters, M
     // cleanup expires it by counters.untilEndOfTurn). Intercepting
     // MOVE_ENTITY covers every graveyard-bound path: discards, deaths,
     // countered spells, resolution terminals — they all execute a move.
+    // Rest in Peace: "If a card or token would be put into a graveyard from
+    // anywhere, exile it instead" — STANDING, all players, source-anchored
+    // (def `replacements`; the liveness sweep retires it when RIP leaves).
+    // ONE rewrite suffices: every graveyard arrival funnels through
+    // MOVE_ENTITY toField:'graveyard' (CREATURE_DIED's execute included).
+    rest_in_peace_lockdown: {
+        replace: (state, action, effect) => {
+            if (action.type !== 'MOVE_ENTITY') return null;
+            const payload = action.payload as { entityId?: string; toField?: string } | undefined;
+            if (!payload || payload.toField !== 'graveyard') return null;
+            const srcLoc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, effect.sourceInstanceId);
+            if (!srcLoc || srcLoc.fieldName !== 'battlefield') return null;
+            return [{ ...action, payload: { ...payload, toField: 'exile' } }];
+        },
+    },
     gy_to_exile: {
         replace: (state, action, effect) => {
             if (action.type !== 'MOVE_ENTITY') return null;

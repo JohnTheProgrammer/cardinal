@@ -1,0 +1,10 @@
+{
+    "id": "hopeful_initiate",
+    "name": "Hopeful Initiate",
+    "types": ["creature"],
+    "manaCost": "W",
+    "text": "Training (Whenever this creature attacks with another creature with greater power, put a +1/+1 counter on this creature.) {2}{W}, Remove two +1/+1 counters from among creatures you control: Destroy target artifact or enchantment.",
+    "subtypes": ["Human", "Warlock"],
+    "power": 1,
+    "toughness": 2
+}

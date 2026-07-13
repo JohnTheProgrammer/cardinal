@@ -237,6 +237,7 @@ function representativeTapCreatures(
 // threshold-based tapCreatures (handled bespoke above).
 const ABILITY_PAY_ZONE: Record<string, 'battlefield' | 'hand' | 'graveyard'> = {
     sacrifice: 'battlefield', returnToHand: 'battlefield', tapPermanents: 'battlefield',
+    removePlus1Among: 'battlefield',
     discard: 'hand', exileFromHand: 'hand', exileFromGraveyard: 'graveyard',
 };
 

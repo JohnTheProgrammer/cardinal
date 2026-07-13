@@ -1,0 +1,11 @@
+{
+    "id": "warden_of_the_inner_sky",
+    "name": "Warden of the Inner Sky",
+    "types": ["creature"],
+    "manaCost": "W",
+    "text": "As long as this creature has three or more counters on it, it has flying and vigilance. Tap three untapped artifacts and/or creatures you control: Put a +1/+1 counter on this creature. Scry 1. Activate only as a sorcery.",
+    "subtypes": ["Human", "Soldier"],
+    "power": 1,
+    "toughness": 2,
+    "staticAbilities": ["ascendant"]
+}

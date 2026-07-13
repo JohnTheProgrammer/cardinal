@@ -1,0 +1,8 @@
+{
+    "id": "rest_in_peace",
+    "name": "Rest in Peace",
+    "types": ["enchantment"],
+    "manaCost": "1W",
+    "text": "When this enchantment enters, exile all graveyards. If a card or token would be put into a graveyard from anywhere, exile it instead.",
+    "replacements": ["rest_in_peace_lockdown"]
+}
