@@ -1,19 +1,22 @@
 /** Bespoke hooks for hidden_strings (data half in card.json) — the deck's
- *  namesake: TOGGLE each chosen permanent's tapped state, then CIPHER
- *  (CR 702.99): the resolved card may be encoded on a creature you control
- *  (exiled with an inherited combat-damage trigger; a hit lets its
- *  controller cast a free COPY — the lutri mintSpellCopiesOnStack +
- *  copy_retarget lane). DIVERGENCES: targets are optional (min 0 — the
- *  printed card demands them when available); "tap or untap" is modeled as a
- *  toggle; copies (isToken) don't re-encode. */
+ *  namesake. Two REQUIRED distinct target permanents (CR 601.2c — uncastable
+ *  without two legal targets), judged independently at resolution
+ *  (independentTargets); the controller then picks tap / untap / none PER
+ *  surviving target ("you MAY tap or untap"). CIPHER (CR 702.99): the
+ *  resolved card may be encoded on a creature you control (exiled with an
+ *  inherited combat-damage trigger; a hit lets its controller cast a free
+ *  COPY — mintSpellCopiesOnStack + copy_retarget). Copies aren't encodable
+ *  (they cease on resolution, CR 707.10a). */
 import { addTrigger, findEntity, modifyEntityCounter } from '@cardinal/engine/engine/index.js';
 import { GameAction } from '@cardinal/engine/engine/types.js';
 import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields, choiceTemplateId } from '../../types.js';
 import { isCreatureNow, mintSpellCopiesOnStack, postChoice } from '../../utils.js';
 import { moveEntity } from '../../writes.js';
 
+// PER-TARGET legality only — the two-required count is the guard's central
+// targetArity check, so the independent resolution re-check (singleton
+// calls, CR 608.2b) doesn't false-fizzle.
 export const validateTargets: NonNullable<MtgCardDef['validateTargets']> = (state, targets) => {
-    if (targets.length > 2) return 'Up to two target permanents.';
     if (new Set(targets).size !== targets.length) return 'The two targets must be different permanents.';
     for (const t of targets) {
         const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, t);
@@ -24,10 +27,13 @@ export const validateTargets: NonNullable<MtgCardDef['validateTargets']> = (stat
 
 export const resolveEffect: NonNullable<MtgCardDef['resolveEffect']> = (state, instance, controllerId, targets) => {
     const actions: GameAction[] = [];
-    for (const t of targets) {
-        const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, t);
-        if (!loc || loc.fieldName !== 'battlefield') continue;
-        actions.push(modifyEntityCounter({ entityId: t, counterKey: 'tapped', operation: 'set', value: loc.entity.counters?.tapped !== true }));
+    // "You MAY tap or untap" — a per-target mode pick (tap / untap / none)
+    // over the targets still legal at resolution.
+    const live = targets.filter(t =>
+        findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, t)?.fieldName === 'battlefield');
+    if (live.length > 0) {
+        actions.push(...postChoice(state, choiceTemplateId('hidden_strings', 'pull'), controllerId,
+            { targets: live.join(',') }, instance.id));
     }
     // Cipher: a real card (not a minted copy) may be encoded — the choice
     // answers AFTER the card lands in the graveyard, which is where the
@@ -60,6 +66,33 @@ export const triggers: NonNullable<MtgCardDef['triggers']> = {
 };
 
 export const choices: NonNullable<MtgCardDef['choices']> = {
+    pull: {
+        name: 'Hidden Strings: tap, untap, or leave each target?',
+        validateAnswer: (_state, choice, answer) => {
+            const n = (choice.counters!.targets as string).split(',').length;
+            const m = (answer as { modes?: unknown })?.modes;
+            return Array.isArray(m) && m.length === n && m.every(x => x === 'tap' || x === 'untap' || x === 'none')
+                ? true : `Answer must be { modes: <${n} of tap/untap/none> }.`;
+        },
+        enumerateAnswers: (_state, choice) => {
+            const n = (choice.counters!.targets as string).split(',').length;
+            const arms = ['tap', 'untap', 'none'];
+            let combos: string[][] = [[]];
+            for (let i = 0; i < n; i++) combos = combos.flatMap(c => arms.map(a => [...c, a]));
+            return combos.map(modes => ({ modes }));
+        },
+        resolveChoice: (state, choice, answer, _chooserId) => {
+            const ids = (choice.counters!.targets as string).split(',');
+            const modes = (answer as { modes: string[] }).modes;
+            const actions: GameAction[] = [];
+            ids.forEach((id, i) => {
+                if (modes[i] === 'none') return;
+                if (findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, id)?.fieldName !== 'battlefield') return;
+                actions.push(modifyEntityCounter({ entityId: id, counterKey: 'tapped', operation: 'set', value: modes[i] === 'tap' }));
+            });
+            return actions;
+        },
+    },
     encode: {
         name: 'Cipher: encode Hidden Strings on a creature you control? (or decline)',
         validateAnswer: (state, _choice, answer, chooserId) => {
@@ -110,7 +143,7 @@ export const choices: NonNullable<MtgCardDef['choices']> = {
             const card = state.players.flatMap(p => state.fields.exile[p] || []).find(c => c.id === cardId);
             if (!card) return [];
             const { actions, ids } = mintSpellCopiesOnStack(state, card, chooserId, 1, choice.id);
-            actions.push(...postChoice(state, 'copy_retarget', chooserId, { copy: ids[0]!, cancelable: true }, choice.id));
+            actions.push(...postChoice(state, 'copy_retarget', chooserId, { copy: ids[0]!, cancelable: true, emitCast: true }, choice.id));
             return actions;
         },
     },

@@ -1,6 +1,6 @@
 // ─── Pioneer Izzet Prowess — new-card behavior ───────────────────────────────
 // Tests authored from the oracle text, independently of the implementations.
-import { mtgCard, makeState, act, drainStack, readyCreature, MtgCardInstance, calculateToughness, currentSubtypes, hasKeyword } from './harness.js';
+import { mtgCard, makeState, act, drainStack, declareBlockers, readyCreature, MtgCardInstance, calculateToughness, currentSubtypes, hasKeyword } from './harness.js';
 
 const cast = (s: ReturnType<typeof makeState>, pid: string, cardId: string, extra: Record<string, unknown> = {}) => {
     const r = act(s, 'CAST_SPELL', pid, { cardId, ...extra });
@@ -98,8 +98,8 @@ describe('Accumulate Wisdom — threshold digging', () => {
     });
 });
 
-describe('Academic Dispute — reach and Learn', () => {
-    it('grants reach and loots via the learn choice', () => {
+describe('Academic Dispute — must block, optional reach, Learn', () => {
+    it('mustBlock is mandatory; the reach is a MAY; then the learn loot', () => {
         let s = makeState({
             floating: { player_1: 'R', player_2: '' },
             hand: { player_1: [mtgCard('ad', 'academic_dispute'), mtgCard('spare', 'island')], player_2: [] },
@@ -107,11 +107,34 @@ describe('Academic Dispute — reach and Learn', () => {
             deck: { player_1: [mtgCard('d1', 'mountain')], player_2: [] },
         });
         s = cast(s, 'player_1', 'ad', { targets: ['bear'] });
-        expect(hasKeyword(s, s.fields.battlefield.player_1!.find(c => c.id === 'bear')!, 'reach')).toBe(true);
+        const bear = () => s.fields.battlefield.player_1!.find(c => c.id === 'bear')!;
+        expect(hasKeyword(s, bear(), 'mustBlock')).toBe(true);
+        expect(hasKeyword(s, bear(), 'reach')).toBe(false); // not yet — it's a may
+        // The reach confirm:
+        const stretch = (s.fields.pending_choices ?? [])[0]!;
+        s = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: stretch.id, answer: { reach: true } }).state;
+        expect(hasKeyword(s, bear(), 'reach')).toBe(true);
+        // Then the learn loot:
         const learn = (s.fields.pending_choices ?? [])[0]!;
         s = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: learn.id, answer: { discard: 'spare' } }).state;
         expect(s.fields.graveyard.player_1!.map(c => c.id)).toContain('spare');
         expect(s.fields.hand.player_1!.map(c => c.id)).toContain('d1'); // drew
+    });
+
+    it('a must-blocker cannot sit out while a blockable attacker exists', () => {
+        let s = makeState({
+            activePlayerId: 'player_2', priority: 'player_1', phaseId: 'combat_blockers',
+            battlefield: {
+                player_1: [readyCreature('bear', 'grizzly_bears')],
+                player_2: [{ ...readyCreature('att', 'grizzly_bears'), counters: { tapped: true, summoningSickness: false, damage: 0, attacking: true } } as MtgCardInstance],
+            },
+        });
+        s = { ...s, effects: [...(s.effects ?? []), {
+            instanceId: 'mb_row', sourceInstanceId: 'ad', sourceTemplateId: 'academic_dispute',
+            kind: 'modifier' as const, key: 'longarm', order: 0, targetId: 'bear',
+        }] };
+        expect(declareBlockers(s, 'player_1', []).error).toBeTruthy();
+        expect(declareBlockers(s, 'player_1', [{ blockerId: 'bear', attackerId: 'att' }]).error).toBeUndefined();
     });
 });
 

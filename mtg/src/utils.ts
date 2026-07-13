@@ -354,6 +354,15 @@ export function manaOptionsFor(
         if (printed.has(st) && Object.values(behavior.manaAbilities ?? {}).some(m => m.produces === color)) continue;
         options[`basic_${color.toLowerCase()}`] = { produces: color };
     }
+    // Grand Abolisher-class activation vetoes apply to MANA abilities too
+    // (a mana ability is an activated ability, CR 605.1a) — filtered at THE
+    // chokepoint so guard/enumerator/planner/client agree. The hook itself
+    // checks the source's zone and effective types, so hand/graveyard
+    // activations (channel, cycling, Spirit Guide pitches) and plain lands
+    // are untouched (CR 109.2: an "artifact/creature/enchantment" exists
+    // only on the battlefield).
+    if (controllerId && activateProhibitionError(state, controllerId, perm)) return {};
+
     // CR 302.6 (batch 11 H): a summoning-sick CREATURE's {T} mana abilities
     // are illegal. Filtered HERE — the ONE chokepoint the guard, the
     // enumerator, the auto-payment planner, and the client's tap affordances
@@ -1480,7 +1489,11 @@ export function calculatePower(
     for (const { eff, behavior } of applicableModifiers(state, instance)) {
         if (behavior.calculatePower) value = behavior.calculatePower(value, state, instance, eff);
     }
-    return Math.max(0, value + ((instance.counters?.plus1 as number | undefined) ?? 0));
+    // CR 107.1b: power CAN be negative (Ray of Enfeeblement's -4/-1) — the
+    // fold reports the true value; DAMAGE consumers clamp at 0 themselves
+    // (a negative-power attacker assigns no damage) while crew/tapCreatures
+    // sums keep the raw value (a negative-power creature reduces the total).
+    return value + ((instance.counters?.plus1 as number | undefined) ?? 0);
 }
 
 export function calculateToughness(
@@ -1494,8 +1507,9 @@ export function calculateToughness(
     for (const { eff, behavior } of applicableModifiers(state, instance)) {
         if (behavior.calculateToughness) value = behavior.calculateToughness(value, state, instance, eff);
     }
-    return Math.max(0, value
-        + ((instance.counters?.plus1 as number | undefined) ?? 0));
+    // CR 107.1b: toughness CAN be negative — the SBA reads "0 or less".
+    return value
+        + ((instance.counters?.plus1 as number | undefined) ?? 0);
 }
 
 /** One continuous-effect row applying to a permanent, flattened for the client's
@@ -2114,7 +2128,7 @@ export function assignCombatDamage(
     for (const attacker of state.fields.battlefield[active] || []) {
         if (!attacker.counters?.attacking) continue;
         const attackerDeals = dealsInStep(state, attacker, step);
-        const power = calculatePower(state, attacker); // modifier-aware
+        const power = Math.max(0, calculatePower(state, attacker)); // modifier-aware; negative assigns 0 (CR 107.1b)
         const blockers = defenderBoard.filter(b => b.counters?.blocking === attacker.id);
         const trample = hasKeyword(state, attacker, 'trample');
         // The attack's objective: the declared planeswalker if it's still on
@@ -2148,7 +2162,7 @@ export function assignCombatDamage(
         }
         for (const blocker of blockers) {
             if (!dealsInStep(state, blocker, step)) continue;
-            const blockerPower = calculatePower(state, blocker);
+            const blockerPower = Math.max(0, calculatePower(state, blocker)); // negative assigns 0
             if (blockerPower > 0) {
                 actions.push({ type: 'DAMAGE_TARGET', payload: { targetId: attacker.id, amount: blockerPower, sourceId: blocker.id, combat: true } });
             }
@@ -3866,6 +3880,28 @@ export function castProhibitionError(
         }
     }
     return null;
+}
+
+/** THE forced-sacrifice mode law (shared by sheoldreds_edict's pick and
+ *  invoke_despair's sequential arms). Fail CLOSED: every mode names an
+ *  explicit permanent class — an unrecognized mode REJECTS rather than
+ *  accepting any permanent (the old `return true` default let Liliana's
+ *  edict sacrifice a LAND). Any new forceSacrifice mode is added here. */
+export function sacrificeModeError(
+    state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+    perm: MtgCardInstance,
+    mode: string
+): true | string {
+    const b = getCardBehavior(getMtgDsl(), perm);
+    const isCreature = b.types.includes('creature');
+    switch (mode) {
+        case 'nontoken': return isCreature && perm.isToken !== true ? true : `'${perm.name}' is not a nontoken creature.`;
+        case 'token': return isCreature && perm.isToken === true ? true : `'${perm.name}' is not a creature token.`;
+        case 'nontoken_or_token': return isCreature ? true : `'${perm.name}' is not a creature.`;
+        case 'planeswalker': return b.types.includes('planeswalker') ? true : `'${perm.name}' is not a planeswalker.`;
+        case 'enchantment': return b.types.includes('enchantment') ? true : `'${perm.name}' is not an enchantment.`;
+        default: return `Unknown sacrifice mode '${mode}'.`;
+    }
 }
 
 /** The ACTIVATE_ABILITY mirror of {@link castProhibitionError}: scan every

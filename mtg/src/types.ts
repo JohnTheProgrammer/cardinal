@@ -732,6 +732,10 @@ export interface MtgCardDef {
      *  rejects declarations that omit an able must-attacker. (Passing combat
      *  without declaring at all is not blocked — a documented gap.) */
     mustAttack?: boolean;
+    /** "Blocks this turn if able" (Academic Dispute) — the mustAttack mirror:
+     *  DECLARE_BLOCKERS rejects declarations that omit an able must-blocker
+     *  while a legally-blockable attacker exists. Grantable as a keyword. */
+    mustBlock?: boolean;
     /** Channel (activated from HAND, discarding this card — Boseiju/Otawara):
      *  dispatched via CHANNEL_CARD; cost may be dynamic (Otawara's legendary
      *  discount). The discard is a cost; the effect is a respondable ability

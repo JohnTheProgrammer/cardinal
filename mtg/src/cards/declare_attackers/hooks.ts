@@ -3,6 +3,7 @@
  *  registry-helper promotion (3+ cards with the same hook → new primitive). */
 import { findEntity, getCardBehavior } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
+import { modifierAppliesTo } from '@cardinal/engine/dsls/shared.js';
 import { MtgCardDef, MtgCardInstance, MtgCounters, MtgEntityDef, MtgFields } from '../../types.js';
 import { hasKeyword, isCreatureNow } from '../../utils.js';
 
@@ -49,6 +50,24 @@ export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state,
                     }
                     if (hasKeyword(state, creature, 'defender')) {
                         return `'${creature.name}' has defender and can't attack.`;
+                    }
+                }
+                // Forced attack OBJECTIVES (Gideon's +2 "attacks Gideon if
+                // able"): a mustAttack row carrying forcedAttackTarget pins
+                // the attacker's objective while that permanent is still
+                // attackable; if it left the battlefield the requirement is
+                // impossible and ignored (CR 508.1d).
+                for (const c of board) {
+                    if (!(ids as string[]).includes(c.id)) continue;
+                    for (const eff of state.effects ?? []) {
+                        if (!modifierAppliesTo(getMtgDsl(), state, eff, c)) continue;
+                        const forced = eff.counters?.forcedAttackTarget as string | undefined;
+                        if (!forced) continue;
+                        const floc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, forced);
+                        if (!floc || floc.fieldName !== 'battlefield') continue; // objective gone — free
+                        if (attackTargets[c.id] !== forced) {
+                            return `'${c.name}' must attack '${(floc.entity as MtgCardInstance).name}' this combat (declare it via attackTargets).`;
+                        }
                     }
                 }
                 // "Attacks each combat if able" (Anje's Ravager, or a granted

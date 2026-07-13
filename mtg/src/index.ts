@@ -308,11 +308,11 @@ export const mtgDsl: MtgDsl = {
                 if (behavior.asEntersDecision && perm.counters?.asEntersResolved !== true) continue;
                 const toughness = calculateToughness(state, perm);
                 const damage = (perm.counters?.damage as number | undefined) ?? 0;
-                // 704.5f: toughness 0 or less dies REGARDLESS of indestructible
-                // (calculateToughness clamps at 0, so 0 means "0 or less").
+                // 704.5f: toughness 0 OR LESS dies regardless of
+                // indestructible (the fold is unclamped per CR 107.1b).
                 // 704.5g-h: lethal damage — or ANY damage from a deathtouch
                 // source — destroys, unless indestructible.
-                const zeroToughness = toughness === 0;
+                const zeroToughness = toughness <= 0;
                 const lethal = damage >= toughness || (damage > 0 && perm.counters?.deathtouched === true);
                 if (zeroToughness || (lethal && !hasKeyword(state, perm, 'indestructible'))) {
                     // Plain graveyard death — replacements (exile_on_death)

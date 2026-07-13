@@ -22,6 +22,11 @@ function applyMtgDamage(
     amount: number,
     sourceId: string | undefined,
 ): GameAction[] {
+    // CR 120.8-ish floor: an effect that would deal 0 or less damage deals
+    // none — no riders, no marks, no event (a negative-power source's "deals
+    // damage equal to its power" arrives here as ≤ 0 after the unclamped
+    // fold).
+    if (amount <= 0) return [];
     // The source's damage riders (CR 702): lifelink gains its controller the
     // damage dealt — SIMULTANEOUS with the damage, not a trigger, so it lands
     // right here in the same batch; deathtouch marks the victim so the death
@@ -1226,6 +1231,20 @@ export const mtgGameActions: MtgDsl['gameActions'] = {
                     const targets = action.payload?.targets ?? [];
                     if (!Array.isArray(targets) || targets.some(t => typeof t !== 'string')) {
                         return `'${card.name}' targets must be string[].`;
+                    }
+                    // Declared arity is enforced HERE, centrally (CR 601.2c) —
+                    // card validators stay per-target so the independent
+                    // resolution re-check (which calls them with singletons,
+                    // CR 608.2b) never trips a count rule (Hidden Strings'
+                    // two required targets).
+                    if (behavior.targetArity) {
+                        const { min, max } = behavior.targetArity;
+                        if (min !== undefined && targets.length < min) {
+                            return `'${card.name}' requires at least ${min} target(s).`;
+                        }
+                        if (typeof max === 'number' && targets.length > max) {
+                            return `'${card.name}' takes at most ${max} target(s).`;
+                        }
                     }
                     const result = behavior.validateTargets(state, targets as string[], pid, { id: card.id, ...(typeof action.payload?.method === 'string' ? { method: action.payload.method as string } : {}) });
                     if (result !== true) return result;

@@ -1,6 +1,7 @@
 /** Bespoke hooks for gideon_battle_forged (Kytheon's back face) — the
  *  jace_telepath_unbound loyalty-ability shape. DIVERGENCE on +2: "attacks
- *  GIDEON if able" is modeled as the grantable mustAttack keyword (attacks
+ *  GIDEON if able": the grantable mustAttack keyword + a forcedAttackTarget
+ *  rider on the row (declare_attackers enforces the objective —
  *  SOMETHING if able) — attack-target forcing has no machinery yet; text
  *  states implemented behavior. */
 import { addEffect, addModifier, findEntity } from '@cardinal/engine/engine/index.js';
@@ -19,14 +20,18 @@ export const abilities: NonNullable<MtgCardDef['abilities']> = {
                 && isCreatureNow(state, loc.entity as MtgCardInstance)
                 ? true : "Up to one target creature an opponent controls.";
         },
-        resolveEffect: (state, _instance, _c, targets) => {
+        resolveEffect: (state, instance, _c, targets) => {
             if (!targets[0] || !findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, targets[0])) return [];
             const { base: seq, bump } = mintFromSeq(state);
+            // "attacks GIDEON … if able" — the row carries the forced attack
+            // objective; declare_attackers enforces it while Gideon remains
+            // attackable (CR 508.1d: an impossible requirement is ignored).
+            const gideonId = (instance.counters?.source as string | undefined) ?? '';
             return [bump, addModifier({ modifier: {
                 instanceId: `taunt_${targets[0]}_${seq}`,
                 sourceInstanceId: targets[0], sourceTemplateId: 'gideon_battle_forged',
                 modifierKey: 'taunted', layer: 0, targetId: targets[0],
-                counters: { expiresAfterTurn: state.turnState.turnNumber + 1 },
+                counters: { expiresAfterTurn: state.turnState.turnNumber + 1, forcedAttackTarget: gideonId },
             } })];
         },
     },

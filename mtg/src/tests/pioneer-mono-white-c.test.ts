@@ -110,3 +110,51 @@ describe('Gideon, Battle-Forged — the loyalty suite', () => {
         expect(gid().counters?.loyalty).toBe(before);
     });
 });
+
+describe('Gideon +2 — "attacks GIDEON during its controller\'s next turn if able"', () => {
+    const gideonPw = (loyalty: number) =>
+        ({ ...mtgCard('gid', 'gideon_battle_forged'), counters: { loyalty, activations_loyalty: 0 } }) as MtgCardInstance;
+
+    it('the taunted creature must be declared AND must attack Gideon, not the player', () => {
+        let s = makeState({
+            activePlayerId: 'player_2', priority: 'player_2', phaseId: 'combat_attackers',
+            battlefield: {
+                player_1: [gideonPw(4)],
+                player_2: [readyCreature('bear', 'grizzly_bears')],
+            },
+        });
+        s = {
+            ...s, effects: [...(s.effects ?? []), {
+                instanceId: 'taunt_row', sourceInstanceId: 'bear',
+                sourceTemplateId: 'gideon_battle_forged', kind: 'modifier' as const,
+                key: 'taunted', order: 0, targetId: 'bear',
+                counters: { expiresAfterTurn: s.turnState.turnNumber, forcedAttackTarget: 'gid' },
+            }],
+        };
+        // Omitting the taunted creature: rejected (mustAttack).
+        expect(declareAttackers(s, 'player_2', []).error).toBeTruthy();
+        // Attacking the PLAYER instead of Gideon: rejected (the objective).
+        expect(declareAttackers(s, 'player_2', ['bear']).error).toBeTruthy();
+        // Attacking Gideon: accepted.
+        const r = declareAttackers(s, 'player_2', ['bear'], { bear: 'gid' });
+        expect(r.error).toBeUndefined();
+    });
+
+    it('the requirement is ignored when Gideon has left the battlefield (CR 508.1d)', () => {
+        let s = makeState({
+            activePlayerId: 'player_2', priority: 'player_2', phaseId: 'combat_attackers',
+            battlefield: { player_1: [], player_2: [readyCreature('bear', 'grizzly_bears')] },
+        });
+        s = {
+            ...s, effects: [...(s.effects ?? []), {
+                instanceId: 'taunt_row', sourceInstanceId: 'bear',
+                sourceTemplateId: 'gideon_battle_forged', kind: 'modifier' as const,
+                key: 'taunted', order: 0, targetId: 'bear',
+                counters: { expiresAfterTurn: s.turnState.turnNumber, forcedAttackTarget: 'gid' },
+            }],
+        };
+        // Gideon is gone: attacking the player is fine, and (mustAttack still
+        // granted) omitting the creature stays illegal while it is able.
+        expect(declareAttackers(s, 'player_2', ['bear']).error).toBeUndefined();
+    });
+});

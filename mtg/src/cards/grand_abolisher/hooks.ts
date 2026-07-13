@@ -3,9 +3,9 @@
  *  ACTIVATE_ABILITY guard's new veto consult). DIVERGENCE: mana abilities
  *  (ACTIVATE_MANA_ABILITY) are not consulted, so an opponent's artifact mana
  *  still works during your turn. */
-import { findEntity, getCardBehavior } from '@cardinal/engine/engine/index.js';
-import { getMtgDsl } from '../../dsl-ref.js';
+import { findEntity } from '@cardinal/engine/engine/index.js';
 import { MtgCardDef, MtgCounters, MtgEntityDef, MtgFields } from '../../types.js';
+import { currentTypes } from '../../utils.js';
 
 const abolisherLock = (
     state: Parameters<NonNullable<MtgCardDef['prohibitCast']>>[0],
@@ -23,10 +23,15 @@ export const prohibitCast: NonNullable<MtgCardDef['prohibitCast']> = (state, cas
 
 export const prohibitActivate: NonNullable<MtgCardDef['prohibitActivate']> = (state, actorId, source) => {
     if (!abolisherLock(state, actorId)) return null;
+    // CR 109.2: an "artifact/creature/enchantment" exists only on the
+    // battlefield — abilities activated from hand (channel, cycling, Spirit
+    // Guide pitches) or the graveyard (unearth) are NOT locked.
     const loc = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, source.id);
     if (!loc || loc.fieldName !== 'battlefield') return null;
-    const b = getCardBehavior(getMtgDsl(), source);
-    return b.types.includes('artifact') || b.types.includes('creature') || b.types.includes('enchantment')
+    // EFFECTIVE types (an animated Mutavault is a creature; a plain land is
+    // never locked).
+    const types = currentTypes(state, source);
+    return types.includes('artifact') || types.includes('creature') || types.includes('enchantment')
         ? "Grand Abolisher: opponents can't activate artifact, creature, or enchantment abilities during its controller's turn."
         : null;
 };

@@ -44,7 +44,7 @@ export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state,
                         }
                         total += dmg;
                     }
-                    const power = calculatePower(state, attacker);
+                    const power = Math.max(0, calculatePower(state, attacker)); // negative assigns 0 (CR 107.1b)
                     if (total !== power) {
                         return `'${attacker.name}' must assign exactly ${power} damage (assigned ${total}).`;
                     }
@@ -84,7 +84,7 @@ export const enumerateAnswers: NonNullable<MtgCardDef['enumerateAnswers']> = (st
                     if (!attacker) continue;
                     const blockers = defenderBoard.filter(b => b.counters?.blocking === attackerId);
                     if (blockers.length === 0) continue;
-                    const power = calculatePower(state, attacker);
+                    const power = Math.max(0, calculatePower(state, attacker)); // negative assigns 0 (CR 107.1b)
                     const division: Record<string, number> = {};
                     if (hasKeyword(state, attacker, 'trample')) {
                         const lethals = blockers.map(b => lethalRemaining(state, b, attacker));

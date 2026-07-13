@@ -99,6 +99,30 @@ describe('Grand Abolisher — your-turn lockout', () => {
         expect(act(s, 'ACTIVATE_ABILITY', 'player_2', { sourceId: 'sat', abilityKey: 'unwind', targets: ['land1'] }).error).toMatch(/Abolisher/);
     });
 
+    it('does NOT lock hand activations (channel, cycling) — CR 109.2: those cards are not artifacts/creatures/enchantments', () => {
+        let s = makeState({
+            floating: { player_1: '', player_2: 'CCCRCU' },
+            hand: { player_2: [mtgCard('sok', 'sokenzan_crucible_of_defiance'), mtgCard('viz', 'vizier_of_tumbling_sands')], player_1: [] },
+            battlefield: { player_1: [readyCreature('ab', 'grand_abolisher')], player_2: [] },
+            deck: { player_2: [mtgCard('d1', 'island')], player_1: [] },
+        });
+        s = act(s, 'EXCHANGE_PRIORITY', 'player_1').state; // p2 acts on P1'S turn
+        expect(act(s, 'CHANNEL_CARD', 'player_2', { cardId: 'sok' }).error).toBeUndefined();
+        expect(act(s, 'CYCLE_CARD', 'player_2', { cardId: 'viz' }).error).toBeUndefined();
+    });
+
+    it('locks battlefield ARTIFACT MANA abilities but never land mana', () => {
+        let s = makeState({
+            battlefield: {
+                player_1: [readyCreature('ab', 'grand_abolisher')],
+                player_2: [onField('stone', 'mind_stone'), onField('isl', 'island')],
+            },
+        });
+        s = act(s, 'EXCHANGE_PRIORITY', 'player_1').state;
+        expect(act(s, 'ACTIVATE_MANA_ABILITY', 'player_2', { cardId: 'stone', abilityKey: 'tap' }).error).toBeTruthy();
+        expect(act(s, 'ACTIVATE_MANA_ABILITY', 'player_2', { cardId: 'isl', abilityKey: 'tap' }).error).toBeUndefined();
+    });
+
     it('the lock lifts on the opponent\'s own turn', () => {
         let s = makeState({
             activePlayerId: 'player_2', priority: 'player_2',
@@ -394,24 +418,33 @@ describe('Zacama, Primal Calamity', () => {
     });
 });
 
-describe('Hidden Strings — toggle two permanents, then cipher', () => {
-    it('toggles the tapped state of up to two targets and offers the encode', () => {
+describe('Hidden Strings — two required targets, per-target modes, then cipher', () => {
+    it('demands exactly two distinct targets; each gets tap / untap / none; then the encode', () => {
         let s = makeState({
-            floating: { player_1: 'CU', player_2: '' },
-            hand: { player_1: [mtgCard('hs', 'hidden_strings')], player_2: [] },
+            floating: { player_1: 'CUCU', player_2: '' },
+            hand: { player_1: [mtgCard('hs', 'hidden_strings'), mtgCard('hs2', 'hidden_strings')], player_2: [] },
             battlefield: {
                 player_1: [onField('lf', 'lotus_field', { tapped: true }), readyCreature('bod', 'grizzly_bears')],
                 player_2: [onField('theirs', 'forest', { tapped: false })],
             },
         });
+        // One target is an ILLEGAL cast — both are required (CR 601.2c).
+        expect(act(s, 'CAST_SPELL', 'player_1', { cardId: 'hs', targets: ['lf'] }).error).toBeTruthy();
         s = cast(s, 'player_1', 'hs', { targets: ['lf', 'theirs'] });
-        expect(s.fields.battlefield.player_1!.find(c => c.id === 'lf')!.counters?.tapped).toBe(false);   // untapped mine
-        expect(s.fields.battlefield.player_2!.find(c => c.id === 'theirs')!.counters?.tapped).toBe(true); // tapped theirs
+        // Mode pick: untap mine, tap theirs.
+        s = submit(s, 'player_1', { modes: ['untap', 'tap'] });
+        expect(s.fields.battlefield.player_1!.find(c => c.id === 'lf')!.counters?.tapped).toBe(false);
+        expect(s.fields.battlefield.player_2!.find(c => c.id === 'theirs')!.counters?.tapped).toBe(true);
         // Cipher: encode onto the bear (the card sits in the graveyard until encoded).
         s = submit(s, 'player_1', { creature: 'bod' });
         const hs = s.fields.exile.player_1!.find(c => c.id === 'hs')!;
         expect(hs).toBeDefined();
         expect(hs.counters?.encodedOn).toBe('bod');
+        // "May" is real: a second cast can decline BOTH actions.
+        s = cast(s, 'player_1', 'hs2', { targets: ['lf', 'theirs'] });
+        s = submit(s, 'player_1', { modes: ['none', 'none'] });
+        expect(s.fields.battlefield.player_1!.find(c => c.id === 'lf')!.counters?.tapped).toBe(false);   // unchanged
+        expect(s.fields.battlefield.player_2!.find(c => c.id === 'theirs')!.counters?.tapped).toBe(true); // unchanged
     });
 
     it('combat damage from the encoded creature lets its controller cast a free copy', () => {
@@ -432,11 +465,16 @@ describe('Hidden Strings — toggle two permanents, then cipher', () => {
         s = act(s, 'EXCHANGE_PRIORITY', 'player_2').state; // combat damage; cipher fires
         s = drainStack(s);
         expect(s.counters.health.player_2).toBe(18);
-        // The transmit confirm, then the copy's retarget: untap the Lotus Field.
+        // The transmit confirm, then the copy's retarget (two required
+        // targets), then the mode pick: untap the Lotus Field.
         s = submit(s, 'player_1', { cast: true });
-        s = submit(s, 'player_1', { targets: ['lf'] });
+        s = submit(s, 'player_1', { targets: ['lf', 'bod'] });
+        s = drainStack(s);
+        s = submit(s, 'player_1', { modes: ['untap', 'none'] });
         s = drainStack(s);
         expect(s.fields.battlefield.player_1!.find(c => c.id === 'lf')!.counters?.tapped).toBe(false);
+        // Cipher CASTS the copy (CR 702.99c) — it counts as a cast.
+        expect(s.counters.spells_cast_this_turn.player_1).toBe(1);
         // The original stays encoded in exile; the copy ceased.
         expect(s.fields.exile.player_1!.map(c => c.id)).toContain('hs');
     });

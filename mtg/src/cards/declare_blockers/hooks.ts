@@ -102,6 +102,27 @@ export const validateAnswer: NonNullable<MtgCardDef['validateAnswer']> = (state,
                         return `'${attacker.name}' can't be blocked except by ${min} or more creatures.`;
                     }
                 }
+                // "Blocks this turn if able" (Academic Dispute) — the
+                // mustAttack mirror: an ABLE must-blocker may not sit out
+                // while a blockable attacker exists (CR 509.1c: ability
+                // judged against untapped + at least one legal block).
+                for (const c of board) {
+                    if (!getCardBehavior(getMtgDsl(), c).mustBlock && !hasKeyword(state, c, 'mustBlock')) continue;
+                    if (typed.some(b => b.blockerId === c.id)) continue;
+                    if (!isCreatureNow(state, c) || c.counters?.tapped || hasKeyword(state, c, 'cantBlock')) continue;
+                    const blockable = enemyBoard.some(a => {
+                        if (!a.counters?.attacking) return false;
+                        if (hasKeyword(state, a, 'cantBeBlocked')) return false;
+                        if (hasKeyword(state, a, 'flying')
+                            && !hasKeyword(state, c, 'flying') && !hasKeyword(state, c, 'reach')) return false;
+                        const prot = protectionColors(state, a);
+                        if (prot.length > 0 && instanceColors(c).some(col => prot.includes(col))) return false;
+                        const only = getCardBehavior(getMtgDsl(), c).canBlockOnlyKeyword;
+                        if (only !== undefined && !hasKeyword(state, a, only)) return false;
+                        return true;
+                    });
+                    if (blockable) return `'${c.name}' blocks this turn if able — it must be declared as a blocker.`;
+                }
                 return true;
             };
 

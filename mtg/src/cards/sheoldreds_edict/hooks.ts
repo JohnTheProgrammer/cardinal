@@ -4,7 +4,7 @@
 import { getCardBehavior } from '@cardinal/engine/engine/index.js';
 import { getMtgDsl } from '../../dsl-ref.js';
 import { MtgCardDef, MtgCardInstance, primaryType } from '../../types.js';
-import { chosenOptions, forceSacrifice } from '../../utils.js';
+import { chosenOptions, forceSacrifice, sacrificeModeError } from '../../utils.js';
 
 export const resolveEffect: NonNullable<MtgCardDef['resolveEffect']> = (state, instance, controllerId, _targets) => {
                 const mode = chosenOptions(instance)[0]!;
@@ -32,22 +32,9 @@ export const choices: NonNullable<MtgCardDef['choices']> = {
                         if (typeof t !== 'string') return 'Answer must be { sacrifice: <permanent id> }.';
                         const perm = (state.fields.battlefield[chooserId] || []).find(c => c.id === t);
                         if (!perm) return `'${t}' is not a permanent you control.`;
-                        const b = getCardBehavior(getMtgDsl(), perm);
-                        const isCreature = b.types.includes('creature');
-                        const mode = choice.counters!.mode as string;
-                        // Fail CLOSED: every mode names an explicit permanent class.
-                        // An unrecognized mode REJECTS rather than accepting any
-                        // permanent — the old `return true` default is what let
-                        // Liliana's edict (mode 'nontoken_or_token') sacrifice a
-                        // LAND. Any new forceSacrifice mode must be added here.
-                        switch (mode) {
-                            case 'nontoken': return isCreature && perm.isToken !== true ? true : `'${perm.name}' is not a nontoken creature.`;
-                            case 'token': return isCreature && perm.isToken === true ? true : `'${perm.name}' is not a creature token.`;
-                            case 'nontoken_or_token': return isCreature ? true : `'${perm.name}' is not a creature.`;
-                            case 'planeswalker': return b.types.includes('planeswalker') ? true : `'${perm.name}' is not a planeswalker.`;
-                            case 'enchantment': return b.types.includes('enchantment') ? true : `'${perm.name}' is not an enchantment.`;
-                            default: return `Unknown sacrifice mode '${mode}'.`;
-                        }
+                        // THE mode law, promoted to utils (invoke_despair is
+                        // the second consumer): fail-closed per-class check.
+                        return sacrificeModeError(state, perm, choice.counters!.mode as string);
                     },
                     resolveChoice: (state, _choice, answer, chooserId) => {
                         // permanentType must match the sacrificed permanent (the

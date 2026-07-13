@@ -51,6 +51,7 @@ describe('Ray of Enfeeblement — -4/-1, or -4/-4 against white', () => {
         const bears = s.fields.battlefield.player_2!.find(c => c.id === 'bears')!;
         expect(bears).toBeDefined(); // toughness 1 — survives
         expect(calculateToughness(s, bears)).toBe(1);
+        expect(calculatePower(s, bears)).toBe(-2); // CR 107.1b: power goes negative
         s = cast(s, 'player_1', 'r2', { targets: ['trav'] });
         expect(s.fields.graveyard.player_2!.map(c => c.id)).toContain('trav'); // white: -4/-4
     });
@@ -184,6 +185,25 @@ describe('Invoke Despair — sacrifice creature/enchantment/planeswalker, 2-life
         expect(s.fields.graveyard.player_2!.map(c => c.id)).toContain('bears');
         expect(s.counters.health.player_2).toBe(16); // 2 + 2 for the missing enchantment and planeswalker
         expect(s.fields.hand.player_1!.map(c => c.id)).toEqual(expect.arrayContaining(['d1', 'd2']));
+    });
+});
+
+describe('Invoke Despair — arms are SEQUENTIAL ("then repeat this process")', () => {
+    it('a permanent sacrificed to arm 1 is gone for arm 2 — an enchantment creature fed to the creature arm empties the enchantment arm', () => {
+        let s = makeState({
+            floating: { player_1: 'CBBBB', player_2: '' },
+            hand: { player_1: [mtgCard('inv', 'invoke_despair')], player_2: [] },
+            deck: { player_1: [mtgCard('d1', 'island'), mtgCard('d2', 'forest'), mtgCard('d3', 'mountain')], player_2: [] },
+            // enduring_innocence is an enchantment CREATURE (the only permanent):
+            battlefield: { player_2: [readyCreature('wf', 'enduring_innocence')], player_1: [] },
+        });
+        s = cast(s, 'player_1', 'inv', { targets: ['player_2'] });
+        s = submit(s, 'player_2', { sacrifice: 'wf' }); // creature arm eats the enchantment creature
+        expect(s.fields.graveyard.player_2!.map(c => c.id)).toContain('wf');
+        // Enchantment arm AND planeswalker arm both find nothing NOW:
+        expect(s.counters.health.player_2).toBe(16);
+        expect(s.fields.hand.player_1!.map(c => c.id)).toEqual(expect.arrayContaining(['d1', 'd2']));
+        expect((s.fields.pending_choices ?? [])).toHaveLength(0); // no second pick
     });
 });
 
