@@ -34,17 +34,15 @@ describe('Wave 10d gold/hard batch', () => {
         const cast = act(s, 'CAST_SPELL', 'player_1', { cardId: 'bb' });
         expect(cast.error).toBeUndefined();
         s = cast.state;
-        // Cascade posted immediately at cast: forest (land, skipped past) + sol ring (mv1 < 5, hit).
+        // Cascade posted immediately at cast: forest (land, skipped past) +
+        // sol ring (mv1 < 5, hit). STRICT (CR 702.85a): accepting the confirm
+        // CASTS the hit DURING the resolution — it lands on the stack above
+        // the Challenger, no later 'granted' cast exists.
         s = drive(s, (st, pc) => pc.entityId === 'cascade'
             ? act(st, 'SUBMIT_CHOICE', 'player_1', { answer: { cast: true } }).state : null);
         expect(s.fields.battlefield.player_1!.some(c => c.id === 'bb')).toBe(true); // Challenger resolved
+        expect(s.fields.battlefield.player_1!.some(c => c.id === 'hit')).toBe(true); // the hit resolved FIRST (window cast, no mana left — free)
         expect(s.fields.deck.player_1!.map(c => c.id)).toEqual(['deep', 'ld']); // forest bottomed
-        const free = act(s, 'CAST_SPELL', 'player_1', { cardId: 'hit', method: 'granted' });
-        expect(free.error).toBeUndefined(); // no mana left — it's free
-        s = free.state;
-        s = act(s, 'EXCHANGE_PRIORITY', 'player_1').state;
-        s = act(s, 'EXCHANGE_PRIORITY', 'player_2').state;
-        expect(s.fields.battlefield.player_1!.some(c => c.id === 'hit')).toBe(true);
     });
 
     it('Cloak and Dagger: exiles an opposing CREATURE until it leaves; release returns it to the battlefield', () => {

@@ -202,10 +202,45 @@ export function currentSubtypes(
         for (const { eff, behavior } of applicableModifiers(state, instance)) {
             if (behavior.modifySubtypes) subtypes = behavior.modifySubtypes(subtypes, state, instance, eff);
         }
+        // Changeling / "all creature types" (CR 702.73a — Mutavault): the
+        // '*' sentinel expands to every creature type the REGISTRY knows
+        // (an engine-expressible tribal check can only name a type some
+        // def carries; the sentinel itself stays in the list so authored
+        // free-text checks can also match it via hasSubtypeNow).
+        if (subtypes.includes('*')) {
+            return [...new Set([...subtypes, ...allKnownCreatureTypes()])];
+        }
         return subtypes;
     } finally {
         typeFoldInProgress.delete(instance.id);
     }
+}
+
+/** Every creature subtype any registered def carries — the materialization
+ *  universe for the '*' all-creature-types sentinel. Built once per process
+ *  (the registry is fixed at module init). */
+let ALL_CREATURE_TYPES_CACHE: string[] | null = null;
+export function allKnownCreatureTypes(): string[] {
+    if (ALL_CREATURE_TYPES_CACHE) return ALL_CREATURE_TYPES_CACHE;
+    const out = new Set<string>();
+    for (const def of Object.values(getMtgDsl().cards ?? {})) {
+        if (!def.types.includes('creature')) continue;
+        for (const st of def.subtypes ?? []) out.add(st);
+    }
+    ALL_CREATURE_TYPES_CACHE = [...out].sort();
+    return ALL_CREATURE_TYPES_CACHE;
+}
+
+/** Does this permanent have `type` RIGHT NOW — the membership chokepoint
+ *  that honors the '*' all-creature-types sentinel even for a type no def
+ *  carries (Cavern's free-text chosen type meeting a changeling). */
+export function hasSubtypeNow(
+    state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+    instance: MtgCardInstance,
+    type: string
+): boolean {
+    const subs = currentSubtypes(state, instance);
+    return subs.includes(type) || subs.includes('*');
 }
 
 /** Is this battlefield permanent a creature RIGHT NOW (layer 4 included)? */
@@ -2384,6 +2419,17 @@ export function enterBattlefield(
     // `fromField` is entry PROVENANCE (Twilight Diviner's "entered from a
     // graveyard") — the instance's zone at compute time, absent for tokens
     // placed in the same batch.
+    // Day/Night (CR 726.1a / 726.4, at THE entry chokepoint): the first
+    // daybound permanent makes it day; a daybound permanent entering at
+    // night enters transformed to its night face (before the entry event,
+    // so the NIGHT face's ETB triggers are the ones that fire).
+    if (behavior.daybound) {
+        if ((state.counters.day_night ?? '') === '') {
+            actions.push(modifyCounter({ counterId: 'day_night', operation: 'set', value: 'day' }));
+        } else if (state.counters.day_night === 'night') {
+            actions.push(...transformTo(state, instance.id, behavior.daybound.night));
+        }
+    }
     const fromField = findEntity<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>(state, instance.id)?.fieldName;
     actions.push({ type: 'PERMANENT_ENTERED', payload: { entityId: instance.id, controllerId, ...(fromField ? { fromField } : {}) } });
     return actions;
@@ -3342,6 +3388,88 @@ export function stampGrantedCast(
         modifyEntityCounter({ entityId: cardId, counterKey: 'grantedCastMethod', operation: 'set', value: 'granted' }),
         modifyEntityCounter({ entityId: cardId, counterKey: 'grantedCastTurn', operation: 'set', value: turn }),
     ];
+}
+
+/** CR 726: flip every daybound/nightbound battlefield permanent to match
+ *  the new day/night state. Called from the untap-step evaluation and from
+ *  nothing else — transforms are turn-based actions, not card effects. */
+export function dayNightSweep(
+    state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+    to: 'day' | 'night'
+): GameAction[] {
+    const actions: GameAction[] = [];
+    for (const pid of state.players) {
+        for (const perm of state.fields.battlefield[pid] || []) {
+            const b = getCardBehavior(getMtgDsl(), perm);
+            if (to === 'night' && b.daybound) actions.push(...transformTo(state, perm.id, b.daybound.night));
+            if (to === 'day' && b.nightbound) actions.push(...transformTo(state, perm.id, b.nightbound.day));
+        }
+    }
+    return actions;
+}
+
+/** THE during-resolution free-cast (CR 601.3e-adjacent — cascade, Etali,
+ *  Emergent Ultimatum, miracle's cousin): stamp the {0} grant + the one-shot
+ *  castWindow and CAST the exiled card IMMEDIATELY (payload.window bypasses
+ *  priority inside the freeze; the guard still checks zone/targets/
+ *  prohibitions). STRICT: there is no lingering impulse permission — decline
+ *  and the card is dead in exile. `targets`/`x` ride the emitted cast. */
+export function windowCastActions(
+    state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+    casterId: string,
+    cardId: string,
+    opts: { targets?: string[]; x?: number } = {}
+): GameAction[] {
+    return [
+        ...stampGrantedCast(cardId, '0', state.turnState.turnNumber),
+        modifyEntityCounter({ entityId: cardId, counterKey: 'impulsePlayableBy', operation: 'set', value: casterId }),
+        modifyEntityCounter({ entityId: cardId, counterKey: 'castWindow', operation: 'set', value: state.turnState.turnNumber }),
+        { type: 'CAST_SPELL', playerId: casterId, payload: {
+            cardId, method: 'granted', window: true,
+            targets: opts.targets ?? [],
+            ...(opts.x !== undefined ? { x: opts.x } : {}),
+        } },
+    ];
+}
+
+/** Enumerate the legal `{ card, targets? }` answers for window-casting one of
+ *  `cardIds` (all sitting in exile): every castable shape the guard would
+ *  accept — untargeted cards as a bare pick, targeted ones one shape per
+ *  legal target (multi-target arity composes client-side, mirroring
+ *  enumCastShapes). X costs are cast with X=0 (CR 107.3b: no cost paid). */
+export function enumerateWindowCasts(
+    state: GameState<MtgCounters, MtgFields, MtgCardDef, MtgEntityDef>,
+    casterId: string,
+    cardIds: readonly string[]
+): Record<string, unknown>[] {
+    const out: Record<string, unknown>[] = [];
+    for (const id of cardIds) {
+        const card = state.players.flatMap(p => state.fields.exile[p] || []).find(c => c.id === id);
+        if (!card) continue;
+        const b = getCardBehavior(getMtgDsl(), card);
+        if (!b.validateCast) continue; // lands can't be cast
+        if (b.validateTargets) {
+            for (const pid2 of state.players) {
+                for (const perm of state.fields.battlefield[pid2] || []) {
+                    if (b.validateTargets(state, [perm.id], casterId, { id }) === true
+                        && targetingRestrictionError(state, [perm.id], casterId, cardColors(b), b.types) === null) {
+                        out.push({ card: id, targets: [perm.id] });
+                    }
+                }
+                if (b.validateTargets(state, [pid2], casterId, { id }) === true) {
+                    out.push({ card: id, targets: [pid2] });
+                }
+            }
+            for (const sp of state.fields.stack) {
+                if (b.validateTargets(state, [sp.id], casterId, { id }) === true) {
+                    out.push({ card: id, targets: [sp.id] });
+                }
+            }
+        } else {
+            out.push({ card: id });
+        }
+    }
+    return out;
 }
 
 /** WARP (a card cast from hand for its cheaper warp cost is exiled at the next

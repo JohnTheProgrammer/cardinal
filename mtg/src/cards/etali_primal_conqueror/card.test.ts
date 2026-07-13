@@ -27,14 +27,28 @@ describe('Etali, Primal Conqueror', () => {
         expect(s.fields.exile.player_2!.map(c => c.id).sort()).toEqual(['l3', 'n2']);
         expect(s.fields.deck.player_2!.map(c => c.id)).toEqual(['rest2']);
 
-        // Both stopping nonlands — even the opponent's — are free-castable BY player_1 (Etali's controller).
-        for (const [pid, id] of [['player_1', 'n1'], ['player_2', 'n2']] as const) {
-            const card = s.fields.exile[pid]!.find(c => c.id === id)!;
-            expect(card.counters!.grantedCastCost).toBe('0');
-            expect(card.counters!.grantedCastMethod).toBe('granted');
-            expect(card.counters!.impulsePlayableBy).toBe('player_1');
-            expect(card.counters!.grantedCastTurn).toBe(s.turnState.turnNumber);
-        }
+        // STRICT (the printed card): both stopping nonlands — even the
+        // opponent's — are offered to player_1 DURING the resolution via the
+        // window_cast pick, castable in any order.
+        let pc = (s.fields.pending_choices ?? [])[0]!;
+        expect(pc?.entityId).toBe('window_cast');
+        // Cast the opponent's Llanowar Elves first ("any order"), for free.
+        let r = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: { card: 'n2' } });
+        expect(r.error).toBeUndefined();
+        s = r.state;
+        // The Elves sit ON THE STACK while the remainder pick pends (every
+        // window cast happens during the resolution; they resolve after).
+        expect(s.fields.stack.some(c => c.id === 'n2')).toBe(true);
+        // DECLINE the Shock — the window closes; then everything resolves.
+        pc = (s.fields.pending_choices ?? [])[0]!;
+        expect(pc?.entityId).toBe('window_cast');
+        r = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: {} });
+        expect(r.error).toBeUndefined();
+        s = drainStack(r.state);
+        expect(s.fields.battlefield.player_1!.map(c => c.id)).toContain('n2'); // cast under P1's control
+        // NO lingering permission: the declined card is dead in exile — a
+        // later 'granted' cast is refused (the pre-strict impulse divergence).
+        expect(act(s, 'CAST_SPELL', 'player_1', { cardId: 'n1', method: 'granted', targets: ['player_2'] }).error).toBeTruthy();
     });
 
     it('ETB: a player whose top cards are all lands exiles their whole library with no free-cast grant', () => {

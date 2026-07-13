@@ -1,14 +1,14 @@
 /** Bespoke hooks for emergent_ultimatum (data half in card.json): the ugin
  *  id-array search (up to 3 monocolored, distinct NAMES) → exile; the
- *  opponent bins one back (shuffled in); the rest get the etali free-cast
- *  stamps. DIVERGENCE: the free casts are impulse-style "this turn" instead
- *  of strictly during resolution (more permissive, same combo line). Self
- *  exiles via the stackDestination stamp. */
+ *  opponent bins one back (shuffled in); the rest are cast (or declined)
+ *  DURING this resolution via the shared window_cast pick — strictly
+ *  per the printed card, no lingering permission. Self exiles via
+ *  resolveSpell. */
 import { concealEntity, getCardBehavior, modifyEntityCounter, shuffleField } from '@cardinal/engine/engine/index.js';
 import { GameAction } from '@cardinal/engine/engine/types.js';
 import { getMtgDsl } from '../../dsl-ref.js';
 import { MtgCardDef, MtgCardInstance, choiceTemplateId } from '../../types.js';
-import { cardColors, enumerateIdCombinations, postChoice, postLibrarySearch, stampGrantedCast } from '../../utils.js';
+import { cardColors, enumerateIdCombinations, postChoice, postLibrarySearch } from '../../utils.js';
 import { moveEntity } from '../../writes.js';
 
 const monocolored = (state: Parameters<NonNullable<MtgCardDef['resolveEffect']>>[0], c: MtgCardInstance) =>
@@ -93,13 +93,13 @@ export const choices: NonNullable<MtgCardDef['choices']> = {
                 concealEntity({ entityIds: [pick] }),
                 shuffleField({ field: 'deck', playerId: caster }),
             ];
-            for (const id of ids) {
-                if (id === pick) continue;
-                if (!(state.fields.exile[caster] || []).some(c => c.id === id)) continue;
-                actions.push(
-                    ...stampGrantedCast(id, '0', state.turnState.turnNumber),
-                    modifyEntityCounter({ entityId: id, counterKey: 'impulsePlayableBy', operation: 'set', value: caster }),
-                );
+            // STRICT: "you may cast the other cards" happens DURING this
+            // resolution — the shared window_cast pick, in any order;
+            // declined cards stay dead in exile.
+            const rest = ids.filter(id => id !== pick
+                && (state.fields.exile[caster] || []).some(c => c.id === id));
+            if (rest.length > 0) {
+                actions.push(...postChoice(state, 'window_cast', caster, { cards: rest.join(',') }, choice.id));
             }
             return actions;
         },

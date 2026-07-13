@@ -1,9 +1,9 @@
 /** Bespoke hooks for academic_dispute (data half in card.json): the target
- *  gains reach and MUST BLOCK this turn if able (the mustBlock keyword —
- *  declare_blockers enforces it). LEARN: the game format registers no
- *  outside-the-game pool, so the reveal arm is vacuously unavailable and
- *  the loot half (discard to draw, or decline) is the whole ability —
- *  rules-correct until sideboards exist. */
+ *  MUST BLOCK this turn if able (the mustBlock keyword — declare_blockers
+ *  enforces it); the reach is the printed MAY (its own confirm). LEARN is
+ *  the full printed ability: reveal a Lesson you own from outside the game
+ *  (the registered sideboard zone) into your hand, or discard a card to
+ *  draw a card, or decline. */
 import { findEntity } from '@cardinal/engine/engine/index.js';
 import { MtgCardDef, choiceTemplateId } from '../../types.js';
 import { postChoice, registerModifier } from '../../utils.js';

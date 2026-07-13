@@ -8,7 +8,7 @@ import {
 import { modifyCounter, moveEntity, placeEntity } from './writes.js';
 import { MtgInstanceCounters, MtgCardDef, MtgAbilityDef, MtgChoiceDef, MtgEntityDef, MtgCardInstance, MtgEntityInstance, abilityTemplateId, choiceTemplateId, PERMANENT_TYPES, isPermanentType, MtgCounters, MtgFields } from './types.js';
 import { MtgDsl, getMtgDsl } from './dsl-ref.js';
-import { payMana, payTwoPools, impulsePlayableCard, resolveManaAbility, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, chosenOptions, chosenOptionTargets, MTG_LIVE_FIELDS, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, mintAbilityOnStack, postChoice, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, sorcerySpeed, priorityPhase, priorityAction, emptyManaPools, manaStep, transformTo } from './utils.js';
+import { payMana, payTwoPools, impulsePlayableCard, resolveManaAbility, ParsedCost, parseCost, serializeCost, addCosts, reduceGeneric, foldCostReduction, castingCost, chosenOptions, chosenOptionTargets, MTG_LIVE_FIELDS, pendingChoice, pendingChoiceError, haltedError, calculatePower, calculateToughness, hasKeyword, targetingRestrictionError, expireSourceNotOnBattlefield, mintAbilityOnStack, postChoice, dealsInStep, anyFirstStrikers, lethalRemaining, attackersNeedingDivision, assignCombatDamage, enterBattlefieldReset, registerPrintedAbilities, mintCreatureTokens, mintAttachedToken, prowessKit, swiftspearProwess, monkProwess, emberheartProwess, apnapTriggerActions, emitTriggerSteps, battlefieldTargetType, targetCreatureOrPlayer, targetCreatureOrPlaneswalker, damageAnyTarget, MAX_HAND_SIZE, targetCreature, registerModifier, postPayOrCounter, sorcerySpeed, priorityPhase, priorityAction, emptyManaPools, manaStep, transformTo, dayNightSweep } from './utils.js';
 
 export const mtgPhases: MtgDsl['phases'] = {
         untap: {
@@ -43,6 +43,18 @@ export const mtgPhases: MtgDsl['phases'] = {
                 // (resolveTurn kept the same active player; this is the debit).
                 if ((state.counters.extra_turns[pid] ?? 0) > 0) {
                     actions.push(modifyCounter({ counterId: 'extra_turns', playerId: pid, operation: 'add', value: -1 }));
+                }
+                // Day/Night (CR 726.2, a turn-based action of the untap
+                // step): once day/night exists, it becomes night after a
+                // spell-less active turn and day after a 2+-spell one —
+                // flipping every daybound/nightbound permanent.
+                const dn = state.counters.day_night ?? '';
+                if (dn === 'day' && (state.counters.spells_cast_by_last_active ?? 0) === 0) {
+                    actions.push(modifyCounter({ counterId: 'day_night', operation: 'set', value: 'night' }));
+                    actions.push(...dayNightSweep(state, 'night'));
+                } else if (dn === 'night' && (state.counters.spells_cast_by_last_active ?? 0) >= 2) {
+                    actions.push(modifyCounter({ counterId: 'day_night', operation: 'set', value: 'day' }));
+                    actions.push(...dayNightSweep(state, 'day'));
                 }
                 for (const p of state.players) {
                     if ((state.counters.cards_drawn_this_turn[p] ?? 0) !== 0) {
@@ -356,6 +368,13 @@ export const mtgPhases: MtgDsl['phases'] = {
                 // "End the turn" consumed — cleanup is the reset chokepoint.
                 if (state.counters.end_turn_requested === true) {
                     actions.push(modifyCounter({ counterId: 'end_turn_requested', operation: 'set', value: false }));
+                }
+                // CR 726.2 handoff: remember how many spells THIS turn's
+                // active player cast, for the next untap's day/night check
+                // (extra turns keep the same active player, so "the other
+                // player's tally" would lie).
+                if ((state.counters.day_night ?? '') !== '') {
+                    actions.push(modifyCounter({ counterId: 'spells_cast_by_last_active', operation: 'set', value: state.counters.spells_cast_this_turn[active] ?? 0 }));
                 }
                 // Tamiyo's emblem: a permanent player-anchored 'no_max_hand'
                 // permission row lifts the limit entirely (CR 402.2).

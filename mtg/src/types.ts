@@ -736,6 +736,14 @@ export interface MtgCardDef {
      *  rejects declarations that omit an able must-attacker. (Passing combat
      *  without declaring at all is not blocked — a documented gap.) */
     mustAttack?: boolean;
+    /** Daybound (CR 726 — Graveyard Trespasser): the day face. Entering
+     *  while it's neither day nor night MAKES it day; entering at night it
+     *  enters transformed to `night`; the untap sweep flips it when night
+     *  falls. */
+    daybound?: { night: string };
+    /** Nightbound: the night face (back, non-deckable); flips to `day` when
+     *  day breaks. */
+    nightbound?: { day: string };
     /** "Blocks this turn if able" (Academic Dispute) — the mustAttack mirror:
      *  DECLARE_BLOCKERS rejects declarations that omit an able must-blocker
      *  while a legally-blockable attacker exists. Grantable as a keyword. */
@@ -1416,6 +1424,17 @@ export interface MtgCounters {
      *  controller. */
     monarch: string;
     consecutive_passes: number;
+    /** Day/Night (CR 726): '' (neither, the opening state), 'day', or
+     *  'night'. Set by the enterBattlefield chokepoint (first daybound
+     *  permanent → day) and the untap-step evaluation (CR 726.2, reading
+     *  spells_cast_by_last_active); dayNightSweep transforms every
+     *  daybound/nightbound permanent on a flip. */
+    day_night: string;
+    /** The spells the departing active player cast on their own turn —
+     *  stamped at CLEANUP (the chokepoint), read by the next untap's
+     *  CR 726.2 day/night evaluation (extra turns keep this honest where
+     *  "the other player" would lie). */
+    spells_cast_by_last_active: number;
     /** "End the turn" (CR 728 — Ultima): when true, every step's shouldAdvance
      *  fast-forwards (no priority, no turn-based combat choices) until CLEANUP,
      *  whose onEnter resets it — the central-chokepoint reset (state law). */

@@ -1,4 +1,4 @@
-import { MState, mtgCard, makeState, act, calculatePower, calculateToughness, hasKeyword } from '../../tests/harness.js';
+import { MState, mtgCard, makeState, act, drainStack, calculatePower, calculateToughness, hasKeyword } from '../../tests/harness.js';
 
 describe('Bloodbraid Challenger — cascade, haste, Escape {3}{R}{G} + exile three', () => {
     it('is a 4/3 Elf Berserker with haste', () => {
@@ -32,5 +32,29 @@ describe('Bloodbraid Challenger — cascade, haste, Escape {3}{R}{G} + exile thr
         s = act(s, 'EXCHANGE_PRIORITY', 'player_1').state;
         s = act(s, 'EXCHANGE_PRIORITY', 'player_2').state; // resolves
         expect(s.fields.battlefield.player_1!.some(c => c.id === 'bc')).toBe(true);
+    });
+});
+
+
+describe('Cascade — the during-resolution window (no divergence)', () => {
+    it('declining the cascade confirm bottoms the hit and kills the permission', () => {
+        let s = makeState({
+            floating: { player_1: 'RRRGG', player_2: '' },
+            hand: { player_1: [mtgCard('bb', 'bloodbraid_challenger')], player_2: [] },
+            deck: { player_1: [mtgCard('hit', 'sol_ring'), mtgCard('deep', 'island')], player_2: [] },
+        });
+        const r = act(s, 'CAST_SPELL', 'player_1', { cardId: 'bb' });
+        if (r.error) throw new Error(r.error);
+        s = r.state;
+        const pc = (s.fields.pending_choices ?? []).find(c => c.entityId === 'cascade')!;
+        expect(pc).toBeDefined();
+        const sub = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: { cast: false } });
+        if (sub.error) throw new Error(sub.error);
+        s = drainStack(sub.state);
+        // The declined hit BOTTOMED (CR 702.85a: cast it now or bottom it) —
+        // there is no exiled card and no lingering 'granted' permission.
+        expect((s.fields.exile.player_1 ?? []).map(c => c.id)).not.toContain('hit');
+        expect(s.fields.deck.player_1!.map(c => c.id)).toContain('hit');
+        expect(act(s, 'CAST_SPELL', 'player_1', { cardId: 'hit', method: 'granted' }).error).toBeTruthy();
     });
 });

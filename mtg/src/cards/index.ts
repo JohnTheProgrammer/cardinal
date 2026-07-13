@@ -493,6 +493,8 @@ import golem_trample_token_data from './golem_trample_token/card.json' with { ty
 import golem_vigilance_token_data from './golem_vigilance_token/card.json' with { type: 'json' };
 import grand_abolisher_data from './grand_abolisher/card.json' with { type: 'json' };
 import * as grand_abolisher_hooks from './grand_abolisher/hooks.js';
+import graveyard_glutton_data from './graveyard_glutton/card.json' with { type: 'json' };
+import * as graveyard_glutton_hooks from './graveyard_glutton/hooks.js';
 import graveyard_trespasser_data from './graveyard_trespasser/card.json' with { type: 'json' };
 import * as graveyard_trespasser_hooks from './graveyard_trespasser/hooks.js';
 import green_insect_token_data from './green_insect_token/card.json' with { type: 'json' };
@@ -1320,6 +1322,8 @@ import wedding_festivity_data from './wedding_festivity/card.json' with { type: 
 import * as wedding_festivity_hooks from './wedding_festivity/hooks.js';
 import wheel_of_fortune_data from './wheel_of_fortune/card.json' with { type: 'json' };
 import * as wheel_of_fortune_hooks from './wheel_of_fortune/hooks.js';
+import window_cast_data from './window_cast/card.json' with { type: 'json' };
+import * as window_cast_hooks from './window_cast/hooks.js';
 import winds_of_abandon_data from './winds_of_abandon/card.json' with { type: 'json' };
 import * as winds_of_abandon_hooks from './winds_of_abandon/hooks.js';
 import windswept_heath_data from './windswept_heath/card.json' with { type: 'json' };
@@ -1618,6 +1622,7 @@ const golem_flying_token = loadMtgCard(golem_flying_token_data);
 const golem_trample_token = loadMtgCard(golem_trample_token_data);
 const golem_vigilance_token = loadMtgCard(golem_vigilance_token_data);
 const grand_abolisher = loadMtgCard(grand_abolisher_data, grand_abolisher_hooks);
+const graveyard_glutton = loadMtgCard(graveyard_glutton_data, graveyard_glutton_hooks);
 const graveyard_trespasser = loadMtgCard(graveyard_trespasser_data, graveyard_trespasser_hooks);
 const green_insect_token = loadMtgCard(green_insect_token_data);
 const green_suns_zenith = loadMtgCard(green_suns_zenith_data, green_suns_zenith_hooks);
@@ -2092,6 +2097,7 @@ const weathered_runestone = loadMtgCard(weathered_runestone_data);
 const wedding_announcement = loadMtgCard(wedding_announcement_data, wedding_announcement_hooks);
 const wedding_festivity = loadMtgCard(wedding_festivity_data, wedding_festivity_hooks);
 const wheel_of_fortune = loadMtgCard(wheel_of_fortune_data, wheel_of_fortune_hooks);
+const window_cast = loadMtgCard(window_cast_data, window_cast_hooks);
 const winds_of_abandon = loadMtgCard(winds_of_abandon_data, winds_of_abandon_hooks);
 const windswept_heath = loadMtgCard(windswept_heath_data);
 const wishclaw_talisman = loadMtgCard(wishclaw_talisman_data, wishclaw_talisman_hooks);
@@ -2380,6 +2386,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     golem_trample_token,
     golem_vigilance_token,
     grand_abolisher,
+    graveyard_glutton,
     graveyard_trespasser,
     green_insect_token,
     green_suns_zenith,
@@ -2866,6 +2873,7 @@ export const mtgCards: NonNullable<MtgDsl['cards']> = {
     wedding_announcement,
     wedding_festivity,
     wheel_of_fortune,
+    window_cast,
     winds_of_abandon,
     windswept_heath,
     wishclaw_talisman,

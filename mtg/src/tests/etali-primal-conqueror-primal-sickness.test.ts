@@ -89,24 +89,30 @@ describe('Etali, Primal Conqueror // Primal Sickness', () => {
         // The lands ahead of the nonland were exiled; the nonland stops the walk.
         expect(inExile(s, 'player_1', 'l1')).toBeDefined();
         expect(inExile(s, 'player_1', 'l2')).toBeDefined();
-        const mine = inExile(s, 'player_1', 'mine')!;
-        const theirs = inExile(s, 'player_2', 'theirs')!;
-        // The free-cast stamp lands on BOTH stopping nonland cards, naming Etali's
-        // controller (player_1) as the one who may cast them.
-        for (const c of [mine, theirs]) {
-            expect(c.counters!.grantedCastCost).toBe('0');
-            expect(c.counters!.grantedCastMethod).toBe('granted');
-            expect(c.counters!.grantedCastTurn).toBe(s.turnState.turnNumber);
-            expect(c.counters!.impulsePlayableBy).toBe('player_1');
-        }
-        // The land beneath the nonland is not stamped — only the nonland is castable.
-        expect(inExile(s, 'player_2', 'm1')!.counters?.grantedCastCost).toBeUndefined();
-
-        // Etali's controller casts BOTH exiled nonland cards for {0} (no mana in pool).
-        const own = act(s, 'CAST_SPELL', 'player_1', { cardId: 'mine', method: 'granted', targets: ['player_2'] });
-        expect(own.error).toBeUndefined();
-        const cross = act(s, 'CAST_SPELL', 'player_1', { cardId: 'theirs', method: 'granted', targets: ['player_2'] });
-        expect(cross.error).toBeUndefined();
+        expect(inExile(s, 'player_1', 'mine')).toBeDefined();
+        expect(inExile(s, 'player_2', 'theirs')).toBeDefined();
+        // STRICT: both stopping nonlands are offered to Etali's controller
+        // DURING the resolution (the shared window_cast pick), own and
+        // across owners alike — cast free, in any order, or never.
+        let pc = (s.fields.pending_choices ?? [])[0]!;
+        expect(pc?.entityId).toBe('window_cast');
+        let r = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: { card: 'theirs', targets: ['player_2'] } });
+        expect(r.error).toBeUndefined();
+        s = r.state;
+        pc = (s.fields.pending_choices ?? [])[0]!;
+        expect(pc?.entityId).toBe('window_cast');
+        r = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: { card: 'mine', targets: ['player_2'] } });
+        expect(r.error).toBeUndefined();
+        s = r.state;
+        // Both Shocks were CAST in the window (no mana in pool — free) and
+        // resolve off the stack now.
+        s = act(s, 'EXCHANGE_PRIORITY', 'player_1').state;
+        s = act(s, 'EXCHANGE_PRIORITY', 'player_2').state;
+        s = act(s, 'EXCHANGE_PRIORITY', 'player_1').state;
+        s = act(s, 'EXCHANGE_PRIORITY', 'player_2').state;
+        expect(s.counters.health.player_2).toBe(16); // two free Shocks landed
+        // The land beneath the stopping nonland was never castable.
+        expect(inExile(s, 'player_2', 'm1')).toBeDefined();
     });
 
     /** Reach player_1's combat-damage step with `etali` attacking `player_2`

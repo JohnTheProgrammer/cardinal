@@ -1,11 +1,19 @@
 {
     "id": "graveyard_trespasser",
     "name": "Graveyard Trespasser",
-    "types": ["creature"],
+    "types": [
+        "creature"
+    ],
     "manaCost": "2B",
-    "text": "Ward — Discard a card. Whenever this creature enters or attacks, exile up to one target card from a graveyard. If a creature card was exiled this way, each opponent loses 1 life and you gain 1 life. Daybound.",
-    "subtypes": ["Human", "Werewolf"],
+    "text": "Ward \u2014 Discard a card. Whenever this creature enters or attacks, exile up to one target card from a graveyard. If a creature card was exiled this way, each opponent loses 1 life and you gain 1 life. Daybound.",
+    "subtypes": [
+        "Human",
+        "Werewolf"
+    ],
     "power": 3,
     "toughness": 3,
-    "wardDiscard": 1
+    "wardDiscard": 1,
+    "daybound": {
+        "night": "graveyard_glutton"
+    }
 }

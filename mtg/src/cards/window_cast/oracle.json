@@ -1,0 +1,8 @@
+{
+  "id": "window_cast",
+  "name": "Cast without paying its mana cost? (during resolution)",
+  "mana_cost": "",
+  "type_line": "Choice",
+  "oracle_text": "",
+  "source": "internal"
+}

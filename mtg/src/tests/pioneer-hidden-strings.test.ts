@@ -74,12 +74,23 @@ describe('Emergent Ultimatum — three monocolored piles', () => {
         // Opponent bins one — it shuffles back into the caster's library.
         s = submit(s, 'player_2', { card: 'p1' });
         expect(s.fields.deck.player_1!.map(c => c.id)).toContain('p1');
-        const p2 = s.fields.exile.player_1!.find(c => c.id === 'p2')!;
-        expect(p2.counters?.grantedCastCost).toBe('0');
-        expect(p2.counters?.impulsePlayableBy).toBe('player_1');
-        // The Ultimatum exiled itself (CR: "Exile Emergent Ultimatum").
+        // STRICT: the other two are offered DURING the resolution (the
+        // window_cast pick). Cast Omniscience... which one is p2/p3 after the
+        // bin? p2 = peer, p3 = lynx here (p1 = omniscience was binned).
+        let pc = (s.fields.pending_choices ?? [])[0]!;
+        expect(pc?.entityId).toBe('window_cast');
+        s = submit(s, 'player_1', { card: 'p2', targets: ['player_1'] }); // Peer targets its caster
+        // Remainder re-posts; decline the Lynx — its window closes for good.
+        pc = (s.fields.pending_choices ?? [])[0]!;
+        expect(pc?.entityId).toBe('window_cast');
+        const r2 = act(s, 'SUBMIT_CHOICE', 'player_1', { choiceId: pc.id, answer: {} });
+        s = drainStack(r2.state);
+        expect(act(s, 'CAST_SPELL', 'player_1', { cardId: 'p3', method: 'granted' }).error).toBeTruthy(); // dead in exile
+        // The Ultimatum exiled itself (CR: "Exile Emergent Ultimatum") —
+        // only the window-cast Peer visited the graveyard (it resolved).
         expect(s.fields.exile.player_1!.map(c => c.id)).toContain('eu');
-        expect(s.fields.graveyard.player_1 ?? []).toHaveLength(0);
+        expect((s.fields.graveyard.player_1 ?? []).map(c => c.id)).toEqual(['p2']);
+        expect(s.counters.health.player_1).toBe(10); // the free Peer actually resolved
     });
 });
 

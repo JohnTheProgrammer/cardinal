@@ -1,7 +1,21 @@
 {
     "$card": "animationLand",
-    "args": ["mutavault", "Mutavault", {
-        "produces": ["C"],
-        "animate": { "cost": "1", "power": 2, "toughness": 2, "subtypes": ["Shapeshifter"], "label": "become a 2/2 Shapeshifter until end of turn" }
-    }]
+    "args": [
+        "mutavault",
+        "Mutavault",
+        {
+            "produces": [
+                "C"
+            ],
+            "animate": {
+                "cost": "1",
+                "power": 2,
+                "toughness": 2,
+                "subtypes": [
+                    "*"
+                ],
+                "label": "become a 2/2 creature with all creature types until end of turn"
+            }
+        }
+    ]
 }

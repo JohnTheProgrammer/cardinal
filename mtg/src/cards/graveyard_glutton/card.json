@@ -1,0 +1,18 @@
+{
+    "id": "graveyard_glutton",
+    "name": "Graveyard Glutton",
+    "types": [
+        "creature"
+    ],
+    "text": "Ward \u2014 Discard a card. Whenever this creature enters or attacks, exile up to two target cards from graveyards. For each creature card exiled this way, each opponent loses 1 life and you gain 1 life. Nightbound.",
+    "subtypes": [
+        "Werewolf"
+    ],
+    "power": 4,
+    "toughness": 4,
+    "wardDiscard": 1,
+    "nightbound": {
+        "day": "graveyard_trespasser"
+    },
+    "isBackFace": true
+}

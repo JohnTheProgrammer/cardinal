@@ -135,6 +135,8 @@ export const mtgDsl: MtgDsl = {
         { id: 'extra_combats', name: 'Pending Extra Combat Phases', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'combat_reentry', name: 'Rerouting Into an Extra Combat', type: 'boolean', initialValue: false, perPlayer: false },
         { id: 'end_turn_requested', name: 'End the Turn (CR 728)', type: 'boolean', initialValue: false, perPlayer: false },
+        { id: 'day_night', name: 'Day/Night (CR 726)', type: 'string', initialValue: '', perPlayer: false },
+        { id: 'spells_cast_by_last_active', name: "Departing Active Player's Spell Count (CR 726.2 handoff)", type: 'number', initialValue: 0, perPlayer: false },
         { id: 'permanents_left_this_turn', name: 'Permanents That Left the Battlefield This Turn', type: 'number', initialValue: 0, perPlayer: true },
         { id: 'monarch', name: 'The Monarch', type: 'string', initialValue: '', perPlayer: false },
         { id: 'consecutive_passes', name: 'Consecutive Passes', type: 'number', initialValue: 0, perPlayer: false },

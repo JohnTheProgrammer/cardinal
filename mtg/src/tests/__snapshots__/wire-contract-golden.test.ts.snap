@@ -99,6 +99,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
       },
       "creatures_attacked_this_turn": 0,
       "damage_prevention_off_turn": 0,
+      "day_night": "",
       "decked": {
         "player_1": false,
         "player_2": false,
@@ -185,6 +186,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
         "player_2": 0,
       },
       "priority": "player_1",
+      "spells_cast_by_last_active": 0,
       "spells_cast_this_game": {
         "player_1": 0,
         "player_2": 0,
@@ -536,6 +538,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
       },
       "creatures_attacked_this_turn": 0,
       "damage_prevention_off_turn": 0,
+      "day_night": "",
       "decked": {
         "player_1": false,
         "player_2": false,
@@ -622,6 +625,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
         "player_2": 0,
       },
       "priority": "player_1",
+      "spells_cast_by_last_active": 0,
       "spells_cast_this_game": {
         "player_1": 0,
         "player_2": 0,
@@ -973,6 +977,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
     },
     "creatures_attacked_this_turn": 0,
     "damage_prevention_off_turn": 0,
+    "day_night": "",
     "decked": {
       "player_1": false,
       "player_2": false,
@@ -1059,6 +1064,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen dynamic: scri
       "player_2": 0,
     },
     "priority": "player_1",
+    "spells_cast_by_last_active": 0,
     "spells_cast_this_game": {
       "player_1": 0,
       "player_2": 0,
@@ -1447,6 +1453,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen static: choic
   "giver_of_runes_hue": "enumerable",
   "go_blank_toss": "pick-n",
   "goblin_engineer_search": "find",
+  "graveyard_glutton_gorge": "enumerable",
   "graveyard_trespasser_plunder": "enumerable",
   "green_suns_zenith_search": "find",
   "grist_the_hunger_tide_feed": "enumerable",
@@ -1611,6 +1618,7 @@ exports[`wire-contract goldens — the seat-facing surface, frozen static: choic
   "ward_ransom": "confirm-decline",
   "ward_toll": "pick-n",
   "warden_of_the_inner_sky_scry": "enumerable",
+  "window_cast": "enumerable",
   "wishclaw_talisman_search": "find",
   "wistfulness_toss": "pick-n",
   "wistfulness_uproot": "enumerable",
